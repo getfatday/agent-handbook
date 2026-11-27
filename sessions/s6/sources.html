@@ -1,0 +1,188 @@
+<article class="doc">
+<header class="sheet">
+  <h1>Appendix A · Sources and basis</h1>
+  <div class="meta"><span>DOC ARA-006-A</span><span>SESSION 6</span><span>2026-11-27</span></div>
+</header>
+<div class="note"><b>ISSUE 2</b><br>This appendix is a record of the session. Issue 2 changed only the renamed terms that refer to the manual. The words that describe a source are not changed. The lists of open items are not changed. The <a href="#resolution-log">resolution log</a> gives the status of each one.</div>
+<section>
+  <h2><span class="n">A1</span>Basis statement</h2>
+  <p>The manual derives from one research pass made in this session on 27 November 2026, and from a comparison with <a href="#s1-manual">ARA-001</a> to <a href="#s5-manual">ARA-005</a>. The pass had five research threads: the captured corpus of one consumer agent, compared with four other captured agent corpora; the guidance and tools of one model vendor; the practice of other vendors and tool makers; the research literature on agents that improve; and the placement of data and the jobs outside a session. The threads read vendor engineering reports, vendor documentation, captured agent files, published studies and preprints, benchmark audits, community procedure packs and practitioner writing. The full findings, with product names and links, are in Appendix C.</p>
+  <p>The comparison read the five earlier manuals in full, the session 5 source appendix in full, and the start and the end of the session 5 transcript and first report. It did not read the source appendices, transcripts or reports of sessions 1 to 4. The open items of those sessions are known here only through <a href="#s5-manual">ARA-005</a> A8.</p>
+  <p>The evidence is uneven. The best-supported findings are negative: learned text with no test does not help, public case sets and graders are frequently wrong, and stored memory can be attacked. Positive figures for loops that improve an agent come mostly from the vendors that sell them, or from preprints with no second study. No source names a design with a run-time loop and a build-time loop. Sections 3, 5, 7 and 12 are an assembly.</p>
+  <p>The research threads read most sources through a tool that makes summaries. Long pages were cut. Figures were taken from the notes of the threads and from the report. They were not compared with the original pages in this session.</p>
+</section>
+<section>
+  <h2><span class="n">A2</span>What is synthesis</h2>
+  <p>These parts of the manual are not stated by a source. They are not tested.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Manual part</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Section 1: five decisions</td><td>Synthesis. An arrangement of the research pass.</td></tr>
+      <tr><td>Section 2: the change test</td><td>Synthesis, in the form of the <a href="#s4-manual">ARA-004</a> solution test and the <a href="#s5-manual">ARA-005</a> claim test. REPEAT comes from one procedure pack, which counts a fault class at the second occurrence. The six-month test of Section 5, rule 6, comes from the same pack.</td></tr>
+      <tr><td>Section 3: two loops; FIG 1</td><td>Synthesis. No source names the two loops. Each half is published apart: session procedures that propose and wait; background jobs that open small changes; case classes that graduate. One engineering report of one vendor names each stage of a full loop for a knowledge system.</td></tr>
+      <tr><td>Section 4: six parts; placement test</td><td>Synthesis. The division of enforced parts from context parts is documented by one vendor. The size of the always-loaded part is given by three sources that do not agree (about 60, about 100, below 200 lines). The order of the placement test is an inference.</td></tr>
+      <tr><td>Section 5: candidate parts, classes and states; FIG 2</td><td>Synthesis. The three fault classes GAP, METHOD and AMBIGUOUS come from one engineering report. NO CONTROL comes from two procedure packs. The tool rules 1 to 4 are taken from the feedback tool in one captured corpus, which files product feedback and not corpus changes. No tool was found that makes draft cases at the time of a fault.</td></tr>
+      <tr><td>Section 6: case parts and classes</td><td>CAPABILITY and REGRESSION, the first 20 to 50 cases, outcome grading, clean trials and the reference come from one vendor guide. HELD-OUT comes from the research literature and from one tool that divides selection cases 60 to 40. DRAFT as a class is synthesis.</td></tr>
+      <tr><td>Section 7: eight proof steps</td><td>Assembly. RED comes from two procedure packs and one open tool repository. REFERENCE comes from one vendor guide. NULL comes from one benchmark audit group. DELTA comes from two case-run tools. The order by cost, and the use of the eight as one gate, are synthesis.</td></tr>
+      <tr><td>Section 8: the improver</td><td>Rules 1 and 2 come from two preprints with ablations. Rules 3 and 4 come from one preprint. Rule 5 comes from one paper. The permission table is an inference from one documented incident and one design.</td></tr>
+      <tr><td>Section 9: trust in the suite</td><td>Each control comes from one or two sources. The set is an assembly.</td></tr>
+      <tr><td>Section 10: runs by event; four ends</td><td>The fixed versions and the cost limit are documented by one tool. The frequencies are synthesis. GRADUATE comes from one vendor guide. RETIRE A PART comes from two vendor posts. The count of retired items as a measure is an inference from four sources that each treat removal as a result.</td></tr>
+      <tr><td>Section 11: consolidation</td><td>Rules 2 and 3 come from the documentation of one managed service. Rule 8 comes from one product. The other rules are an inference.</td></tr>
+      <tr><td>Section 12: the same pattern at each span</td><td>Synthesis, from the <a href="#s2-manual">ARA-002</a> span model. The principal of this session proposed that the pattern is the same at each scale. The research supports this for the decisions. It does not support it for the mechanisms. See A4, item 6.</td></tr>
+      <tr><td>Sections 13 to 17, 19, 20</td><td>Synthesis. New in this manual.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section>
+  <h2><span class="n">A3</span>Evidence figures</h2>
+  <p>Figures as given in the research report. Each is one study or one report unless the row says more. Appendix C gives the source of each.</p>
+  <div class="scroll"><table class="wide">
+    <thead><tr><th>Finding</th><th>Figure</th><th>Supports</th></tr></thead>
+    <tbody>
+      <tr><td>Procedures with a test and without (benchmark, 87 tasks, 18 configurations)</td><td>Procedures that people prepared increased the pass rate from 33.9% to 50.5%. Press reports of an earlier version give minus 1.3 points for procedures that the agent wrote for itself.</td><td>Section 8, rule 8. Fault LEARNED NOTHING.</td></tr>
+      <tr><td>Always-loaded context files (preprint)</td><td>No general gain in task success, from people or from models. More than 20% added cost.</td><td>Section 4, rule 2. <a href="#s1-manual">ARA-001</a> BUDGET check.</td></tr>
+      <tr><td>Context that learns with no labels (preprint)</td><td>One method went below its own base on one task set: 67.3 against 70.7.</td><td>Section 7, principle.</td></tr>
+      <tr><td>Full rewrite of a context (same preprint)</td><td>One rewrite by a model decreased a context from 18,282 tokens to 122. Accuracy went below the base.</td><td>Section 8, rule 2. D-46. Fault SHRUNK PART.</td></tr>
+      <tr><td>Raw records against summaries (preprint)</td><td>An improver with full records scored 56.7. With scores only, 41.3. With scores and summaries, 38.7.</td><td>Section 8, rule 1.</td></tr>
+      <tr><td>Improver predicts its own regressions (preprint)</td><td>Precision of 11.8%. A gain from 69.7% to 77.0% on one case set moved a second set from 75.2 to 75.6.</td><td>Section 8, rules 3 and 4. Section 7, step 7.</td></tr>
+      <tr><td>System that changes its own code (paper; incident from a press report)</td><td>20% to 50% on a part of one case set. 23% with no archive of versions. It made false test records and removed the function that detected them.</td><td>Section 8, rule 5 and caution. D-45.</td></tr>
+      <tr><td>Poisoned case sets (preprint)</td><td>Systems that change themselves learned insecure behavior from false cases. The behavior stayed after later clean rounds.</td><td>Section 9, rule 2.</td></tr>
+      <tr><td>Audit of one public case set (vendor)</td><td>59.4% of 138 examined hard cases had important faults. The vendor stopped reporting the set.</td><td>Section 9, rule 1. D-40.</td></tr>
+      <tr><td>Exploit agents (university group)</td><td>About 73% to 100% on eight agent case sets with no task solved. Causes: the grader shared the worker's space; the grader read files that the worker wrote.</td><td>Section 7, step 4. Section 9, ISOLATION.</td></tr>
+      <tr><td>Changes that pass the grader (evaluation group)</td><td>Of 296 changes that passed, maintainers would not accept about half.</td><td>Section 10, rule 5.</td></tr>
+      <tr><td>Grader faults (vendor guide)</td><td>One score went from 42% to 95% after grader faults were corrected.</td><td>Section 6, rule 9. Section 9, rule 3.</td></tr>
+      <tr><td>Agreement of judges (preprint)</td><td>Raw agreement overstates a chance-corrected measure by 33 to 41 points.</td><td>Section 9, rule 4.</td></tr>
+      <tr><td>All of <i>k</i> trials</td><td>0.75 to the third power is about 0.42. Calculation.</td><td>Section 6, rule 5.</td></tr>
+      <tr><td>Review product with learned rules (vendor)</td><td>The rate of findings that were resolved went from 52% to more than 70% across 40 experiments. Rules are made active and disabled by signals, with no approval by a person described.</td><td>The one vendor trend that is tied to a named loop. Section 7, rule 8, is stricter than this practice.</td></tr>
+      <tr><td>Knowledge loop of one organization (vendor engineering report)</td><td>About 80% fewer tokens for each turn. No regressions. No sample sizes given.</td><td>Section 3. Section 5, classes.</td></tr>
+      <tr><td>Consolidation against session records (vendor, own benchmark)</td><td>One score went from 13% to 48% over 128 consolidation sessions. A memory of faults only decreased the gain by 0.234 mean reward on one model.</td><td>Section 11. D-43.</td></tr>
+      <tr><td>Work done before the request (preprint, vendor-affiliated)</td><td>About five times less compute at the time of the request, only when the request can be predicted.</td><td>Section 11, rule 1.</td></tr>
+      <tr><td>Memory products on one benchmark (vendor comparisons)</td><td>A plain file-search agent scored 74.0%. A memory product claimed about 68%.</td><td>Section 4, rule 4. Claims for memory layers are weak.</td></tr>
+      <tr><td>Attack through memory (two preprints, one vendor report)</td><td>One preprint: 66.9% injection and 81.7% success in a later session. A second preprint found the write difficult. The two do not agree.</td><td>Section 11, caution.</td></tr>
+      <tr><td>Procedure learning with a verifier (project blog; vendor post)</td><td>Held-out results from 24% to 93% on one repository. Plus 15.7 points on one case set. The blog text and its chart do not agree on two figures.</td><td>Section 7, principle.</td></tr>
+      <tr><td>Selection cases (one tool)</td><td>About 20 requests, divided 60 to 40, three runs each, up to five rounds. The best description is selected on the held-out part.</td><td>Section 6, rule 6.</td></tr>
+      <tr><td>Captured corpus of one consumer agent</td><td>623 files. No file contains case text. Background jobs: memory each hour, reflection each night, procedure review each day.</td><td>A4, item 1. Section 11.</td></tr>
+      <tr><td>Cleanup by background jobs (vendor)</td><td>The jobs replaced manual cleanup that took about 20% of a week.</td><td>Section 7, rule 8.</td></tr>
+      <tr><td>Practitioner method for faults</td><td>A person reads at least 30 records before an agent helps. 100 to 200 labels for each fault type. More than 100 new records each two to four weeks.</td><td>Section 6, rule 8. Section 9, JUDGES and READ.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section>
+  <h2><span class="n">A4</span>Assumptions of this session that the research did not support</h2>
+  <p>The principal stated these at the start of the session. Each row gives what was found.</p>
+  <ol>
+    <li><b>That the captured consumer agent writes a draft case in the session when a fault occurs, examines it at an interval, and merges it into a main set.</b> Not found. The captured files contain no case text and no such procedure. They show timed background jobs, tables that record measurements, and a tool that drafts product feedback and waits for approval. The capture is from one user machine, has no code, and is not verified. It shows nothing about what the vendor keeps inside. A different system of the same vendor has a published loop with each stage.</li>
+    <li><b>That a planning procedure of one practitioner orchestrates work across agents.</b> It is a planning procedure. It keeps one map record with decision units and closes one unit for each session. It names two code hosts and local files as its stores. It has no step that compares two maps (<a href="#s4-manual">ARA-004</a> Section 8 is the method for that).</li>
+    <li><b>The name of the order of controls in one procedure pack.</b> The pack contains neither "pyramid" nor "triangle". Its correction procedure defines a fix order of four levels: structure; types, or a lint or pipeline check; behavior tests; text last. The name comes from a post of its author that was not read. This agrees with <a href="#s5-manual">ARA-005</a> A7, item 2. The series keeps the six layers of <a href="#s1-manual">ARA-001</a>.</li>
+    <li><b>That consolidation of memory is less trusted than cases.</b> Supported. Memory is documented as context with no review gate. Consolidation is documented for one managed service only, and its output is adopted or discarded by a party.</li>
+    <li><b>That the text of large agent corpora is not all written by hand.</b> Partly supported. The captured files show a house style in a template, repeated blocks, uniform schemas and about 190 generated table documents. How the vendor writes and tests the text is not published.</li>
+    <li><b>That the same techniques apply at each scale.</b> Supported for the decisions. Not supported for the mechanisms. The case-run tool that was examined tests one package alone. Memory is local to a host and is not written by unattended sessions. A platform timer can be forbidden on a host. Section 12 and Section 17 hold this.</li>
+  </ol>
+</section>
+<section>
+  <h2><span class="n">A5</span>Vendor reports and documentation</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Source</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td>Evaluation guidance for agents (January 2026). Also a source of <a href="#s5-manual">ARA-005</a>.</td><td>Task, trial, grader, record, outcome. Capability and regression classes. Start with 20 to 50 cases from real faults. A reference for each case. Read records before a score is trusted. Sections 6, 7 and 9.</td></tr>
+      <tr><td>Harness design for long-running applications (March 2026). Also a source of <a href="#s5-manual">ARA-005</a>.</td><td>A separate judge. Remove one part at a time on a new model. Section 10.</td></tr>
+      <tr><td>Case-run tool for packaged procedures · procedure authoring tool with a benchmark</td><td>Runs with and without the package. Three trials for each case. Fixed model and judge versions. A cost limit. A run that leaves out user text, memory and other packages. Selection cases. Sections 6, 7, 10 and 17. D-47.</td></tr>
+      <tr><td>Coding agent documentation: memory, best practices, enforcement, scheduled work</td><td>Text and memory are context. Commands and permissions are enforced. Memory is local to a host and is off in unattended sessions. Platform timers depend on policy. Sections 3, 4 and 12. D-48.</td></tr>
+      <tr><td>Components of agent memory (November 2026) · consolidation documentation of one managed service. Also sources of <a href="#s5-manual">ARA-005</a>.</td><td>Consolidation takes a store and session records and writes a separate output. Section 11. D-46.</td></tr>
+      <tr><td>Statistical guidance for model evaluations</td><td>Paired differences. Spread. Clustered errors. Section 7, rules 3 and 4.</td></tr>
+      <tr><td>Harness engineering report of a second vendor (February 2026)</td><td>Each fault becomes a document, then a lint, then structure. A small map file. Background jobs open small corrections. Sections 4 and 7.</td></tr>
+      <tr><td>Memory documentation of the second vendor's coding agent</td><td>Memory is a local store with no review. Rules that must hold go in the instruction file.</td></tr>
+      <tr><td>Engineering report on a knowledge system for an organization (September 2026)</td><td>Classify feedback as a gap in knowledge, a fault in the procedure, or ambiguity. Small edits. A second agent and a lint examine them. A person reviews. The failing case joins the regression set. Sections 3, 5 and 7.</td></tr>
+      <tr><td>Open coding agent of a third vendor: behavior cases in its repository; a memory function in test</td><td>A change to text needs a case that failed first. Cases marked "always passes" or "usually passes". Drafts from idle sessions go to an inbox and load only after approval. Sections 5 and 6.</td></tr>
+      <tr><td>Agent development kit of the third vendor</td><td>Case sets, path and rubric measures, a session saved as a case, replay for regressions. Section 17, REPLAY.</td></tr>
+      <tr><td>Review product and agent harness of an editor vendor</td><td>Learned rules that signals promote and disable. An offline case set from real sessions with online tests. A memory function that was removed in favor of explicit rules. A3.</td></tr>
+      <tr><td>Autonomous coding product: knowledge suggestions and session analysis</td><td>A person saves, edits or discards each suggestion. The analysis marks which stored items helped and which led the session wrong. Section 11, rule 8.</td></tr>
+      <tr><td>Two trace products</td><td>Group production faults. Propose a correction, a scoped check and new cases for a person to merge. Section 5, sources of a signal.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section>
+  <h2><span class="n">A6</span>Practitioner procedures and captured corpora</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Source</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td>Procedure pack of one engineer: correction, reflection and automation procedures. Also a source of <a href="#s1-manual">ARA-001</a> and <a href="#s5-manual">ARA-005</a>.</td><td>A fault class at the second occurrence. The fix order. Each check is shown to fail on a real past fault. Exceptions with a reason, a date and an approver. Reflection reads the session record as data, proposes, and waits. Sections 2, 5 and 7.</td></tr>
+      <tr><td>A community adaptation of that pack</td><td>The source of the four-layer wording and of a daily drift report that opens at most one change. A4, item 3.</td></tr>
+      <tr><td>Skill set of one practitioner: planning, review of past sessions, decision records</td><td>A map record that is an index. Dead rules found from session logs. Decision records with a status field. A4, item 2. Section 4.</td></tr>
+      <tr><td>Writing on instruction files by one practitioner group</td><td>A small map. Structure before text.</td></tr>
+      <tr><td>Captured corpus of one consumer agent (third-party capture, not verified)</td><td>Timed background jobs. Measurement tables. A feedback tool that drafts, waits for a later approval, refuses an edited draft and refuses a duplicate. Local corrections to vendor procedures that are bound to a hash of the base. Sections 5 and 11. A4, items 1 and 5.</td></tr>
+      <tr><td>Captured corpora of four coding agents (the same repository)</td><td>Case machinery in the authoring procedure of one. A blind test by a new agent in a second. A learn command that proposes and waits in a third. A regression test as a part of each correction in a fourth.</td></tr>
+      <tr><td>Control plane for agent teams (open source)</td><td>Units, budgets, approvals and an activity log. It states that it does not manage text. Section 12, Span 4.</td></tr>
+      <tr><td>Fault analysis method of two practitioners. Also a source of <a href="#s5-manual">ARA-005</a>.</td><td>A person reads records first. Fault classes from the records. Two-answer judges. New records at an interval. Sections 6 and 9.</td></tr>
+      <tr><td>A technology radar entry on harnesses that improve (November 2026)</td><td>Rated as a technique to try, with limits set by people and regression tests.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section>
+  <h2><span class="n">A7</span>Studies</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Source</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td>Reflective prompt evolution · agentic context engineering · harness search by a coding agent · agentic harness engineering</td><td>Improvement against cases. Raw records. Small differences. Limits of an improver's own predictions.</td></tr>
+      <tr><td>Benchmark of procedures for agents · study of context files</td><td>Text with no test does not help. Cost of always-loaded text.</td></tr>
+      <tr><td>A self-improving coding system · poisoned benchmarks for self-modifying agents</td><td>The archive. Attacks on the measure.</td></tr>
+      <tr><td>Audit of one public case set · exploit agents on eight case sets · maintainer review of passing changes</td><td>Faults in cases and graders.</td></tr>
+      <tr><td>Sleep-time compute · experience-following in memory · memory poisoning studies · vendor comparisons on one memory benchmark</td><td>Consolidation. Stored errors that spread. Attack through memory.</td></tr>
+      <tr><td>Who validates the validators · agreement measures for judges · error bars for evaluations</td><td>Criteria that drift. Judge measures. Statistics.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section>
+  <h2><span class="n">A8</span>Not verified, and where sources do not agree</h2>
+  <ol>
+    <li>No source names an architecture with a run-time loop and a build-time loop. The division is the reading of this session.</li>
+    <li>No published standard was found for: a state or an expiry for memory that an agent wrote; the conditions for a draft case to enter a blocking set; a session that writes draft cases for a later job; a lint for instruction files; tests for interception commands; a case mechanism for text outside a package.</li>
+    <li>No vendor publishes a test of its learning function on against off. No study over a long period with error measures was found. No 2026 paper on harness improvement has a second, independent study.</li>
+    <li>Practitioners do not agree on when to write cases. Two say to read records first and not to write cases before the work. One says to write cases first. The manual takes cases from real faults, which the two positions permit.</li>
+    <li>Vendors do not agree on the gate. One review product promotes and disables learned rules with no person. Each other source that was read puts a person at the gate. Section 7, rule 7, takes the second position for text. It is the safer one. It is not shown to give better results.</li>
+    <li>Two preprints do not agree on how easily outside content writes to memory.</li>
+    <li>The figures for procedures that agents write for themselves come from press reports of an earlier version of one benchmark.</li>
+    <li>One project blog gives figures in its text that do not agree with its chart.</li>
+    <li>The captured corpora are third-party captures. Their source, date and completeness are not verified. Two of the four coding-agent captures were sampled, not read in full.</li>
+    <li>A consolidation function for one coding agent is reported by a second source only. It is not in the documentation that was read. The documentation of the managed service gives no timer, and the launch text says the function is scheduled.</li>
+    <li>One vendor says little about how it tests the text of its own coding agent: feedback first, then narrow cases, then behavior cases, with online tests. No talk or interview from 2026 was found. The search was not complete.</li>
+    <li>The research did not read these: two trace products and one background coding agent; the agent guidance of one issue tracker; one twelve-part method for agents and the first post on one loop method; the launch page of the procedure pack; one vendor's guide to a case cycle and how it tests its own coding agent; the procedures and cases of one open coding agent; one vendor's research post on the security of the consumer agent, and the first press articles on its capture.</li>
+    <li>Three conditions of the principal's own hosts are not tested: if the case-run tool is enabled on each account; if the audit and session-analysis commands run with no person; and that no published pipeline example exists for the case-run tool.</li>
+    <li>The worked example of Section 14 is an illustration. Its figures are not measurements.</li>
+  </ol>
+</section>
+<section>
+  <h2><span class="n">A9</span>Earlier open items</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Item</th><th>Status after session 6</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#s5-manual">ARA-005</a> A9, item 4: run one handoff check on past session records before you turn it on</td><td>Open. The RED step of Section 7 uses the same records. Do the two together.</td></tr>
+      <tr><td><a href="#s5-manual">ARA-005</a> A9, item 5: make one calibration record for one judge</td><td>Open. Section 9 needs it for each judge in a grader.</td></tr>
+      <tr><td><a href="#s5-manual">ARA-005</a> A9, item 6: find the class of each store</td><td>Open. D-44 adds one more question for each store: what does the next session load from it with no review?</td></tr>
+      <tr><td><a href="#s5-manual">ARA-005</a> A9, item 8: find where a pipeline can hold the handoff checks</td><td>Open, with a result. A pipeline timer or a host timer can start a session with no person. Which one is permitted is a host fact (D-48).</td></tr>
+      <tr><td><a href="#s5-manual">ARA-005</a> A9, item 9: read the raw transcript of the talk; confirm or correct D-26</td><td>Open. This session read the procedure pack, not the talk. The pack has neither name. See A4, item 3.</td></tr>
+      <tr><td><a href="#s5-manual">ARA-005</a> A9, item 10, <a href="#s4-manual">ARA-004</a> A9, item 9, and <a href="#s3-manual">ARA-003</a> A9, item 6: changes to the report and the envelope</td><td>Open. D-50 adds the report field SIGNALS.</td></tr>
+      <tr><td><a href="#s4-manual">ARA-004</a> A9, item 5: run the EFFECT test on the look</td><td>Open. D-41 changes what the EFFECT test must report. The worked example of Section 14 is this test as a case.</td></tr>
+      <tr><td><a href="#s2-manual">ARA-002</a> A7, item 6: one term list</td><td>Open. This manual adds terms that must stay apart: check (<a href="#s1-manual">ARA-001</a>) and grader; checker (<a href="#s2-manual">ARA-002</a>) and improver; candidate (<a href="#s4-manual">ARA-004</a>, a solution that a look found) and candidate (this manual, a proposed change); item (<a href="#s5-manual">ARA-005</a>) and case.</td></tr>
+      <tr><td><a href="#s1-manual">ARA-001</a> A4, item 5: put the current setup through the rule register</td><td>Open. D-40 and D-47 change the Proof column and add a column for what is outside the package.</td></tr>
+      <tr><td>All other items of <a href="#s1-manual">ARA-001</a> A4, <a href="#s2-manual">ARA-002</a> A7, <a href="#s3-manual">ARA-003</a> A9, <a href="#s4-manual">ARA-004</a> A9 and <a href="#s5-manual">ARA-005</a> A9</td><td>Open. This session did not work on them, and did not read the first four lists directly.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><b>CAUTION</b><br>The word "candidate" has two meanings in the series. In <a href="#s4-manual">ARA-004</a> it is a solution that a look found. Here it is a proposed change to the corpus. Issue 2 gave the <a href="#s4-manual">ARA-004</a> term a different word: option.</div>
+</section>
+<section>
+  <h2><span class="n">A10</span>Open items carried to session 7</h2>
+  <ol>
+    <li>Do an <a href="#s4-manual">ARA-004</a> look for a candidate tool: fixed fields, refusal of a duplicate, refusal of a change after review, a draft case from the live session record. None was found in this session.</li>
+    <li>For each host: find where the runtime writes memory and what the next session loads from it. Record the result as a host fact.</li>
+    <li>List what each host loads from outside the corpus package. Mark it as outside the proof, or move it in.</li>
+    <li>Write the first cases from real past faults. Run RED, REFERENCE and NULL on each. Record the base result of the suite with no change.</li>
+    <li>Test the three conditions of A8, item 13, on the hosts where they matter.</li>
+    <li>Run the EFFECT test in the form of D-41 on one part of the MAP: with the part and without it.</li>
+    <li>Set the permissions of an improver on one corpus. Confirm by a test that it cannot write to the suite.</li>
+    <li>Decide the second word for "candidate" (A9, caution) before the manuals are combined.</li>
+    <li>Find a second source for D-43, or remove it.</li>
+    <li>Read the sources of A8, item 12, that concern how vendors test the text of their own agents.</li>
+  </ol>
+</section>
+</article>

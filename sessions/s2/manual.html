@@ -1,0 +1,534 @@
+<article class="doc">
+
+<header class="sheet">
+  <h1>Agent Coordination Architecture Manual</h1>
+  <div class="meta"><span>DOC ARA-002</span><span>ISSUE 2</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
+</header>
+
+<section id="s1">
+  <h2><span class="n">1</span>Purpose and application</h2>
+  <p>This manual tells you how to divide work among AI agents, move the work between them, and decide when the work is done. It applies inside one session, between sessions on one host, and between systems on a network. It does not name products.</p>
+  <div class="note"><b>PRINCIPLE</b><br>Use the same loop at each span. Make five decisions for each goal: SPAN, OWNER, STORE, CHANNEL and CHECKER. Record the decisions in one register.</div>
+  <dl>
+    <dt>SPAN</dt><dd>How far the work must travel. Section 2.</dd>
+    <dt>OWNER</dt><dd>Who holds the whole goal and the plan. Section 3.</dd>
+    <dt>STORE</dt><dd>Where the plan and the state are kept. Section 5.</dd>
+    <dt>CHANNEL</dt><dd>How messages move between parties. Section 8.</dd>
+    <dt>CHECKER</dt><dd>Who decides that the goal is met. Sections 3 and 4.</dd>
+  </dl>
+  <h3>Terms</h3>
+  <p>The <a href="#glossary">glossary</a> holds the one definition of each term. This list is a short form. If the two differ, the glossary is correct.</p>
+  <dl>
+    <dt>Goal</dt><dd>One outcome with a finish that can be tested.</dd>
+    <dt>Plan</dt><dd>The units, their order and their acceptance conditions.</dd>
+    <dt>Unit</dt><dd>One piece of work that one worker can complete.</dd>
+    <dt>Principal</dt><dd>The person who has authority for the goal.</dd>
+    <dt>Owner</dt><dd>The party that holds the whole goal and changes the plan. The goal record names it.</dd>
+    <dt>Worker</dt><dd>The party that does one unit.</dd>
+    <dt>Checker</dt><dd>The party that tests a unit or the goal. It is not the worker.</dd>
+    <dt>Brief</dt><dd>The message that gives a unit to a worker.</dd>
+    <dt>Report</dt><dd>The message that returns the result of a unit.</dd>
+    <dt>Record</dt><dd>One stored entry that a different party can open again. The goal record and the unit records hold the goal, the plan and the state.</dd>
+    <dt>Lease</dt><dd>The exclusive hold of one worker on one unit. It has an expiry.</dd>
+    <dt>Store</dt><dd>The place where records are kept.</dd>
+    <dt>Boundary</dt><dd>A line that a party cannot cross freely: a context, a host, an account, a network or a principal.</dd>
+    <dt>Rendezvous</dt><dd>A store or service that the parties on each side of a boundary can reach.</dd>
+  </dl>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>Coordination spans</h2>
+  <figure>
+    <svg viewBox="0 0 380 312" role="img" aria-label="Five nested coordination spans. Federation contains platform, which contains group, which contains tree, which contains one context.">
+      <rect class="bx" x="6" y="6" width="368" height="300"/>
+      <text class="lab" x="18" y="27">5 FEDERATION</text>
+      <text class="sm" x="18" y="43">Other principals, accounts or networks.</text>
+      <rect class="bx" x="18" y="54" width="344" height="240"/>
+      <text class="lab" x="30" y="75">4 PLATFORM</text>
+      <text class="sm" x="30" y="91">A dispatcher starts separate sessions.</text>
+      <rect class="bx" x="30" y="102" width="320" height="180"/>
+      <text class="lab" x="42" y="123">3 GROUP</text>
+      <text class="sm" x="42" y="139">Peers share one list of units.</text>
+      <rect class="bx" x="42" y="150" width="296" height="120"/>
+      <text class="lab" x="54" y="171">2 TREE</text>
+      <text class="sm" x="54" y="187">One owner. Workers report up.</text>
+      <rect class="hard" x="54" y="198" width="272" height="60"/>
+      <text class="lab" x="66" y="221">1 CONTEXT</text>
+      <text class="sm" x="66" y="239">One agent. One working memory.</text>
+    </svg>
+    <figcaption><b>FIG 1.</b> Spans in order of distance. Each line is a boundary. Cost and risk increase at each line.</figcaption>
+  </figure>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Span</th><th>The parties share</th><th>The parties do not share</th><th>The plan must outlive</th></tr></thead>
+      <tbody>
+        <tr><td>1 CONTEXT</td><td>All working memory.</td><td>Nothing.</td><td>One turn.</td></tr>
+        <tr><td>2 TREE</td><td>The runtime and the workspace.</td><td>Working memory.</td><td>The context of one worker.</td></tr>
+        <tr><td>3 GROUP</td><td>The workspace and one list of units.</td><td>Working memory. A single view of the plan.</td><td>Each member.</td></tr>
+        <tr><td>4 PLATFORM</td><td>One store.</td><td>The session, the runtime and frequently the workspace.</td><td>A session and a restart.</td></tr>
+        <tr><td>5 FEDERATION</td><td>One rendezvous.</td><td>The store, the identity system, the network and the trust.</td><td>Each platform. No side controls the other.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>Start at Span 1.</li>
+    <li>Go out one span only for one of these reasons:
+      <ul>
+        <li>ISOLATION. The context fills with material that the next step does not need.</li>
+        <li>PARALLEL. Units can run at the same time and do not change the same artifact.</li>
+        <li>SPECIAL. A unit needs different tools or different permissions.</li>
+        <li>DURATION. The work is longer than one session.</li>
+        <li>BOUNDARY. The work must run where the current party cannot go.</li>
+      </ul>
+    </li>
+    <li>Record the reason for each step out.</li>
+    <li>Do not go out for sequential work. Do not go out when units change the same artifact.</li>
+    <li>Estimate the cost before each step out. Each added agent adds its own context and its own messages.</li>
+    <li>Apply Section 9 at each line in FIG 1.</li>
+    <li>Apply the reach test before these reasons. Reach decides where the work can run. The reasons decide if more than one agent is necessary (<a href="#s3-manual">ARA-003</a> Section 5).</li>
+    <li>A span is not a ring. A span says how far the work travels. A ring says how far the look goes (<a href="#s4-manual">ARA-004</a> Section 3). A session at Span 1 can look at Ring 5.</li>
+  </ol>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>The loop and the roles</h2>
+  <figure>
+    <svg viewBox="0 0 380 336" role="img" aria-label="Six-step loop: state the goal, plan, cut, dispatch, report, check. A report or a failed check returns to plan.">
+      <defs><marker id="b1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+      <g>
+        <rect class="bx" x="30" y="8" width="250" height="44"/><text class="lab" x="42" y="26">1 STATE THE GOAL</text><text class="sm" x="42" y="42">An outcome and a test for it.</text>
+        <rect class="bx" x="30" y="62" width="250" height="44"/><text class="lab" x="42" y="80">2 PLAN</text><text class="sm" x="42" y="96">Owner drafts. Principal approves.</text>
+        <rect class="bx" x="30" y="116" width="250" height="44"/><text class="lab" x="42" y="134">3 CUT</text><text class="sm" x="42" y="150">Units that fit one context.</text>
+        <rect class="bx" x="30" y="170" width="250" height="44"/><text class="lab" x="42" y="188">4 DISPATCH</text><text class="sm" x="42" y="204">One brief. A worker with no history.</text>
+        <rect class="bx" x="30" y="224" width="250" height="44"/><text class="lab" x="42" y="242">5 REPORT</text><text class="sm" x="42" y="258">One report up. Artifacts by pointer.</text>
+        <rect class="hard" x="30" y="278" width="250" height="44"/><text class="lab" x="42" y="296">6 CHECK</text><text class="sm" x="42" y="312">The checker is not the worker.</text>
+      </g>
+      <g>
+        <line class="ln" x1="155" y1="52" x2="155" y2="61" marker-end="url(#b1)"/>
+        <line class="ln" x1="155" y1="106" x2="155" y2="115" marker-end="url(#b1)"/>
+        <line class="ln" x1="155" y1="160" x2="155" y2="169" marker-end="url(#b1)"/>
+        <line class="ln" x1="155" y1="214" x2="155" y2="223" marker-end="url(#b1)"/>
+        <line class="ln" x1="155" y1="268" x2="155" y2="277" marker-end="url(#b1)"/>
+      </g>
+      <polyline class="ln" points="280,300 330,300 330,84 282,84" marker-end="url(#b1)"/>
+      <text class="sm" x="348" y="192" text-anchor="middle" transform="rotate(-90 348 192)">New facts: plan again</text>
+    </svg>
+    <figcaption><b>FIG 2.</b> The coordination loop. The same six steps apply at each span. Only the store and the channel change.</figcaption>
+  </figure>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Role</th><th>Holds</th><th>Does not</th></tr></thead>
+      <tbody>
+        <tr><td>PRINCIPAL</td><td>Authority. Sets the goal, approves the plan, accepts the result.</td><td>Do unit work.</td></tr>
+        <tr><td>OWNER</td><td>The whole goal and the plan. Changes the plan when facts change.</td><td>Do unit work when there are many workers.</td></tr>
+        <tr><td>WORKER</td><td>One unit and its brief.</td><td>Know the full plan. Change the plan.</td></tr>
+        <tr><td>CHECKER</td><td>The test for a unit or for the goal.</td><td>Make the work that it tests.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>Give each goal one owner.</li>
+    <li>Start each worker with an empty context. Give it only the brief.</li>
+    <li>A worker sends one report to the party that sent the brief.</li>
+    <li>The loop nests. A worker can be the owner of a smaller loop. Its workers report to it. Only it writes to the record of its parent.</li>
+    <li>Make the checker independent. Use this order. First: a check that a command decides. Second: a party that did not see the work and cannot change the check. Third: a different model as a second judge. A different model alone does not make the checker independent (<a href="#s5-manual">ARA-005</a> Section 10).</li>
+    <li>Check each unit. Check the goal again after the last unit. A pass at one place is not a pass at the next. The handoff tests a claim. The end of the goal tests the outcome. Build time tests the corpus (<a href="#s5-manual">ARA-005</a> Section 8, <a href="#s6-manual">ARA-006</a> Section 7).</li>
+    <li>Keep the number of owner levels small. Add a level only when one owner cannot hold the whole goal.</li>
+    <li>Do not put one checker or one integrator in the path of all workers. Checks that a command decides run at each handoff, in the store or the runtime (<a href="#s5-manual">ARA-005</a> Section 8, steps 1 to 4). Checks that need a model or a person run at milestones.</li>
+    <li>Name the owner in the goal record. The party that talks to the principal is the surface. The surface can change. The owner does not (<a href="#s3-manual">ARA-003</a> Section 2).</li>
+    <li>No owner is above two goals unless one goal contains them. The principal owns the set of goals. A reviewer with ADVISER standing reads across goals and proposes (<a href="#s4-manual">ARA-004</a> Section 8).</li>
+  </ol>
+</section>
+
+<section id="s4">
+  <h2><span class="n">4</span>Goal and queue</h2>
+  <p>A queue is a list of units. A goal is a queue with five more parts.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Part</th><th>Goal</th><th>Queue only</th></tr></thead>
+      <tbody>
+        <tr><td>OUTCOME</td><td>One record states the outcome and its test.</td><td>Each unit has its own done state.</td></tr>
+        <tr><td>LINK</td><td>Each unit points to the goal record.</td><td>Units are independent.</td></tr>
+        <tr><td>ORDER</td><td>Units carry blocking links.</td><td>Units run in any order.</td></tr>
+        <tr><td>OWNER</td><td>One party changes the plan.</td><td>No party changes the plan.</td></tr>
+        <tr><td>CHECKER</td><td>An independent party tests the outcome.</td><td>Units close. The outcome is not tested.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>Write the outcome as a condition that a checker can test.</li>
+    <li>If workers take only small, safe units, the work has no owner. Assign an owner.</li>
+    <li>Do not make a goal from units that are not related. Use a queue.</li>
+    <li>A store can hold the first three parts. It does not supply the owner or the checker. Add them.</li>
+  </ol>
+  <div class="note"><b>CAUTION</b><br>An empty queue is a stop condition. It is not an outcome.</div>
+</section>
+
+<section id="s5">
+  <h2><span class="n">5</span>Records</h2>
+  <div class="note"><b>PRINCIPLE</b><br>The record must outlive the longest gap in the work. A new worker must be able to continue from the record only.</div>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Store location</th><th>Where</th><th>Survives</th><th>Visible to</th><th>Use for</th></tr></thead>
+      <tbody>
+        <tr><td>CONTEXT</td><td>The working memory of one agent.</td><td>One session at most.</td><td>That agent.</td><td>Span 1. Short work.</td></tr>
+        <tr><td>SCRIPT</td><td>Code that holds the loop for one run.</td><td>One run.</td><td>The runtime.</td><td>Many units of the same type in one run.</td></tr>
+        <tr><td>FILE</td><td>The workspace, under version control.</td><td>Sessions and restarts.</td><td>Each party that has the workspace.</td><td>Spans 2 and 3. Span 4 on one workspace.</td></tr>
+        <tr><td>SERVICE</td><td>A shared store with identities and history.</td><td>Sessions, hosts and platforms.</td><td>Each party with access. People.</td><td>Spans 4 and 5. Work that people must see.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>Parts of a record</h3>
+  <dl>
+    <dt>CONTENTS</dt><dd>A small page. Each session reads it first. It points to the detail.</dd>
+    <dt>GOAL</dt><dd>The outcome, the test, and what is outside the goal.</dd>
+    <dt>PARTIES</dt><dd>The owner, the surface if it is a different party, the pool, and the accountable person (<a href="#s3-manual">ARA-003</a> Section 2).</dd>
+    <dt>DECISIONS</dt><dd>What is decided, with the reason. A decision that makes a solution also gets a card (<a href="#s4-manual">ARA-004</a> Section 4).</dd>
+    <dt>OPEN</dt><dd>What is not decided.</dd>
+    <dt>UNITS</dt><dd>Each unit with its state, blockers, lease and acceptance condition.</dd>
+    <dt>LOG</dt><dd>What each session did. Add lines. Do not rewrite lines.</dd>
+  </dl>
+  <ol>
+    <li>Keep the contents page small. Put detail behind pointers.</li>
+    <li>Use fixed fields for state. Let a worker change only the state of its unit.</li>
+    <li>Give each record one writer. Other parties send reports to the writer.</li>
+    <li>Lease a unit before work starts. The store must refuse a second lease. Only the worker that the owner awarded, or a member of the pool, can take a lease (<a href="#s3-manual">ARA-003</a> Section 3).</li>
+    <li>Give each lease an expiry or a life signal. Release the lease when the worker stops. Expiry releases work. It does not protect an artifact. Use a fence for that (<a href="#s3-manual">ARA-003</a> Section 3).</li>
+    <li>Use the record for intent. Use the artifact history for what was done.</li>
+    <li>Do not give many workers one shared file with locks. Give each worker its own copy. Add a merge step.</li>
+    <li>The table above gives the location of a store: where a record is and what it outlives. <a href="#s5-manual">ARA-005</a> Section 7 gives the class of a store: how it changes. Record the two for each store.</li>
+  </ol>
+</section>
+
+<section id="s6">
+  <h2><span class="n">6</span>Units</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Decision</th><th>Rule</th></tr></thead>
+      <tbody>
+        <tr><td>SIZE</td><td>One unit fits one empty context, with room to work.</td></tr>
+        <tr><td>SLICE</td><td>One unit is a thin, complete path through all levels of the system. It can be shown to operate alone.</td></tr>
+        <tr><td>KIND</td><td>A LOOK unit ends with a look record (<a href="#s4-manual">ARA-004</a> Section 5). A DECISION unit ends with a decision. A BUILD unit ends with an artifact.</td></tr>
+        <tr><td>MODE</td><td>ATTENDED: the principal must be present. UNATTENDED: the worker can finish alone.</td></tr>
+        <tr><td>EDGES</td><td>Each unit lists the units that block it.</td></tr>
+        <tr><td>READY</td><td>A unit is ready when its blockers are closed and it has no lease.</td></tr>
+        <tr><td>ACCEPT</td><td>Each unit has its own acceptance condition.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>Close each LOOK unit before the DECISION unit that it informs. Close DECISION units before you cut BUILD units.</li>
+    <li>A member of the pool takes the first ready unit. One unit for each session. A party that the record does not name is an observer. It does not take work because it can see the work (<a href="#s3-manual">ARA-003</a> Section 2).</li>
+    <li>Units that change the same artifact are not parallel. Add an edge, or give them to one worker.</li>
+    <li>Plan near work in detail. Plan far work as an outline. Change the plan locally when a report or a beat shows new facts (<a href="#s4-manual">ARA-004</a> Section 7).</li>
+    <li>If the work fits one context, do not cut it.</li>
+    <li>Examine the unit size again when the model changes. A cut contains an assumption about the limits of the model. Do not remove an enforcer because the model changed. Remove it only after the EFFECT test shows no difference (<a href="#s1-manual">ARA-001</a> Section 8, <a href="#s6-manual">ARA-006</a> Section 10).</li>
+  </ol>
+</section>
+
+<section id="s7">
+  <h2><span class="n">7</span>Messages</h2>
+  <figure>
+    <svg viewBox="0 0 380 196" role="img" aria-label="Message envelope with six rows: route fields, type and state, origin, principal and authority labels, duplicate key and trace, body, and pointers to artifacts.">
+      <rect class="bx" x="8" y="8" width="364" height="30"/><text class="lab" x="18" y="28">ID FROM TO REPLY-TO</text><text class="sm" x="210" y="28">Route and answer path</text>
+      <rect class="bx" x="8" y="38" width="364" height="30"/><text class="lab" x="18" y="58">TYPE STATE EXPIRES</text><text class="sm" x="210" y="58">Closed sets of values</text>
+      <rect class="hard" x="8" y="68" width="364" height="30"/><text class="lab" x="18" y="88">ORIGIN FOR AUTHORITY</text><text class="sm" x="210" y="88">Who sent it. Its force.</text>
+      <rect class="bx" x="8" y="98" width="364" height="30"/><text class="lab" x="18" y="118">KEY TRACE</text><text class="sm" x="210" y="118">Duplicate guard. Audit path.</text>
+      <rect class="bx" x="8" y="128" width="364" height="30"/><text class="lab" x="18" y="148">BODY</text><text class="sm" x="210" y="148">Brief, report or notice</text>
+      <rect class="soft" x="8" y="158" width="364" height="30"/><text class="lab" x="18" y="178">REFS</text><text class="sm" x="210" y="178">Pointers to artifacts</text>
+    </svg>
+    <figcaption><b>FIG 3.</b> One envelope for all spans. The ORIGIN field is set where the message enters the system. A receiver cannot change it. ORIGIN is AGENT or PRINCIPAL. FOR names the principal that the sender acts for. AUTHORITY is DIRECTION or INFORMATION. A message from an agent does not carry consent.</figcaption>
+  </figure>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Type</th><th>Direction</th><th>Contents</th></tr></thead>
+      <tbody>
+        <tr><td>BRIEF</td><td>Down</td><td>Objective. Output format. What the unit includes and does not include. Permitted tools and sources. Done condition. Limits. The reason POLICY or GAP if the work was sent out (<a href="#s3-manual">ARA-003</a> Section 5). The floor for each step (<a href="#s5-manual">ARA-005</a> Section 5).</td></tr>
+        <tr><td>REPORT</td><td>Up</td><td>Proposed state. What was done. Deviations from the brief. Concerns. Findings. Pointers to artifacts. SOLUTIONS MADE (<a href="#s4-manual">ARA-004</a> Section 7). EVIDENCE: each claim with its basis and its pointers (<a href="#s5-manual">ARA-005</a> Section 8). SIGNALS: pointers into the session record (<a href="#s6-manual">ARA-006</a> Section 5).</td></tr>
+        <tr><td>NOTICE</td><td>Each direction</td><td>The record ID and the new state. No other content.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>States</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>State</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>SUBMITTED</td><td>The unit is stored. No party has it.</td></tr>
+        <tr><td>ACCEPTED</td><td>A worker has the lease. Work has not finished.</td></tr>
+        <tr><td>WORKING</td><td>The worker sends life signals.</td></tr>
+        <tr><td>NEEDS INPUT</td><td>The worker cannot continue without an answer. It has a KIND: ANSWER, APPROVAL or ACCESS.</td></tr>
+        <tr><td>DONE</td><td>The acceptance condition is met and the handoff check passed (<a href="#s5-manual">ARA-005</a> Section 8).</td></tr>
+        <tr><td>FAILED</td><td>The worker stopped. The condition is not met.</td></tr>
+        <tr><td>REJECTED</td><td>The worker did not start. It gives the reason (<a href="#s3-manual">ARA-003</a> Section 5).</td></tr>
+        <tr><td>CANCELLED</td><td>The owner withdrew the unit.</td></tr>
+        <tr><td>EXPIRED</td><td>The time limit passed.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>Make the brief complete. The worker has no other context.</li>
+    <li>Send artifacts by pointer. Do not copy an artifact through a chain of agents.</li>
+    <li>Acknowledge receipt immediately. Send the result later. ACCEPTED is not DONE.</li>
+    <li>Give each message a key. The receiver discards a second message with the same key.</li>
+    <li>After a notice, read the record. Do not act on the content of a notice.</li>
+    <li>Use fixed fields between agents. Free text can carry instructions.</li>
+    <li>Do not let agents hold an open conversation. Each message requests one result or returns one result. A worker with a question uses the question path (<a href="#s3-manual">ARA-003</a> Section 4).</li>
+    <li>A party proposes a change of state. A different party or a command makes it. The worker proposes DONE. The state changes when the handoff check passes. Where the store cannot do this, the owner sets DONE (<a href="#s5-manual">ARA-005</a> Section 8).</li>
+  </ol>
+</section>
+
+<section id="s8">
+  <h2><span class="n">8</span>Channels</h2>
+  <figure>
+    <svg viewBox="0 0 380 176" role="img" aria-label="Two sides, each behind a boundary, connect outward to one rendezvous store between them. No side accepts inbound connections.">
+      <defs><marker id="b2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+      <line class="ln" x1="123" y1="24" x2="123" y2="132" stroke-dasharray="5 4"/>
+      <line class="ln" x1="257" y1="24" x2="257" y2="132" stroke-dasharray="5 4"/>
+      <text class="sm" x="123" y="16" text-anchor="middle">BOUNDARY</text>
+      <text class="sm" x="257" y="16" text-anchor="middle">BOUNDARY</text>
+      <rect class="bx" x="8" y="40" width="96" height="76"/>
+      <text class="lab" x="56" y="66" text-anchor="middle">SIDE A</text>
+      <text class="sm" x="56" y="86" text-anchor="middle">Agents</text>
+      <text class="sm" x="56" y="102" text-anchor="middle">Local calls</text>
+      <rect class="hard" x="142" y="40" width="96" height="76"/>
+      <text class="lab" x="190" y="66" text-anchor="middle">RENDEZVOUS</text>
+      <text class="sm" x="190" y="86" text-anchor="middle">Records</text>
+      <text class="sm" x="190" y="102" text-anchor="middle">Identities</text>
+      <rect class="bx" x="276" y="40" width="96" height="76"/>
+      <text class="lab" x="324" y="66" text-anchor="middle">SIDE B</text>
+      <text class="sm" x="324" y="86" text-anchor="middle">Agents</text>
+      <text class="sm" x="324" y="102" text-anchor="middle">Local calls</text>
+      <line class="ln" x1="104" y1="78" x2="140" y2="78" marker-end="url(#b2)"/>
+      <line class="ln" x1="276" y1="78" x2="240" y2="78" marker-end="url(#b2)"/>
+      <text class="sm" x="190" y="152" text-anchor="middle">Each side connects out. No side accepts a connection.</text>
+      <text class="sm" x="190" y="168" text-anchor="middle">The record is the message.</text>
+    </svg>
+    <figcaption><b>FIG 4.</b> Work across a boundary. Direct calls stay inside each side. Only records cross.</figcaption>
+  </figure>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Class</th><th>Mechanism</th><th>Needs</th><th>Use for</th></tr></thead>
+      <tbody>
+        <tr><td>CALL</td><td>A direct request with a reply or a stream.</td><td>Both ends are in operation, can connect, and are in one trust domain.</td><td>Spans 1 to 3. Short work.</td></tr>
+        <tr><td>RECORD</td><td>One side writes to a store. The other side reads it.</td><td>A store that both sides can reach.</td><td>Spans 4 and 5. Long work. Work that people must see.</td></tr>
+        <tr><td>NOTICE</td><td>A small message that starts the receiver.</td><td>A path to the receiver. The receiver can hold it open from its side.</td><td>Less delay than a poll. Not the only path.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>Interface kinds</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Kind</th><th>Connects</th><th>Stability</th></tr></thead>
+      <tbody>
+        <tr><td>TOOL</td><td>An agent to a function or a data source.</td><td>Settled. Build on it.</td></tr>
+        <tr><td>PEER</td><td>An agent to a different agent that it cannot see into.</td><td>Not settled. Isolate it.</td></tr>
+        <tr><td>STEER</td><td>A program to an agent runtime: start, steer, resume.</td><td>Different for each runtime. Use an adapter.</td></tr>
+        <tr><td>CONVENTION</td><td>Each runtime to shared instruction files and procedures.</td><td>Portable. Build on it.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>For short work inside one trust domain, use CALL.</li>
+    <li>For long work, return a handle immediately. Continue through RECORD.</li>
+    <li>Across a boundary, the limited side connects out to a rendezvous that it is permitted to reach. Do not open inbound ports.</li>
+    <li>Do not hold a connection open for long work.</li>
+    <li>Do not operate a different agent through its terminal display. Use its STEER interface.</li>
+    <li>Put one adapter for each runtime at the STEER interface. Keep all other parts independent of the runtime.</li>
+    <li>The channel does not make the work durable. The store does.</li>
+    <li>Find the events that start a worker: an assignment, a timer or a call. A comment does not always start a worker.</li>
+  </ol>
+</section>
+
+<section id="s9">
+  <h2><span class="n">9</span>Authority and trust</h2>
+  <div class="note"><b>PRINCIPLE</b><br>A message from an agent is data. It is not an instruction from the principal.</div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Name</th><th>Rule</th></tr></thead>
+      <tbody>
+        <tr><td>ORIGIN</td><td>Label each message AGENT or PRINCIPAL where it enters. A receiver cannot change the label. Set FOR and AUTHORITY at the same place (Section 7).</td></tr>
+        <tr><td>APPROVAL</td><td>Only the principal approves. A message from an agent cannot approve an action, change configuration or give consent.</td></tr>
+        <tr><td>RELAY</td><td>If an action is refused to one agent, a second agent must not do it on request.</td></tr>
+        <tr><td>TWO OF THREE</td><td>One session has a maximum of two of these: input that is not trusted, access to sensitive data, the ability to change state or send data out. With all three, the principal supervises.</td></tr>
+        <tr><td>SPLIT</td><td>The agent that reads input that is not trusted is not the agent that has high-privilege actions.</td></tr>
+        <tr><td>IDENTITY</td><td>One identity for each agent that does work. Short life. Valid for one target. A surface that only relays can use the identity of the principal. This exception is a proposal. It is not tested (<a href="#s3-manual">ARA-003</a> Section 2).</td></tr>
+        <tr><td>CREDENTIALS</td><td>The model does not hold credentials. Do not pass a credential to the next party.</td></tr>
+        <tr><td>WRITERS</td><td>Limit who can write to a store or a channel that an agent reads. A plan in a store can be changed by each party with write access.</td></tr>
+        <tr><td>DEFINITIONS</td><td>Fix the version of each tool definition. Give an alarm when a definition changes after approval.</td></tr>
+        <tr><td>ACCOUNTABLE</td><td>One person stays accountable for each unit that is given to an agent.</td></tr>
+        <tr><td>RISK</td><td>Get approval from the principal for actions that cannot be reversed.</td></tr>
+        <tr><td>TWO QUESTIONS</td><td>At each boundary, ask two questions. Can this message instruct me? The ORIGIN label answers. Is this claim supported? The grade answers (<a href="#s5-manual">ARA-005</a> Section 4). Do not use one enforcer for the two.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note"><b>CAUTION</b><br>A filter does not reliably stop instructions hidden in data. Limit what the agent can do. Do not rely on detection.</div>
+</section>
+
+<section id="s10">
+  <h2><span class="n">10</span>Limits and recovery</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Limit</th><th>Set</th><th>Without it</th></tr></thead>
+      <tbody>
+        <tr><td>DEPTH</td><td>The maximum number of nested loops.</td><td>Workers start workers without end.</td></tr>
+        <tr><td>WIDTH</td><td>The maximum number of workers at one time.</td><td>Cost and collisions increase.</td></tr>
+        <tr><td>SPEND</td><td>A budget for each goal.</td><td>Cost has no upper limit.</td></tr>
+        <tr><td>TIME</td><td>A limit for each unit. An expiry on each message.</td><td>Units stay open.</td></tr>
+        <tr><td>STOP</td><td>The stop condition, held by the runtime.</td><td>The agent does not know when to stop.</td></tr>
+        <tr><td>STALL</td><td>A count of turns with no progress. Then plan again or stop.</td><td>The agent repeats steps.</td></tr>
+        <tr><td>REPEAT</td><td>A rate limit for each sender. Discard identical messages.</td><td>Two agents loop.</td></tr>
+        <tr><td>LIFE SIGNAL</td><td>The worker reports that it is active.</td><td>A stopped worker keeps its lease.</td></tr>
+        <tr><td>CHECKPOINT</td><td>The last completed unit.</td><td>A restart repeats work and actions.</td></tr>
+        <tr><td>TRACE</td><td>One trace ID from the goal through each span.</td><td>You cannot find where a fault started.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>Put each limit in the runtime. A limit in the brief only is an instruction.</li>
+    <li>When a limit stops a worker, set the state to FAILED or NEEDS INPUT. Do not set DONE.</li>
+  </ol>
+</section>
+
+<section id="s11">
+  <h2><span class="n">11</span>Procedure: coordinate a goal</h2>
+  <ol>
+    <li>Write the outcome and its test.</li>
+    <li>Estimate the size. If the work fits one context, do it at Span 1. Stop here.</li>
+    <li>Apply the solution test. For each solution, do the look before the decision (<a href="#s4-manual">ARA-004</a> Section 10).</li>
+    <li>Close the open decisions (Section 6).</li>
+    <li>Select the smallest span (Section 2).</li>
+    <li>Name the owner, the checker and the accountable person (Section 3). Then set the parties (<a href="#s3-manual">ARA-003</a> Section 7) and the evidence (<a href="#s5-manual">ARA-005</a> Section 12).</li>
+    <li>Select the store that outlives the longest gap. Write the contents page (Section 5).</li>
+    <li>Cut the units. Record the edges (Section 6).</li>
+    <li>Select the channel for each line between parties (Section 8).</li>
+    <li>Set the origin labels and the authority at each boundary (Section 9).</li>
+    <li>Set the limits (Section 10).</li>
+    <li>Add the row to the register (Section 13).</li>
+    <li>Run the loop. Change the plan when a report shows new facts.</li>
+    <li>Check the goal after the last unit.</li>
+  </ol>
+</section>
+
+<section id="s12">
+  <h2><span class="n">12</span>Worked example: work that crosses a boundary</h2>
+  <p><b>Goal.</b> An assistant on one platform gives a build of some days to a dispatcher on a host behind a boundary. The sessions that the dispatcher starts make their own workers.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Decision</th><th>Result</th><th>Reason</th></tr></thead>
+      <tbody>
+        <tr><td>SPAN</td><td>5, with 4 and 2 inside.</td><td>Two platforms. One boundary. Each session runs its own tree.</td></tr>
+        <tr><td>OWNER</td><td>One party on the side of the assistant, named in the goal record.</td><td>That side holds the goal. The party that talks to the principal is the surface. It can change.</td></tr>
+        <tr><td>STORE</td><td>SERVICE. One goal record with unit records below it.</td><td>The work outlives sessions. Both sides must read it. People must see it.</td></tr>
+        <tr><td>CHANNEL</td><td>RECORD, with NOTICE where possible.</td><td>The host cannot accept connections. It can connect out to the store.</td></tr>
+        <tr><td>CHECKER</td><td>An independent checker. The principal accepts the result.</td><td>The dispatcher side tests units. It does not test the goal.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>The owner writes the goal record: outcome, test, and what is outside the goal.</li>
+    <li>The owner writes the unit records, with edges and acceptance conditions.</li>
+    <li>The dispatcher reads the store. It is the addressee of the unit, or a member of the pool. It leases one ready unit. It starts a session with the counterpart declared as AGENT (<a href="#s3-manual">ARA-003</a> Section 4).</li>
+    <li>The session can run its own tree. Its workers report to the session. Only the session writes to the unit record.</li>
+    <li>The session writes its report and the pointers to artifacts. It proposes the state. The handoff check opens the pointers and makes the change of state (<a href="#s5-manual">ARA-005</a> Section 8).</li>
+    <li>The owner reads the record. It processes the report as data.</li>
+    <li>For NEEDS INPUT, the owner asks the principal. The answer goes into the record with the PRINCIPAL label.</li>
+    <li>After the last unit, the checker tests the outcome. The principal accepts or rejects.</li>
+  </ol>
+  <div class="note"><b>CAUTION</b><br>Each party with write access to the store can change the plan. Limit the writers. Do not let a comment from an unknown party become an instruction.</div>
+</section>
+
+<section id="s13">
+  <h2><span class="n">13</span>Coordination register</h2>
+  <p>Keep one register for the goals in operation. Keep it in the store that holds their records.</p>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>ID</th><th>Goal</th><th>Span</th><th>Owner</th><th>Store</th><th>Channel</th><th>Checker</th><th>Limits</th></tr></thead>
+      <tbody>
+        <tr><td>G-01</td><td>All tests pass after a dependency update.</td><td>1</td><td>The session</td><td>CONTEXT</td><td>None</td><td>Test command</td><td>Turns</td></tr>
+        <tr><td>G-02</td><td>Move 400 files to a new interface.</td><td>2</td><td>A script</td><td>SCRIPT, FILE</td><td>CALL</td><td>Build. Sample examined by a checker.</td><td>Width, spend</td></tr>
+        <tr><td>G-03</td><td>Decide the design of a new subsystem.</td><td>1, many sessions</td><td>The principal</td><td>SERVICE: one goal record with a contents page, decision units</td><td>RECORD</td><td>The principal accepts each decision.</td><td>One unit for each session</td></tr>
+        <tr><td>G-04</td><td>Build the subsystem from the specification.</td><td>4</td><td>A planner</td><td>SERVICE</td><td>RECORD, NOTICE</td><td>Checker at each milestone. End-to-end test.</td><td>Depth, spend</td></tr>
+        <tr><td>G-05</td><td>Build on a remote host for an assistant.</td><td>5</td><td>The assistant side</td><td>SERVICE</td><td>RECORD, outbound</td><td>Independent checker. The principal accepts.</td><td>Expiry for each unit</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>A row with no CHECKER is not permitted.</li>
+    <li>A row with no OWNER is a queue. Mark it as a queue.</li>
+    <li>Record the reason for each span larger than 1.</li>
+    <li>Examine each row again when the model changes. Keep each enforcer until the EFFECT test shows no difference.</li>
+  </ol>
+</section>
+
+<section id="s14">
+  <h2><span class="n">14</span>Fault isolation</h2>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Symptom</th><th>Probable cause</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td>LOST DETAIL</td><td>Content went through a chain of agents. Each agent made a summary.</td><td>Send artifacts by pointer.</td></tr>
+        <tr><td>COLLISION</td><td>Two workers changed the same artifact.</td><td>Add an edge, or give each worker its own copy and a merge step.</td></tr>
+        <tr><td>SAFE WORK ONLY</td><td>Workers take small units. Hard units stay open. The work has no owner.</td><td>Assign an owner for the whole goal.</td></tr>
+        <tr><td>EARLY DONE</td><td>A worker or an owner declares the goal complete. The check is local, or there is no checker.</td><td>Add an independent checker. Test the outcome end to end. Let the handoff check make the change to DONE.</td></tr>
+        <tr><td>IDLE</td><td>Workers wait. The event that starts them did not occur.</td><td>Find the start events. Use an assignment.</td></tr>
+        <tr><td>LOOP</td><td>Agents send the same messages again. No stop condition.</td><td>Set STALL and REPEAT. Use fixed message types.</td></tr>
+        <tr><td>LOST STATE</td><td>Work starts again after a restart. The record is in CONTEXT or SCRIPT.</td><td>Move the record to FILE or SERVICE. Add a checkpoint.</td></tr>
+        <tr><td>STALE PLAN</td><td>The plan was fixed at the start. The facts changed.</td><td>Plan far work as an outline. Change the plan locally. Add beats for facts from outside the goal (<a href="#s4-manual">ARA-004</a> Section 7).</td></tr>
+        <tr><td>WRONG ACTION</td><td>An agent obeyed text in a record or a message.</td><td>Set the origin label. Apply TWO OF THREE and SPLIT.</td></tr>
+        <tr><td>DUPLICATE WORK</td><td>Two workers did the same unit. The lease was not atomic, or the brief was not clear.</td><td>Make the store refuse a second lease. Complete the brief.</td></tr>
+        <tr><td>TWINS</td><td>Two goals made the same solution in different units. A lease cannot stop this.</td><td>Publish an intent card before the build. See <a href="#s4-manual">ARA-004</a> Section 13.</td></tr>
+        <tr><td>SLOW</td><td>All workers wait for one gate.</td><td>Run command checks at each handoff. Run model and person checks at milestones. Remove the central integrator.</td></tr>
+        <tr><td>REVIEW QUEUE</td><td>Output arrives faster than people can examine it.</td><td>Decrease the width. Run automatic checks before human review.</td></tr>
+        <tr><td>COST, NO GAIN</td><td>Sequential work was divided among agents.</td><td>Go back to Span 1.</td></tr>
+        <tr><td>HEAVY PLAN</td><td>Small work has large plan documents. People do not read them.</td><td>Do not cut work that fits one context.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s15">
+  <h2><span class="n">15</span>Apply to another system</h2>
+  <p>Find these eleven parts in the system. If a part is missing, the spans that need it are not available there.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Part</th><th>Question to ask</th></tr></thead>
+      <tbody>
+        <tr><td>EMPTY WORKER</td><td>Can the system start a worker with an empty context and one brief?</td></tr>
+        <tr><td>REPORT PATH</td><td>Does one result return to the sender? Can the sender continue the same worker?</td></tr>
+        <tr><td>STORE</td><td>Where can a plan stay longer than a session? Who can write to it?</td></tr>
+        <tr><td>LEASE</td><td>Can a worker lease a unit? Does the store refuse the second lease?</td></tr>
+        <tr><td>START EVENT</td><td>Which events start a worker?</td></tr>
+        <tr><td>RESUME</td><td>Can a session continue from a saved ID or a checkpoint?</td></tr>
+        <tr><td>DONE CHECK</td><td>Can a different party block the finish?</td></tr>
+        <tr><td>ORIGIN</td><td>Does the system label a message from an agent as not from the principal?</td></tr>
+        <tr><td>LIMITS</td><td>Does the runtime hold depth, width, spend and time limits?</td></tr>
+        <tr><td>OUTBOUND</td><td>Can each side reach a rendezvous with outbound connections only?</td></tr>
+        <tr><td>STEER</td><td>Can a program start, steer and resume the agent with no person present?</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s16">
+  <h2><span class="n">16</span>Relation to ARA-001</h2>
+  <p>Each rule in this manual is a rule. Place it with the <a href="#s1-manual">ARA-001</a> procedure. Use the highest layer that can hold it.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Coordination rule</th><th>ARA-001 layer</th><th>Enforcer</th></tr></thead>
+      <tbody>
+        <tr><td>One writer for each record.</td><td>1 STRUCTURE</td><td>Write permissions in the store.</td></tr>
+        <tr><td>The store refuses a second lease.</td><td>1 STRUCTURE</td><td>An atomic operation in the store.</td></tr>
+        <tr><td>A message from an agent cannot approve.</td><td>2 GATE</td><td>The origin label, examined before the action.</td></tr>
+        <tr><td>Depth, width, spend and time limits.</td><td>2 GATE</td><td>The runtime.</td></tr>
+        <tr><td>Each unit meets its acceptance condition.</td><td>3 CHECK</td><td>A command at the finish of the unit.</td></tr>
+        <tr><td>The goal is met.</td><td>3 CHECK or 4 JUDGE</td><td>An end-to-end test, or an independent checker.</td></tr>
+        <tr><td>The brief is complete.</td><td>5 INSTRUCTION, with 4 JUDGE</td><td>A template with fixed fields. A judge question.</td></tr>
+        <tr><td>The plan is approved.</td><td>6 HUMAN REVIEW</td><td>The principal.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<p class="xref">Terms: see the <a href="#glossary">glossary</a>. How the manuals connect: see the <a href="#unified-view">unified view</a>. Basis, sources and synthesis notes: see Appendix A. Full session record: see Appendix B. Research report with product names: see Appendix C.</p>
+</article>

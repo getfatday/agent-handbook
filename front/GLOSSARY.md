@@ -1,0 +1,633 @@
+# Agent Rule Architecture
+
+One architecture for systems of AI agents, in six manuals (ARA-001 to ARA-006): rules, coordination, standing, convergence, evidence and improvement. This glossary is the one definition of each term. It is vendor-neutral and names no products.
+
+## Language
+
+### People and parties
+
+Who can act, and in what part.
+
+**Agent**:
+A model that works through a **runtime**, with tools, in one or more **sessions**.
+_Avoid_: bot, assistant, AI
+
+**Session**:
+One continuous run of one **agent** with one working memory.
+_Avoid_: conversation, chat, thread, run
+
+**Party**:
+A person, an **agent** or a **session** that can act on a **goal**.
+_Avoid_: actor, participant, stakeholder
+
+**Principal**:
+The person who has authority for a **goal**. The principal sets the goal, approves the **plan** and accepts the result.
+_Avoid_: user, human, requester, customer
+
+**Operator**:
+The person who configures a **host** and its **sessions**. Not always the **principal**. Not always the **counterpart**.
+_Avoid_: admin, user
+
+**Counterpart**:
+The **party** at the other end of a **session**: PRINCIPAL, AGENT or NONE. It is a **session fact**.
+_Avoid_: human in the loop, operator present, attended
+
+**Accountable person**:
+The person who answers for a **unit** that an **agent** does. It is not the **worker**.
+_Avoid_: assignee, responsible person
+
+**Owner**:
+The one **party** that holds the whole **goal** and changes the **plan**. The **goal record** names it.
+_Avoid_: orchestrator, lead, coordinator, planner, main thread, manager
+
+**Worker**:
+The **party** that does one **unit**.
+_Avoid_: subagent, executor, teammate, sub-task agent
+
+**Checker**:
+The **party** that tests a **unit** or a **goal**. It is not the **worker**. It can use a **check**, a **judge** or a person.
+_Avoid_: reviewer, validator, verifier, evaluator
+
+**Surface**:
+The **party** that talks to the **principal** at this moment. It can change during a **goal**. The **owner** does not.
+_Avoid_: front end, chat agent, assistant
+
+**Addressee**:
+The one **party** that a message or a **unit** names in its TO field.
+_Avoid_: recipient, assignee, mention
+
+**Pool**:
+The list of **parties** that the **owner** permits to take a **lease** on **units** of a **goal**.
+_Avoid_: team, swarm, crew, fleet
+
+**Reviewer**:
+The **party** with ADVISER **standing** that reads the **cards** of many **goals** and sends a **proposal** for each **overlap**. It does not decide.
+_Avoid_: architect, checker, judge, any party that examines work
+
+**Steward**:
+The **party** that owns a **solution**, a **corpus** or a **suite** after it is made, and is its one writer.
+_Avoid_: maintainer, owner
+
+**Consumer**:
+A **goal** or a **party** that depends on a **solution**.
+_Avoid_: user, client, dependent
+
+**Claimant**:
+The **party** that makes a **claim**.
+_Avoid_: author, producer
+
+**Witness**:
+The **party** or mechanism that captured an **item**.
+_Avoid_: verifier, observer
+
+**Improver**:
+The **party** that writes a change to the **corpus** at **build time**. It cannot write to the **suite**.
+_Avoid_: optimizer, self-improving agent, learner
+
+**Dispatcher**:
+A program that reads a **store** and starts **sessions** for **units**.
+_Avoid_: orchestrator, runner, daemon, scheduler
+
+**Supervisor**:
+The part of a **runtime** that lists its **sessions** and reports the **presence** of each.
+_Avoid_: monitor, registry, manager
+
+### Places and distances
+
+Where work runs, and how far it travels.
+
+**Runtime**:
+The software that runs a **session**: it loads the **corpus**, starts the tools and holds the **limits**. It is not **run time**.
+_Avoid_: harness, agent framework, client
+
+**Host**:
+The machine or **runtime** where a **session** runs.
+_Avoid_: machine, environment, box, device
+
+**Host facts**:
+Declared data about a **host**: capabilities, credential method, and the party that can run **build time**.
+_Avoid_: environment variables, machine config
+
+**Session facts**:
+Declared data about one **session**: **counterpart**, answer path, approval path.
+_Avoid_: mode, headless flag
+
+**Workspace**:
+The files that a **session** can change, under version control.
+_Avoid_: repo, project folder, working directory
+
+**Artifact**:
+The thing that the work changes or makes.
+_Avoid_: output, deliverable, code
+
+**Platform**:
+One **dispatcher**, its **store** and the **sessions** that it starts.
+_Avoid_: agent OS, system, product
+
+**Pipeline**:
+A program outside the **session** that runs **checks** at MERGE and the jobs of **build time**.
+_Avoid_: CI, CI/CD, workflow, automation
+
+**Boundary**:
+A line that a **party** cannot cross freely: a context, a **host**, an account, a network or a **principal**.
+_Avoid_: silo, wall, firewall
+
+**Rendezvous**:
+A **store** or service that the **parties** on each side of a **boundary** can reach.
+_Avoid_: bus, hub, bridge, relay
+
+**Trust domain**:
+A set of **parties** under one identity system and one authority.
+_Avoid_: tenant, organization, account
+
+**Span**:
+How far the work travels: CONTEXT, TREE, GROUP, PLATFORM or FEDERATION. It is not a **ring**.
+_Avoid_: layer, level, scale, tier
+
+### Rules and enforcement
+
+ARA-001. Where a rule goes and what holds it.
+
+**Rule**:
+One sentence that says what an **agent** must do.
+_Avoid_: guideline, policy, guardrail, convention, principle
+
+**Enforcer**:
+The mechanism that fails when a **rule** is broken. Each enforcer has one **layer**.
+_Avoid_: guardrail, hook, safeguard
+
+**Layer**:
+The strength of an **enforcer**, from 1 to 6: STRUCTURE, GATE, CHECK, JUDGE, INSTRUCTION, HUMAN REVIEW.
+_Avoid_: level, tier, a level of a system, rung
+
+**Control**:
+An **enforcer** at **Layer** 1, 2 or 3. A mechanism decides it, not a model and not a person.
+_Avoid_: guardrail, any rule or measure, the state of being in charge
+
+**Gate**:
+A **control** that blocks an action before the action occurs. **Layer** 2.
+_Avoid_: hook, permission prompt, approval, promotion
+
+**Check**:
+A command that gives pass or fail. **Layer** 3.
+_Avoid_: validation, verification, test (as a general word), a decision by a model
+
+**Judge**:
+A model that answers one pass or fail question about a plan, a result or a **claim**. It did not make the work. **Layer** 4.
+_Avoid_: evaluator, critic, reviewer, second opinion
+
+**Instruction**:
+Text that tells an **agent** what to do. **Layer** 5. No mechanism fails when the agent does not follow it.
+_Avoid_: prompt, guidance, memory
+
+**Scope**:
+Where a **rule** is true: ORGANIZATION, HOST, USER, PROJECT, PATH or SESSION.
+_Avoid_: level, the extent of a goal or a unit
+
+**Trigger**:
+When a **rule** loads or runs: ALWAYS, ON PATH, ON EVENT or ON DEMAND.
+_Avoid_: activation, hook
+
+**Event**:
+A fixed point in the work at which a mechanism can start an **enforcer** or a job.
+_Avoid_: hook, lifecycle stage, phase
+
+**Fault**:
+A result that breaks a **rule** or an acceptance condition.
+_Avoid_: violation, defect, bug, mistake, failure mode
+
+**Finish check**:
+A **check** at STOP that can reject the finish of a **session**.
+_Avoid_: stop check, completion check, done check
+
+**Form check**:
+A **check** that reads text which the **claimant** wrote. It tests the form of the text. It does not test a fact.
+_Avoid_: evidence check, verification
+
+**Register**:
+A table that records the decisions of one manual, one row for each thing decided. There are six.
+_Avoid_: log, inventory, backlog, tracker
+
+**Exception**:
+A recorded permission to break a **rule**, with a reason, an expiry date and an approver.
+_Avoid_: waiver, override, skip
+
+### Work and coordination
+
+ARA-002. How work is divided, moved and finished.
+
+**Goal**:
+One outcome with a finish that can be tested.
+_Avoid_: project, epic, objective, mission, destination
+
+**Queue**:
+A list of **units** with no **owner** and no test of an outcome.
+_Avoid_: backlog, board
+
+**Plan**:
+The **units** of a **goal**, their order and their acceptance conditions.
+_Avoid_: roadmap, spec, map
+
+**Unit**:
+One piece of work that one **worker** can complete in one context. Its kind is LOOK, DECISION or BUILD.
+_Avoid_: task, ticket, issue, story, step, work item
+
+**Edge**:
+A blocking link from one **unit** or **goal** to another.
+_Avoid_: dependency, blocker, link
+
+**Milestone**:
+A point in a **plan** at which the **owner** examines the work of many **units**.
+_Avoid_: checkpoint, phase gate, sprint end
+
+**Brief**:
+The message that gives a **unit** to a **worker**.
+_Avoid_: prompt, assignment, delegation, ticket body
+
+**Report**:
+The message that returns the result of a **unit** to the **party** that sent the **brief**. A report is a **claim**.
+_Avoid_: summary, output, response, status update
+
+**Notice**:
+A message that carries only a **record** ID and a new state.
+_Avoid_: notification, webhook, ping, signal
+
+**Envelope**:
+The fixed fields around each message: route, type, state, **origin**, key, trace, body and pointers.
+_Avoid_: header, metadata, schema
+
+**Origin**:
+The label AGENT or PRINCIPAL that is set where a message enters the system. It is not a **root**.
+_Avoid_: sender, source, author
+
+**Record**:
+One stored entry that a different **party** can open again.
+_Avoid_: document, note, file, entry
+
+**Goal record**:
+The **record** of one **goal**: **contents**, goal, parties, decisions, open matters, **units** and log.
+_Avoid_: plan file, project doc, epic, map
+
+**Contents**:
+The small first page of a **goal record**. Each **session** reads it first. It points to the detail.
+_Avoid_: index, map, summary, table of contents file
+
+**Store**:
+A place where **records** are kept. Each store has a **store location** and a **store class**.
+_Avoid_: database, backend, memory
+
+**Store location**:
+Where a **record** is and what it outlives: CONTEXT, SCRIPT, FILE or SERVICE.
+_Avoid_: storage tier, store type
+
+**Lease**:
+The exclusive hold of one **worker** on one **unit**. It has an expiry.
+_Avoid_: claim, lock, assignment, checkout
+
+**Life signal**:
+A message which shows that a **worker** is active. It is not a **signal**.
+_Avoid_: heartbeat, ping, keep-alive
+
+**Channel**:
+How a message moves between **parties**: CALL, RECORD or NOTICE.
+_Avoid_: transport, protocol, bus
+
+**STEER interface**:
+The interface from a program to a **runtime**: start, steer, resume and stop a **session**.
+_Avoid_: control interface, remote control, control plane
+
+**Limit**:
+A bound that the **runtime** holds: depth, width, spend, time, stall or repeat.
+_Avoid_: budget, quota, guardrail
+
+### Standing, reach and view
+
+ARA-003. Who is in charge, who a session talks to, and what the owner can see.
+
+**Standing**:
+The set of actions that the **record** permits a **party** to do for one **goal**: OWNER, WORKER, ADVISER or OBSERVER.
+_Avoid_: role, permission, control, authority
+
+**Adviser**:
+A **party** that is asked for findings. It does not change the **plan** or the **artifact**.
+_Avoid_: consultant, reviewer, critic
+
+**Observer**:
+A **party** that can read the **store** and that the **record** does not name. The default **standing**.
+_Avoid_: watcher, subscriber, lurker
+
+**Award**:
+The act that gives a **unit** to a **worker**. Only the **owner** or the **principal** can do it.
+_Avoid_: assign, delegate, dispatch
+
+**Announce**:
+To make a **unit** or a **card** visible. It gives no **standing**.
+_Avoid_: broadcast, post, publish to all
+
+**Enforcement ladder**:
+Six **rungs** that limit who can act on a **unit**, in order of strength.
+_Avoid_: control ladder, layers
+
+**Rung**:
+One mechanism of the **enforcement ladder**: IDENTITY, DELIVERY, LEASE, FENCE, EXPIRY or INSTRUCTION.
+_Avoid_: control, layer, level
+
+**Fence**:
+A test at a resource that refuses a write from a **party** that no longer holds the **lease**.
+_Avoid_: fencing token, lock, guard
+
+**Transfer**:
+The **record** by which the **owner** moves a **unit** from one **worker** to another.
+_Avoid_: handoff, reassignment
+
+**Question path**:
+The route of a question when the **counterpart** is an **agent**: the **worker** sets NEEDS INPUT, and the **owner** answers or asks the **principal**.
+_Avoid_: conversation, escalation, chat between agents
+
+**Reach**:
+The resources that a **party** can use with its own tools and identity.
+_Avoid_: access, capability, scope
+
+**Probe**:
+One attempt to use a resource, made to find out if it is in **reach**.
+_Avoid_: retry, test call
+
+**Routing rule**:
+A stored **rule** that tells a **party** when to send work out, and to which party. Its kind is CAPABILITY or POLICY.
+_Avoid_: delegation rule, handoff rule
+
+**Policy boundary**:
+A **rule** of the organization that says where a type of data or work must stay.
+_Avoid_: compliance rule, data residency
+
+**View**:
+What the **owner** can see and steer of other **sessions**: LIST, PRESENCE, HOLDS, SEND, START and STOP.
+_Avoid_: dashboard, session list, visibility
+
+**Registry**:
+A **view** of the **sessions** in one **trust domain**. It gives no **standing**.
+_Avoid_: catalog, directory, package list
+
+**Presence**:
+The observed condition of a **session**: ACTIVE, WAITING, IDLE, OFFLINE or STALE.
+_Avoid_: status, health, state of a unit
+
+### Solutions and convergence
+
+ARA-004. How to find what exists, and how two goals come to one solution.
+
+**Solution**:
+A thing that other work will depend on: a module, a tool, a format, a language, a protocol, a schema, a service or a dependency.
+_Avoid_: component, library, asset, capability
+
+**Need**:
+One sentence that says what a **solution** is for.
+_Avoid_: requirement, use case, problem statement
+
+**Ring**:
+How far a **look** goes: SELF, WORKSPACE, PORTFOLIO, ORGANIZATION or WORLD. It is not a **span**.
+_Avoid_: span, scope, level, radius
+
+**Look**:
+One search of the **rings** for a **solution** that meets a **need**.
+_Avoid_: research, prior-art search, discovery, survey
+
+**Look record**:
+The stored result of a **look**: need, rings, **sources**, **options**, **verdict**, risks and **beat**.
+_Avoid_: research report, findings, decision doc
+
+**Source**:
+One place that a **look** searches, or one place that a statement comes from.
+_Avoid_: reference, link, citation; the signal behind a case
+
+**Option**:
+A **solution** that a **look** found.
+_Avoid_: candidate, alternative, match, hit
+
+**Card**:
+A small description of one **solution**: its **need**, its interface, its state and its **steward**. A card is a **knowledge item**.
+_Avoid_: catalog entry, decision record, spec, README
+
+**Intent**:
+A **card** for a **solution** that is decided and not yet made.
+_Avoid_: plan, proposal, draft, RFC
+
+**Catalog**:
+The set of **cards** that the **parties** of one **ring** can read.
+_Avoid_: registry, index, portal, inventory
+
+**Twin**:
+One of two **solutions**, made or intended by different **goals**, that meet the same **need**.
+_Avoid_: duplicate, copy, duplicate work
+
+**Overlap**:
+The condition where **twins** exist.
+_Avoid_: duplication, conflict, collision
+
+**Verdict**:
+The decision on an **option** (ADOPT, EXTEND, COMPOSE or BUILD) or on an **overlap** (SEPARATE, ALIGN, JOIN or EXTRACT).
+_Avoid_: outcome, recommendation, ruling
+
+**Proposal**:
+The message of the **reviewer** about one **overlap**. The **principal** decides.
+_Avoid_: candidate, recommendation, suggestion
+
+**Beat**:
+An **event** at which a **party** looks again: START, DECISION, CARD, MILESTONE, SCHEDULE or OUTSIDE.
+_Avoid_: checkpoint, sync, review meeting, life signal
+
+**Shared goal**:
+A **goal** whose outcome is one **solution** that two or more **goals** depend on.
+_Avoid_: platform project, common component, shared map
+
+### Evidence and trust
+
+ARA-005. How a claim gets evidence, and how strong the evidence is.
+
+**Claim**:
+One statement that a **party** gives as true.
+_Avoid_: assertion, finding, fact; a hold on a unit (use lease)
+
+**Evidence**:
+A **record** that a **party** other than the **claimant** can open again.
+_Avoid_: proof (as a general word), citation, justification
+
+**Item**:
+One stored piece of **evidence**, with its six fields.
+_Avoid_: artifact, attachment, entry; a knowledge item
+
+**Pointer**:
+An address that a different **party** can open: a version and a line, a **record** ID, or a stored copy and its hash.
+_Avoid_: link, reference, citation
+
+**Quote**:
+The exact words of a **source** that a **claim** depends on.
+_Avoid_: excerpt, snippet, paraphrase
+
+**Capture**:
+The act that makes an **item** at the moment the **evidence** is read or made.
+_Avoid_: logging, citing after the work
+
+**Proxy**:
+A thing that is easier to observe than the thing the **claim** is about.
+_Avoid_: indicator, signal, stand-in
+
+**Root**:
+The first place that a statement came from. Two **sources** with one root are one source. It is not an **origin**.
+_Avoid_: original, primary (as a count)
+
+**Basis**:
+One word on each **claim**: MEASURED, INFERRED or GUESS.
+_Avoid_: confidence, certainty score
+
+**Grade**:
+One letter, A to E, calculated from the fields of an **item**: WITNESSED, RECORDED, JUDGED, DERIVED or ASSERTED.
+_Avoid_: confidence, score, quality, layer
+
+**Support**:
+What the **evidence** says about one specific **claim**: REPRODUCED, CONSISTENT, CONTESTED or NOT JUDGED.
+_Avoid_: relevance, grounding, state
+
+**Floor**:
+The lowest **grade** that a step accepts.
+_Avoid_: threshold, bar, need
+
+**Ledger**:
+The list of **claims** and **items** of one **goal**.
+_Avoid_: log, evidence section, audit trail
+
+**Handoff**:
+A point where a **claim** goes from one **party** or one **store** to the next.
+_Avoid_: transfer, delegation, pass-off
+
+**Handoff check**:
+The ordered tests on a **claim** at a **handoff**. Steps 1 to 4 are **checks**. Step 5 is a **judge**. Step 6 is the **sample**.
+_Avoid_: review, verification pass, end check
+
+**Sample**:
+The step in which a person examines a small random part of what the **checks** and **judges** passed.
+_Avoid_: spot check, audit, human review
+
+**Calibration**:
+A measurement of how frequently a **judge** agrees with labels that people made.
+_Avoid_: tuning, validation of the judge
+
+**Store class**:
+How a **store** changes: EVIDENCE, KNOWLEDGE, TASK STATE, MEMORY or INDEX.
+_Avoid_: store type, storage tier, store location
+
+**Evidence store**:
+A **store** where **items** are added and not changed.
+_Avoid_: log, archive, raw data
+
+**Knowledge item**:
+A stored statement that points to its **evidence**. When it is replaced, the old one points to the new one. It is not an **item**.
+_Avoid_: fact, note, wiki page, memory
+
+**Task store**:
+A **store** of the class TASK STATE: **goals**, **units**, states and **leases**. One writer for each **record**.
+_Avoid_: tracker, board, issue system
+
+**Memory**:
+A **store** that one **party** writes for itself. It has the lowest authority. It is not a **source**.
+_Avoid_: knowledge, notes, context, learned rules
+
+**Index**:
+A search structure that is calculated from a **store**. It can be deleted and made again.
+_Avoid_: contents, catalog, summary, the record
+
+### Improvement and the corpus
+
+ARA-006. How the system gets better, and how you show it.
+
+**Corpus**:
+The versioned set of **instructions**, **procedures**, tool definitions, **controls** and **cases** that makes an **agent** behave as it does.
+_Avoid_: prompt library, configuration, harness, rules
+
+**Part**:
+One section of the **corpus** with one load rule: CONTROLS, MAP, PROCEDURES, TOOL TEXT, JUDGE TEXT or SUITE.
+_Avoid_: component, module, file
+
+**Map**:
+The **part** of the **corpus** that loads in every **session**. It is small. It points to the other parts.
+_Avoid_: always set, always-loaded text, memory file, system prompt, contents
+
+**Procedure**:
+A method in ordered steps that loads on demand, with a short description of when to use it.
+_Avoid_: skill, playbook, runbook, command
+
+**Package**:
+The versioned unit that carries a **corpus** to a **scope**.
+_Avoid_: plugin, bundle, extension
+
+**Run time**:
+The period in which a **session** does work for a **goal**. It is not the **runtime**.
+_Avoid_: inference time, execution
+
+**Build time**:
+The period in which the **corpus** is changed, tested and released. No **goal** work occurs.
+_Avoid_: compile time, training, offline
+
+**Session record**:
+The full record of one **session** that the **runtime** keeps. It is **evidence**.
+_Avoid_: transcript, log, history, trace
+
+**Signal**:
+One place in a **session record** that shows a **fault** or a confirmed good method.
+_Avoid_: lesson, feedback, learning, event, notice
+
+**Candidate**:
+A proposed change to the **corpus**, with its **signals**. No **session** loads it.
+_Avoid_: proposal, suggestion, lesson, memory note; a solution that a look found (use option)
+
+**Staging**:
+The place where **candidates** are kept. No **session** loads it.
+_Avoid_: inbox, drafts, pending memory
+
+**Case**:
+One request with a start state, a **grader** and a **reference**.
+_Avoid_: eval, test, task, benchmark item
+
+**Trial**:
+One run of one **case**.
+_Avoid_: run, attempt, sample
+
+**Grader**:
+The **check** or **judge** that gives a **trial** the result PASS or FAIL.
+_Avoid_: checker, scorer, evaluator
+
+**Reference**:
+A known correct result for a **case**.
+_Avoid_: golden answer, expected output, source
+
+**Null worker**:
+A **worker** that does no work and returns. A **grader** that passes it has a **fault**.
+_Avoid_: no-op, empty run
+
+**Suite**:
+The set of **cases** of one **corpus**.
+_Avoid_: benchmark, eval set, test suite
+
+**Delta**:
+The difference in **suite** results with a change and without it.
+_Avoid_: improvement, gain, lift
+
+**Effect test**:
+Paired **trials** with one **rule** or one **part** and without it. It gives the **delta** and the spread.
+_Avoid_: A/B test, ablation, vibe check
+
+**Promotion**:
+The act that puts a proved **candidate** into the **corpus**. A person does it.
+_Avoid_: merge, approval, gate, auto-apply
+
+**Release**:
+One version of the **corpus**, with the model version and the **suite** result that it was proved on.
+_Avoid_: deploy, version, snapshot
+
+**Consolidation**:
+A job that compares **memory** and **knowledge items** with the **session records** and makes **candidates**.
+_Avoid_: memory cleanup, compaction, dreaming, reflection
+
+### Terms that look alike
+
+Span is not Ring. Layer is not Rung is not Grade. Store location is not Store class. Claim is not Lease. Option is not Candidate. Origin is not Root. Handoff is not Transfer. Check is not Judge is not Checker is not Grader. Reviewer is not Checker. Owner is not Steward is not Principal. Operator is not Principal is not Counterpart. Signal is not Life signal is not Notice. Map is not Contents is not Index. Runtime is not Run time. Control is not Standing.

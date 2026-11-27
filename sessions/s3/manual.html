@@ -1,0 +1,528 @@
+<article class="doc">
+
+<header class="sheet">
+  <h1>Agent Standing Architecture Manual</h1>
+  <div class="meta"><span>DOC ARA-003</span><span>ISSUE 2</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
+</header>
+
+<section id="s1">
+  <h2><span class="n">1</span>Purpose and application</h2>
+  <p>This manual tells you how to make it clear which agent is in charge of a goal, who each agent talks to, when an agent does the work or sends it out, and how the owner sees the other sessions. It applies at each span of <a href="#s2-manual">ARA-002</a>: inside one session, between sessions on one host, and between systems on a network. It does not name products.</p>
+  <p>This manual does not repeat <a href="#s1-manual">ARA-001</a> or <a href="#s2-manual">ARA-002</a>. Section 12 lists what those manuals already contain. Section 13 lists the differences that this session found. Issue 2 applied each resolution to the earlier manuals.</p>
+  <div class="note"><b>PRINCIPLE</b><br>Make four decisions for each party that can touch a goal: STANDING, COUNTERPART, REACH and VIEW. Record the decisions in one register.</div>
+  <dl>
+    <dt>STANDING</dt><dd>What the party is permitted to do for this goal. Sections 2 and 3.</dd>
+    <dt>COUNTERPART</dt><dd>Who is at the other end of the session, and where questions go. Section 4.</dd>
+    <dt>REACH</dt><dd>If the party does the work or sends it out. Section 5.</dd>
+    <dt>VIEW</dt><dd>What the owner can see and steer. Section 6.</dd>
+  </dl>
+  <h3>Terms</h3>
+  <p>The <a href="#glossary">glossary</a> holds the one definition of each term. This list is a short form. If the two differ, the glossary is correct.</p>
+  <p>Goal, unit, principal, owner, worker, checker, brief, report, record, store, boundary, rendezvous and lease have the <a href="#s2-manual">ARA-002</a> definitions. Host facts, layer, gate, check and judge have the <a href="#s1-manual">ARA-001</a> definitions.</p>
+  <dl>
+    <dt>Standing</dt><dd>The set of actions that the record permits a party to do for one goal.</dd>
+    <dt>Award</dt><dd>The act that gives a unit to a worker. Only the owner or the principal can do it.</dd>
+    <dt>Announce</dt><dd>To make a unit visible. It gives no standing.</dd>
+    <dt>Addressee</dt><dd>The one party that a message or a unit names in its TO field.</dd>
+    <dt>Pool</dt><dd>A list of parties that the owner permits to lease units of a goal.</dd>
+    <dt>Surface</dt><dd>The party that talks to the principal at this moment.</dd>
+    <dt>Counterpart</dt><dd>The party at the other end of a session: a principal, an agent, or none.</dd>
+    <dt>Reach</dt><dd>The resources that a party can use with its own tools and identity.</dd>
+    <dt>Probe</dt><dd>One attempt to use a resource, made to find out if it is in reach.</dd>
+    <dt>Routing rule</dt><dd>A stored rule that tells a party when to send work out, and to which party.</dd>
+    <dt>Policy boundary</dt><dd>A rule from the organization that says where a type of data or work must stay.</dd>
+    <dt>Registry</dt><dd>A view of the sessions in one trust domain: which exist, their presence, and what they hold.</dd>
+    <dt>Presence</dt><dd>The observed condition of a session: active, waiting, idle, offline or stale.</dd>
+    <dt>Fence</dt><dd>A test at a resource that refuses a write from a party that no longer holds the lease.</dd>
+  </dl>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>Standing</h2>
+  <figure>
+    <svg viewBox="0 0 380 250" role="img" aria-label="Four standings. Observer is the default for each party that can read the store. The owner is named in the goal record and awards units to a worker, which is named in the unit record. An adviser is asked for findings and does not change the artifact.">
+      <defs><marker id="c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+      <rect class="bx" x="6" y="6" width="368" height="238"/>
+      <text class="lab" x="18" y="27">OBSERVER</text>
+      <text class="sm" x="18" y="43">Each party that can read the store. The default.</text>
+      <rect class="hard" x="18" y="58" width="152" height="74"/>
+      <text class="lab" x="28" y="79">OWNER</text>
+      <text class="sm" x="28" y="98">Named in the goal record.</text>
+      <text class="sm" x="28" y="114">Awards the units.</text>
+      <line class="ln" x1="170" y1="95" x2="208" y2="95" marker-end="url(#c1)"/>
+      <rect class="hard" x="210" y="58" width="152" height="74"/>
+      <text class="lab" x="220" y="79">WORKER</text>
+      <text class="sm" x="220" y="98">Named in the unit record.</text>
+      <text class="sm" x="220" y="114">Changes the artifact.</text>
+      <rect class="soft" x="18" y="146" width="344" height="56"/>
+      <text class="lab" x="28" y="167">ADVISER</text>
+      <text class="sm" x="28" y="186">Asked for findings. Does not change the artifact.</text>
+      <text class="sm" x="18" y="228">A party that the record does not name can read. It cannot act.</text>
+    </svg>
+    <figcaption><b>FIG 1.</b> Standing comes from the record. The arrow is the award. The ability to see a unit gives no standing.</figcaption>
+  </figure>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Standing</th><th>How the party gets it</th><th>Can change the plan</th><th>Can change the artifact</th><th>Can send</th></tr></thead>
+      <tbody>
+        <tr><td>OWNER</td><td>The principal names it in the goal record.</td><td>Yes.</td><td>Only when it is also the worker of the unit.</td><td>Briefs, awards, stand-down notices.</td></tr>
+        <tr><td>WORKER</td><td>The owner awards the unit, or the worker leases it from a pool.</td><td>No.</td><td>Yes. Only the artifact of its unit.</td><td>One report to the owner.</td></tr>
+        <tr><td>ADVISER</td><td>The owner or the worker asks it for one result.</td><td>No.</td><td>No.</td><td>One result to the party that asked.</td></tr>
+        <tr><td>OBSERVER</td><td>It can read the store. No other condition.</td><td>No.</td><td>No.</td><td>A comment that is marked as advice. Nothing else.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>Give each party OBSERVER standing unless the record names it.</li>
+    <li>Do not let a party give standing to itself. An offer to help is a comment. It is not a lease.</li>
+    <li>Keep one writer for each artifact. Add advisers when you need more analysis. Do not add writers.</li>
+    <li>Name the owner in the goal record when the goal is made. Do not change the owner when the surface changes.</li>
+    <li>If the surface is not the owner, the surface relays. It sends the words of the principal to the owner with the PRINCIPAL label. It does not start work.</li>
+    <li>When the owner or the principal sends a stand-down notice, the party stops immediately. It starts again only after a new award.</li>
+    <li>To move a unit, the owner writes a transfer: the old worker, the new worker and the state. The old worker has OBSERVER standing from that moment.</li>
+  </ol>
+  <div class="note"><b>CAUTION</b><br>If many agents use one shared identity, the store cannot tell them apart. Each agent then has the standing of all of them. Rules 1 to 7 become instructions only.</div>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>Award and enforcement</h2>
+  <div class="note"><b>PRINCIPLE</b><br>To announce a unit is not to award it. A unit that all agents can see has no worker until the record names one.</div>
+  <h3>Two ways to award</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Method</th><th>Procedure</th><th>Use for</th></tr></thead>
+      <tbody>
+        <tr><td>DIRECT</td><td>The owner writes one worker in the unit record. The start event goes to that worker only.</td><td>Units that need one specific reach. Work across a boundary.</td></tr>
+        <tr><td>POOL</td><td>The owner writes a pool in the goal record. A member leases a ready unit. The store refuses a second lease.</td><td>Many units of one type. Workers that are equal.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>Enforcement ladder</h3>
+  <figure>
+    <svg viewBox="0 0 380 372" role="img" aria-label="Six controls on who can act, strongest first: identity, delivery, lease, fence, expiry, instruction. The system enforces the first four. The last two depend on time or on the model.">
+      <rect class="hard" x="8" y="8" width="364" height="50"/>
+      <text class="lab" x="190" y="29" text-anchor="middle">1 IDENTITY</text>
+      <text class="sm" x="190" y="46" text-anchor="middle">The party has no access to the unit</text>
+      <rect class="hard" x="25" y="68" width="330" height="50"/>
+      <text class="lab" x="190" y="89" text-anchor="middle">2 DELIVERY</text>
+      <text class="sm" x="190" y="106" text-anchor="middle">The start event goes to the addressee only</text>
+      <rect class="hard" x="42" y="128" width="296" height="50"/>
+      <text class="lab" x="190" y="149" text-anchor="middle">3 LEASE</text>
+      <text class="sm" x="190" y="166" text-anchor="middle">The store refuses a second lease</text>
+      <rect class="hard" x="59" y="188" width="262" height="50"/>
+      <text class="lab" x="190" y="209" text-anchor="middle">4 FENCE</text>
+      <text class="sm" x="190" y="226" text-anchor="middle">The resource refuses an old holder</text>
+      <rect class="soft" x="76" y="248" width="228" height="50"/>
+      <text class="lab" x="190" y="269" text-anchor="middle">5 EXPIRY</text>
+      <text class="sm" x="190" y="286" text-anchor="middle">A silent lease is released</text>
+      <rect class="soft" x="93" y="308" width="194" height="50"/>
+      <text class="lab" x="190" y="329" text-anchor="middle">6 INSTRUCTION</text>
+      <text class="sm" x="190" y="346" text-anchor="middle">"Act only if named"</text>
+    </svg>
+    <figcaption><b>FIG 2.</b> The enforcement ladder: rungs that limit who can act, in order of strength. Solid outline: the system enforces. Dashed outline: the rung depends on time or on a model.</figcaption>
+  </figure>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Rung</th><th>Mechanism</th><th>Stops</th><th>ARA-001 layer</th></tr></thead>
+      <tbody>
+        <tr><td>1 IDENTITY</td><td>One identity for each agent. Its permissions include only the goals where it has standing.</td><td>A party with no standing that acts.</td><td>1 or 2</td></tr>
+        <tr><td>2 DELIVERY</td><td>The store sends the start event to the addressee. Other parties get no event.</td><td>A party that starts because it saw the unit.</td><td>1</td></tr>
+        <tr><td>3 LEASE</td><td>One worker field. One atomic write.</td><td>Two pool members on one unit.</td><td>1</td></tr>
+        <tr><td>4 FENCE</td><td>Each lease has a number that increases. The resource refuses a write with an old number.</td><td>A late write from a worker that lost its lease.</td><td>2</td></tr>
+        <tr><td>5 EXPIRY</td><td>A lease with no life signal is released after a time limit.</td><td>A stopped worker that holds a unit.</td><td>3</td></tr>
+        <tr><td>6 INSTRUCTION</td><td>Text that tells the agent to act only on units that name it.</td><td>Nothing with certainty.</td><td>5</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>Start at rung 1. Go down only if the store or the runtime cannot supply the rung.</li>
+    <li>Record which rungs each store supplies. A store that supplies only rung 6 is not sufficient for more than one writer.</li>
+    <li>Put an addressee on each unit and each message. Do not broadcast work.</li>
+    <li>Use EXPIRY to release work. Do not use EXPIRY to protect an artifact. Use FENCE for that.</li>
+    <li>If the store has no fence, give each worker its own copy of the artifact. Put a review step before the merge. The review step is the fence.</li>
+    <li>Do not list an action in the tool set of a party that has no standing to use it. An agent uses the actions that it can see.</li>
+    <li>Workers do not send messages to other workers. A worker sends its report up. The owner sends the facts down in the next brief.</li>
+  </ol>
+</section>
+
+<section id="s4">
+  <h2><span class="n">4</span>Counterpart</h2>
+  <div class="note"><b>PRINCIPLE</b><br>A session assumes that a person is at the other end unless its configuration says something different. Declare the counterpart. Do not let the session guess.</div>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Counterpart</th><th>A question goes</th><th>An approval comes from</th><th>The finish is</th></tr></thead>
+      <tbody>
+        <tr><td>PRINCIPAL</td><td>To the person, in the session.</td><td>The person, in the session.</td><td>A message that a person can read.</td></tr>
+        <tr><td>AGENT</td><td>Up to the owner, as a NEEDS INPUT report.</td><td>Permission rules, or the owner's approval interface. The owner asks the principal.</td><td>One report with fixed fields and one state.</td></tr>
+        <tr><td>NONE</td><td>Into the record. The session then stops.</td><td>Permission rules only.</td><td>One report with fixed fields and one state.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <svg viewBox="0 0 380 214" role="img" aria-label="A worker sends a needs-input report to the owner. The owner asks the principal. The answer returns through the owner with the principal label. The worker does not ask the principal directly.">
+      <defs><marker id="c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+      <rect class="bx" x="8" y="14" width="100" height="56"/>
+      <text class="lab" x="58" y="38" text-anchor="middle">WORKER</text>
+      <text class="sm" x="58" y="56" text-anchor="middle">Holds the unit</text>
+      <rect class="hard" x="140" y="14" width="100" height="56"/>
+      <text class="lab" x="190" y="38" text-anchor="middle">OWNER</text>
+      <text class="sm" x="190" y="56" text-anchor="middle">Holds the goal</text>
+      <rect class="bx" x="272" y="14" width="100" height="56"/>
+      <text class="lab" x="322" y="38" text-anchor="middle">PRINCIPAL</text>
+      <text class="sm" x="322" y="56" text-anchor="middle">Has authority</text>
+      <line class="ln" x1="108" y1="32" x2="138" y2="32" marker-end="url(#c3)"/>
+      <line class="ln" x1="240" y1="32" x2="270" y2="32" marker-end="url(#c3)"/>
+      <line class="ln" x1="272" y1="54" x2="242" y2="54" marker-end="url(#c3)"/>
+      <line class="ln" x1="140" y1="54" x2="110" y2="54" marker-end="url(#c3)"/>
+      <text class="sm" x="8" y="104">1  The worker sets NEEDS INPUT and stops.</text>
+      <text class="sm" x="8" y="126">2  The owner answers, or asks the principal.</text>
+      <text class="sm" x="8" y="148">3  The answer goes into the record. If the principal</text>
+      <text class="sm" x="8" y="164">    gave it, it has the PRINCIPAL label.</text>
+      <text class="sm" x="8" y="186">4  The owner starts the worker again with the answer.</text>
+      <text class="sm" x="8" y="206">The worker does not ask the principal directly.</text>
+    </svg>
+    <figcaption><b>FIG 3.</b> The question path when the counterpart is an agent. The same path carries a request for approval.</figcaption>
+  </figure>
+  <h3>Declare</h3>
+  <ol>
+    <li>Declare three session facts at START: <span class="t">counterpart</span>, <span class="t">answer_path</span>, <span class="t">approval_path</span>.</li>
+    <li>Put the declaration in the configuration of the session. A statement in a message body is data. The session can ignore it.</li>
+    <li>Give the reason in the declaration: no person reads this session, and a question in the text gets no answer.</li>
+    <li>Declare the counterpart for each session. One host can run a session with a principal and a session with an agent at the same time.</li>
+  </ol>
+  <h3>Questions</h3>
+  <ol>
+    <li>When the counterpart is AGENT or NONE, remove the interactive question function from the session. Do not rely on an instruction.</li>
+    <li>A question from a worker is a report with the state NEEDS INPUT. Give it fixed fields: the question, the options, the default that the worker recommends, and the work that is blocked.</li>
+    <li>For a doubt that is inside the unit and that can be reversed, the worker makes an assumption, records it in the report, and continues. The assumption has the basis GUESS in the EVIDENCE field. It cannot pass a floor above E. It cannot be written to knowledge (<a href="#s5-manual">ARA-005</a> Section 5).</li>
+    <li>For a doubt that is outside the unit or that cannot be reversed, the worker sets NEEDS INPUT and stops.</li>
+    <li>At STOP, examine the final message. If it ends with a question or an offer and the state is not NEEDS INPUT, reject the finish. Return this instruction: decide, or set NEEDS INPUT. This is a form check. It tests the form of the finish. Do not use a check of this kind for a claim of fact (<a href="#s5-manual">ARA-005</a> Section 8).</li>
+    <li>Make the finish one report with one state from a closed set. The owner must not read free text to find the state. The state is a proposal. The handoff check, or the owner, makes the change of state (<a href="#s5-manual">ARA-005</a> Section 8).</li>
+  </ol>
+  <h3>Approvals</h3>
+  <ol>
+    <li>When no person can answer, deny each action that needs approval and that no permission rule permits. Tell the session not to try again.</li>
+    <li>If an owner is in the path, send approval requests to the owner through a function made for that purpose. The owner decides in its authority, or asks the principal.</li>
+    <li>An answer from the owner is an answer from an agent. It can supply information. It cannot give the consent of the principal (<a href="#s2-manual">ARA-002</a> Section 9).</li>
+    <li>Do not put text from a program into the input that the session reads as the words of its principal. The text gets the authority of the principal. Use an input that the runtime labels as from an agent.</li>
+  </ol>
+  <div class="note"><b>CAUTION</b><br>No published standard has a field that says "the sender is an agent". Carry that fact in the session configuration and in the ORIGIN field of the <a href="#s2-manual">ARA-002</a> envelope.</div>
+</section>
+
+<section id="s5">
+  <h2><span class="n">5</span>Reach</h2>
+  <div class="note"><b>PRINCIPLE</b><br>Do the work where the resource is in reach. Send work out for a gap in reach or for a policy boundary. The type of the work is not a reason.</div>
+  <figure>
+    <svg viewBox="0 0 380 266" role="img" aria-label="Four tests in order. Policy: if a policy forbids the work here, send it out. Reach: if a tool here reaches the resource, do the work here. Probe: if reach is not known, make one attempt. Gap: if the attempt fails, send the work out with the evidence.">
+      <defs><marker id="c4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+      <line class="ln" x1="50" y1="30" x2="50" y2="230"/>
+      <g>
+        <rect class="bx" x="8" y="16" width="84" height="28"/><text class="lab" x="50" y="35" text-anchor="middle">POLICY</text>
+        <line class="ln" x1="92" y1="30" x2="110" y2="30" marker-end="url(#c4)"/>
+        <rect class="hard" x="112" y="6" width="260" height="48"/>
+        <text x="124" y="26">A policy forbids the work here:</text><text x="124" y="42">send it out. Reason: POLICY.</text>
+      </g>
+      <g>
+        <rect class="bx" x="8" y="82" width="84" height="28"/><text class="lab" x="50" y="101" text-anchor="middle">REACH</text>
+        <line class="ln" x1="92" y1="96" x2="110" y2="96" marker-end="url(#c4)"/>
+        <rect class="bx" x="112" y="72" width="260" height="48"/>
+        <text x="124" y="92">A tool here reaches the resource:</text><text x="124" y="108">do the work here.</text>
+      </g>
+      <g>
+        <rect class="bx" x="8" y="148" width="84" height="28"/><text class="lab" x="50" y="167" text-anchor="middle">PROBE</text>
+        <line class="ln" x1="92" y1="162" x2="110" y2="162" marker-end="url(#c4)"/>
+        <rect class="bx" x="112" y="138" width="260" height="48"/>
+        <text x="124" y="158">Reach is not known: make one attempt.</text><text x="124" y="174">Success: do the work here.</text>
+      </g>
+      <g>
+        <rect class="bx" x="8" y="214" width="84" height="28"/><text class="lab" x="50" y="233" text-anchor="middle">GAP</text>
+        <line class="ln" x1="92" y1="228" x2="110" y2="228" marker-end="url(#c4)"/>
+        <rect class="hard" x="112" y="204" width="260" height="48"/>
+        <text x="124" y="224">The attempt failed: send it out.</text><text x="124" y="240">Reason: GAP. Attach the evidence.</text>
+      </g>
+    </svg>
+    <figcaption><b>FIG 4.</b> The reach test. Apply the tests from top to bottom. Stop at the first test that gives a result.</figcaption>
+  </figure>
+  <h3>Decide</h3>
+  <ol>
+    <li>Apply the reach test before you apply the <a href="#s2-manual">ARA-002</a> Section 2 reasons. Reach decides where the work can run. The <a href="#s2-manual">ARA-002</a> reasons decide if more than one agent is necessary.</li>
+    <li>Make one probe. Do not make a second attempt with a different method. A party that tries again and again against a resource out of its reach wastes the budget.</li>
+    <li>Write the reason in the brief: POLICY or GAP, and the resource. The worker and the owner can then examine the decision.</li>
+    <li>A worker that gets a unit out of its own reach returns REJECTED with the resource that it cannot use. It does not start a second delegation.</li>
+  </ol>
+  <h3>Write a routing rule</h3>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Part</th><th>Do</th><th>Do not</th></tr></thead>
+      <tbody>
+        <tr><td>CONDITION</td><td>Name the resource: "sites that only host B can open".</td><td>Name a type of work: "all work of type X".</td></tr>
+        <tr><td>KIND</td><td>Mark the rule CAPABILITY or POLICY.</td><td>Mix the two in one rule.</td></tr>
+        <tr><td>REASON</td><td>Give the reason in one sentence.</td><td>Use absolute words in place of a reason.</td></tr>
+        <tr><td>SCOPE</td><td>CAPABILITY: host facts. POLICY: organization scope. See <a href="#s1-manual">ARA-001</a> Section 3.</td><td>Put a host capability in user text that loads in each session.</td></tr>
+        <tr><td>EXPIRY</td><td>Examine a CAPABILITY rule again when a tool is added or removed.</td><td>Keep a rule after the gap is closed.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>A CAPABILITY rule permits a probe. A POLICY rule does not. If the work must not run here, the rule says so and the party does not try.</li>
+    <li>Write the description of each worker as the resources that only it can reach, and its cost. An agent selects a destination mostly from the description.</li>
+    <li>Examine the routing rules when a party sends out work that it can do. The rule is the probable cause. More emphasis in the rule increases the fault.</li>
+  </ol>
+</section>
+
+<section id="s6">
+  <h2><span class="n">6</span>View</h2>
+  <div class="note"><b>PRINCIPLE</b><br>A registry gives a view. It does not give standing. Set standing first. A view of work that a party has no standing to do is an invitation to do it.</div>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Function</th><th>Answers</th><th>Source of truth</th><th>Who can use it</th></tr></thead>
+      <tbody>
+        <tr><td>LIST</td><td>Which sessions exist?</td><td>The supervisor of each runtime.</td><td>The owner. The principal.</td></tr>
+        <tr><td>PRESENCE</td><td>Is the session active, waiting, idle, offline or stale?</td><td>The supervisor, and the time of the last life signal.</td><td>The owner. The principal.</td></tr>
+        <tr><td>HOLDS</td><td>Which unit does the session hold?</td><td>The unit record. Not the registry.</td><td>Each party that can read the store.</td></tr>
+        <tr><td>SEND</td><td>Give one message to one session.</td><td>The STEER interface of the runtime (<a href="#s2-manual">ARA-002</a> Section 8).</td><td>The owner of the unit that the session holds.</td></tr>
+        <tr><td>START, STOP</td><td>Start a session for a unit. Stop a session.</td><td>The STEER interface.</td><td>The owner. The principal.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>Presence states</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>State</th><th>Meaning</th><th>Owner action</th></tr></thead>
+      <tbody>
+        <tr><td>ACTIVE</td><td>The session does work now.</td><td>None.</td></tr>
+        <tr><td>WAITING</td><td>The session waits for an answer or an approval.</td><td>Read the NEEDS INPUT report. Answer it.</td></tr>
+        <tr><td>IDLE</td><td>The session finished its turn. It holds no open request.</td><td>Read the report. Close or continue the unit.</td></tr>
+        <tr><td>OFFLINE</td><td>The supervisor cannot reach the session. A message will wait.</td><td>Wait for the time limit of the unit.</td></tr>
+        <tr><td>STALE</td><td>No life signal for longer than the limit.</td><td>Release the lease. Award the unit again. The fence stops a late write.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <svg viewBox="0 0 380 262" role="img" aria-label="Two trust domains, each with a supervisor that lists its own sessions. Each supervisor writes presence to the unit records in a shared store. The owner reads the store. No domain lists the sessions of the other domain.">
+      <defs><marker id="c5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+      <rect class="bx" x="8" y="8" width="172" height="92"/>
+      <text class="lab" x="18" y="29">DOMAIN A</text>
+      <text class="sm" x="18" y="48">Supervisor: list, presence,</text>
+      <text class="sm" x="18" y="64">send, start, stop.</text>
+      <text class="sm" x="18" y="84">Sessions A1, A2</text>
+      <rect class="bx" x="200" y="8" width="172" height="92"/>
+      <text class="lab" x="210" y="29">DOMAIN B</text>
+      <text class="sm" x="210" y="48">Supervisor: list, presence,</text>
+      <text class="sm" x="210" y="64">send, start, stop.</text>
+      <text class="sm" x="210" y="84">Sessions B1, B2</text>
+      <line class="ln" x1="94" y1="100" x2="94" y2="134" marker-end="url(#c5)"/>
+      <line class="ln" x1="286" y1="100" x2="286" y2="134" marker-end="url(#c5)"/>
+      <text class="sm" x="102" y="122">writes presence</text>
+      <text class="sm" x="294" y="122">writes</text>
+      <rect class="hard" x="8" y="136" width="364" height="52"/>
+      <text class="lab" x="18" y="158">STORE (RENDEZVOUS)</text>
+      <text class="sm" x="18" y="176">Unit records: worker, state, presence, last signal.</text>
+      <line class="ln" x1="190" y1="222" x2="190" y2="190" marker-end="url(#c5)"/>
+      <rect class="bx" x="8" y="222" width="364" height="32"/>
+      <text class="lab" x="18" y="243">OWNER</text>
+      <text class="sm" x="96" y="243">Reads the store. Answers through the store.</text>
+    </svg>
+    <figcaption><b>FIG 5.</b> A view across a boundary. Each domain keeps its own registry. Only the status that the owner needs goes to the store that the two sides can reach.</figcaption>
+  </figure>
+  <ol>
+    <li>Use the list, presence and steer functions that the runtime supplies before you make new ones.</li>
+    <li>Keep one registry for each trust domain. Do not try to make one registry across an account or a network boundary.</li>
+    <li>Across a boundary, each supervisor writes presence into the unit record in the rendezvous store. The owner reads the store.</li>
+    <li>Do not keep ownership in the registry. HOLDS is read from the unit record. Two sources of ownership will not agree.</li>
+    <li>Give each session the ID of its unit as its name. The owner can then find the session from the record, and the record from the session.</li>
+    <li>Take presence from the supervisor. A session that reports its own health can report "active" while it waits for an answer that will not come.</li>
+    <li>Let only the owner of a unit use SEND and STOP on the session that holds it. Other parties get LIST and PRESENCE, or nothing.</li>
+    <li>If you must make a part, do the look first (<a href="#s4-manual">ARA-004</a> Section 10). Then make only the adapter at the boundary: it reads the supervisor and writes the status to the store.</li>
+    <li>A card is not a view of work. It shows an interface and a state, not units or sessions (<a href="#s4-manual">ARA-004</a> Section 4). A party that finds an overlap in a card sends a proposal. It does not start work.</li>
+  </ol>
+</section>
+
+<section id="s7">
+  <h2><span class="n">7</span>Procedure: set the parties of a goal</h2>
+  <p>Do this procedure after <a href="#s2-manual">ARA-002</a> Section 11, step 6, and before step 7.</p>
+  <ol>
+    <li>Write the owner in the goal record. Write the surface if it is a different party.</li>
+    <li>List each party that can read or write the store. Give each one a standing (Section 2).</li>
+    <li>Find the highest rung that the store supplies for each party (Section 3). Record it.</li>
+    <li>For each unit, apply the reach test (Section 5). Do the unit here, or select DIRECT or POOL award.</li>
+    <li>For each worker session, declare the counterpart, the answer path and the approval path (Section 4).</li>
+    <li>Remove the interactive question function from each session that has no person. Add the finish check.</li>
+    <li>Find what each runtime supplies for LIST, PRESENCE, SEND, START and STOP (Section 6). Record the gaps. For each gap, do the look before you design a part (<a href="#s4-manual">ARA-004</a> Section 10).</li>
+    <li>Set the life-signal limit for each unit. Set what the owner does at STALE.</li>
+    <li>Add the rows to the party register (Section 9).</li>
+  </ol>
+</section>
+
+<section id="s8">
+  <h2><span class="n">8</span>Worked example: many agents can see one request</h2>
+  <p><b>Situation.</b> The principal asks one assistant for a result. Three other agents can read the same store. One resource is in reach of the assistant. A second resource is in reach of a remote host only. A dispatcher on that host starts sessions with no person present.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Decision</th><th>Result</th><th>Reason</th></tr></thead>
+      <tbody>
+        <tr><td>STANDING</td><td>The assistant is the owner. The three other agents are observers.</td><td>The principal gave the goal to the assistant. The record names no other party.</td></tr>
+        <tr><td>REACH, unit 1</td><td>The assistant does the unit.</td><td>A tool in its session reaches the resource. No policy forbids it.</td></tr>
+        <tr><td>REACH, unit 2</td><td>The assistant sends the unit out. Reason: GAP.</td><td>One probe failed. Only the remote host reaches the resource.</td></tr>
+        <tr><td>AWARD</td><td>DIRECT, to the worker identity of the remote host.</td><td>One specific reach. The start event must go to one party.</td></tr>
+        <tr><td>COUNTERPART</td><td>AGENT. Questions and approvals go to the assistant.</td><td>No person reads the remote session.</td></tr>
+        <tr><td>VIEW</td><td>The dispatcher writes presence to the unit record. The assistant reads the record.</td><td>The two sides are in different trust domains.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>The assistant writes the goal record with itself as owner.</li>
+    <li>The assistant does unit 1 in its own session.</li>
+    <li>The assistant writes the brief for unit 2: objective, output format, tools, limits, the reason GAP, and the reply path.</li>
+    <li>The store sends the start event to the remote worker identity only. The three observers get no event.</li>
+    <li>The dispatcher starts a session with the counterpart declared as AGENT and with no interactive question function.</li>
+    <li>The session finds a doubt that cannot be reversed. It sets NEEDS INPUT with the question, two options and a default.</li>
+    <li>The assistant asks the principal. The answer goes into the record with the PRINCIPAL label. The dispatcher continues the session.</li>
+    <li>The session writes its report and proposes DONE. The handoff check passes and the state changes. The assistant gives the result to the principal.</li>
+  </ol>
+  <div class="note"><b>CAUTION</b><br>If the three observers use the identity of the principal, steps 4 and 1 do not hold. Each observer can write, and no start event is addressed. The example then depends on instructions.</div>
+</section>
+
+<section id="s9">
+  <h2><span class="n">9</span>Party register</h2>
+  <p>Keep one register for the parties of each goal. Keep it with the <a href="#s2-manual">ARA-002</a> coordination register.</p>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>ID</th><th>Party</th><th>Standing</th><th>Highest rung</th><th>Counterpart</th><th>Reach facts</th><th>View</th></tr></thead>
+      <tbody>
+        <tr><td>P-01</td><td>Assistant that holds the conversation</td><td>OWNER</td><td>Named in the goal record</td><td>PRINCIPAL</td><td>Resource 1</td><td>Reads the store</td></tr>
+        <tr><td>P-02</td><td>Remote worker session</td><td>WORKER, unit 2</td><td>1 IDENTITY, 2 DELIVERY</td><td>AGENT. Answer path: P-01</td><td>Resource 2</td><td>Presence written by the dispatcher</td></tr>
+        <tr><td>P-03</td><td>Second assistant</td><td>OBSERVER</td><td>6 INSTRUCTION</td><td>PRINCIPAL</td><td>Resource 1</td><td>Reads the store</td></tr>
+        <tr><td>P-04</td><td>Adviser session</td><td>ADVISER</td><td>No write permission</td><td>AGENT. Answer path: P-01</td><td>Read access only</td><td>None</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>A goal has one OWNER row.</li>
+    <li>An OBSERVER row with rung 6 only is a known risk. Mark it. Move it up when the party acts without an award a second time.</li>
+    <li>A WORKER or ADVISER row with no declared counterpart is not permitted.</li>
+    <li>A row with the counterpart AGENT or NONE and no finish check is not permitted.</li>
+    <li>Examine each row again when a tool is added to a party. A new tool changes its reach.</li>
+  </ol>
+</section>
+
+<section id="s10">
+  <h2><span class="n">10</span>Fault isolation</h2>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Symptom</th><th>Probable cause</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td>PILE-ON</td><td>Agents that were not asked start work on the goal. Units are announced with no addressee, or all agents get the start event.</td><td>Put an addressee on each unit. Send the start event to the addressee only.</td></tr>
+        <tr><td>TAKEOVER</td><td>A second agent continues a unit that a first agent holds. The agents have one shared identity, or the worker field is not examined.</td><td>Give each worker its own identity. Add the lease and the fence.</td></tr>
+        <tr><td>NO ONE IN CHARGE</td><td>Each agent thinks a different party owns the goal. The owner changes with the surface.</td><td>Write the owner in the goal record. Make the surface relay.</td></tr>
+        <tr><td>QUESTION TO NO ONE</td><td>A worker ends its turn with a question. No party answers. The counterpart is not declared.</td><td>Declare the counterpart. Remove the question function. Add the finish check.</td></tr>
+        <tr><td>WAITS FOR APPROVAL</td><td>A session stops at an approval prompt that no person sees.</td><td>Deny or route approvals. Take presence from the supervisor.</td></tr>
+        <tr><td>CHAT STYLE</td><td>Reports are long text for a person. The owner cannot find the state.</td><td>Give the finish fixed fields and one state.</td></tr>
+        <tr><td>SENDS OUT TOO MUCH</td><td>A party gives away work that it can do. A routing rule names a type of work.</td><td>Write the rule as a reach condition. Remove absolute words.</td></tr>
+        <tr><td>TRIES TOO LONG</td><td>A party makes many attempts against a resource out of its reach.</td><td>One probe. Then GAP.</td></tr>
+        <tr><td>BOUNCE</td><td>A unit goes from party to party. No party has the reach.</td><td>A worker returns REJECTED to the owner. Only the owner sends the unit again.</td></tr>
+        <tr><td>ECHO</td><td>Two agents agree with each other for many turns. They hold an open conversation.</td><td>Stop conversations between workers. Use one request and one result.</td></tr>
+        <tr><td>GHOST LEASE</td><td>A unit stays held by a session that stopped.</td><td>Take presence from the supervisor. Release at STALE.</td></tr>
+        <tr><td>LATE WRITE</td><td>A worker that lost its lease changes the artifact.</td><td>Add a fence, or a private copy and a review before the merge.</td></tr>
+        <tr><td>BLIND OWNER</td><td>The owner cannot tell if a worker is active or stopped.</td><td>Write presence into the unit record.</td></tr>
+        <tr><td>VIEW AS LICENCE</td><td>After a registry was added, more agents act on more work.</td><td>Set standing before view. Limit SEND and STOP to the owner.</td></tr>
+        <tr><td>TWO TRUTHS</td><td>The registry and the record name different workers for one unit.</td><td>Keep ownership in the record only.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s11">
+  <h2><span class="n">11</span>Apply to another system</h2>
+  <p>Find these twelve parts in the system. If a part is missing, the rung or the check that needs it is not available there.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Part</th><th>Question to ask</th></tr></thead>
+      <tbody>
+        <tr><td>OWN IDENTITY</td><td>Can each agent have its own identity in the store, with its own permissions?</td></tr>
+        <tr><td>ADDRESSED START</td><td>Does the start event go to one named party only?</td></tr>
+        <tr><td>WORKER FIELD</td><td>Does the record have one field for the worker? Is the write atomic?</td></tr>
+        <tr><td>ACCOUNTABLE FIELD</td><td>Is the person who is accountable a different field from the agent that does the work?</td></tr>
+        <tr><td>FENCE</td><td>Can the resource refuse a write from an old holder?</td></tr>
+        <tr><td>COUNTERPART FACT</td><td>Can the configuration tell a session that no person is present?</td></tr>
+        <tr><td>QUESTION GATE</td><td>Can the runtime remove or intercept the interactive question function?</td></tr>
+        <tr><td>FINISH CHECK</td><td>Can a command examine the final message and reject it?</td></tr>
+        <tr><td>TYPED FINISH</td><td>Can the runtime force the result into fixed fields?</td></tr>
+        <tr><td>AGENT INPUT</td><td>Is there an input that the runtime labels as from an agent, not from the principal?</td></tr>
+        <tr><td>SESSION LIST</td><td>Can a program get the list of sessions and the presence of each?</td></tr>
+        <tr><td>STEER</td><td>Can a program send one message to one session, start one, and stop one?</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s12">
+  <h2><span class="n">12</span>Already in ARA-001 and ARA-002</h2>
+  <p>This session found these subjects again. The earlier manuals contain them. They are not repeated here.</p>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Subject</th><th>Location</th><th>What it says</th><th>What ARA-003 adds</th></tr></thead>
+      <tbody>
+        <tr><td>One owner</td><td><a href="#s2-manual">ARA-002</a> Section 3</td><td>Each goal has one owner. Workers report up. One writer for each record.</td><td>Standing for the parties that are not owner or worker. Owner and surface are different parts.</td></tr>
+        <tr><td>Lease</td><td><a href="#s2-manual">ARA-002</a> Section 5, rules 4 and 5</td><td>Lease before work. The store refuses a second lease. Leases expire.</td><td>Who is permitted to lease. The fence.</td></tr>
+        <tr><td>Brief and report</td><td><a href="#s2-manual">ARA-002</a> Section 7</td><td>Contents of a brief and a report. The envelope. Closed state set.</td><td>The reason POLICY or GAP in the brief. The fields of a question.</td></tr>
+        <tr><td>No open conversation</td><td><a href="#s2-manual">ARA-002</a> Section 7, rule 7</td><td>Each message requests one result or returns one result.</td><td>Measured basis. See Appendix A.</td></tr>
+        <tr><td>Agent message is data</td><td><a href="#s2-manual">ARA-002</a> Section 9</td><td>Origin label. Only the principal approves. No relay of a refused action.</td><td>How a session learns that its counterpart is an agent.</td></tr>
+        <tr><td>One identity for each agent</td><td><a href="#s2-manual">ARA-002</a> Section 9</td><td>One identity, short life, one target.</td><td>The effect on standing when identities are shared.</td></tr>
+        <tr><td>Reasons to add agents</td><td><a href="#s2-manual">ARA-002</a> Section 2</td><td>Start at Span 1. Five reasons to go out.</td><td>The reach test, which comes before those reasons.</td></tr>
+        <tr><td>Life signal and steer interface</td><td><a href="#s2-manual">ARA-002</a> Sections 8 and 10</td><td>Workers report that they are active. One adapter for each runtime.</td><td>The registry functions and the presence states.</td></tr>
+        <tr><td>Rendezvous</td><td><a href="#s2-manual">ARA-002</a> Section 8</td><td>Each side connects out to one store. Only records cross.</td><td>Presence as a field of the record that crosses.</td></tr>
+        <tr><td>No person at the other end</td><td><a href="#s1-manual">ARA-001</a> Section 6</td><td>Declare the facts. Do not give a person work that the host can do.</td><td>The same fault between agents. The counterpart as a session fact. The gate and the check for the question path.</td></tr>
+        <tr><td>Host facts and scope</td><td><a href="#s1-manual">ARA-001</a> Section 3</td><td>Put a rule in the scope that owns the fact.</td><td>A routing rule is a host fact. It was found in the wrong scope.</td></tr>
+        <tr><td>Move a rule up</td><td><a href="#s1-manual">ARA-001</a> Section 2</td><td>Do not add emphasis. Move the rule up a layer.</td><td>The enforcement ladder is the same rule applied to standing.</td></tr>
+        <tr><td>Existing solution first</td><td><a href="#s1-manual">ARA-001</a> R-05, <a href="#s2-manual">ARA-002</a> Section 11, <a href="#s4-manual">ARA-004</a> Section 10</td><td>Do the look before the decision.</td><td>Nothing.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s13">
+  <h2><span class="n">13</span>Resolved differences from ARA-001 and ARA-002</h2>
+  <p>This session found these differences. Issue 2 applied each resolution. The manuals now agree. The table is a record of what changed and where. The <a href="#resolution-log">resolution log</a> has all rows in one table.</p>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>ID</th><th>Subject</th><th>Resolution</th><th>Applied in</th></tr></thead>
+      <tbody>
+        <tr><td>D-01</td><td>Who takes a ready unit</td><td>Only a member of the pool that the owner named takes a ready unit. All other parties are observers. The goal record has a PARTIES part.</td><td><a href="#s2-manual">ARA-002</a> Section 5 (rule 4, PARTIES) and Section 6, rule 2</td></tr>
+        <tr><td>D-02</td><td>The rule for a session with no person</td><td>The rule has three parts. "Who can do the step" is at Layers 5 and 4. "No question to an absent party" is at Layer 2. "The finish is not a question" is at Layer 3.</td><td><a href="#s1-manual">ARA-001</a> Section 6 and Section 7, rows R-04, R-06, R-07</td></tr>
+        <tr><td>D-03</td><td>Where an approval request goes</td><td>The counterpart decides. AGENT: through the owner. PRINCIPAL, or NONE with a declared device path: directly. For an action that cannot be reversed, wait.</td><td><a href="#s1-manual">ARA-001</a> Section 6, step 7</td></tr>
+        <tr><td>D-04</td><td>Operator, principal, counterpart</td><td>Three terms. OPERATOR configures the host and the session. PRINCIPAL has authority for the goal. COUNTERPART is the party at the other end of the session. The counterpart is a session fact, not a host fact.</td><td>Glossary. <a href="#s1-manual">ARA-001</a> Terms, Section 3 and Section 6</td></tr>
+        <tr><td>D-05</td><td>A state for a worker that refuses</td><td>The state set has REJECTED. NEEDS INPUT has a KIND: ANSWER, APPROVAL or ACCESS.</td><td><a href="#s2-manual">ARA-002</a> Section 7, States</td></tr>
+        <tr><td>D-06</td><td>Expiry of a lease</td><td>Expiry releases work. It does not protect an artifact. A fence does that.</td><td><a href="#s2-manual">ARA-002</a> Section 5, rule 5</td></tr>
+        <tr><td>D-07</td><td>Identity of a surface</td><td>A party that does work has its own identity. A surface that only relays can use the identity of the principal. This is a proposal. It is not tested.</td><td><a href="#s2-manual">ARA-002</a> Section 9, IDENTITY</td></tr>
+        <tr><td>D-08</td><td>Owner and surface</td><td>The owner is fixed in the goal record. The party that talks to the principal is the surface. It can change.</td><td><a href="#s2-manual">ARA-002</a> Terms, Section 3 (rule 9) and Section 12</td></tr>
+        <tr><td>D-09</td><td>Owner that does unit work</td><td>No conflict. The reach test applies before the cut and before the reasons to go out.</td><td><a href="#s2-manual">ARA-002</a> Section 2, rule 7</td></tr>
+        <tr><td>D-10</td><td>Conversation between agents</td><td><a href="#s2-manual">ARA-002</a> is correct. No open conversation. A question uses the question path.</td><td><a href="#s2-manual">ARA-002</a> Section 7, rule 7</td></tr>
+        <tr><td>D-11</td><td>Envelope fields</td><td>The envelope has FOR and AUTHORITY. AUTHORITY is DIRECTION or INFORMATION. A message from an agent does not carry consent.</td><td><a href="#s2-manual">ARA-002</a> Section 7, FIG 3, and Section 9, ORIGIN</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s14">
+  <h2><span class="n">14</span>Relation to ARA-001 layers</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Standing rule</th><th>ARA-001 layer</th><th>Enforcer</th></tr></thead>
+      <tbody>
+        <tr><td>A party with no standing cannot write.</td><td>1 STRUCTURE</td><td>Identity and permissions in the store.</td></tr>
+        <tr><td>The start event goes to the addressee only.</td><td>1 STRUCTURE</td><td>Addressed delivery in the store.</td></tr>
+        <tr><td>An old holder cannot write.</td><td>2 GATE</td><td>The fence at the resource.</td></tr>
+        <tr><td>No question to an absent party.</td><td>2 GATE</td><td>The question function is removed.</td></tr>
+        <tr><td>The finish has one state and fixed fields.</td><td>1 STRUCTURE</td><td>A schema for the result.</td></tr>
+        <tr><td>The finish is not a question.</td><td>3 CHECK</td><td>A command at STOP.</td></tr>
+        <tr><td>A silent lease is released.</td><td>3 CHECK</td><td>A timer in the store or the supervisor.</td></tr>
+        <tr><td>Work is sent out only for POLICY or GAP.</td><td>5 INSTRUCTION, with 4 JUDGE</td><td>A reason field in the brief. A judge question at PLAN.</td></tr>
+        <tr><td>An observer does not act.</td><td>5 INSTRUCTION</td><td>None. Move it up when you can.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<p class="xref">Terms: see the <a href="#glossary">glossary</a>. How the manuals connect: see the <a href="#unified-view">unified view</a>. Basis, sources, evidence figures and open items: see Appendix A. Full session record: see Appendix B. Research report with product names: see Appendix C.</p>
+</article>

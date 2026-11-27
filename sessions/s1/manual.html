@@ -1,0 +1,372 @@
+<article class="doc">
+
+<header class="sheet">
+  <h1>Agent Rule Architecture Manual</h1>
+  <div class="meta"><span>DOC ARA-001</span><span>ISSUE 2</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
+</header>
+
+<section id="s1">
+  <h2><span class="n">1</span>Purpose and application</h2>
+  <p>This manual tells you how to place, enforce, validate and retain rules for AI agents. It applies to any agent system. It does not name products.</p>
+  <div class="note"><b>PRINCIPLE</b><br>Make three decisions for each rule: SCOPE, LAYER and TRIGGER. Record the decisions in one register.</div>
+  <dl>
+    <dt>SCOPE</dt><dd>Where the rule is true. Section 3.</dd>
+    <dt>LAYER</dt><dd>How strongly the system enforces the rule. Section 2.</dd>
+    <dt>TRIGGER</dt><dd>When the rule loads or runs. Section 4.</dd>
+  </dl>
+  <h3>Terms</h3>
+  <p>The <a href="#glossary">glossary</a> holds the one definition of each term. This list is a short form. If the two differ, the glossary is correct.</p>
+  <dl>
+    <dt>Rule</dt><dd>One sentence that says what the agent must do.</dd>
+    <dt>Enforcer</dt><dd>The mechanism that fails when the rule is broken.</dd>
+    <dt>Host</dt><dd>The machine or runtime where a session runs.</dd>
+    <dt>Operator</dt><dd>The person who configures the host and the session. Not always the principal. Not always the counterpart (<a href="#s3-manual">ARA-003</a> Section 4).</dd>
+    <dt>Host facts</dt><dd>Declared data about the host: capabilities, credential method, and the party that can run build time.</dd>
+    <dt>Session facts</dt><dd>Declared data about one session: counterpart, answer path, approval path (<a href="#s3-manual">ARA-003</a> Section 4).</dd>
+    <dt>Judge</dt><dd>A model that answers one pass or fail question about a plan, a result or a claim. It did not make the work.</dd>
+    <dt>Register</dt><dd>The table that pairs each rule with its enforcer.</dd>
+  </dl>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>Enforcement layers</h2>
+  <figure>
+    <svg viewBox="0 0 380 372" role="img" aria-label="Six enforcement layers from strongest to weakest: structure, gate, check, judge, instruction, human review. The system enforces the first three. A model or a person decides the last three.">
+      <rect class="hard" x="8" y="8" width="364" height="50"/>
+      <text class="lab" x="190" y="29" text-anchor="middle">1 STRUCTURE</text>
+      <text class="sm" x="190" y="46" text-anchor="middle">A fault cannot occur</text>
+      <rect class="hard" x="25" y="68" width="330" height="50"/>
+      <text class="lab" x="190" y="89" text-anchor="middle">2 GATE</text>
+      <text class="sm" x="190" y="106" text-anchor="middle">A fault is blocked before the action</text>
+      <rect class="hard" x="42" y="128" width="296" height="50"/>
+      <text class="lab" x="190" y="149" text-anchor="middle">3 CHECK</text>
+      <text class="sm" x="190" y="166" text-anchor="middle">A fault fails the run</text>
+      <rect class="soft" x="59" y="188" width="262" height="50"/>
+      <text class="lab" x="190" y="209" text-anchor="middle">4 JUDGE</text>
+      <text class="sm" x="190" y="226" text-anchor="middle">A fault is probably found</text>
+      <rect class="soft" x="76" y="248" width="228" height="50"/>
+      <text class="lab" x="190" y="269" text-anchor="middle">5 INSTRUCTION</text>
+      <text class="sm" x="190" y="286" text-anchor="middle">A fault is possible</text>
+      <rect class="soft" x="93" y="308" width="194" height="50"/>
+      <text class="lab" x="190" y="329" text-anchor="middle">6 HUMAN REVIEW</text>
+      <text class="sm" x="190" y="346" text-anchor="middle">A fault is found late</text>
+    </svg>
+    <figcaption><b>FIG 1.</b> Layers in order of strength. Width shows where to put effort. Solid outline: the system enforces. Dashed outline: a model or a person decides.</figcaption>
+  </figure>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Layer</th><th>Mechanism</th><th>Use for</th></tr></thead>
+      <tbody>
+        <tr><td>1 STRUCTURE</td><td>Types, schemas, one supported path, removed bad examples.</td><td>Rules that code or data shape can hold.</td></tr>
+        <tr><td>2 GATE</td><td>Permission denial, pre-action interception, sandbox, tool list.</td><td>Actions that must never occur.</td></tr>
+        <tr><td>3 CHECK</td><td>Lint, test, finish check, pipeline check.</td><td>Results that must always be true.</td></tr>
+        <tr><td>4 JUDGE</td><td>Second model with a pass or fail question.</td><td>Rules that need judgment and also need a second look.</td></tr>
+        <tr><td>5 INSTRUCTION</td><td>The map, or a procedure loaded on demand.</td><td>Judgment calls and facts the agent cannot find.</td></tr>
+        <tr><td>6 HUMAN REVIEW</td><td>Approval by a person.</td><td>Decisions that are not reversible.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>Start at Layer 1.</li>
+    <li>Go down one layer only if the current layer cannot hold the rule.</li>
+    <li>Record the reason for each step down.</li>
+    <li>Do not add emphasis to an instruction that the agent ignores. Move the rule up a layer.</li>
+    <li>Do not put a preference in Layer 2 or Layer 3. Each gate and check adds time and maintenance.</li>
+    <li>The layers rank enforcers. They do not rank evidence. A pass at Layer 3 is strong for the rule. It can be no evidence for behavior. For evidence, use the fields and the grades of <a href="#s5-manual">ARA-005</a> Sections 3 and 4.</li>
+    <li>A person has two functions. At Layer 6, a person approves. In the SAMPLE step, a person examines a small random part of what Layers 3 and 4 passed (<a href="#s5-manual">ARA-005</a> Section 8). The SAMPLE step is not in the path of each unit.</li>
+    <li>An enforcer at Layer 1, 2 or 3 is a control. A mechanism decides it. Change a control at build time only (<a href="#s6-manual">ARA-006</a> Section 3).</li>
+  </ol>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>Scopes</h2>
+  <figure>
+    <svg viewBox="0 0 380 300" role="img" aria-label="Organization scope contains host, user and project scopes. Project contains path scope. A session loads rules from one host, one user and one project.">
+      <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+      <rect class="bx" x="6" y="6" width="368" height="288"/>
+      <text class="lab" x="18" y="27">ORGANIZATION</text>
+      <text class="sm" x="18" y="43">Mandatory. No scope can override.</text>
+      <rect class="bx" x="18" y="58" width="108" height="118"/>
+      <text class="lab" x="28" y="79">HOST</text>
+      <text class="sm" x="28" y="98">Capabilities</text>
+      <text class="sm" x="28" y="114">Build party</text>
+      <text class="sm" x="28" y="130">Credentials</text>
+      <rect class="bx" x="136" y="58" width="108" height="118"/>
+      <text class="lab" x="146" y="79">USER</text>
+      <text class="sm" x="146" y="98">Preferences</text>
+      <text class="sm" x="146" y="114">Identity</text>
+      <rect class="bx" x="254" y="58" width="108" height="118"/>
+      <text class="lab" x="264" y="79">PROJECT</text>
+      <text class="sm" x="264" y="98">Conventions</text>
+      <text class="sm" x="264" y="114">Checks</text>
+      <rect class="bx" x="262" y="124" width="92" height="44"/>
+      <text class="lab" x="270" y="142">PATH</text>
+      <text class="sm" x="270" y="158">Area rules</text>
+      <line class="ln" x1="72" y1="176" x2="72" y2="212" marker-end="url(#a2)"/>
+      <line class="ln" x1="190" y1="176" x2="190" y2="212" marker-end="url(#a2)"/>
+      <line class="ln" x1="308" y1="176" x2="308" y2="212" marker-end="url(#a2)"/>
+      <text class="sm" x="78" y="198">loads</text>
+      <text class="sm" x="196" y="198">loads</text>
+      <text class="sm" x="314" y="198">loads</text>
+      <rect class="hard" x="18" y="214" width="344" height="66"/>
+      <text class="lab" x="28" y="236">SESSION</text>
+      <text class="sm" x="28" y="254">One host + one user + one project.</text>
+      <text class="sm" x="28" y="270">Session rules end with the session.</text>
+    </svg>
+    <figcaption><b>FIG 2.</b> A session loads rules from three independent scopes. The same project can run on many hosts. The same user can work in many projects.</figcaption>
+  </figure>
+  <div class="note"><b>PRINCIPLE</b><br>Find the fact that makes the rule true. Put the rule in the scope that owns that fact.</div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Scope</th><th>The rule is true for</th><th>Example of the fact</th></tr></thead>
+      <tbody>
+        <tr><td>ORGANIZATION</td><td>All people and all hosts. No exceptions.</td><td>Security policy.</td></tr>
+        <tr><td>HOST</td><td>All sessions on this machine or runtime.</td><td>The host can operate a browser. A timer is permitted on the host.</td></tr>
+        <tr><td>USER</td><td>This person on all hosts and projects.</td><td>Preferred report format.</td></tr>
+        <tr><td>PROJECT</td><td>All people who work in this repository.</td><td>The command that runs the tests.</td></tr>
+        <tr><td>PATH</td><td>One area of the repository.</td><td>The schema for one document type.</td></tr>
+        <tr><td>SESSION</td><td>This session only.</td><td>The branch to use today. The counterpart of the session.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>Keep one definition of each rule. Put it in a versioned package.</li>
+    <li>Bind the package to a scope. Do not copy the rule text into each scope.</li>
+    <li>If a host cannot install packages, put a pinned copy in the project. Update the copy with an automated change.</li>
+    <li>Do not put host facts in a project. The project does not know which host runs it.</li>
+    <li>Do not put the counterpart in host facts. It is a session fact. One host can run a session with a person and a session with no person at the same time (<a href="#s3-manual">ARA-003</a> Section 4).</li>
+    <li>Record for each scope what loads from outside the package. That text is outside the proof (<a href="#s6-manual">ARA-006</a> Section 12). A rule that must hold on each host goes into the package.</li>
+  </ol>
+</section>
+
+<section id="s4">
+  <h2><span class="n">4</span>Triggers</h2>
+  <figure>
+    <svg viewBox="0 0 380 396" role="img" aria-label="Six session events and the enforcer attached to each: start loads host facts and rules, plan is judged, each action is gated, stop runs checks, merge runs the same checks in the pipeline, schedule audits the register.">
+      <defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+      <line class="ln" x1="50" y1="30" x2="50" y2="360"/>
+      <g>
+        <rect class="bx" x="8" y="16" width="84" height="28"/><text class="lab" x="50" y="35" text-anchor="middle">START</text>
+        <line class="ln" x1="92" y1="30" x2="110" y2="30" marker-end="url(#a3)"/>
+        <rect class="bx" x="112" y="6" width="260" height="48"/>
+        <text x="124" y="26">Load host facts and session facts.</text><text x="124" y="42">Load rules for host, user, project.</text>
+      </g>
+      <g>
+        <rect class="bx" x="8" y="82" width="84" height="28"/><text class="lab" x="50" y="101" text-anchor="middle">PLAN</text>
+        <line class="ln" x1="92" y1="96" x2="110" y2="96" marker-end="url(#a3)"/>
+        <rect class="soft" x="112" y="72" width="260" height="48"/>
+        <text x="124" y="92">Judge the plan against host facts.</text><text x="124" y="108">Reject steps given to the wrong party.</text>
+      </g>
+      <g>
+        <rect class="bx" x="8" y="148" width="84" height="28"/><text class="lab" x="50" y="167" text-anchor="middle">ACT</text>
+        <line class="ln" x1="92" y1="162" x2="110" y2="162" marker-end="url(#a3)"/>
+        <rect class="hard" x="112" y="138" width="260" height="48"/>
+        <text x="124" y="158">Gate each action.</text><text x="124" y="174">Block actions that break a rule.</text>
+      </g>
+      <g>
+        <rect class="bx" x="8" y="214" width="84" height="28"/><text class="lab" x="50" y="233" text-anchor="middle">STOP</text>
+        <line class="ln" x1="92" y1="228" x2="110" y2="228" marker-end="url(#a3)"/>
+        <rect class="hard" x="112" y="204" width="260" height="48"/>
+        <text x="124" y="224">Run the checks.</text><text x="124" y="240">Block the finish if a check fails.</text>
+      </g>
+      <g>
+        <rect class="bx" x="8" y="280" width="84" height="28"/><text class="lab" x="50" y="299" text-anchor="middle">MERGE</text>
+        <line class="ln" x1="92" y1="294" x2="110" y2="294" marker-end="url(#a3)"/>
+        <rect class="hard" x="112" y="270" width="260" height="48"/>
+        <text x="124" y="290">Run the same checks in the pipeline.</text><text x="124" y="306">Block the merge if a check fails.</text>
+      </g>
+      <g>
+        <rect class="bx" x="8" y="346" width="84" height="28"/><text class="lab" x="50" y="365" text-anchor="middle">SCHEDULE</text>
+        <line class="ln" x1="92" y1="360" x2="110" y2="360" marker-end="url(#a3)"/>
+        <rect class="hard" x="112" y="336" width="260" height="48"/>
+        <text x="124" y="356">Audit the rule register.</text><text x="124" y="372">Report rules that have no enforcer.</text>
+      </g>
+    </svg>
+    <figcaption><b>FIG 3.</b> Enforcers attach to events, not to the agent's memory. Solid outline: deterministic. Dashed outline: a judge decides.</figcaption>
+  </figure>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Trigger</th><th>Loads or runs</th><th>Cost</th></tr></thead>
+      <tbody>
+        <tr><td>ALWAYS</td><td>In every session.</td><td>Attention in every session. Keep the MAP small.</td></tr>
+        <tr><td>ON PATH</td><td>When the agent touches matching files.</td><td>Low.</td></tr>
+        <tr><td>ON EVENT</td><td>At a fixed event in FIG 3.</td><td>Time at each event.</td></tr>
+        <tr><td>ON DEMAND</td><td>When the work needs the procedure.</td><td>Almost none until it loads.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>Run a heavy check one time at STOP. Do not run it after each action.</li>
+    <li>Put text that must survive a long session in the MAP, or load it again ON EVENT.</li>
+    <li>Put the most important lines of a procedure first. Long sessions can cut the end.</li>
+    <li>Five jobs run at SCHEDULE: the audit of the rule register (Section 8), the reviewer (<a href="#s4-manual">ARA-004</a> Section 7), the full suite run, consolidation, and the search of session records for signals (<a href="#s6-manual">ARA-006</a> Sections 10 and 11). The timer that starts them is a host fact.</li>
+    <li>Later manuals add events to FIG 3: HANDOFF (<a href="#s5-manual">ARA-005</a> Section 8), the beats (<a href="#s4-manual">ARA-004</a> Section 7) and MODEL CHANGE (<a href="#s6-manual">ARA-006</a> Section 10). The <a href="#unified-view">unified view</a> shows all events in one table.</li>
+  </ol>
+</section>
+
+<section id="s5">
+  <h2><span class="n">5</span>Procedure: place a rule</h2>
+  <p>Do this procedure at build time. A session proposes a rule as a candidate. It does not change the rules that it runs under (<a href="#s6-manual">ARA-006</a> Section 3).</p>
+  <ol>
+    <li>Write the rule as one sentence. Say what to do.</li>
+    <li>Find the fact that makes the rule true.</li>
+    <li>Assign the scope that owns the fact (Section 3).</li>
+    <li>Select the highest layer that can hold the rule (Section 2).</li>
+    <li>Select the trigger (Section 4).</li>
+    <li>Look for an existing, tested enforcer before you design a new one. Use the look (<a href="#s4-manual">ARA-004</a> Section 10).</li>
+    <li>Make the enforcer fail on a real past fault. If a case enforces the rule, prove the case from two sides: RED, REFERENCE and NULL (<a href="#s6-manual">ARA-006</a> Section 7).</li>
+    <li>Add the row to the register (Section 7).</li>
+    <li>Run the same command on the host and in the pipeline.</li>
+  </ol>
+</section>
+
+<section id="s6">
+  <h2><span class="n">6</span>Worked example: a rule that depends on the host and the session</h2>
+  <p><b>Rule.</b> If no person is at the other end of the session, do the work. Do not give the work to a person.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Decision</th><th>Result</th><th>Reason</th></tr></thead>
+      <tbody>
+        <tr><td>FACT</td><td>The counterpart of the session and the capability of the host.</td><td>The same project runs with a person and with no person.</td></tr>
+        <tr><td>SCOPE</td><td>SESSION for the counterpart. HOST for the capability.</td><td>The session configuration owns the first fact. The host owns the second. The project owns neither.</td></tr>
+        <tr><td>LAYER</td><td>Three parts. "Who can do the step": 5 INSTRUCTION, with 4 JUDGE. "No question to an absent party": 2 GATE. "The finish is not a question": 3 CHECK.</td><td>Layers 1 to 3 cannot decide who can do a step. They can hold the two other parts.</td></tr>
+        <tr><td>TRIGGER</td><td>START, PLAN and STOP.</td><td>Load the facts at START. Judge the plan. Check the finish.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>Declare the host facts on each host: <span class="t">can_operate_browser</span>, <span class="t">credential_method</span>, <span class="t">build_party</span>.</li>
+    <li>Declare the session facts at START: <span class="t">counterpart</span>, <span class="t">answer_path</span>, <span class="t">approval_path</span> (<a href="#s3-manual">ARA-003</a> Section 4).</li>
+    <li>Give the reason in the instruction. An agent applies a rule better when it knows the reason.</li>
+    <li>At PLAN, the judge asks: does a step give a person work that this host can do?</li>
+    <li>If the counterpart is AGENT or NONE, remove the interactive question function from the session.</li>
+    <li>At STOP, a check examines the final message. If it ends with a question and the state is not NEEDS INPUT, the check rejects the finish.</li>
+    <li>If a step needs approval, use the approval path of the session. AGENT: through the owner. PRINCIPAL, or NONE with a declared device path: directly. For an action that cannot be reversed, wait. Do not continue.</li>
+    <li>Install the same package on each host. Change only the facts.</li>
+  </ol>
+  <div class="note"><b>CAUTION</b><br>A judge is a model. It does not guarantee the result. A judge that blocks has a calibration record (<a href="#s5-manual">ARA-005</a> Section 10). With no record, it advises. If the rule must hold each time, find a deterministic test and move the rule to Layer 3.</div>
+</section>
+
+<section id="s7">
+  <h2><span class="n">7</span>Rule register</h2>
+  <p>Keep one register for each scope. Keep it with the rules it lists.</p>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>ID</th><th>Rule</th><th>Scope</th><th>Layer</th><th>Enforcer</th><th>Trigger</th><th>Proof</th></tr></thead>
+      <tbody>
+        <tr><td>R-01</td><td>All changes pass the test suite.</td><td>PROJECT</td><td>3</td><td>Test command</td><td>STOP, MERGE</td><td>RED on a recorded past fault. REFERENCE passes. NULL does not pass.</td></tr>
+        <tr><td>R-02</td><td>Each document type has one schema and one location.</td><td>PATH</td><td>1, 3</td><td>Schema validator</td><td>ACT, MERGE</td><td>Fails on a misplaced sample file.</td></tr>
+        <tr><td>R-03</td><td>Do not read secret files.</td><td>ORGANIZATION</td><td>2</td><td>Permission denial</td><td>ACT</td><td>Read attempt is blocked.</td></tr>
+        <tr><td>R-04</td><td>If no person is at the other end, do the work.</td><td>HOST, SESSION</td><td>5, 4</td><td>Judge question, with a calibration record</td><td>PLAN</td><td>Paired trials with and without the rule. Delta and spread.</td></tr>
+        <tr><td>R-05</td><td>A look record exists for each solution.</td><td>Package, at each scope</td><td>3</td><td>A command that reads the plan</td><td>PLAN, MERGE</td><td>RED on a recorded plan with no look. Each named source has a search call that the runtime recorded.</td></tr>
+        <tr><td>R-06</td><td>Do not ask a question when no person is at the other end.</td><td>SESSION</td><td>2</td><td>The question function is removed</td><td>START</td><td>A question attempt is blocked.</td></tr>
+        <tr><td>R-07</td><td>The finish is not a question.</td><td>SESSION</td><td>3</td><td>Finish check</td><td>STOP</td><td>RED on a recorded finish that ends with a question.</td></tr>
+        <tr><td>R-08</td><td>The assessment in a look record is correct.</td><td>Package, at each scope</td><td>4, 6</td><td>A judge that reads the look record. The principal for a high cost to reverse.</td><td>PLAN</td><td>A calibration record, or the row is marked as advice.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>A row with no enforcer is permitted only for a judgment call. Mark it.</li>
+    <li>If a rule with no enforcer is broken a second time, move it up a layer. Do this in the build-time change that closes the candidate. Do not edit the rule in the session (<a href="#s6-manual">ARA-006</a> Section 3).</li>
+    <li>Each exception has a reason, an expiry date and an approver. An expired exception fails.</li>
+    <li>If a bad pattern is already common, fail only when a change adds more instances.</li>
+    <li>The Proof column names an item and its witness (<a href="#s5-manual">ARA-005</a> Section 3). The witness is not the party that the rule controls. A statement that the agent wrote is not a proof.</li>
+    <li>A row with a judge as enforcer has a calibration record, or the rule is marked as advice.</li>
+  </ol>
+</section>
+
+<section id="s8">
+  <h2><span class="n">8</span>Validate and retain</h2>
+  <figure>
+    <svg viewBox="0 0 380 444" role="img" aria-label="Eight-step loop: observe, classify, place, prove, register, run, audit, retire. A new fault found at audit returns to observe.">
+      <defs><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+      <g>
+        <rect class="bx" x="30" y="8" width="250" height="44"/><text class="lab" x="42" y="26">1 OBSERVE</text><text class="sm" x="42" y="42">Record each correction.</text>
+        <rect class="bx" x="30" y="62" width="250" height="44"/><text class="lab" x="42" y="80">2 CLASSIFY</text><text class="sm" x="42" y="96">A second occurrence makes a class.</text>
+        <rect class="bx" x="30" y="116" width="250" height="44"/><text class="lab" x="42" y="134">3 PLACE</text><text class="sm" x="42" y="150">Set scope, layer and trigger.</text>
+        <rect class="hard" x="30" y="170" width="250" height="44"/><text class="lab" x="42" y="188">4 PROVE</text><text class="sm" x="42" y="204">Fail the enforcer on a past case.</text>
+        <rect class="bx" x="30" y="224" width="250" height="44"/><text class="lab" x="42" y="242">5 REGISTER</text><text class="sm" x="42" y="258">Add the row. Name the owner.</text>
+        <rect class="hard" x="30" y="278" width="250" height="44"/><text class="lab" x="42" y="296">6 RUN</text><text class="sm" x="42" y="312">Same command, host and pipeline.</text>
+        <rect class="hard" x="30" y="332" width="250" height="44"/><text class="lab" x="42" y="350">7 AUDIT</text><text class="sm" x="42" y="366">Find rules with no enforcer.</text>
+        <rect class="bx" x="30" y="386" width="250" height="44"/><text class="lab" x="42" y="404">8 RETIRE</text><text class="sm" x="42" y="420">Delete rules that cannot break.</text>
+      </g>
+      <g>
+        <line class="ln" x1="155" y1="52" x2="155" y2="61" marker-end="url(#a4)"/>
+        <line class="ln" x1="155" y1="106" x2="155" y2="115" marker-end="url(#a4)"/>
+        <line class="ln" x1="155" y1="160" x2="155" y2="169" marker-end="url(#a4)"/>
+        <line class="ln" x1="155" y1="214" x2="155" y2="223" marker-end="url(#a4)"/>
+        <line class="ln" x1="155" y1="268" x2="155" y2="277" marker-end="url(#a4)"/>
+        <line class="ln" x1="155" y1="322" x2="155" y2="331" marker-end="url(#a4)"/>
+        <line class="ln" x1="155" y1="376" x2="155" y2="385" marker-end="url(#a4)"/>
+      </g>
+      <polyline class="ln" points="280,354 330,354 330,30 282,30" marker-end="url(#a4)"/>
+      <text class="sm" x="348" y="192" text-anchor="middle" transform="rotate(-90 348 192)">New fault</text>
+    </svg>
+    <figcaption><b>FIG 4.</b> The retention loop. Steps 4, 6 and 7 are deterministic. Step 7 runs on a schedule and when a rule file changes. Steps 1 and 2 are run time. They end with a candidate. Steps 3 to 8 are build time (<a href="#s6-manual">ARA-006</a> Section 3).</figcaption>
+  </figure>
+  <h3>Audit checks</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Check</th><th>Fails when</th></tr></thead>
+      <tbody>
+        <tr><td>ENFORCER</td><td>A register row names no enforcer, or the enforcer does not exist.</td></tr>
+        <tr><td>CHANGE</td><td>A rule file changes and the register or the tests do not.</td></tr>
+        <tr><td>BUDGET</td><td>The MAP is larger than its limit.</td></tr>
+        <tr><td>CONFLICT</td><td>Two rules give opposite instructions.</td></tr>
+        <tr><td>USE</td><td>A procedure has not loaded in the review period.</td></tr>
+        <tr><td>EFFECT</td><td>Paired trials with and without the rule show no difference larger than the spread.</td></tr>
+        <tr><td>EXPIRY</td><td>An exception is past its expiry date.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>Test behavior with the rule and without the rule. Keep the rule only if the paired difference is larger than the spread across trials. With fewer than about fifty cases, act on large differences only (<a href="#s6-manual">ARA-006</a> Section 7).</li>
+    <li>Run each behavior test more than one time. One run of an agent is not a result.</li>
+    <li>Pin the model version in pipeline tests. A model change can look like a rule failure. A change run holds the model fixed. A model run holds the corpus fixed. Do not do the two in one run (<a href="#s6-manual">ARA-006</a> Section 10).</li>
+    <li>Use deterministic tests on each change. Use judge tests on a schedule.</li>
+    <li>A change to text also passes the HELD-OUT class of cases (<a href="#s6-manual">ARA-006</a> Section 6).</li>
+    <li>Record corrections and CONFIRMED signals. A corpus that learns only from faults loses the methods that operate. This rule has one source. It is weak (<a href="#s6-manual">ARA-006</a> Section 5).</li>
+    <li>A second occurrence makes a class of correction. A shared solution has a different count: extract it at the third consumer (<a href="#s4-manual">ARA-004</a> Section 8).</li>
+    <li>A case and a part also have ends: GRADUATE, REPAIR, RETIRE A CASE and RETIRE A PART (<a href="#s6-manual">ARA-006</a> Section 10). Count what was retired in each period.</li>
+  </ol>
+</section>
+
+<section id="s9">
+  <h2><span class="n">9</span>Fault isolation</h2>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Symptom</th><th>Probable cause</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td>LATE DRIFT</td><td>The agent obeys a rule at first, then stops. The text left the working context.</td><td>Move the rule to Layer 3, or load it again ON EVENT.</td></tr>
+        <tr><td>REPEAT</td><td>You correct the same error again. The rule has no enforcer.</td><td>Move the rule up one layer.</td></tr>
+        <tr><td>EMPHASIS</td><td>You add stronger words to an instruction. The layer is wrong, or the MAP is too large.</td><td>Move the rule up, or remove other text.</td></tr>
+        <tr><td>SLOW RUN</td><td>Many gates and checks run on each action.</td><td>Move preferences to Layer 5. Move heavy checks to STOP.</td></tr>
+        <tr><td>ONE HOST</td><td>The rule works on one machine only. The binding is at the wrong scope.</td><td>Package the rule. Bind it on each host or in the project.</td></tr>
+        <tr><td>WRONG PARTY</td><td>The agent gives a person work that it can do. The counterpart and the host facts are not declared.</td><td>Declare the facts. Add the PLAN judge, the question gate and the finish check (<a href="#s3-manual">ARA-003</a> Section 4).</td></tr>
+        <tr><td>INVENTION</td><td>The agent designs a new method when one exists.</td><td>In the workspace: give one supported path (Layer 1) and remove old patterns that the agent can copy. Outside the workspace: do the look (<a href="#s4-manual">ARA-004</a> Section 10). After ADOPT, the adopted solution is the supported path.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s10">
+  <h2><span class="n">10</span>Apply to another system</h2>
+  <p>Find these seven parts in the system. If a part is missing, the layers above it are not available there.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Part</th><th>Question to ask</th></tr></thead>
+      <tbody>
+        <tr><td>MAP</td><td>Where is the text that loads in every session? What scopes does it have?</td></tr>
+        <tr><td>PROCEDURES</td><td>Can the agent load a procedure on demand? How does it select one?</td></tr>
+        <tr><td>GATES</td><td>Can the system deny or intercept an action before it runs?</td></tr>
+        <tr><td>FINISH CHECK</td><td>Can a command block the finish and return its output to the agent?</td></tr>
+        <tr><td>JUDGE</td><td>Can a second model examine a plan or a result?</td></tr>
+        <tr><td>HOST FACTS</td><td>Can the host put declared host facts and session facts into the session at START?</td></tr>
+        <tr><td>PACKAGE</td><td>Can one versioned package carry rules, procedures and checks to each scope? What loads from outside it?</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<p class="xref">Terms: see the <a href="#glossary">glossary</a>. How the manuals connect: see the <a href="#unified-view">unified view</a>. Basis and sources: see Appendix A. Full session record: see Appendix B.</p>
+</article>

@@ -1,0 +1,593 @@
+<article class="doc">
+
+<header class="sheet">
+  <h1>Agent Convergence Architecture Manual</h1>
+  <div class="meta"><span>DOC ARA-004</span><span>ISSUE 2</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
+</header>
+
+<section id="s1">
+  <h2><span class="n">1</span>Purpose and application</h2>
+  <p>This manual tells you how to stop agents from making a solution that already exists, and how to find and resolve two goals that make the same solution. It applies at each span of <a href="#s2-manual">ARA-002</a>: inside one session, between sessions on one host, and between systems on a network. It does not name products.</p>
+  <p>This manual does not repeat <a href="#s1-manual">ARA-001</a>, <a href="#s2-manual">ARA-002</a> or <a href="#s3-manual">ARA-003</a>. Section 15 lists what those manuals already contain. Section 16 lists the differences that this session found. Issue 2 applied each resolution to the earlier manuals.</p>
+  <div class="note"><b>PRINCIPLE</b><br>To build is permitted. To build before you look is the fault. Make four decisions for each new solution: RING, CARD, VERDICT and BEAT. Record the decisions in one register.</div>
+  <dl>
+    <dt>RING</dt><dd>How far to look for a solution that exists or that a different goal intends to make. Section 3.</dd>
+    <dt>CARD</dt><dd>How the solution is made visible to other parties. Section 4.</dd>
+    <dt>VERDICT</dt><dd>What to do with what the look found. Sections 6 and 8.</dd>
+    <dt>BEAT</dt><dd>When to look again. Section 7.</dd>
+  </dl>
+  <h3>Terms</h3>
+  <p>The <a href="#glossary">glossary</a> holds the one definition of each term. This list is a short form. If the two differ, the glossary is correct.</p>
+  <p>Goal, unit, plan, principal, owner, worker, brief, report, record, store and edge have the <a href="#s2-manual">ARA-002</a> definitions. Layer, check, judge and trigger have the <a href="#s1-manual">ARA-001</a> definitions. Standing, adviser, observer and announce have the <a href="#s3-manual">ARA-003</a> definitions.</p>
+  <dl>
+    <dt>Solution</dt><dd>A thing that other work will depend on: a module, a tool, a format, a language, a protocol, a schema, a service or a dependency.</dd>
+    <dt>Need</dt><dd>One sentence that says what a solution is for.</dd>
+    <dt>Ring</dt><dd>One distance at which a solution can exist. There are five.</dd>
+    <dt>Look</dt><dd>One search of the rings for a solution that meets a need.</dd>
+    <dt>Source</dt><dd>One place that a look searches: an index, a catalog, a package list, a search service.</dd>
+    <dt>Option</dt><dd>A solution that the look found.</dd>
+    <dt>Look record</dt><dd>The stored result of a look.</dd>
+    <dt>Card</dt><dd>A small description of one solution: its need, its interface, its state and its steward.</dd>
+    <dt>Intent</dt><dd>A card for a solution that is decided and not yet made.</dd>
+    <dt>Catalog</dt><dd>The set of cards that the parties of one ring can read.</dd>
+    <dt>Consumer</dt><dd>A goal or a party that depends on a solution.</dd>
+    <dt>Steward</dt><dd>The party that owns a solution after it is made.</dd>
+    <dt>Twin</dt><dd>One of two solutions, made or intended by different goals, that meet the same need.</dd>
+    <dt>Overlap</dt><dd>The condition where twins exist.</dd>
+    <dt>Reviewer</dt><dd>A party that reads the cards of many goals and proposes. It does not decide.</dd>
+    <dt>Beat</dt><dd>A fixed event at which a party looks again.</dd>
+    <dt>Shared goal</dt><dd>A goal whose outcome is one solution that two or more goals depend on.</dd>
+  </dl>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>The solution test</h2>
+  <div class="note"><b>PRINCIPLE</b><br>A test that passes does not show that the work was necessary. A solution that was made a second time passes each test. The look needs its own evidence.</div>
+  <p>Do not look before each unit. Apply this test to the outcome of a goal and to each DECISION unit. If one answer is yes, the work makes a solution and Sections 3 to 8 apply.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Test</th><th>Question</th></tr></thead>
+      <tbody>
+        <tr><td>DEPEND</td><td>Will other units, other goals or other parties depend on the result?</td></tr>
+        <tr><td>NEW KIND</td><td>Does the work add a new module, tool, format, language, protocol, schema, service or dependency?</td></tr>
+        <tr><td>GENERAL</td><td>Is the need general? Can a party outside this goal have the same need?</td></tr>
+        <tr><td>COST TO REVERSE</td><td>Will a change of method later cost more than one unit of work?</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>If each answer is no, do the work. Do not make a look record.</li>
+    <li>If the answer is not clear, apply the test again at the next MILESTONE beat (Section 7).</li>
+    <li>Do not let the party that will build the solution be the only party that applies the test. An agent that can build a thing quickly does not see a reason to look.</li>
+    <li>Give the reason in the instruction: the agent can build faster than it can look, and no check will tell it that the work was not necessary.</li>
+  </ol>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>Rings</h2>
+  <figure>
+    <svg viewBox="0 0 380 312" role="img" aria-label="Five nested rings. World contains organization, which contains portfolio, which contains workspace, which contains self.">
+      <rect class="bx" x="6" y="6" width="368" height="300"/>
+      <text class="lab" x="18" y="27">5 WORLD</text>
+      <text class="sm" x="18" y="43">Public solutions, standards, known patterns.</text>
+      <rect class="bx" x="18" y="54" width="344" height="240"/>
+      <text class="lab" x="30" y="75">4 ORGANIZATION</text>
+      <text class="sm" x="30" y="91">Solutions that the organization operates.</text>
+      <rect class="hard" x="30" y="102" width="320" height="180"/>
+      <text class="lab" x="42" y="123">3 PORTFOLIO</text>
+      <text class="sm" x="42" y="139">Other goals in operation. Made and intended.</text>
+      <rect class="bx" x="42" y="150" width="296" height="120"/>
+      <text class="lab" x="54" y="171">2 WORKSPACE</text>
+      <text class="sm" x="54" y="187">The artifact and its conventions.</text>
+      <rect class="bx" x="54" y="198" width="272" height="60"/>
+      <text class="lab" x="66" y="221">1 SELF</text>
+      <text class="sm" x="66" y="239">Earlier work of this party in the goal.</text>
+    </svg>
+    <figcaption><b>FIG 1.</b> Rings in order of distance. The same fault occurs in each ring: a party makes what exists. Ring 3 has the least support in current systems.</figcaption>
+  </figure>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Ring</th><th>Contains</th><th>The cards come from</th><th>Main method</th></tr></thead>
+      <tbody>
+        <tr><td>1 SELF</td><td>Work that this party made earlier in the same goal.</td><td>The record of the goal.</td><td>A small summary of interfaces in the record. Cleanup after the work.</td></tr>
+        <tr><td>2 WORKSPACE</td><td>The artifact, its shared parts and its conventions.</td><td>An index in the workspace.</td><td>One supported path. Cleanup on a schedule.</td></tr>
+        <tr><td>3 PORTFOLIO</td><td>The other goals in operation: what they made and what they intend to make.</td><td>The owner of each goal.</td><td>An intent card before the build. A reviewer at each beat.</td></tr>
+        <tr><td>4 ORGANIZATION</td><td>Solutions that the organization operates or has approved.</td><td>The steward of each solution.</td><td>A catalog that agents can query.</td></tr>
+        <tr><td>5 WORLD</td><td>Public solutions, standards and known patterns.</td><td>No party. The look must find them.</td><td>The look before the decision.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>In Rings 1 and 2, a second copy is cheap to repair. Hold the rule with structure, and repair what remains on a schedule.</li>
+    <li>In Rings 3 to 5, a second copy has a cost that cleanup cannot pay: two owners, two sets of consumers, and work built on each twin. Look before the build.</li>
+    <li>Do not assume that a party will use what it can read. Agents make again the work that they read some minutes before. More content in the working memory does not correct this. A small summary of interfaces does.</li>
+    <li>Name the rings that the look searched in the look record.</li>
+    <li>If a ring has no catalog, record that fact. A look of that ring depends on what the searcher can find by hand.</li>
+    <li>An option in a nearer ring wins when two options are equal. The party already owns it.</li>
+  </ol>
+</section>
+
+<section id="s4">
+  <h2><span class="n">4</span>Cards and the catalog</h2>
+  <div class="note"><b>PRINCIPLE</b><br>A card carries the interface. It does not carry the content. Publish the intent before the build. Other goals cannot avoid work that they cannot see.</div>
+  <h3>Parts of a card</h3>
+  <dl>
+    <dt>NAME</dt><dd>One name. Use it in each goal.</dd>
+    <dt>NEED</dt><dd>What the solution is for, in the words that a different goal would search for.</dd>
+    <dt>INTERFACE</dt><dd>How a consumer uses it: the entry point, the inputs and the outputs.</dd>
+    <dt>LIMITS</dt><dd>What the solution does not do.</dd>
+    <dt>STATE</dt><dd>One value from the closed set below.</dd>
+    <dt>STEWARD</dt><dd>The party that owns it. For INTENT and IN WORK: the owner of the goal that makes it.</dd>
+    <dt>MADE BY</dt><dd>A pointer to the goal record.</dd>
+    <dt>CONSUMERS</dt><dd>The goals and parties that depend on it.</dd>
+    <dt>DECISION</dt><dd>A pointer to the look record.</dd>
+    <dt>EVIDENCE</dt><dd>For the state AVAILABLE: a pointer to an item for the interface. The item is a run by a party that did not make the solution (<a href="#s5-manual">ARA-005</a> Section 3).</dd>
+    <dt>REVIEW</dt><dd>The date of the next beat.</dd>
+  </dl>
+  <h3>States</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>State</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>INTENT</td><td>A goal has decided to make the solution. Work has not started.</td></tr>
+        <tr><td>IN WORK</td><td>BUILD units are in operation.</td></tr>
+        <tr><td>AVAILABLE</td><td>A consumer can use the solution.</td></tr>
+        <tr><td>SUPERSEDED</td><td>A different card replaces this one. The card points to it.</td></tr>
+        <tr><td>RETIRED</td><td>No consumer can start to use the solution.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>Keep the card small. Put detail behind pointers.</li>
+    <li>Publish the INTENT card before the first BUILD unit starts. A card is an announcement. It gives no standing to other parties (<a href="#s3-manual">ARA-003</a> Section 2).</li>
+    <li>Give each card one writer: the owner of the goal, and then the steward.</li>
+    <li>When a decision in a goal record makes or selects a solution, write the card and point it to the decision. Decisions that do not make a solution stay in the goal record.</li>
+    <li>Do not delete a card that is replaced. Set SUPERSEDED and point to the new card. An agent that finds the old card must find the new one.</li>
+    <li>Permit each party to question a card. The question is a comment that is marked as advice. An agent can obey an old decision too strictly.</li>
+    <li>Catalogs of solutions that exist are common. Catalogs of solutions that are intended are not. The INTENT state is the part that you must add.</li>
+    <li>A card is data. A party does not take an instruction from a card (<a href="#s2-manual">ARA-002</a> Section 9).</li>
+    <li>A goal adopts a card only if its evidence has grade B or above (<a href="#s5-manual">ARA-005</a> Section 5).</li>
+  </ol>
+</section>
+
+<section id="s5">
+  <h2><span class="n">5</span>The look</h2>
+  <figure>
+    <svg viewBox="0 0 380 336" role="img" aria-label="Six-step look: test, preflight, search, assess, verdict, record. A beat returns to the test.">
+      <defs><marker id="d1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+      <g>
+        <rect class="bx" x="30" y="8" width="250" height="44"/><text class="lab" x="42" y="26">1 TEST</text><text class="sm" x="42" y="42">Does the work make a solution?</text>
+        <rect class="bx" x="30" y="62" width="250" height="44"/><text class="lab" x="42" y="80">2 PREFLIGHT</text><text class="sm" x="42" y="96">Name each source. Mark its reach.</text>
+        <rect class="bx" x="30" y="116" width="250" height="44"/><text class="lab" x="42" y="134">3 SEARCH</text><text class="sm" x="42" y="150">Each ring. A worker with no history.</text>
+        <rect class="bx" x="30" y="170" width="250" height="44"/><text class="lab" x="42" y="188">4 ASSESS</text><text class="sm" x="42" y="204">Fit, condition and cost.</text>
+        <rect class="soft" x="30" y="224" width="250" height="44"/><text class="lab" x="42" y="242">5 VERDICT</text><text class="sm" x="42" y="258">Adopt, extend, compose or build.</text>
+        <rect class="hard" x="30" y="278" width="250" height="44"/><text class="lab" x="42" y="296">6 RECORD</text><text class="sm" x="42" y="312">Look record. Card with a state.</text>
+      </g>
+      <g>
+        <line class="ln" x1="155" y1="52" x2="155" y2="61" marker-end="url(#d1)"/>
+        <line class="ln" x1="155" y1="106" x2="155" y2="115" marker-end="url(#d1)"/>
+        <line class="ln" x1="155" y1="160" x2="155" y2="169" marker-end="url(#d1)"/>
+        <line class="ln" x1="155" y1="214" x2="155" y2="223" marker-end="url(#d1)"/>
+        <line class="ln" x1="155" y1="268" x2="155" y2="277" marker-end="url(#d1)"/>
+      </g>
+      <polyline class="ln" points="280,300 330,300 330,30 282,30" marker-end="url(#d1)"/>
+      <text class="sm" x="348" y="166" text-anchor="middle" transform="rotate(-90 348 166)">Beat: look again</text>
+    </svg>
+    <figcaption><b>FIG 2.</b> The look. Solid outline: a check can confirm that the record exists. Dashed outline: a model or a person decides.</figcaption>
+  </figure>
+  <h3>Parts of a look record</h3>
+  <dl>
+    <dt>NEED</dt><dd>The sentence from the card.</dd>
+    <dt>RINGS</dt><dd>The rings that were searched.</dd>
+    <dt>SOURCES</dt><dd>Each source, with one state: SEARCHED or NOT IN REACH.</dd>
+    <dt>OPTIONS</dt><dd>Each option, with its assessment and the reason if it was rejected.</dd>
+    <dt>VERDICT</dt><dd>One value from Section 6.</dd>
+    <dt>RISKS</dt><dd>Each part of the assessment that could not be made.</dd>
+    <dt>BEAT</dt><dd>The event or the date of the next look.</dd>
+  </dl>
+  <h3>Assess an option</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Part</th><th>Question</th></tr></thead>
+      <tbody>
+        <tr><td>FIT</td><td>Which part of the need does it meet? Which part does it not meet?</td></tr>
+        <tr><td>CONDITION</td><td>Is it maintained? By how many parties? When was the last change?</td></tr>
+        <tr><td>SAFETY</td><td>Does the version have known faults? Can you verify how it was built?</td></tr>
+        <tr><td>TERMS</td><td>Do the licence and the policy of the organization permit its use?</td></tr>
+        <tr><td>STEWARD</td><td>Does a party own it? Will that party accept a new consumer?</td></tr>
+        <tr><td>KNOWN</td><td>Is it stable and widely documented? Can an agent use it correctly with no new instruction?</td></tr>
+        <tr><td>EXIT</td><td>What does it cost to replace it later?</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>Do the look before the design starts. A party that has a design defends it.</li>
+    <li>Make the look a unit of its own kind: LOOK. It ends with a look record. Give it an edge to the DECISION unit that it informs.</li>
+    <li>Use a worker with an empty context for the search. Tell it in the brief to find reasons not to build.</li>
+    <li>In PREFLIGHT, name each source and try it one time. A source that does not answer has the state NOT IN REACH. The state comes from the error of the tool. The worker does not write it (<a href="#s5-manual">ARA-005</a> Section 6).</li>
+    <li>"No option found" is a result only if each named source has the state SEARCHED. If a source is NOT IN REACH, the result is LOOK NOT COMPLETE. The verdict BUILD then needs the approval of the principal.</li>
+    <li>A count of users or of marks is not evidence of condition. Do not use it in place of the CONDITION and STEWARD questions.</li>
+    <li>If you cannot assess a part, write it in RISKS. Do not leave it out.</li>
+    <li>Set a time limit for the look (<a href="#s2-manual">ARA-002</a> Section 10). One look for each solution.</li>
+    <li>A check can confirm three things: the look record exists and has each part; each named source has a search call that the runtime recorded; each fact about an option has a pointer that opens and a quote that matches. A check cannot confirm that the assessment is correct. For a solution with a high cost to reverse, add a judge or the principal.</li>
+    <li>Count roots, not sources. Two sources with one root are one source (<a href="#s5-manual">ARA-005</a> Section 3).</li>
+  </ol>
+</section>
+
+<section id="s6">
+  <h2><span class="n">6</span>Verdict on an option</h2>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Verdict</th><th>Condition</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td>ADOPT</td><td>One option meets the need. Its condition is good. The terms permit it.</td><td>Use it with no change. Add the goal to its consumers.</td></tr>
+        <tr><td>EXTEND</td><td>One option meets most of the need.</td><td>Add a thin adapter, or ask the steward for a change. Do not copy the option.</td></tr>
+        <tr><td>COMPOSE</td><td>Some options each meet a part of the need.</td><td>Connect them. Build only the connection.</td></tr>
+        <tr><td>BUILD</td><td>No option meets the need, or each option costs more to own than the build.</td><td>Build. Use what the look found: names, conventions and known faults.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>Record the reason for each option that was rejected.</li>
+    <li>BUILD is a correct verdict for a small solution that is special to the goal. A dependency has its own costs: updates, audits and risk from its supply chain.</li>
+    <li>After ADOPT or EXTEND, remove the other paths from the workspace. The adopted solution becomes the one supported path (<a href="#s1-manual">ARA-001</a> Section 9, INVENTION).</li>
+    <li>If BUILD makes a new format, language or protocol, record two more costs. No agent has seen it before, and each agent that uses it later needs instruction. No existing tool can check it.</li>
+    <li>For a new format or language, declare the grammar or the schema in a form that a tool can check. A declared form gives each later agent a check at Layer 1. A parser written by hand does not.</li>
+  </ol>
+  <div class="note"><b>CAUTION</b><br>An agent selects a dependency less carefully than a person. When the verdict adds a dependency, the SAFETY question is a check, not an instruction.</div>
+</section>
+
+<section id="s7">
+  <h2><span class="n">7</span>Beats</h2>
+  <div class="note"><b>PRINCIPLE</b><br>A plan looks forward to its own goal. It does not look to the side. Attach each look to the side to an event. Do not rely on the memory of the owner.</div>
+  <figure>
+    <svg viewBox="0 0 380 396" role="img" aria-label="Six beats and the look attached to each: goal start, decision, card, milestone, schedule, outside.">
+      <defs><marker id="d2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+      <line class="ln" x1="50" y1="30" x2="50" y2="360"/>
+      <g>
+        <rect class="bx" x="8" y="16" width="84" height="28"/><text class="lab" x="50" y="35" text-anchor="middle">START</text>
+        <line class="ln" x1="92" y1="30" x2="110" y2="30" marker-end="url(#d2)"/>
+        <rect class="bx" x="112" y="6" width="260" height="48"/>
+        <text x="124" y="26">Apply the solution test to the outcome.</text><text x="124" y="42">Read the cards of Rings 3 and 4.</text>
+      </g>
+      <g>
+        <rect class="bx" x="8" y="82" width="84" height="28"/><text class="lab" x="50" y="101" text-anchor="middle">DECISION</text>
+        <line class="ln" x1="92" y1="96" x2="110" y2="96" marker-end="url(#d2)"/>
+        <rect class="hard" x="112" y="72" width="260" height="48"/>
+        <text x="124" y="92">Run the LOOK unit before the decision.</text><text x="124" y="108">Publish the intent card.</text>
+      </g>
+      <g>
+        <rect class="bx" x="8" y="148" width="84" height="28"/><text class="lab" x="50" y="167" text-anchor="middle">CARD</text>
+        <line class="ln" x1="92" y1="162" x2="110" y2="162" marker-end="url(#d2)"/>
+        <rect class="bx" x="112" y="138" width="260" height="48"/>
+        <text x="124" y="158">A card is new or changes state.</text><text x="124" y="174">Compare its need with your cards.</text>
+      </g>
+      <g>
+        <rect class="bx" x="8" y="214" width="84" height="28"/><text class="lab" x="50" y="233" text-anchor="middle">MILESTONE</text>
+        <line class="ln" x1="92" y1="228" x2="110" y2="228" marker-end="url(#d2)"/>
+        <rect class="bx" x="112" y="204" width="260" height="48"/>
+        <text x="124" y="224">Read the reports for new solutions.</text><text x="124" y="240">Publish each card that is missing.</text>
+      </g>
+      <g>
+        <rect class="bx" x="8" y="280" width="84" height="28"/><text class="lab" x="50" y="299" text-anchor="middle">SCHEDULE</text>
+        <line class="ln" x1="92" y1="294" x2="110" y2="294" marker-end="url(#d2)"/>
+        <rect class="soft" x="112" y="270" width="260" height="48"/>
+        <text x="124" y="290">The reviewer reads all cards.</text><text x="124" y="306">It proposes a verdict for each overlap.</text>
+      </g>
+      <g>
+        <rect class="bx" x="8" y="346" width="84" height="28"/><text class="lab" x="50" y="365" text-anchor="middle">OUTSIDE</text>
+        <line class="ln" x1="92" y1="360" x2="110" y2="360" marker-end="url(#d2)"/>
+        <rect class="bx" x="112" y="336" width="260" height="48"/>
+        <text x="124" y="356">An adopted solution changes condition.</text><text x="124" y="372">The steward looks again.</text>
+      </g>
+    </svg>
+    <figcaption><b>FIG 3.</b> Beats attach to events. Solid outline: a check can block the next step. Dashed outline: a model proposes and a person decides.</figcaption>
+  </figure>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Beat</th><th>Event</th><th>Who looks</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>START</td><td>A goal record is made.</td><td>The owner.</td><td>A list of the solutions that the goal will make. LOOK units in the plan.</td></tr>
+        <tr><td>DECISION</td><td>A DECISION unit will make or select a solution.</td><td>A LOOK worker.</td><td>A look record. An intent card.</td></tr>
+        <tr><td>CARD</td><td>A card in Ring 3 or 4 is new or changes state.</td><td>The owner of each goal that has a card with a similar need.</td><td>No action, or a proposal to the principal.</td></tr>
+        <tr><td>MILESTONE</td><td>A milestone or the end of a cycle in one goal.</td><td>The owner.</td><td>Cards for solutions that workers made with no card. Discoveries that affect other goals.</td></tr>
+        <tr><td>SCHEDULE</td><td>A timer.</td><td>The reviewer.</td><td>A proposal for each overlap. A list of cards with no steward or an old review date.</td></tr>
+        <tr><td>OUTSIDE</td><td>An adopted solution is retired, replaced or found to have a fault.</td><td>The steward.</td><td>A new look record. A changed card.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>A beat is a source of new facts. When a beat gives a finding, the owner plans again (<a href="#s2-manual">ARA-002</a> Section 3, FIG 2).</li>
+    <li>Do not put a beat in the path of each unit. A beat costs context and spend.</li>
+    <li>Set the interval of the SCHEDULE beat from how much the goals depend on each other. Independent goals need few beats.</li>
+    <li>In a worker report, add one field: SOLUTIONS MADE. The owner reads it at MILESTONE. A worker makes a solution with no card when its brief did not expect one.</li>
+    <li>A beat with no finding writes one line in the log. "No overlap" is a result.</li>
+  </ol>
+</section>
+
+<section id="s8">
+  <h2><span class="n">8</span>Convergence</h2>
+  <div class="note"><b>PRINCIPLE</b><br>The reviewer proposes. The principal decides. A second copy can be the correct result. A second copy that no party decided is the fault.</div>
+  <h3>Verdict on an overlap</h3>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Verdict</th><th>Condition</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td>SEPARATE</td><td>The needs are different, or will become different. Or there are only two consumers and no steward.</td><td>Each goal continues. Record the decision. Set a review beat.</td></tr>
+        <tr><td>ALIGN</td><td>Two solutions stay. They must operate together.</td><td>Agree one interface, one set of names or one convention. Each goal keeps its own solution.</td></tr>
+        <tr><td>JOIN</td><td>The solution of one goal meets the need of the other.</td><td>The second goal becomes a consumer. Add an edge between the goals.</td></tr>
+        <tr><td>EXTRACT</td><td>The need is the same. A steward is named. A third consumer exists, or the requirements are shown to converge.</td><td>Make a shared goal. Each consumer goal gets an edge to it.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <svg viewBox="0 0 380 300" role="img" aria-label="Two goals each hold an intent card for the same need. The verdict extract makes a shared goal below them. Each of the two goals is blocked by the shared goal. A higher shared goal can also contain the two goals.">
+      <defs><marker id="d3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+      <rect class="soft" x="8" y="8" width="364" height="126"/>
+      <text class="lab" x="18" y="28">HIGHER</text>
+      <text class="sm" x="82" y="28">One goal contains the two. One owner.</text>
+      <rect class="bx" x="20" y="42" width="160" height="80"/>
+      <text class="lab" x="30" y="63">GOAL A</text>
+      <text class="sm" x="30" y="82">Own owner. Own plan.</text>
+      <text class="sm" x="30" y="100">Card: INTENT, need N</text>
+      <rect class="bx" x="200" y="42" width="160" height="80"/>
+      <text class="lab" x="210" y="63">GOAL B</text>
+      <text class="sm" x="210" y="82">Own owner. Own plan.</text>
+      <text class="sm" x="210" y="100">Card: INTENT, need N</text>
+      <line class="ln" x1="100" y1="122" x2="100" y2="176" marker-end="url(#d3)"/>
+      <line class="ln" x1="280" y1="122" x2="280" y2="176" marker-end="url(#d3)"/>
+      <text class="sm" x="108" y="158">blocked by</text>
+      <text class="sm" x="288" y="158">blocked by</text>
+      <rect class="hard" x="8" y="178" width="364" height="66"/>
+      <text class="lab" x="18" y="200">LOWER: SHARED GOAL</text>
+      <text class="sm" x="18" y="218">Outcome: one solution for need N. One owner.</text>
+      <text class="sm" x="18" y="234">One steward. One card. Consumers: A and B.</text>
+      <text class="sm" x="8" y="268">LOWER: a part that the two goals use.</text>
+      <text class="sm" x="8" y="286">HIGHER: an outcome that the two goals are parts of.</text>
+    </svg>
+    <figcaption><b>FIG 4.</b> EXTRACT. The shared goal is a goal with its own owner and record. Select LOWER when the twins are a part. Select HIGHER when the two goals are parts of one larger outcome.</figcaption>
+  </figure>
+  <h3>The reviewer</h3>
+  <ol>
+    <li>Give the reviewer ADVISER standing (<a href="#s3-manual">ARA-003</a> Section 2). It can read the catalog and the coordination register. It cannot change a plan or an artifact.</li>
+    <li>The reviewer sends one proposal with fixed fields: the two cards, the evidence of overlap, the verdict that it recommends, and the cost of each verdict.</li>
+    <li>Have a second party examine each overlap before the proposal is sent. A comparison of two needs is a judgment. It gives false results.</li>
+    <li>Send the proposal to the principal. If one goal contains the two goals, send it to the owner of that goal.</li>
+    <li>The owners of the two goals do not negotiate in an open conversation. Each owner can add one comment to the proposal.</li>
+    <li>Record each verdict, SEPARATE included. The reviewer does not propose the same overlap again unless a card changes.</li>
+  </ol>
+  <h3>The shared goal</h3>
+  <ol>
+    <li>Do not select EXTRACT if no steward is named. A shared solution with no owner is worse than twins.</li>
+    <li>A shared goal is a goal. Apply <a href="#s2-manual">ARA-002</a> Section 11 to it. Its outcome is one card with the state AVAILABLE.</li>
+    <li>Write the requirements of each consumer in the goal record of the shared goal. The checker of the shared goal tests the solution against each of them.</li>
+    <li>While the shared solution is in work, each consumer goal does the units that do not depend on it. Do not stop the consumer goals.</li>
+    <li>Decide early. Each unit that is built on a twin increases the cost of each verdict other than SEPARATE.</li>
+    <li>If the shared solution gets a switch for each consumer, the verdict was wrong. Copy the solution into each consumer, remove the switches, and set SEPARATE.</li>
+    <li>Agents decrease the cost to make a second copy and the cost to remove it. They do not decrease the cost of a shared owner. Weigh that cost as a person would.</li>
+  </ol>
+</section>
+
+<section id="s9">
+  <h2><span class="n">9</span>The same pattern at each span</h2>
+  <p>The spans are those of <a href="#s2-manual">ARA-002</a> Section 2. The four decisions stay the same. Only the catalog and the party that decides change.</p>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Span</th><th>The fault</th><th>Catalog</th><th>Beat</th><th>Decides</th></tr></thead>
+      <tbody>
+        <tr><td>1 CONTEXT</td><td>The agent writes again a function that it read earlier.</td><td>A summary of interfaces at the top of the record.</td><td>Before each new function. Cleanup at STOP.</td><td>The agent.</td></tr>
+        <tr><td>2 TREE</td><td>Two workers each make the same helper.</td><td>The owner puts the interfaces that exist in each brief.</td><td>The owner reads SOLUTIONS MADE in each report.</td><td>The owner.</td></tr>
+        <tr><td>3 GROUP</td><td>Peers each make their own version of a shared part.</td><td>One index file in the workspace.</td><td>Milestone. A cleanup worker on a schedule.</td><td>The owner.</td></tr>
+        <tr><td>4 PLATFORM</td><td>Two goals each make the same subsystem.</td><td>Cards in the store that holds the goal records.</td><td>START, DECISION, CARD, SCHEDULE.</td><td>The principal.</td></tr>
+        <tr><td>5 FEDERATION</td><td>Two organizations each make the same tool. A goal makes what the world has.</td><td>Cards at the rendezvous. Public sources for Ring 5.</td><td>DECISION, OUTSIDE.</td><td>Each side, for its own goal. No side decides for the other.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>At Spans 1 to 3, one owner holds the whole goal. That owner makes the look and the verdict.</li>
+    <li>At Spans 4 and 5, no owner holds all the goals. A party above the goals must exist: the principal, or the owner of a goal that contains them.</li>
+    <li>At Span 5, the verdict EXTRACT needs an agreement between two principals. If there is none, the verdicts that remain are SEPARATE, ALIGN and JOIN.</li>
+  </ol>
+</section>
+
+<section id="s10">
+  <h2><span class="n">10</span>Procedure: look before a solution</h2>
+  <p>Do this procedure after <a href="#s2-manual">ARA-002</a> Section 11, step 2. It is step 3 of that procedure.</p>
+  <ol>
+    <li>Apply the solution test to the outcome and to each DECISION unit (Section 2).</li>
+    <li>For each solution, add a LOOK unit. Give it an edge to the DECISION unit.</li>
+    <li>Name the sources for each ring. Try each one (Section 5).</li>
+    <li>Run the search with a worker that has an empty context.</li>
+    <li>Assess each option. Write the verdict and the look record (Section 6).</li>
+    <li>Publish the card with the state INTENT, or add the goal to the consumers of an existing card (Section 4).</li>
+    <li>If a card in Ring 3 has a similar need, send a proposal to the principal. Continue the units that do not depend on the solution (Section 8).</li>
+    <li>Set the beats for the goal. Add the review date to each card (Section 7).</li>
+    <li>Add the row to the solution register (Section 12).</li>
+    <li>At each MILESTONE, read SOLUTIONS MADE and publish each card that is missing.</li>
+    <li>When the solution operates, set the card to AVAILABLE, name the steward, and remove the other paths.</li>
+  </ol>
+</section>
+
+<section id="s11">
+  <h2><span class="n">11</span>Worked example: two goals each need a small language</h2>
+  <p><b>Situation.</b> One principal has two goals in operation. Each goal has its own owner and its own plan. Goal A needs a notation for one type of rule. Goal B needs a notation for one type of route. Each plan has a DECISION unit that will design a grammar and a BUILD unit that will write a parser. No plan mentions the other goal.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Decision</th><th>Result</th><th>Reason</th></tr></thead>
+      <tbody>
+        <tr><td>SOLUTION TEST</td><td>Yes, in each goal.</td><td>A new language. Other units will depend on it. The cost to reverse is high.</td></tr>
+        <tr><td>RING</td><td>All five.</td><td>A notation can exist in the world, in the organization or in a goal in operation.</td></tr>
+        <tr><td>LOOK, goal A</td><td>Ring 5: grammar tools exist, and two public notations each meet a part of the need. Ring 3: no card.</td><td>Goal B has not published its intent.</td></tr>
+        <tr><td>VERDICT, goal A</td><td>COMPOSE. A grammar tool and the conventions of one public notation. Build only the rules that are special to the goal.</td><td>A declared grammar gives each later agent a check. A new syntax is not known to an agent.</td></tr>
+        <tr><td>CARD</td><td>Goal A publishes an intent card. Need: "a notation that a tool can check, for statements of one fixed form".</td><td>The need is written in general words. A different goal can find it.</td></tr>
+        <tr><td>BEAT</td><td>The CARD beat goes to the owner of goal B at its DECISION unit.</td><td>The LOOK unit of goal B reads Ring 3 and finds the card.</td></tr>
+        <tr><td>OVERLAP</td><td>The reviewer proposes EXTRACT, LOWER. The principal names a steward and approves.</td><td>The core of the two notations is the same. A third goal is expected to need it.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>The principal makes a shared goal. Outcome: one notation core that a tool can check. The record lists the requirements of goal A and goal B.</li>
+    <li>The card of goal A becomes the card of the shared goal. Its consumers are A and B.</li>
+    <li>Goal A and goal B each get an edge to the shared goal. Each one keeps a unit for the rules that are special to it.</li>
+    <li>Each owner continues the units that do not depend on the notation.</li>
+    <li>The checker of the shared goal tests the core against the two requirement lists.</li>
+    <li>The card goes to AVAILABLE. The steward is the writer of the card from that moment.</li>
+  </ol>
+  <div class="note"><b>CAUTION</b><br>With no intent card from goal A, the look of goal B finds nothing in Ring 3 and the two parsers are built. Each parser passes its tests. No check reports a fault.</div>
+</section>
+
+<section id="s12">
+  <h2><span class="n">12</span>Solution register</h2>
+  <p>Keep one register for the solutions of one catalog. Keep it with the <a href="#s2-manual">ARA-002</a> coordination register.</p>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>ID</th><th>Solution</th><th>State</th><th>Steward</th><th>Made by</th><th>Consumers</th><th>Rings</th><th>Verdict</th><th>Next beat</th></tr></thead>
+      <tbody>
+        <tr><td>S-01</td><td>Date conversion helper</td><td>AVAILABLE</td><td>Owner of the workspace</td><td>G-02</td><td>G-02</td><td>1, 2</td><td>ADOPT. A helper was in the workspace.</td><td>Cleanup schedule</td></tr>
+        <tr><td>S-02</td><td>Notation core</td><td>IN WORK</td><td>A named person</td><td>Shared goal G-08</td><td>G-06, G-07</td><td>1 to 5</td><td>COMPOSE. Overlap: EXTRACT, LOWER.</td><td>Milestone 1 of G-08</td></tr>
+        <tr><td>S-03</td><td>Status adapter for one boundary</td><td>INTENT</td><td>Owner of G-05</td><td>G-05</td><td>G-05</td><td>3 to 5</td><td>BUILD. One source NOT IN REACH. The principal approved.</td><td>When the source is in reach</td></tr>
+        <tr><td>S-04</td><td>Report template, two versions</td><td>AVAILABLE</td><td>Owners of G-03 and G-04</td><td>G-03, G-04</td><td>G-03, G-04</td><td>3</td><td>Overlap: SEPARATE. Two consumers. No steward.</td><td>When a third consumer appears</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>A row with the state INTENT or IN WORK and no look record is not permitted.</li>
+    <li>A row with the state AVAILABLE, two or more consumers and no steward is not permitted.</li>
+    <li>A row with the verdict SEPARATE has a review beat.</li>
+    <li>Examine a row again when a consumer is added. A third consumer is a reason to propose EXTRACT.</li>
+    <li>If twins are already common, fail only when a change adds one more (<a href="#s1-manual">ARA-001</a> Section 7, rule 4).</li>
+  </ol>
+</section>
+
+<section id="s13">
+  <h2><span class="n">13</span>Fault isolation</h2>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Symptom</th><th>Probable cause</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td>BUILT FIRST</td><td>A goal made a solution that exists in the world. The plan had no LOOK unit. The research step examined the workspace only.</td><td>Apply the solution test at START. Add the LOOK unit and its edge.</td></tr>
+        <tr><td>REWRITE</td><td>An agent makes again what it made or read earlier. The content is in its context, but no summary of interfaces is.</td><td>Put a small interface summary in the record. Add a cleanup at STOP.</td></tr>
+        <tr><td>EMPTY LOOK</td><td>The look reports "nothing found". A source was not in reach.</td><td>Add PREFLIGHT. Use the result LOOK NOT COMPLETE.</td></tr>
+        <tr><td>PAPER LOOK</td><td>A look record exists. No real search was made. The check tests only that the record exists.</td><td>Check the search calls that the runtime recorded. Open the pointers. Add a judge for the assessment. Use a worker with an empty context.</td></tr>
+        <tr><td>LOOK AFTER DESIGN</td><td>The look confirms a design that was already made.</td><td>Give the LOOK unit an edge to the DECISION unit.</td></tr>
+        <tr><td>TWINS</td><td>Two goals make the same solution. No goal published its intent.</td><td>Publish the intent card before the build. Add the CARD beat.</td></tr>
+        <tr><td>LATE FIND</td><td>The overlap is found after the two solutions operate. The beats were only inside each goal.</td><td>Add the SCHEDULE beat and the reviewer.</td></tr>
+        <tr><td>FROZEN PLAN</td><td>A long plan continues to its goal while the facts outside it change.</td><td>Make each beat a source of new facts. Plan again at a finding.</td></tr>
+        <tr><td>LOCAL DECISION</td><td>A goal decided a matter that a second goal decides again. The decision is in one goal record only.</td><td>Write a card for each decision that makes a solution.</td></tr>
+        <tr><td>BENT SHARE</td><td>A shared solution gets a switch for each consumer.</td><td>Copy it into each consumer. Remove the switches. Set SEPARATE.</td></tr>
+        <tr><td>ORPHAN</td><td>A shared solution has consumers and no steward.</td><td>Name a steward, or set SEPARATE.</td></tr>
+        <tr><td>OLD CARD OBEYED</td><td>An agent follows a card that was replaced.</td><td>Set SUPERSEDED with a pointer. Permit questions on a card.</td></tr>
+        <tr><td>REVIEWER BUILDS</td><td>The reviewer starts to merge the twins.</td><td>ADVISER standing. No write permission. See <a href="#s3-manual">ARA-003</a> Section 10, VIEW AS LICENCE.</td></tr>
+        <tr><td>LOOK ON ALL WORK</td><td>Each small unit makes a look record. The work is slow.</td><td>Apply the solution test. Look only when one answer is yes.</td></tr>
+        <tr><td>SAME PROPOSAL</td><td>The reviewer sends the same overlap again.</td><td>Record each verdict, SEPARATE included.</td></tr>
+        <tr><td>NEW SYNTAX</td><td>Each later agent makes errors in a format that the goal invented.</td><td>Declare the grammar or the schema. Select known conventions at the next look.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s14">
+  <h2><span class="n">14</span>Apply to another system</h2>
+  <p>Find these twelve parts in the system. If a part is missing, the step that needs it is not available there.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Part</th><th>Question to ask</th></tr></thead>
+      <tbody>
+        <tr><td>LOOK UNIT</td><td>Can a plan hold a unit that ends with a record and that blocks a decision?</td></tr>
+        <tr><td>OUTSIDE SEARCH</td><td>Can a worker search sources outside the workspace? Which ones?</td></tr>
+        <tr><td>PREFLIGHT</td><td>Can the worker report that a source did not answer, apart from "nothing found"?</td></tr>
+        <tr><td>RECORD CHECK</td><td>Can a command block a plan or a build when the look record is missing?</td></tr>
+        <tr><td>CATALOG</td><td>Is there one place for cards that each goal can read?</td></tr>
+        <tr><td>INTENT STATE</td><td>Can a card exist for a solution that is not yet made?</td></tr>
+        <tr><td>GOAL EDGE</td><td>Can one goal block a different goal?</td></tr>
+        <tr><td>CARD EVENT</td><td>Does a new card or a changed card send an event? To which parties?</td></tr>
+        <tr><td>TIMER</td><td>Can a job start on a schedule and read across goals?</td></tr>
+        <tr><td>READ-ONLY PARTY</td><td>Can a party read all goals and write to none?</td></tr>
+        <tr><td>PROPOSAL PATH</td><td>Where does a proposal go? Does a person see it before it has an effect?</td></tr>
+        <tr><td>STEWARD FIELD</td><td>Does a solution have a field for its steward that is separate from the goal that made it?</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s15">
+  <h2><span class="n">15</span>Already in ARA-001 to ARA-003</h2>
+  <p>This session found these subjects again. The earlier manuals contain them. They are not repeated here.</p>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Subject</th><th>Location</th><th>What it says</th><th>What ARA-004 adds</th></tr></thead>
+      <tbody>
+        <tr><td>Existing solution first</td><td><a href="#s1-manual">ARA-001</a> Section 5, step 6, and R-05. <a href="#s2-manual">ARA-002</a> Section 11, step 3. <a href="#s3-manual">ARA-003</a> Section 7, step 7.</td><td>Look for an existing, tested part before you make one.</td><td>The method: the test, the rings, the look record and the verdict.</td></tr>
+        <tr><td>Invention</td><td><a href="#s1-manual">ARA-001</a> Section 9</td><td>Give one supported path. Remove old patterns that the agent can copy.</td><td>Rings 3 to 5, where no supported path exists yet.</td></tr>
+        <tr><td>Decision before build</td><td><a href="#s2-manual">ARA-002</a> Section 6</td><td>Unit kinds DECISION and BUILD. Close decisions first.</td><td>The kind LOOK, which blocks a decision.</td></tr>
+        <tr><td>Parts of a record</td><td><a href="#s2-manual">ARA-002</a> Section 5</td><td>A goal record holds DECISIONS, OPEN and LOG.</td><td>A card for each decision that makes a solution.</td></tr>
+        <tr><td>Plan again</td><td><a href="#s2-manual">ARA-002</a> Section 3 and Section 6, rule 4</td><td>Plan near work in detail. Change the plan when a report shows new facts.</td><td>Facts that come from outside the goal.</td></tr>
+        <tr><td>Edges</td><td><a href="#s2-manual">ARA-002</a> Sections 4 and 6</td><td>Units carry blocking links.</td><td>Edges between goals.</td></tr>
+        <tr><td>Nested loops</td><td><a href="#s2-manual">ARA-002</a> Section 3, rule 4</td><td>A worker can be the owner of a smaller loop.</td><td>A HIGHER shared goal uses this rule. A LOWER shared goal does not: it is a peer with edges.</td></tr>
+        <tr><td>No central gate</td><td><a href="#s2-manual">ARA-002</a> Section 3, rule 8</td><td>Do not put one checker in the path of all workers.</td><td>The reviewer is not in the path of a unit.</td></tr>
+        <tr><td>Coordination register</td><td><a href="#s2-manual">ARA-002</a> Section 13</td><td>One register for the goals in operation.</td><td>A party that reads across its rows.</td></tr>
+        <tr><td>Reports go up</td><td><a href="#s2-manual">ARA-002</a> Section 7. <a href="#s3-manual">ARA-003</a> Section 3, rule 7.</td><td>Workers do not send messages to workers. The owner sends facts down.</td><td>The same form one level up, between goals.</td></tr>
+        <tr><td>Standing</td><td><a href="#s3-manual">ARA-003</a> Section 2</td><td>Adviser and observer. To announce gives no standing.</td><td>The reviewer as an adviser. The intent card as an announcement.</td></tr>
+        <tr><td>View</td><td><a href="#s3-manual">ARA-003</a> Section 6</td><td>A view does not give standing.</td><td>A view of solutions, which is not a view of sessions.</td></tr>
+        <tr><td>Description and selection</td><td><a href="#s3-manual">ARA-003</a> Section 5</td><td>An agent selects mostly from the description.</td><td>The wording of the NEED field.</td></tr>
+        <tr><td>Layers and events</td><td><a href="#s1-manual">ARA-001</a> Sections 2 and 4</td><td>Move a rule up a layer. Attach enforcers to events.</td><td>The same rules applied to the look and to the beats.</td></tr>
+        <tr><td>Effect test</td><td><a href="#s1-manual">ARA-001</a> Section 8</td><td>Keep a rule only if the score changes with and without it.</td><td>The test to use before you remove a look.</td></tr>
+        <tr><td>Agent message is data</td><td><a href="#s2-manual">ARA-002</a> Section 9</td><td>Only the principal approves.</td><td>A card and a proposal are data.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s16">
+  <h2><span class="n">16</span>Resolved differences from ARA-001 to ARA-003</h2>
+  <p>This session found these differences. Issue 2 applied each resolution. The manuals now agree. The table is a record of what changed and where. The <a href="#resolution-log">resolution log</a> has all rows in one table.</p>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>ID</th><th>Subject</th><th>Resolution</th><th>Applied in</th></tr></thead>
+      <tbody>
+        <tr><td>D-12</td><td>The rule "existing solution first"</td><td>The rule has two parts. "A look record exists for each solution" is at Layer 3 at PLAN. "The assessment is correct" is at Layers 4 and 6. The rule is in the package at each scope. It is not a USER rule.</td><td><a href="#s1-manual">ARA-001</a> Section 7, rows R-05 and R-08</td></tr>
+        <tr><td>D-13</td><td>Invention</td><td>In the workspace: one supported path. Outside the workspace: the look. After ADOPT, the adopted solution is the supported path.</td><td><a href="#s1-manual">ARA-001</a> Section 9, INVENTION</td></tr>
+        <tr><td>D-14</td><td>Position of the look in each procedure</td><td>The look comes before the decision that it informs. Each procedure points to ARA-004 Section 10.</td><td><a href="#s1-manual">ARA-001</a> Section 5, step 6. <a href="#s2-manual">ARA-002</a> Section 11, step 3. <a href="#s3-manual">ARA-003</a> Section 7, step 7</td></tr>
+        <tr><td>D-15</td><td>A party above the goals</td><td>The principal owns the set of goals. A reviewer with ADVISER standing reads across goals and proposes.</td><td><a href="#s2-manual">ARA-002</a> Section 3, rule 10</td></tr>
+        <tr><td>D-16</td><td>Facts from outside the goal</td><td>A beat is an event that can change a plan, as a report is.</td><td><a href="#s2-manual">ARA-002</a> Section 6, rule 4, and Section 14, STALE PLAN</td></tr>
+        <tr><td>D-17</td><td>Decisions that other goals must see</td><td>The decision stays in the goal record. A decision that makes a solution also gets a card.</td><td><a href="#s2-manual">ARA-002</a> Section 5, DECISIONS</td></tr>
+        <tr><td>D-18</td><td>View and cards</td><td>No conflict. A card shows an interface and a state, not units or sessions. A finding goes out as a proposal, not as work.</td><td><a href="#s3-manual">ARA-003</a> Section 6, rule 9</td></tr>
+        <tr><td>D-19</td><td>Unit kinds</td><td>Three kinds: LOOK, DECISION and BUILD. A LOOK unit ends with a look record.</td><td><a href="#s2-manual">ARA-002</a> Section 6, KIND and rule 1</td></tr>
+        <tr><td>D-20</td><td>Duplicate work and twins</td><td>Two faults. DUPLICATE WORK is one unit done two times. TWINS is one solution made by two goals.</td><td><a href="#s2-manual">ARA-002</a> Section 14, TWINS</td></tr>
+        <tr><td>D-21</td><td>Report field SOLUTIONS MADE</td><td>The report has the field SOLUTIONS MADE.</td><td><a href="#s2-manual">ARA-002</a> Section 7, REPORT</td></tr>
+        <tr><td>D-22</td><td>Model change and the look</td><td>Do not remove an enforcer because the model changed. Remove it only after the EFFECT test shows no difference.</td><td><a href="#s2-manual">ARA-002</a> Section 6, rule 6, and Section 13, rule 4</td></tr>
+        <tr><td>D-23</td><td>Second occurrence and third consumer</td><td>Two counts. A second occurrence makes a class of correction. A third consumer is the reason to extract a shared solution.</td><td><a href="#s1-manual">ARA-001</a> Section 8, rule 7</td></tr>
+        <tr><td>D-24</td><td>Span and ring</td><td>Two scales. A span says how far the work travels. A ring says how far the look goes.</td><td><a href="#s2-manual">ARA-002</a> Section 2, rule 8. Glossary</td></tr>
+        <tr><td>D-25</td><td>Jobs at SCHEDULE</td><td>The reviewer runs at the same event as the register audit. See D-48 for the full list.</td><td><a href="#s1-manual">ARA-001</a> Section 4, rule 4</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s17">
+  <h2><span class="n">17</span>Relation to ARA-001 layers</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Convergence rule</th><th>ARA-001 layer</th><th>Enforcer</th></tr></thead>
+      <tbody>
+        <tr><td>A new format has a declared grammar or schema.</td><td>1 STRUCTURE</td><td>The tool that reads the declaration.</td></tr>
+        <tr><td>After ADOPT, one path is supported.</td><td>1 STRUCTURE</td><td>The other paths are removed.</td></tr>
+        <tr><td>A card has each part and one state.</td><td>1 STRUCTURE</td><td>A schema for the card.</td></tr>
+        <tr><td>The reviewer cannot write to a goal.</td><td>2 GATE</td><td>Permissions in the store.</td></tr>
+        <tr><td>A DECISION unit does not start before its LOOK unit closes.</td><td>2 GATE</td><td>The edge in the store.</td></tr>
+        <tr><td>A look record exists for each solution.</td><td>3 CHECK</td><td>A command at PLAN and at MERGE.</td></tr>
+        <tr><td>Each named source has a recorded search call.</td><td>3 CHECK</td><td>The run record of the runtime.</td></tr>
+        <tr><td>Each fact about an option has a pointer that opens.</td><td>3 CHECK</td><td>A command at the handoff.</td></tr>
+        <tr><td>A build has an intent card.</td><td>3 CHECK</td><td>A command when the first BUILD unit starts.</td></tr>
+        <tr><td>An added dependency has no known fault.</td><td>3 CHECK</td><td>A scan in the pipeline.</td></tr>
+        <tr><td>The assessment is correct.</td><td>4 JUDGE</td><td>A judge that reads the look record.</td></tr>
+        <tr><td>Two needs are the same.</td><td>4 JUDGE</td><td>The reviewer, and a second party.</td></tr>
+        <tr><td>The work makes a solution.</td><td>5 INSTRUCTION, with 4 JUDGE</td><td>The solution test. A judge question at PLAN.</td></tr>
+        <tr><td>The verdict on an overlap.</td><td>6 HUMAN REVIEW</td><td>The principal.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<p class="xref">Terms: see the <a href="#glossary">glossary</a>. How the manuals connect: see the <a href="#unified-view">unified view</a>. Basis, sources, evidence figures and open items: see Appendix A. Full session record: see Appendix B. Research report with product names: see Appendix C.</p>
+</article>

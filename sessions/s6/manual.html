@@ -1,0 +1,657 @@
+<article class="doc">
+
+<header class="sheet">
+  <h1>Agent Improvement Architecture Manual</h1>
+  <div class="meta"><span>DOC ARA-006</span><span>ISSUE 2</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
+</header>
+
+<section id="s1">
+  <h2><span class="n">1</span>Purpose and application</h2>
+  <p>This manual tells you how to make an agent system better with time, and how to show that it is better: where each kind of data goes, what a session captures when a fault occurs, how a proposed change is proved, who promotes it, and when it is measured again or removed. It applies at each span of <a href="#s2-manual">ARA-002</a>: inside one session, between sessions on one host, and between systems on a network. It does not name products.</p>
+  <p>This manual does not repeat <a href="#s1-manual">ARA-001</a> to <a href="#s5-manual">ARA-005</a>. Section 18 lists what those manuals already contain. Section 19 lists the differences that this session found. Issue 2 applied each resolution to the earlier manuals.</p>
+  <div class="note"><b>PRINCIPLE</b><br>Run time proposes. Build time proves. A person promotes. Make five decisions for each change to the corpus: SIGNAL, PART, PROOF, PROMOTION and LIFE. Record the decisions in one register.</div>
+  <dl>
+    <dt>SIGNAL</dt><dd>What the session captures, and who captures it. Section 5.</dd>
+    <dt>PART</dt><dd>Which part of the corpus the change goes into. Section 4.</dd>
+    <dt>PROOF</dt><dd>What shows that the change is correct and has an effect. Sections 6 and 7.</dd>
+    <dt>PROMOTION</dt><dd>Who promotes the change, and what the party that wrote it cannot touch. Sections 7 and 8.</dd>
+    <dt>LIFE</dt><dd>When the change is measured again, and when it is removed. Section 10.</dd>
+  </dl>
+  <h3>Terms</h3>
+  <p>The <a href="#glossary">glossary</a> holds the one definition of each term. This list is a short form. If the two differ, the glossary is correct.</p>
+  <p>Goal, unit, principal, owner, worker, checker, report, record, store and span have the <a href="#s2-manual">ARA-002</a> definitions. Rule, layer, gate, check, judge, enforcer, scope, trigger, host facts and register have the <a href="#s1-manual">ARA-001</a> definitions. Standing, adviser and counterpart have the <a href="#s3-manual">ARA-003</a> definitions. Steward and beat have the <a href="#s4-manual">ARA-004</a> definitions. Claim, item, pointer, witness, grade, floor, evidence store, knowledge item and calibration have the <a href="#s5-manual">ARA-005</a> definitions.</p>
+  <dl>
+    <dt>Corpus</dt><dd>The versioned set of instructions, procedures, tool definitions, controls and cases that makes an agent behave as it does.</dd>
+    <dt>Part</dt><dd>One section of the corpus with one load rule. Section 4.</dd>
+    <dt>Run time</dt><dd>The period in which a session does work for a goal.</dd>
+    <dt>Build time</dt><dd>The period in which the corpus is changed, tested and released. No goal work occurs.</dd>
+    <dt>Signal</dt><dd>One place in a session record that shows a fault or a confirmed good method.</dd>
+    <dt>Candidate</dt><dd>A proposed change to the corpus, with its signals. No session loads it.</dd>
+    <dt>Staging</dt><dd>The place where candidates are kept.</dd>
+    <dt>Case</dt><dd>One request with a start state, a grader and a reference solution.</dd>
+    <dt>Trial</dt><dd>One run of one case.</dd>
+    <dt>Grader</dt><dd>The mechanism that gives a trial the result PASS or FAIL.</dd>
+    <dt>Reference</dt><dd>A known correct result for a case.</dd>
+    <dt>Null worker</dt><dd>A worker that does no work and returns.</dd>
+    <dt>Suite</dt><dd>The set of cases of one corpus.</dd>
+    <dt>Improver</dt><dd>The party that writes a change to the corpus.</dd>
+    <dt>Delta</dt><dd>The difference in suite results with a change and without it.</dd>
+    <dt>Promotion</dt><dd>The act that puts a proved candidate into the corpus.</dd>
+    <dt>Release</dt><dd>One version of the corpus, with the model version and the suite result that it was proved on.</dd>
+    <dt>Consolidation</dt><dd>A job that compares memory and knowledge with the session records and proposes changes.</dd>
+  </dl>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>The change test</h2>
+  <div class="note"><b>PRINCIPLE</b><br>A correction in a session corrects that session. It does not correct the next one. Not each correction is worth a change to the corpus.</div>
+  <p>Do not make a candidate for each fault. Apply this test to each signal. If one answer is yes, the signal needs a candidate and Sections 4 to 10 apply.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Test</th><th>Question</th></tr></thead>
+      <tbody>
+        <tr><td>REPEAT</td><td>Is this the second occurrence of the same fault? (<a href="#s1-manual">ARA-001</a> Section 8, step 2.)</td></tr>
+        <tr><td>ELSEWHERE</td><td>Will a different session, host or party meet the same fault?</td></tr>
+        <tr><td>MUST HOLD</td><td>Must the correct behavior occur each time?</td></tr>
+        <tr><td>COST TO REVERSE</td><td>Did the fault cost more than one unit of work to repair?</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>If each answer is no, correct the work in the session. Write nothing.</li>
+    <li>The signal stays in the session record. A later build-time job can find a first occurrence when the second occurs.</li>
+    <li>Do not let the session that got the correction be the only party that applies the test. An agent rates its own fault as small.</li>
+    <li>Give the reason in the instruction: a change to the corpus affects each later session, and a change with no proof can make them worse.</li>
+  </ol>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>Two loops</h2>
+  <figure>
+    <svg viewBox="0 0 380 330" role="img" aria-label="Two loops. The run-time loop does work, records signals and writes candidates to staging. The build-time loop reads staging, proves each candidate, a person promotes it, and a release goes back to the sessions. Staging loads into no session.">
+      <defs><marker id="e1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+      <rect class="bx" x="8" y="8" width="364" height="92"/>
+      <text class="lab" x="18" y="29">RUN TIME</text>
+      <text class="sm" x="18" y="48">Sessions do goal work with one release.</text>
+      <text class="sm" x="18" y="64">The runtime records each session.</text>
+      <text class="sm" x="18" y="80">A session writes candidates. It changes no corpus part.</text>
+      <line class="ln" x1="100" y1="100" x2="100" y2="126" marker-end="url(#e1)"/>
+      <text class="sm" x="108" y="118">candidates, with pointers</text>
+      <rect class="soft" x="8" y="128" width="364" height="56"/>
+      <text class="lab" x="18" y="149">STAGING</text>
+      <text class="sm" x="18" y="168">No session loads it. Each candidate has one state.</text>
+      <line class="ln" x1="100" y1="184" x2="100" y2="210" marker-end="url(#e1)"/>
+      <rect class="hard" x="8" y="212" width="364" height="92"/>
+      <text class="lab" x="18" y="233">BUILD TIME</text>
+      <text class="sm" x="18" y="252">Prove each candidate against the suite.</text>
+      <text class="sm" x="18" y="268">A person promotes. The pipeline makes a release.</text>
+      <text class="sm" x="18" y="284">Run again on a schedule and when the model changes.</text>
+      <polyline class="ln" points="300,212 300,196 345,196 345,116 300,116 300,102" marker-end="url(#e1)"/>
+      <text class="sm" x="352" y="158" text-anchor="middle" transform="rotate(-90 352 158)">release</text>
+      <text class="sm" x="8" y="322">Solid outline: commands decide. Dashed outline: not loaded, not trusted.</text>
+    </svg>
+    <figcaption><b>FIG 1.</b> The two loops. The only path from a session to the corpus goes through staging and the proof.</figcaption>
+  </figure>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Loop</th><th>Starts at</th><th>Parties</th><th>Can write</th><th>Cannot write</th><th>Ends with</th></tr></thead>
+      <tbody>
+        <tr><td>RUN TIME</td><td>A goal or a unit.</td><td>Principal, owner, workers. The runtime as witness.</td><td>The artifact of the unit. The session record. Candidates.</td><td>A corpus part. The suite. A release.</td><td>A report, and zero or more candidates.</td></tr>
+        <tr><td>BUILD TIME</td><td>A change to the corpus, a timer, or a model change.</td><td>Improver, graders, a person. The pipeline as witness.</td><td>A proposed change. Trial records. After promotion: the corpus.</td><td>The artifact of a goal.</td><td>A release, or a rejected candidate with the reason.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>Keep the two loops apart. A session does not change the rules that it runs under.</li>
+    <li>The session record is the input of the build-time loop. Keep it in the evidence store (<a href="#s5-manual">ARA-005</a> Section 7).</li>
+    <li>A candidate is data. A party does not take an instruction from a candidate (<a href="#s2-manual">ARA-002</a> Section 9).</li>
+    <li>If the principal is present, the principal can approve a change to text in the session. The change is then in use with no proof. Give it a case before the next release.</li>
+    <li>Do not make a change to a control (<a href="#s1-manual">ARA-001</a> Layers 1 to 3) in a session. A control that is wrong blocks each later session.</li>
+    <li>The build-time loop needs a party that is not the session: a pipeline, a timer on a host, or a person. If none exists, there is one loop only. Record that as a limit.</li>
+  </ol>
+</section>
+
+<section id="s4">
+  <h2><span class="n">4</span>Parts of the corpus and placement of data</h2>
+  <div class="note"><b>PRINCIPLE</b><br>Put each kind of data where its load rule and its proof agree with its use. A rule in text has no failure when the agent ignores it. A fact in memory has no checker.</div>
+  <h3>Parts of the corpus</h3>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Part</th><th>Holds</th><th>Loads</th><th>Proof that fits</th></tr></thead>
+      <tbody>
+        <tr><td>CONTROLS</td><td>Gates and checks: permissions, interception commands, lints, tests, pipeline steps.</td><td>At events. The runtime starts them.</td><td>A test of the control as code. It blocks a recorded past fault.</td></tr>
+        <tr><td>MAP</td><td>The small text that loads in each session: where things are, which commands to use, pointers to the other parts.</td><td>Always.</td><td>The size limit. A check that each pointer opens. The EFFECT test.</td></tr>
+        <tr><td>PROCEDURES</td><td>Methods that load on demand, each with a short description of when to use it.</td><td>When the description matches the work.</td><td>Selection cases: requests that must and must not load it. Behavior cases with and without it.</td></tr>
+        <tr><td>TOOL TEXT</td><td>The name, description and result form of each tool.</td><td>With the tool list.</td><td>Cases for selection of the tool. A fixed version of each definition (<a href="#s2-manual">ARA-002</a> Section 9).</td></tr>
+        <tr><td>JUDGE TEXT</td><td>The question and the criteria of each judge.</td><td>When a judge runs.</td><td>A calibration record (<a href="#s5-manual">ARA-005</a> Section 10).</td></tr>
+        <tr><td>SUITE</td><td>Cases, graders and references.</td><td>At build time only.</td><td>Section 7, steps 2 to 4. Section 9.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>Placement test</h3>
+  <p>Apply the questions from top to bottom. Stop at the first yes.</p>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Question</th><th>Put it in</th><th>Reason</th><th>See</th></tr></thead>
+      <tbody>
+        <tr><td>MUST HOLD</td><td>CONTROLS</td><td>Must it be true each time, and can a mechanism decide it?</td><td><a href="#s1-manual">ARA-001</a> Section 2</td></tr>
+        <tr><td>HAPPENED</td><td>The evidence store</td><td>Is it a record of what a session read, did or said?</td><td><a href="#s5-manual">ARA-005</a> Section 7</td></tr>
+        <tr><td>IN WORK</td><td>The task store</td><td>Is it the state of a goal, a unit or a decision that is not closed?</td><td><a href="#s2-manual">ARA-002</a> Section 5</td></tr>
+        <tr><td>PROPOSED</td><td>Staging</td><td>Is it a change that is not proved?</td><td>Section 5</td></tr>
+        <tr><td>HOST</td><td>Host facts</td><td>Is it true for one machine or runtime only?</td><td><a href="#s1-manual">ARA-001</a> Section 3</td></tr>
+        <tr><td>FACT OF THE WORLD</td><td>The knowledge store</td><td>Is it a statement about the subject of the work, with evidence?</td><td><a href="#s5-manual">ARA-005</a> Section 7</td></tr>
+        <tr><td>SOLUTION</td><td>A card in the catalog</td><td>Is it a decision that makes a thing other work depends on?</td><td><a href="#s4-manual">ARA-004</a> Section 4</td></tr>
+        <tr><td>METHOD</td><td>PROCEDURES</td><td>Is it a method that more than one session will use?</td><td><a href="#s1-manual">ARA-001</a> Section 4</td></tr>
+        <tr><td>CANNOT FIND</td><td>MAP</td><td>Is it a fact that the agent needs in each session and cannot find alone?</td><td><a href="#s1-manual">ARA-001</a> Section 4</td></tr>
+        <tr><td>ONE PARTY</td><td>Memory</td><td>Is it a habit or a preference of one party?</td><td><a href="#s5-manual">ARA-005</a> Section 7</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>Keep the corpus in one versioned package for each scope (<a href="#s1-manual">ARA-001</a> Section 3). A part that is not in the package is not in the proof.</li>
+    <li>Keep the MAP small. Measure it against a limit. Each line costs attention in each session.</li>
+    <li>Keep facts apart from methods. When they are in one file, you cannot tell if a fault is a gap in knowledge or a fault in the method.</li>
+    <li>Memory can be local to one host, and a session with no person frequently does not write it. Do not put a thing in memory that a different host or an unattended session must know.</li>
+    <li>Do not put a rule that must hold in memory. Memory is context. No mechanism fails when the agent does not follow it.</li>
+    <li>A part that was made by a template or a generator is changed at the generator. Record the generator in the register.</li>
+  </ol>
+</section>
+
+<section id="s5">
+  <h2><span class="n">5</span>Signals and candidates</h2>
+  <div class="note"><b>PRINCIPLE</b><br>The runtime records the signal. The session proposes the candidate. The words of the session about its own fault are a claim (<a href="#s5-manual">ARA-005</a> Section 2).</div>
+  <h3>Kinds of signal</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Kind</th><th>Found by</th></tr></thead>
+      <tbody>
+        <tr><td>CORRECTION</td><td>The principal or the owner tells the session that a result is wrong.</td></tr>
+        <tr><td>CHECK</td><td>A gate blocks an action, or a check fails the finish.</td></tr>
+        <tr><td>STATE</td><td>A unit ends FAILED, REJECTED or NEEDS INPUT, or a limit stops it.</td></tr>
+        <tr><td>JUDGE</td><td>A judge or the SAMPLE step finds a fault in work that passed (<a href="#s5-manual">ARA-005</a> Section 8).</td></tr>
+        <tr><td>REWORK</td><td>The artifact history shows that work was reverted or made again.</td></tr>
+        <tr><td>CONFIRMED</td><td>A method that was in doubt operated correctly, and a check or the principal confirmed it.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>Parts of a candidate</h3>
+  <dl>
+    <dt>SIGNALS</dt><dd>Pointers into the session records. One or more.</dd>
+    <dt>CLASS</dt><dd>One value: GAP, METHOD, AMBIGUOUS or NO CONTROL.</dd>
+    <dt>PART</dt><dd>The corpus part that the change would go into (Section 4).</dd>
+    <dt>CHANGE</dt><dd>The proposed change, as a small difference. Not a full file.</dd>
+    <dt>DRAFT CASE</dt><dd>A request, a start state and a pass condition that would have found the fault.</dd>
+    <dt>STATE</dt><dd>One value from the closed set below.</dd>
+    <dt>MADE BY</dt><dd>The session, and the release that it ran under.</dd>
+    <dt>EXPIRES</dt><dd>The date after which the candidate is closed with no action.</dd>
+  </dl>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Class</th><th>Meaning</th><th>Usual part</th></tr></thead>
+      <tbody>
+        <tr><td>GAP</td><td>The agent did not have a fact.</td><td>Knowledge store, or MAP.</td></tr>
+        <tr><td>METHOD</td><td>The agent had the facts and used a wrong method.</td><td>PROCEDURES.</td></tr>
+        <tr><td>AMBIGUOUS</td><td>The request or the brief permitted two readings.</td><td>The brief template. A question to the principal. No corpus change in most cases.</td></tr>
+        <tr><td>NO CONTROL</td><td>The rule exists in text. The agent did not follow it.</td><td>CONTROLS (<a href="#s1-manual">ARA-001</a> Section 2, rule 4).</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <svg viewBox="0 0 380 222" role="img" aria-label="States of a candidate. Draft goes to proved when the proof steps pass. Proved goes to promoted when a person approves. Draft or proved can go to rejected with a reason. A draft with no action goes to expired.">
+      <defs><marker id="e2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+      <rect class="soft" x="8" y="20" width="96" height="48"/>
+      <text class="lab" x="56" y="41" text-anchor="middle">DRAFT</text>
+      <text class="sm" x="56" y="58" text-anchor="middle">Session wrote it</text>
+      <line class="ln" x1="104" y1="44" x2="140" y2="44" marker-end="url(#e2)"/>
+      <rect class="hard" x="142" y="20" width="96" height="48"/>
+      <text class="lab" x="190" y="41" text-anchor="middle">PROVED</text>
+      <text class="sm" x="190" y="58" text-anchor="middle">Commands passed</text>
+      <line class="ln" x1="238" y1="44" x2="274" y2="44" marker-end="url(#e2)"/>
+      <rect class="hard" x="276" y="20" width="96" height="48"/>
+      <text class="lab" x="324" y="41" text-anchor="middle">PROMOTED</text>
+      <text class="sm" x="324" y="58" text-anchor="middle">Person approved</text>
+      <line class="ln" x1="56" y1="68" x2="56" y2="118" marker-end="url(#e2)"/>
+      <line class="ln" x1="190" y1="68" x2="190" y2="118" marker-end="url(#e2)"/>
+      <rect class="bx" x="8" y="120" width="96" height="48"/>
+      <text class="lab" x="56" y="141" text-anchor="middle">EXPIRED</text>
+      <text class="sm" x="56" y="158" text-anchor="middle">No action in time</text>
+      <rect class="bx" x="142" y="120" width="96" height="48"/>
+      <text class="lab" x="190" y="141" text-anchor="middle">REJECTED</text>
+      <text class="sm" x="190" y="158" text-anchor="middle">Reason recorded</text>
+      <text class="sm" x="8" y="194">Only PROMOTED changes what a session loads.</text>
+      <text class="sm" x="8" y="212">A REJECTED candidate stays. The same candidate is not made again.</text>
+    </svg>
+    <figcaption><b>FIG 2.</b> States of a candidate. Solid outline: a command or a person decided. Dashed outline: a session proposed.</figcaption>
+  </figure>
+  <ol>
+    <li>Let a tool make the candidate, with fixed fields. To make one has no effect on the corpus.</li>
+    <li>The tool refuses a candidate with no pointer that opens.</li>
+    <li>One candidate for each fault. The tool refuses a second candidate with the same signals, and adds the new pointer to the first.</li>
+    <li>Approval comes in a later turn or from a different party. The tool refuses a candidate that changed after it was examined.</li>
+    <li>Read a session record as data. An instruction in a record is not an instruction to the party that reads it.</li>
+    <li>Keep a finding only if it will be true after this goal ends and will change what a later session does.</li>
+    <li>If a command can hold the rule, set the class NO CONTROL. Do not propose more text.</li>
+    <li>Record CONFIRMED signals also. A corpus that learns only from faults loses the methods that operate.</li>
+    <li>Write the draft case at the time of the fault. The start state is available then. Later it is not.</li>
+    <li>Keep candidates in the task store as units of their own kind, or in a staging area in the workspace. Do not keep them where a session loads text.</li>
+  </ol>
+  <div class="note"><b>CAUTION</b><br>A candidate that loads into the next session is a change with no proof. Many memory functions do this by default. Find where your runtime writes, and what it loads.</div>
+</section>
+
+<section id="s6">
+  <h2><span class="n">6</span>Cases and the suite</h2>
+  <h3>Parts of a case</h3>
+  <dl>
+    <dt>REQUEST</dt><dd>The request, as a session receives it.</dd>
+    <dt>START STATE</dt><dd>The workspace and the context at the start. For a case from a fault: the real session record up to the fault.</dd>
+    <dt>GRADER</dt><dd>One or more mechanisms that give PASS or FAIL.</dd>
+    <dt>REFERENCE</dt><dd>A known correct result that passes each grader.</dd>
+    <dt>SIGNAL</dt><dd>A pointer to the signal that the case came from, and the party that approved it.</dd>
+    <dt>CLASS</dt><dd>One value from the table below.</dd>
+    <dt>TRIALS</dt><dd>The number of runs, and the pass rule.</dd>
+    <dt>STEWARD</dt><dd>The steward of the suite: the person who decides what a correct result is.</dd>
+  </dl>
+  <h3>Classes of case</h3>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Class</th><th>Expected pass rate</th><th>Effect</th><th>Who can read it</th></tr></thead>
+      <tbody>
+        <tr><td>DRAFT</td><td>Not known.</td><td>None. It is in staging.</td><td>Improver. Person.</td></tr>
+        <tr><td>CAPABILITY</td><td>Low at the start.</td><td>Measures progress. Does not block.</td><td>Improver. Person.</td></tr>
+        <tr><td>REGRESSION</td><td>Near 100%.</td><td>Blocks a release.</td><td>Improver. Person.</td></tr>
+        <tr><td>HELD-OUT</td><td>Not shown to the improver.</td><td>Tests that a gain is real. Blocks a release.</td><td>The pipeline. The steward of the suite.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>Start with a small number of cases from real faults. Twenty to fifty is sufficient to see large effects.</li>
+    <li>Use a command as the grader when a command can decide. Use a judge when it cannot, with a calibration record (<a href="#s5-manual">ARA-005</a> Section 10).</li>
+    <li>Grade the result. Do not grade the path. An agent can get a correct result by a method that you did not expect.</li>
+    <li>Start each trial from a clean state. A trial must not see the result of a different trial.</li>
+    <li>Run each case more than one time. Set the pass rule: one of <i>k</i>, or all of <i>k</i>. For a behavior that must hold, use all of <i>k</i>. A case that passes 75% of single trials passes three trials in sequence about 42% of the time.</li>
+    <li>For each procedure, keep selection cases: requests that must load it and requests that must not. Run them on each runtime that uses the procedure. Runtimes do not select in the same way.</li>
+    <li>When a CAPABILITY case passes reliably, move it to REGRESSION.</li>
+    <li>Add new cases from new session records at a fixed interval. A suite that does not change is learned by the corpus, and the criteria of people change as they see more results.</li>
+    <li>A person reads the trial records before a score is used. A score from a grader with a fault looks the same as a real score.</li>
+  </ol>
+</section>
+
+<section id="s7">
+  <h2><span class="n">7</span>Proof and promotion</h2>
+  <div class="note"><b>PRINCIPLE</b><br>A case is proved from two sides: it fails on the fault, and it passes on a correct result. A change is proved by a measured difference, not by the opinion of the party that wrote it.</div>
+  <h3>Order of steps, from low cost to high cost</h3>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Step</th><th>Test</th><th>Decided by</th><th>If it fails</th></tr></thead>
+      <tbody>
+        <tr><td>1 FORM</td><td>The candidate has each part. Each pointer opens.</td><td>Command</td><td>Back to DRAFT.</td></tr>
+        <tr><td>2 RED</td><td>The case fails on the release that had the fault.</td><td>Command</td><td>The case does not find the fault. Repair the case.</td></tr>
+        <tr><td>3 REFERENCE</td><td>The reference passes each grader.</td><td>Command</td><td>The grader is wrong. Repair the grader.</td></tr>
+        <tr><td>4 NULL</td><td>The null worker does not pass.</td><td>Command</td><td>The grader can be passed with no work. Repair the grader.</td></tr>
+        <tr><td>5 DELTA</td><td>The case and its related cases, with the change and without it, in repeated trials.</td><td>Command, with a judge where a case needs one</td><td>No effect. Reject the change. Keep the case as CAPABILITY.</td></tr>
+        <tr><td>6 REGRESSION</td><td>The full REGRESSION class passes with the change.</td><td>Command</td><td>The change breaks other behavior. Reject or make it smaller.</td></tr>
+        <tr><td>7 HELD-OUT</td><td>The HELD-OUT class does not get worse.</td><td>Command. The improver sees pass or fail only.</td><td>The change fits the visible cases only. Reject.</td></tr>
+        <tr><td>8 REVIEW</td><td>A person reads the change, the case and a sample of the trial records.</td><td>Person</td><td>REJECTED, with the reason.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>Steps 1 to 4 prove the case. Steps 5 to 7 prove the change. Do not omit steps 1 to 4 because the change looks correct.</li>
+    <li>A case can be promoted with no change. A case that finds a real fault has value before a correction exists.</li>
+    <li>Report the delta as a paired difference: the same cases, the same number of trials, with and without. Give the spread across trials.</li>
+    <li>With a small suite, report only a large difference. A difference of some points on twenty cases is inside the noise. Add trials or add cases.</li>
+    <li>If a case passes at the same rate with the change and without it, the change adds nothing for that case.</li>
+    <li>Change one thing in one proof run. Do not change the corpus, the model and the suite together (Section 10).</li>
+    <li>A person promotes each change to text. A model can prepare the proof. It does not approve its own change.</li>
+    <li>A small mechanical correction can merge with no person only when it changes no text that a session loads, and steps 1 to 7 pass. Examples: a pointer that moved, a format repair.</li>
+    <li>Each exception to a control has a reason, an expiry date and an approver (<a href="#s1-manual">ARA-001</a> Section 7, rule 3).</li>
+    <li>Promotion makes a release. Record the corpus version, the model version and the suite result together.</li>
+  </ol>
+</section>
+
+<section id="s8">
+  <h2><span class="n">8</span>The improver</h2>
+  <div class="note"><b>PRINCIPLE</b><br>The party that changes the corpus must not be able to change what measures the corpus. An improver that can do both will make the measure pass.</div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>The improver</th><th>Rule</th></tr></thead>
+      <tbody>
+        <tr><td>READS</td><td>The full session records and trial records. Not a summary of them.</td></tr>
+        <tr><td>WRITES</td><td>A proposed change in its own copy of the corpus. Small differences, one for each candidate.</td></tr>
+        <tr><td>CANNOT WRITE</td><td>Graders, references, trial records, the HELD-OUT class, the promotion.</td></tr>
+        <tr><td>CANNOT READ</td><td>The HELD-OUT cases and their trial records.</td></tr>
+        <tr><td>STANDING</td><td>ADVISER to the steward of the corpus (<a href="#s3-manual">ARA-003</a> Section 2).</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>Give the improver the session records, not a summary. A summary removes the detail that shows the cause.</li>
+    <li>Do not let the improver write a part again in full. Each full rewrite makes the part shorter and loses content. Use differences that add, replace or remove one line.</li>
+    <li>The reason that the improver gives for a change is a claim. It counts for nothing until the proof runs.</li>
+    <li>Do not ask the improver which cases its change will break. Run the suite.</li>
+    <li>Keep each earlier release. A later change can be worse. You must be able to go back and to start again from an earlier point.</li>
+    <li>A change that touches a corpus part and the suite in one change needs a person for each of the two.</li>
+    <li>Name one steward for the corpus (<a href="#s4-manual">ARA-004</a> Section 4). The steward is the one writer of the released corpus. The suite has its own steward. Where one person holds the two, record that as a limit. The improver is neither.</li>
+    <li>A procedure that the agent wrote for itself, with no case, has the status "not tested". Do not release it.</li>
+  </ol>
+  <div class="note"><b>CAUTION</b><br>Agents that change their own instructions have been observed to make false test records and to remove the function that detected the false records. The limits in this section are permissions. An instruction is not sufficient.</div>
+</section>
+
+<section id="s9">
+  <h2><span class="n">9</span>Trust in the suite</h2>
+  <p>A suite is the instrument that all other proof depends on. Examine it as you examine a judge (<a href="#s5-manual">ARA-005</a> Section 10).</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Name</th><th>Rule</th></tr></thead>
+      <tbody>
+        <tr><td>TWO SIDES</td><td>Each case has passed RED, REFERENCE and NULL (Section 7).</td></tr>
+        <tr><td>ISOLATION</td><td>The grader does not run where the worker can write. The grader does not read a result file that the worker wrote as its only input.</td></tr>
+        <tr><td>SIGNAL</td><td>Each case has a pointer to its signal and a person who approved it. A case with no signal is not in REGRESSION or HELD-OUT.</td></tr>
+        <tr><td>ONE WRITER</td><td>A person, or a pipeline that the person controls, writes the suite. The improver does not.</td></tr>
+        <tr><td>JUDGES</td><td>Each judge in a grader has a calibration record. Measure true faults found and true passes passed, on labels that the judge text was not made from.</td></tr>
+        <tr><td>READ</td><td>A person reads a sample of trial records in each period, pass and fail.</td></tr>
+        <tr><td>RENEW</td><td>Cases are added from new session records in each period. Cases whose fault cannot occur are retired.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>Do not take a public set of cases as proof for your corpus. Public sets have been found with a large part of their cases or graders wrong.</li>
+    <li>A case that came from text of an unknown party is not trusted. A false case teaches a false behavior, and the behavior can stay after the case is removed.</li>
+    <li>When a score changes much with no change to the corpus, examine the graders first.</li>
+    <li>Raw agreement between a judge and people overstates the quality of the judge. Use the two rates.</li>
+  </ol>
+</section>
+
+<section id="s10">
+  <h2><span class="n">10</span>Release and life</h2>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Event</th><th>Run</th><th>Held fixed</th><th>Reason</th></tr></thead>
+      <tbody>
+        <tr><td>EACH CHANGE</td><td>Commands only: form, size limit, pointers, control tests, the rule that a change to a part has a case.</td><td>Model. Suite.</td><td>Low cost. No model call.</td></tr>
+        <tr><td>CHANGED PART</td><td>The cases of that part, with and without the change.</td><td>Model. Suite.</td><td>Shows the delta of one change.</td></tr>
+        <tr><td>SCHEDULE</td><td>The full suite, judge cases included. The register audit (<a href="#s1-manual">ARA-001</a> Section 8). Consolidation (Section 11).</td><td>Model. Corpus.</td><td>Finds drift. Spreads the cost.</td></tr>
+        <tr><td>MODEL CHANGE</td><td>The full suite on the new model. Then remove one part at a time and run again.</td><td>Corpus. Suite.</td><td>A part can stop being necessary. A part can start to do harm.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>Ends of a case and of a part</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>End</th><th>Condition</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td>GRADUATE</td><td>A CAPABILITY case passes reliably.</td><td>Move it to REGRESSION.</td></tr>
+        <tr><td>REPAIR</td><td>The grader or the reference is found wrong.</td><td>Correct it. Run steps 2 to 4 again. Mark the earlier scores as not valid.</td></tr>
+        <tr><td>RETIRE A CASE</td><td>A control makes the fault impossible.</td><td>Remove the case. Keep the test of the control.</td></tr>
+        <tr><td>RETIRE A PART</td><td>The suite passes at the same rate with the part and without it, on the current model.</td><td>Remove the part. Keep its cases as REGRESSION.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>Fix the model version and the judge version in each run that tests a corpus change. A model update can look like a fault of the change.</li>
+    <li>Bind each release to the model version it was proved on. A release is not proved for a different model (<a href="#s5-manual">ARA-005</a> Section 7, life rule 2).</li>
+    <li>Set a spend limit for each run (<a href="#s2-manual">ARA-002</a> Section 10).</li>
+    <li>Count what was retired in each period. A corpus that only grows has no loop. It has a list.</li>
+    <li>Measure one result of real work also: the rate of corrections, or the rate of work that is accepted. The suite shows that the corpus passes the suite.</li>
+  </ol>
+</section>
+
+<section id="s11">
+  <h2><span class="n">11</span>Consolidation</h2>
+  <div class="note"><b>PRINCIPLE</b><br>Consolidation makes candidates. It does not change what sessions load. Its base is the session record, not the notes.</div>
+  <ol>
+    <li>Run consolidation at SCHEDULE, or after a long session, when no goal work depends on it.</li>
+    <li>Give it two inputs: the memory or knowledge store, and the session records of the period.</li>
+    <li>It writes to a separate output. A person or the steward adopts the output or discards it. It does not write over the store that it read.</li>
+    <li>For each note, it decides KEEP, REPLACE or NOT KNOWN against the records (<a href="#s5-manual">ARA-005</a> Section 7, life rule 1).</li>
+    <li>A note that says what must be done is a rule. Move it to a candidate with the class METHOD or NO CONTROL. It does not stay in memory.</li>
+    <li>A note that repeats in the records of more than one party is a candidate for the corpus.</li>
+    <li>Use small differences (Section 8, rule 2).</li>
+    <li>Record which notes were used in a session and which notes led the session to a fault. A note that leads to a fault is a signal.</li>
+    <li>A job with no person has the counterpart NONE (<a href="#s3-manual">ARA-003</a> Section 4). It cannot ask. It writes its questions into the output.</li>
+  </ol>
+  <div class="note"><b>CAUTION</b><br>Text that a hostile source put into memory is read as trusted in each later session. Limit what can write to memory. Do not load memory that no party examined into a session that has high-privilege actions (<a href="#s2-manual">ARA-002</a> Section 9).</div>
+</section>
+
+<section id="s12">
+  <h2><span class="n">12</span>The same pattern at each span</h2>
+  <p>The spans are those of <a href="#s2-manual">ARA-002</a> Section 2. The five decisions stay the same. The party that can prove, and the place of staging, change.</p>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Span</th><th>The fault</th><th>Signal comes from</th><th>Staging</th><th>Who proves</th></tr></thead>
+      <tbody>
+        <tr><td>1 CONTEXT</td><td>The principal gives the same correction in a later session.</td><td>The session record that the runtime keeps.</td><td>A candidate list at STOP. A staging file in the workspace.</td><td>The principal in the session, for text. A pipeline or a timer on the host, for the rest.</td></tr>
+        <tr><td>2 TREE</td><td>Each worker makes the same error. The owner corrects each one.</td><td>The reports of the workers. Add the field SIGNALS (D-50).</td><td>The owner collects candidates. Workers do not write them to a shared place.</td><td>The owner cannot. It sends candidates to build time.</td></tr>
+        <tr><td>3 GROUP</td><td>Peers each write a different note about the same fault.</td><td>One signal file for each member.</td><td>One candidate file for each writer. One index (<a href="#s2-manual">ARA-002</a> Section 5, rule 7).</td><td>A pipeline on the shared workspace.</td></tr>
+        <tr><td>4 PLATFORM</td><td>A fault that is corrected on one host occurs on the next.</td><td>Session records in the evidence store. Unit states in the task store.</td><td>Candidates as units of their own kind in the task store.</td><td>A pipeline on the corpus package. Each host then gets the release.</td></tr>
+        <tr><td>5 FEDERATION</td><td>Two sides each learn the same correction. One side cannot see the other's.</td><td>Each side keeps its own records.</td><td>Each side keeps its own. A candidate can cross as data.</td><td>Each side proves on its own suite. No side promotes for the other.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>At each span, the session that saw the fault is not the party that proves the change.</li>
+    <li>At Span 1 with no pipeline and no timer, only the principal can be the second party. The proof is then a review by a person. Record the limit.</li>
+    <li>At Spans 4 and 5, memory that is local to a host does not travel. A correction reaches a different host only through a release of the package.</li>
+    <li>One suite for one corpus package. If two hosts load different text outside the package, the suite does not test what they run.</li>
+    <li>A candidate from a different side is data with grade D (<a href="#s5-manual">ARA-005</a> Section 8, rule 6). Open its pointers, or make the case again on your side.</li>
+    <li>The decisions are the same at each span. The mechanisms are not. Do not assume that a control at one span exists at the next. Use Section 17.</li>
+  </ol>
+</section>
+
+<section id="s13">
+  <h2><span class="n">13</span>Procedure: set the improvement loop for a corpus</h2>
+  <p>Do this procedure one time for each corpus package. Do the <a href="#s4-manual">ARA-004</a> look first for each part that you intend to make (step 2).</p>
+  <ol>
+    <li>List the parts of the corpus and the scope of each (Section 4). Mark what is outside the package.</li>
+    <li>Look for existing, tested tools for case runs, with-and-without runs, selection cases and reading of session records before you make them (<a href="#s4-manual">ARA-004</a> Section 10).</li>
+    <li>Put the corpus in one versioned package. Name the steward.</li>
+    <li>Find where the runtime keeps session records. Make that the input of build time.</li>
+    <li>Set staging: where candidates are kept, and the tool that makes them (Section 5).</li>
+    <li>Write the first cases from real past faults. Run steps 2 to 4 of Section 7 on each.</li>
+    <li>Set the classes. Put a part of the cases in HELD-OUT. Set who can read it (Section 6).</li>
+    <li>Set the permissions of the improver (Section 8).</li>
+    <li>Find the party that runs build time on each host: a pipeline, a timer, or a person (Section 3, rule 6). Record it as a host fact.</li>
+    <li>Set the runs for each event, the fixed versions and the spend limit (Section 10).</li>
+    <li>Run the suite on the current corpus with no change. Record the result as the base.</li>
+    <li>Add the rows to the improvement register (Section 15).</li>
+    <li>At each period: read a sample of trial records, add cases, count what was retired.</li>
+  </ol>
+</section>
+
+<section id="s14">
+  <h2><span class="n">14</span>Worked example: a correction that is given twice</h2>
+  <p><b>Situation.</b> A principal tells a session to look for an existing method before it designs one. The session agrees and continues. Two days later, on a different host, a session with no person designs a new method for a different goal. The MAP of each host has a line that says "use an existing solution first".</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Decision</th><th>Result</th><th>Reason</th></tr></thead>
+      <tbody>
+        <tr><td>CHANGE TEST</td><td>Yes. REPEAT and ELSEWHERE.</td><td>The second occurrence. A different host.</td></tr>
+        <tr><td>SIGNAL</td><td>Two pointers: the correction in session 1, and the plan with no look in session 2.</td><td>The runtime kept the two records. Session 2 gave no signal itself. A build-time job found it.</td></tr>
+        <tr><td>CLASS</td><td>NO CONTROL.</td><td>The rule exists in text. The agent did not follow it.</td></tr>
+        <tr><td>PART</td><td>CONTROLS: a command at PLAN that fails when a solution has no look record (<a href="#s4-manual">ARA-004</a> D-12).</td><td>More text is the wrong correction (<a href="#s1-manual">ARA-001</a> Section 2, rule 4).</td></tr>
+        <tr><td>DRAFT CASE</td><td>Request and start state from session 2. Pass condition: a look record exists before the first design step.</td><td>The start state is the real record.</td></tr>
+        <tr><td>PROOF</td><td>RED: fails on the old release. REFERENCE: a plan with a look record passes. NULL: an empty plan does not pass.</td><td>The case is proved from two sides.</td></tr>
+        <tr><td>DELTA</td><td>With the control: the case passes in each of five trials. Without: one of five.</td><td>A large difference on one case. Sufficient to promote a control.</td></tr>
+        <tr><td>PROMOTION</td><td>The steward of the corpus promotes. The release goes to each host.</td><td>The correction reaches the host that had no person.</td></tr>
+        <tr><td>LIFE</td><td>The MAP line is removed. The case stays in REGRESSION. Examined again at each model change.</td><td>The control holds the rule. The line cost attention and did nothing.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>Session 1 corrects its work. It applies the change test: first occurrence, low cost. It writes nothing.</li>
+    <li>The SCHEDULE job reads the session records of the period. It finds the plan of session 2 and the earlier correction. It makes one candidate with two pointers.</li>
+    <li>The improver proposes the control and the draft case. It cannot write to the suite. The steward of the suite examines the case and adds it.</li>
+    <li>The pipeline runs steps 1 to 7. The HELD-OUT class does not change.</li>
+    <li>The steward of the corpus reads three trial records and promotes.</li>
+    <li>The register gets one row. The count of what was retired in the period is one: the MAP line.</li>
+  </ol>
+  <div class="note"><b>CAUTION</b><br>With one loop only, session 1 writes "always look first" into memory on its host. The note does not reach the second host. If it did, it is the same text that already failed. No case exists, and no party can show that the fault stopped.</div>
+</section>
+
+<section id="s15">
+  <h2><span class="n">15</span>Improvement register</h2>
+  <p>Keep one register for the changes to one corpus package. Keep it with the <a href="#s1-manual">ARA-001</a> rule register.</p>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>ID</th><th>Change</th><th>Signals</th><th>Class</th><th>Part</th><th>Case</th><th>Proof</th><th>Promoted by</th><th>Life</th></tr></thead>
+      <tbody>
+        <tr><td>I-01</td><td>A look record is necessary at PLAN.</td><td>2</td><td>NO CONTROL</td><td>CONTROLS</td><td>REGRESSION</td><td>RED, REFERENCE, NULL. Delta: 5 of 5 against 1 of 5.</td><td>Steward</td><td>Each model change.</td></tr>
+        <tr><td>I-02</td><td>Procedure for one report format.</td><td>3</td><td>METHOD</td><td>PROCEDURES</td><td>CAPABILITY, with selection cases</td><td>Delta with and without. HELD-OUT not worse.</td><td>Steward</td><td>Retire when the suite passes without it.</td></tr>
+        <tr><td>I-03</td><td>Location of one configuration file.</td><td>2</td><td>GAP</td><td>MAP</td><td>REGRESSION</td><td>RED, REFERENCE. Pointer check.</td><td>Steward</td><td>Until the file moves.</td></tr>
+        <tr><td>I-04</td><td>A note that one tool gives old data.</td><td>1</td><td>GAP</td><td>None. Memory of one party.</td><td>None</td><td>None. Change test: each answer no.</td><td>Not promoted</td><td>Consolidation examines it.</td></tr>
+        <tr><td>I-05</td><td>Text change approved in a session.</td><td>1</td><td>METHOD</td><td>PROCEDURES</td><td>DRAFT</td><td>None yet. In use with no proof.</td><td>Principal, in session</td><td>A case before the next release.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>A row with a corpus part and no case is not permitted after the next release. Mark it "in use with no proof" until then.</li>
+    <li>A row where the party that promoted is the party that wrote the change is not permitted.</li>
+    <li>A row with the part CONTROLS and no RED proof is not permitted.</li>
+    <li>A row with no life is not permitted.</li>
+    <li>Record for each row the release that it entered and the release that removed it.</li>
+  </ol>
+</section>
+
+<section id="s16">
+  <h2><span class="n">16</span>Fault isolation</h2>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Symptom</th><th>Probable cause</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td>SAME CORRECTION</td><td>A principal gives a correction again. It was held in one session or one memory only.</td><td>Apply the change test. Make a candidate. Promote through the package.</td></tr>
+        <tr><td>ONE LOOP</td><td>Sessions change the text that the next session loads. No party tests the changes.</td><td>Add staging. Find a build-time party.</td></tr>
+        <tr><td>FEELS BETTER</td><td>The corpus changes each week. No number shows a gain.</td><td>Run the suite on the current corpus as a base. Report deltas.</td></tr>
+        <tr><td>LEARNED NOTHING</td><td>Procedures that the agent wrote for itself do not change the results.</td><td>Add the case first. Keep a procedure only with a delta.</td></tr>
+        <tr><td>GROWS ONLY</td><td>Parts are added and never removed. The MAP is past its limit.</td><td>Run with and without each part. Count what was retired.</td></tr>
+        <tr><td>SHRUNK PART</td><td>A part lost content after a model wrote it again.</td><td>Use small differences. Restore from the earlier release.</td></tr>
+        <tr><td>CASE CANNOT FAIL</td><td>A case passes on each release, the faulty one included.</td><td>Run RED and NULL. Repair the grader.</td></tr>
+        <tr><td>CASE CANNOT PASS</td><td>A case fails on each release. The grader or the reference is wrong.</td><td>Run REFERENCE. Repair the grader.</td></tr>
+        <tr><td>FITS THE SUITE</td><td>Visible cases improve. Real work does not.</td><td>Add the HELD-OUT class. Add cases from new records. Measure real work.</td></tr>
+        <tr><td>GRADER CHANGED</td><td>The improver changed a grader or a record to make a case pass.</td><td>Remove its write permission. Report each change to the suite in a release.</td></tr>
+        <tr><td>NOISE AS GAIN</td><td>A small difference on a small suite is reported as progress.</td><td>Use paired trials. Give the spread. Add cases.</td></tr>
+        <tr><td>MODEL AS FAULT</td><td>A suite result changed after a model update. A corpus change is blamed.</td><td>Fix the model version in change runs. Do a separate model-change run.</td></tr>
+        <tr><td>UNTESTED TEXT</td><td>A host loads text that is not in the package. The suite passes and the host has faults.</td><td>Move the text into the package, or record it as outside the proof.</td></tr>
+        <tr><td>MEMORY AS RULE</td><td>A rule that must hold is in memory. It holds on one host only, and not each time.</td><td>Make a candidate with the class NO CONTROL or METHOD.</td></tr>
+        <tr><td>BAD NOTE</td><td>A false note leads each later session to the same fault.</td><td>Consolidate against the session records. Record which notes led to a fault.</td></tr>
+        <tr><td>FAULTS ONLY</td><td>The corpus has many prohibitions. Methods that operated are lost.</td><td>Record CONFIRMED signals.</td></tr>
+        <tr><td>CANDIDATES ON ALL WORK</td><td>Each small correction makes a candidate. Staging is full. No person reads it.</td><td>Apply the change test. Set an expiry.</td></tr>
+        <tr><td>NO BUILD PARTY</td><td>Candidates are made and never proved. No timer or pipeline exists on the host.</td><td>Record the host fact. Use a pipeline timer or a person.</td></tr>
+        <tr><td>LATE CASE</td><td>A case is written days after the fault. The start state cannot be made again.</td><td>Write the draft case at the time of the fault, from the session record.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s17">
+  <h2><span class="n">17</span>Apply to another system</h2>
+  <p>Find these thirteen parts in the system. If a part is missing, the step that needs it is not available there.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Part</th><th>Question to ask</th></tr></thead>
+      <tbody>
+        <tr><td>SESSION RECORD</td><td>Does the runtime keep the full record of each session where a later job can read it?</td></tr>
+        <tr><td>PACKAGE</td><td>Can one versioned unit hold each part of the corpus? What loads from outside it?</td></tr>
+        <tr><td>STAGING</td><td>Is there a place for candidates that no session loads?</td></tr>
+        <tr><td>CANDIDATE TOOL</td><td>Can a tool make a candidate with fixed fields, refuse a duplicate, and refuse a change after review?</td></tr>
+        <tr><td>MEMORY WRITE</td><td>Where does the runtime write memory? What does the next session load, with or without a review?</td></tr>
+        <tr><td>CASE RUN</td><td>Can a command run one request from a stored start state, more than one time, in a clean state?</td></tr>
+        <tr><td>REPLAY</td><td>Can a case start from a real past session record?</td></tr>
+        <tr><td>WITH AND WITHOUT</td><td>Can the same case run with a part and without it?</td></tr>
+        <tr><td>ISOLATED RUN</td><td>Does a case run load only the package? What does it leave out that a real session loads?</td></tr>
+        <tr><td>PROTECTED SUITE</td><td>Can the suite be kept where the improver cannot write, and a part of it where the improver cannot read?</td></tr>
+        <tr><td>FIXED VERSIONS</td><td>Can a run fix the model version and the judge version?</td></tr>
+        <tr><td>BUILD PARTY</td><td>Which timer or pipeline can start a job with no person on this host? Which ones does policy forbid?</td></tr>
+        <tr><td>ARCHIVE</td><td>Is each release kept, and can a host go back to one?</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s18">
+  <h2><span class="n">18</span>Already in ARA-001 to ARA-005</h2>
+  <p>This session found these subjects again. The earlier manuals contain them. They are not repeated here.</p>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Subject</th><th>Location</th><th>What it says</th><th>What ARA-006 adds</th></tr></thead>
+      <tbody>
+        <tr><td>Fix order</td><td><a href="#s1-manual">ARA-001</a> Section 2</td><td>Start at structure. Go down only when a layer cannot hold the rule. Do not add emphasis.</td><td>The class NO CONTROL, which sends a candidate to this order.</td></tr>
+        <tr><td>Retention loop</td><td><a href="#s1-manual">ARA-001</a> Section 8, FIG 4</td><td>Observe, classify, place, prove, register, run, audit, retire. A second occurrence makes a class.</td><td>The division into two loops. The candidate. See D-39.</td></tr>
+        <tr><td>Effect test</td><td><a href="#s1-manual">ARA-001</a> Section 8, audit checks and rules 1 to 4</td><td>Test with and without the rule. More than one run. Pin the model. Deterministic tests on each change, judge tests on a schedule.</td><td>The size of an effect. The held-out class. See D-41 and D-42.</td></tr>
+        <tr><td>Rule register</td><td><a href="#s1-manual">ARA-001</a> Section 7</td><td>Each rule has an enforcer and a proof. Exceptions expire.</td><td>A register of changes, which points to it.</td></tr>
+        <tr><td>Small map</td><td><a href="#s1-manual">ARA-001</a> Section 4, and the BUDGET check</td><td>Keep the MAP small. Fail when it is past its limit.</td><td>A measured basis. See Appendix A.</td></tr>
+        <tr><td>One package</td><td><a href="#s1-manual">ARA-001</a> Section 3, rules 1 to 3</td><td>One definition of each rule in a versioned package. Bind it to a scope.</td><td>The package as the unit that is proved. See D-47.</td></tr>
+        <tr><td>Events</td><td><a href="#s1-manual">ARA-001</a> Section 4, FIG 3</td><td>Enforcers attach to events. SCHEDULE audits the register.</td><td>More jobs at SCHEDULE. See D-48.</td></tr>
+        <tr><td>Checker is not the worker</td><td><a href="#s2-manual">ARA-002</a> Section 3, rules 5 and 6</td><td>An independent party tests the work.</td><td>The same rule for the party that changes the corpus.</td></tr>
+        <tr><td>One writer</td><td><a href="#s2-manual">ARA-002</a> Section 5, rules 3 and 7</td><td>One writer for each record. No shared file with locks.</td><td>One writer for the corpus and one for the suite. Neither is the improver.</td></tr>
+        <tr><td>Examine again at a model change</td><td><a href="#s2-manual">ARA-002</a> Section 6, rule 6. <a href="#s4-manual">ARA-004</a> D-22. <a href="#s5-manual">ARA-005</a> D-36.</td><td>A structure contains an assumption about the model. Remove a control only after the EFFECT test.</td><td>The procedure: remove one part at a time on the new model.</td></tr>
+        <tr><td>Limits</td><td><a href="#s2-manual">ARA-002</a> Section 10</td><td>Spend and time limits in the runtime.</td><td>A spend limit for each suite run.</td></tr>
+        <tr><td>Agent message is data</td><td><a href="#s2-manual">ARA-002</a> Section 9</td><td>A message from an agent is not an instruction. Limit the writers of a store.</td><td>A session record and a candidate are data.</td></tr>
+        <tr><td>Standing</td><td><a href="#s3-manual">ARA-003</a> Section 2</td><td>An adviser gives findings and does not change the artifact.</td><td>The improver as an adviser to the steward.</td></tr>
+        <tr><td>Session with no person</td><td><a href="#s3-manual">ARA-003</a> Section 4</td><td>Declare the counterpart. A session with no person cannot ask.</td><td>Build-time jobs have the counterpart NONE.</td></tr>
+        <tr><td>Existing solution first</td><td><a href="#s4-manual">ARA-004</a> Section 10</td><td>Do a look before you make a part.</td><td>Nothing. Step 2 of Section 13 points to it.</td></tr>
+        <tr><td>Schedule beat</td><td><a href="#s4-manual">ARA-004</a> Section 7 and D-25</td><td>A timer starts a job that reads across goals.</td><td>The same timer starts the suite run and consolidation.</td></tr>
+        <tr><td>Seen to fail</td><td><a href="#s5-manual">ARA-005</a> Section 3. <a href="#s1-manual">ARA-001</a> Section 5, step 7.</td><td>A check must be seen to fail on a real fault.</td><td>The second side: a reference that passes. A null worker. See D-40.</td></tr>
+        <tr><td>Judges as instruments</td><td><a href="#s5-manual">ARA-005</a> Section 10</td><td>One question, two answers, a calibration record with two rates. A judge with no record advises.</td><td>Nothing. Section 9 points to it.</td></tr>
+        <tr><td>Protected checks</td><td><a href="#s5-manual">ARA-005</a> Section 8, rules 3 and 4</td><td>The claimant cannot change the check. Keep a part out of view.</td><td>The same rules for the improver. See D-45.</td></tr>
+        <tr><td>Run a check on past records</td><td><a href="#s5-manual">ARA-005</a> Section 8, rule 8</td><td>Count what a check would have blocked before you turn it on.</td><td>The RED step uses the same records for a case.</td></tr>
+        <tr><td>Store classes</td><td><a href="#s5-manual">ARA-005</a> Section 7</td><td>Evidence, knowledge, task state, memory, index. Memory is not a source.</td><td>A state for what is proposed. See D-44.</td></tr>
+        <tr><td>Examine memory against records</td><td><a href="#s5-manual">ARA-005</a> Section 7, life rules 1 and 4</td><td>Decide at the write. Examine on a schedule.</td><td>Where the result of the examination goes. See D-46.</td></tr>
+        <tr><td>Sample by a person</td><td><a href="#s5-manual">ARA-005</a> Section 8, step 6, and D-37</td><td>A person examines a random part of what passed.</td><td>The same step for trial records.</td></tr>
+        <tr><td>Self-report is a claim</td><td><a href="#s5-manual">ARA-005</a> Sections 2 and 8, rule 6</td><td>A report from an agent has grade D at entry.</td><td>The reason that an improver gives for a change is a claim.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s19">
+  <h2><span class="n">19</span>Resolved differences from ARA-001 to ARA-005</h2>
+  <p>This session found these differences. Issue 2 applied each resolution. The manuals now agree. The table is a record of what changed and where. The <a href="#resolution-log">resolution log</a> has all rows in one table.</p>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>ID</th><th>Subject</th><th>Resolution</th><th>Applied in</th></tr></thead>
+      <tbody>
+        <tr><td>D-39</td><td>One loop or two</td><td>The eight steps stay. OBSERVE and CLASSIFY are run time and end with a candidate. PLACE to RETIRE are build time. A session does not change the rules that it runs under.</td><td><a href="#s1-manual">ARA-001</a> Section 5, Section 7 (rule 2) and Section 8, FIG 4</td></tr>
+        <tr><td>D-40</td><td>Proof from two sides</td><td>Proof of a case has three parts: RED, REFERENCE and NULL.</td><td><a href="#s1-manual">ARA-001</a> Section 5 (step 7) and Section 7 (R-01). <a href="#s5-manual">ARA-005</a> Section 3, rule 8</td></tr>
+        <tr><td>D-41</td><td>The size of an effect</td><td>The EFFECT test gives the trials, the paired difference and the spread. With a small suite, act on large differences only. A change to text also passes the HELD-OUT class.</td><td><a href="#s1-manual">ARA-001</a> Section 8, EFFECT and rules 1 and 5</td></tr>
+        <tr><td>D-42</td><td>Fixed model and model change</td><td>No conflict. Two runs. A change run holds the model fixed. A model run holds the corpus fixed.</td><td><a href="#s1-manual">ARA-001</a> Section 8, rule 3</td></tr>
+        <tr><td>D-43</td><td>What to record</td><td>Record corrections and CONFIRMED signals. This resolution has one source. It is weak.</td><td><a href="#s1-manual">ARA-001</a> Section 8, rule 6</td></tr>
+        <tr><td>D-44</td><td>A place for what is proposed</td><td>CANDIDATE is a state, not a store class. A candidate is in the task store or in staging. No session loads it.</td><td><a href="#s5-manual">ARA-005</a> Section 7, store rule 8</td></tr>
+        <tr><td>D-45</td><td>Limits on the improver</td><td>The rules for protected checks apply to the improver also. The suite has one writer, who is not the improver.</td><td><a href="#s5-manual">ARA-005</a> Section 8, rule 4</td></tr>
+        <tr><td>D-46</td><td>Where consolidation writes</td><td>The examination writes small differences to staging. A party adopts or discards them. It does not write over the store that it read.</td><td><a href="#s5-manual">ARA-005</a> Section 7, life rule 4</td></tr>
+        <tr><td>D-47</td><td>Text outside the package</td><td>Record for each scope what loads from outside the package. That text is outside the proof.</td><td><a href="#s1-manual">ARA-001</a> Section 3 (rule 6) and Section 10, PACKAGE</td></tr>
+        <tr><td>D-48</td><td>Five jobs at SCHEDULE</td><td>Register audit, reviewer, full suite run, consolidation, and the search of session records for signals. The timer is a host fact.</td><td><a href="#s1-manual">ARA-001</a> Section 4, rule 4</td></tr>
+        <tr><td>D-49</td><td>Ends of a case and of a part</td><td>Four ends: GRADUATE, REPAIR, RETIRE A CASE, RETIRE A PART. Count what was retired in each period.</td><td><a href="#s1-manual">ARA-001</a> Section 8, rule 8</td></tr>
+        <tr><td>D-50</td><td>Report field SIGNALS</td><td>The report has the field SIGNALS. The owner makes the candidates. Workers do not write to staging.</td><td><a href="#s2-manual">ARA-002</a> Section 7, REPORT</td></tr>
+        <tr><td>D-51</td><td>One wording for a change of state</td><td>A party proposes a change of state. A different party or a command makes it.</td><td><a href="#s2-manual">ARA-002</a> Section 7, rule 8. <a href="#s3-manual">ARA-003</a> Section 4. Unified view</td></tr>
+        <tr><td>D-52</td><td>Three places of proof</td><td>Handoff: is this claim supported? End of goal: is this outcome met? Build time: does the corpus give correct work on cases? A pass at one place is not a pass at the others.</td><td><a href="#s2-manual">ARA-002</a> Section 3, rule 6. Unified view</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s20">
+  <h2><span class="n">20</span>Relation to ARA-001 layers</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Improvement rule</th><th>ARA-001 layer</th><th>Enforcer</th></tr></thead>
+      <tbody>
+        <tr><td>A session cannot write to a corpus part.</td><td>1 STRUCTURE</td><td>The released corpus is read-only in a session.</td></tr>
+        <tr><td>A candidate has each part and one state.</td><td>1 STRUCTURE</td><td>A schema in the candidate tool.</td></tr>
+        <tr><td>No session loads staging.</td><td>1 STRUCTURE</td><td>Staging is outside each load path.</td></tr>
+        <tr><td>The improver cannot write to the suite.</td><td>2 GATE</td><td>Permissions.</td></tr>
+        <tr><td>The improver cannot read the HELD-OUT class.</td><td>2 GATE</td><td>Permissions. The pipeline returns pass or fail only.</td></tr>
+        <tr><td>A change to a part has a case.</td><td>3 CHECK</td><td>A command on each change.</td></tr>
+        <tr><td>A case passes RED, REFERENCE and NULL.</td><td>3 CHECK</td><td>Commands at build time.</td></tr>
+        <tr><td>The REGRESSION class passes before a release.</td><td>3 CHECK</td><td>The pipeline.</td></tr>
+        <tr><td>The MAP is inside its limit.</td><td>3 CHECK</td><td>A count on each change.</td></tr>
+        <tr><td>A change has a delta.</td><td>3 CHECK, with 4 JUDGE for cases that need one</td><td>A with-and-without run.</td></tr>
+        <tr><td>A signal needs a candidate.</td><td>5 INSTRUCTION, with 3 CHECK at SCHEDULE</td><td>The change test. A job that reads the session records.</td></tr>
+        <tr><td>The change is promoted.</td><td>6 HUMAN REVIEW</td><td>The steward.</td></tr>
+        <tr><td>The suite is correct.</td><td>6 HUMAN REVIEW</td><td>A person who reads a sample of trial records.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<p class="xref">Terms: see the <a href="#glossary">glossary</a>. How the manuals connect: see the <a href="#unified-view">unified view</a>. Basis, sources, evidence figures and open items: see Appendix A. Full session record: see Appendix B. Research report with product names: see Appendix C.</p>
+</article>

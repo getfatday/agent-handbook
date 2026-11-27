@@ -1,0 +1,240 @@
+<article class="doc">
+
+<header class="sheet">
+  <h1>Glossary</h1>
+  <div class="meta"><span>DOC ARA-000-G</span><span>ISSUE 2</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
+</header>
+
+<section id="s0">
+  <p>This page holds the one definition of each term in the six manuals. It has 148 terms in 8 groups. A definition says what the thing is. Bold words in a definition are other terms of this glossary. The line "Avoid" lists words that must not be used for the term. Some of them are terms with a different meaning.</p>
+  <div class="note"><b>PRINCIPLE</b><br>One word for one thing. One thing for one word. When more than one word exists for a thing, this glossary selects one. The others are on the "avoid" line.</div>
+  <p>Each term shows the manual that owns it. The same glossary as plain text, for a new session: Appendix G.</p>
+</section>
+<section id="s1">
+  <h2><span class="n">1</span>People and parties</h2>
+  <p>Who can act, and in what part.</p>
+  <dl class="gl">
+    <dt id="t-agent">Agent <span class="home">ALL</span></dt><dd>A model that works through a <b>runtime</b>, with tools, in one or more <b>sessions</b>.<span class="avoid">Avoid: bot, assistant, AI</span></dd>
+    <dt id="t-session">Session <span class="home">ALL</span></dt><dd>One continuous run of one <b>agent</b> with one working memory.<span class="avoid">Avoid: conversation, chat, thread, run</span></dd>
+    <dt id="t-party">Party <span class="home">ALL</span></dt><dd>A person, an <b>agent</b> or a <b>session</b> that can act on a <b>goal</b>.<span class="avoid">Avoid: actor, participant, stakeholder</span></dd>
+    <dt id="t-principal">Principal <span class="home">ARA-002</span></dt><dd>The person who has authority for a <b>goal</b>. The principal sets the goal, approves the <b>plan</b> and accepts the result.<span class="avoid">Avoid: user, human, requester, customer</span></dd>
+    <dt id="t-operator">Operator <span class="home">ARA-001</span></dt><dd>The person who configures a <b>host</b> and its <b>sessions</b>. Not always the <b>principal</b>. Not always the <b>counterpart</b>.<span class="avoid">Avoid: admin, user</span></dd>
+    <dt id="t-counterpart">Counterpart <span class="home">ARA-003</span></dt><dd>The <b>party</b> at the other end of a <b>session</b>: PRINCIPAL, AGENT or NONE. It is a <b>session fact</b>.<span class="avoid">Avoid: human in the loop, operator present, attended</span></dd>
+    <dt id="t-accountable-person">Accountable person <span class="home">ARA-002</span></dt><dd>The person who answers for a <b>unit</b> that an <b>agent</b> does. It is not the <b>worker</b>.<span class="avoid">Avoid: assignee, responsible person</span></dd>
+    <dt id="t-owner">Owner <span class="home">ARA-002</span></dt><dd>The one <b>party</b> that holds the whole <b>goal</b> and changes the <b>plan</b>. The <b>goal record</b> names it.<span class="avoid">Avoid: orchestrator, lead, coordinator, planner, main thread, manager</span></dd>
+    <dt id="t-worker">Worker <span class="home">ARA-002</span></dt><dd>The <b>party</b> that does one <b>unit</b>.<span class="avoid">Avoid: subagent, executor, teammate, sub-task agent</span></dd>
+    <dt id="t-checker">Checker <span class="home">ARA-002</span></dt><dd>The <b>party</b> that tests a <b>unit</b> or a <b>goal</b>. It is not the <b>worker</b>. It can use a <b>check</b>, a <b>judge</b> or a person.<span class="avoid">Avoid: reviewer, validator, verifier, evaluator</span></dd>
+    <dt id="t-surface">Surface <span class="home">ARA-003</span></dt><dd>The <b>party</b> that talks to the <b>principal</b> at this moment. It can change during a <b>goal</b>. The <b>owner</b> does not.<span class="avoid">Avoid: front end, chat agent, assistant</span></dd>
+    <dt id="t-addressee">Addressee <span class="home">ARA-003</span></dt><dd>The one <b>party</b> that a message or a <b>unit</b> names in its TO field.<span class="avoid">Avoid: recipient, assignee, mention</span></dd>
+    <dt id="t-pool">Pool <span class="home">ARA-003</span></dt><dd>The list of <b>parties</b> that the <b>owner</b> permits to take a <b>lease</b> on <b>units</b> of a <b>goal</b>.<span class="avoid">Avoid: team, swarm, crew, fleet</span></dd>
+    <dt id="t-reviewer">Reviewer <span class="home">ARA-004</span></dt><dd>The <b>party</b> with ADVISER <b>standing</b> that reads the <b>cards</b> of many <b>goals</b> and sends a <b>proposal</b> for each <b>overlap</b>. It does not decide.<span class="avoid">Avoid: architect, checker, judge, any party that examines work</span></dd>
+    <dt id="t-steward">Steward <span class="home">ARA-004</span></dt><dd>The <b>party</b> that owns a <b>solution</b>, a <b>corpus</b> or a <b>suite</b> after it is made, and is its one writer.<span class="avoid">Avoid: maintainer, owner</span></dd>
+    <dt id="t-consumer">Consumer <span class="home">ARA-004</span></dt><dd>A <b>goal</b> or a <b>party</b> that depends on a <b>solution</b>.<span class="avoid">Avoid: user, client, dependent</span></dd>
+    <dt id="t-claimant">Claimant <span class="home">ARA-005</span></dt><dd>The <b>party</b> that makes a <b>claim</b>.<span class="avoid">Avoid: author, producer</span></dd>
+    <dt id="t-witness">Witness <span class="home">ARA-005</span></dt><dd>The <b>party</b> or mechanism that captured an <b>item</b>.<span class="avoid">Avoid: verifier, observer</span></dd>
+    <dt id="t-improver">Improver <span class="home">ARA-006</span></dt><dd>The <b>party</b> that writes a change to the <b>corpus</b> at <b>build time</b>. It cannot write to the <b>suite</b>.<span class="avoid">Avoid: optimizer, self-improving agent, learner</span></dd>
+    <dt id="t-dispatcher">Dispatcher <span class="home">ARA-002</span></dt><dd>A program that reads a <b>store</b> and starts <b>sessions</b> for <b>units</b>.<span class="avoid">Avoid: orchestrator, runner, daemon, scheduler</span></dd>
+    <dt id="t-supervisor">Supervisor <span class="home">ARA-003</span></dt><dd>The part of a <b>runtime</b> that lists its <b>sessions</b> and reports the <b>presence</b> of each.<span class="avoid">Avoid: monitor, registry, manager</span></dd>
+  </dl>
+</section>
+<section id="s2">
+  <h2><span class="n">2</span>Places and distances</h2>
+  <p>Where work runs, and how far it travels.</p>
+  <dl class="gl">
+    <dt id="t-runtime">Runtime <span class="home">ALL</span></dt><dd>The software that runs a <b>session</b>: it loads the <b>corpus</b>, starts the tools and holds the <b>limits</b>. It is not <b>run time</b>.<span class="avoid">Avoid: harness, agent framework, client</span></dd>
+    <dt id="t-host">Host <span class="home">ARA-001</span></dt><dd>The machine or <b>runtime</b> where a <b>session</b> runs.<span class="avoid">Avoid: machine, environment, box, device</span></dd>
+    <dt id="t-host-facts">Host facts <span class="home">ARA-001</span></dt><dd>Declared data about a <b>host</b>: capabilities, credential method, and the party that can run <b>build time</b>.<span class="avoid">Avoid: environment variables, machine config</span></dd>
+    <dt id="t-session-facts">Session facts <span class="home">ARA-003</span></dt><dd>Declared data about one <b>session</b>: <b>counterpart</b>, answer path, approval path.<span class="avoid">Avoid: mode, headless flag</span></dd>
+    <dt id="t-workspace">Workspace <span class="home">ARA-002</span></dt><dd>The files that a <b>session</b> can change, under version control.<span class="avoid">Avoid: repo, project folder, working directory</span></dd>
+    <dt id="t-artifact">Artifact <span class="home">ARA-002</span></dt><dd>The thing that the work changes or makes.<span class="avoid">Avoid: output, deliverable, code</span></dd>
+    <dt id="t-platform">Platform <span class="home">ARA-002</span></dt><dd>One <b>dispatcher</b>, its <b>store</b> and the <b>sessions</b> that it starts.<span class="avoid">Avoid: agent OS, system, product</span></dd>
+    <dt id="t-pipeline">Pipeline <span class="home">ARA-001</span></dt><dd>A program outside the <b>session</b> that runs <b>checks</b> at MERGE and the jobs of <b>build time</b>.<span class="avoid">Avoid: CI, CI/CD, workflow, automation</span></dd>
+    <dt id="t-boundary">Boundary <span class="home">ARA-002</span></dt><dd>A line that a <b>party</b> cannot cross freely: a context, a <b>host</b>, an account, a network or a <b>principal</b>.<span class="avoid">Avoid: silo, wall, firewall</span></dd>
+    <dt id="t-rendezvous">Rendezvous <span class="home">ARA-002</span></dt><dd>A <b>store</b> or service that the <b>parties</b> on each side of a <b>boundary</b> can reach.<span class="avoid">Avoid: bus, hub, bridge, relay</span></dd>
+    <dt id="t-trust-domain">Trust domain <span class="home">ARA-003</span></dt><dd>A set of <b>parties</b> under one identity system and one authority.<span class="avoid">Avoid: tenant, organization, account</span></dd>
+    <dt id="t-span">Span <span class="home">ARA-002</span></dt><dd>How far the work travels: CONTEXT, TREE, GROUP, PLATFORM or FEDERATION. It is not a <b>ring</b>.<span class="avoid">Avoid: layer, level, scale, tier</span></dd>
+  </dl>
+</section>
+<section id="s3">
+  <h2><span class="n">3</span>Rules and enforcement</h2>
+  <p><a href="#s1-manual">ARA-001</a>. Where a rule goes and what holds it.</p>
+  <dl class="gl">
+    <dt id="t-rule">Rule <span class="home">ARA-001</span></dt><dd>One sentence that says what an <b>agent</b> must do.<span class="avoid">Avoid: guideline, policy, guardrail, convention, principle</span></dd>
+    <dt id="t-enforcer">Enforcer <span class="home">ARA-001</span></dt><dd>The mechanism that fails when a <b>rule</b> is broken. Each enforcer has one <b>layer</b>.<span class="avoid">Avoid: guardrail, hook, safeguard</span></dd>
+    <dt id="t-layer">Layer <span class="home">ARA-001</span></dt><dd>The strength of an <b>enforcer</b>, from 1 to 6: STRUCTURE, GATE, CHECK, JUDGE, INSTRUCTION, HUMAN REVIEW.<span class="avoid">Avoid: level, tier, a level of a system, rung</span></dd>
+    <dt id="t-control">Control <span class="home">ARA-006</span></dt><dd>An <b>enforcer</b> at <b>Layer</b> 1, 2 or 3. A mechanism decides it, not a model and not a person.<span class="avoid">Avoid: guardrail, any rule or measure, the state of being in charge</span></dd>
+    <dt id="t-gate">Gate <span class="home">ARA-001</span></dt><dd>A <b>control</b> that blocks an action before the action occurs. <b>Layer</b> 2.<span class="avoid">Avoid: hook, permission prompt, approval, promotion</span></dd>
+    <dt id="t-check">Check <span class="home">ARA-001</span></dt><dd>A command that gives pass or fail. <b>Layer</b> 3.<span class="avoid">Avoid: validation, verification, test (as a general word), a decision by a model</span></dd>
+    <dt id="t-judge">Judge <span class="home">ARA-001</span></dt><dd>A model that answers one pass or fail question about a plan, a result or a <b>claim</b>. It did not make the work. <b>Layer</b> 4.<span class="avoid">Avoid: evaluator, critic, reviewer, second opinion</span></dd>
+    <dt id="t-instruction">Instruction <span class="home">ARA-001</span></dt><dd>Text that tells an <b>agent</b> what to do. <b>Layer</b> 5. No mechanism fails when the agent does not follow it.<span class="avoid">Avoid: prompt, guidance, memory</span></dd>
+    <dt id="t-scope">Scope <span class="home">ARA-001</span></dt><dd>Where a <b>rule</b> is true: ORGANIZATION, HOST, USER, PROJECT, PATH or SESSION.<span class="avoid">Avoid: level, the extent of a goal or a unit</span></dd>
+    <dt id="t-trigger">Trigger <span class="home">ARA-001</span></dt><dd>When a <b>rule</b> loads or runs: ALWAYS, ON PATH, ON EVENT or ON DEMAND.<span class="avoid">Avoid: activation, hook</span></dd>
+    <dt id="t-event">Event <span class="home">ARA-001</span></dt><dd>A fixed point in the work at which a mechanism can start an <b>enforcer</b> or a job.<span class="avoid">Avoid: hook, lifecycle stage, phase</span></dd>
+    <dt id="t-fault">Fault <span class="home">ARA-001</span></dt><dd>A result that breaks a <b>rule</b> or an acceptance condition.<span class="avoid">Avoid: violation, defect, bug, mistake, failure mode</span></dd>
+    <dt id="t-finish-check">Finish check <span class="home">ARA-001</span></dt><dd>A <b>check</b> at STOP that can reject the finish of a <b>session</b>.<span class="avoid">Avoid: stop check, completion check, done check</span></dd>
+    <dt id="t-form-check">Form check <span class="home">ARA-005</span></dt><dd>A <b>check</b> that reads text which the <b>claimant</b> wrote. It tests the form of the text. It does not test a fact.<span class="avoid">Avoid: evidence check, verification</span></dd>
+    <dt id="t-register">Register <span class="home">ARA-001</span></dt><dd>A table that records the decisions of one manual, one row for each thing decided. There are six.<span class="avoid">Avoid: log, inventory, backlog, tracker</span></dd>
+    <dt id="t-exception">Exception <span class="home">ARA-001</span></dt><dd>A recorded permission to break a <b>rule</b>, with a reason, an expiry date and an approver.<span class="avoid">Avoid: waiver, override, skip</span></dd>
+  </dl>
+</section>
+<section id="s4">
+  <h2><span class="n">4</span>Work and coordination</h2>
+  <p><a href="#s2-manual">ARA-002</a>. How work is divided, moved and finished.</p>
+  <dl class="gl">
+    <dt id="t-goal">Goal <span class="home">ARA-002</span></dt><dd>One outcome with a finish that can be tested.<span class="avoid">Avoid: project, epic, objective, mission, destination</span></dd>
+    <dt id="t-queue">Queue <span class="home">ARA-002</span></dt><dd>A list of <b>units</b> with no <b>owner</b> and no test of an outcome.<span class="avoid">Avoid: backlog, board</span></dd>
+    <dt id="t-plan">Plan <span class="home">ARA-002</span></dt><dd>The <b>units</b> of a <b>goal</b>, their order and their acceptance conditions.<span class="avoid">Avoid: roadmap, spec, map</span></dd>
+    <dt id="t-unit">Unit <span class="home">ARA-002</span></dt><dd>One piece of work that one <b>worker</b> can complete in one context. Its kind is LOOK, DECISION or BUILD.<span class="avoid">Avoid: task, ticket, issue, story, step, work item</span></dd>
+    <dt id="t-edge">Edge <span class="home">ARA-002</span></dt><dd>A blocking link from one <b>unit</b> or <b>goal</b> to another.<span class="avoid">Avoid: dependency, blocker, link</span></dd>
+    <dt id="t-milestone">Milestone <span class="home">ARA-002</span></dt><dd>A point in a <b>plan</b> at which the <b>owner</b> examines the work of many <b>units</b>.<span class="avoid">Avoid: checkpoint, phase gate, sprint end</span></dd>
+    <dt id="t-brief">Brief <span class="home">ARA-002</span></dt><dd>The message that gives a <b>unit</b> to a <b>worker</b>.<span class="avoid">Avoid: prompt, assignment, delegation, ticket body</span></dd>
+    <dt id="t-report">Report <span class="home">ARA-002</span></dt><dd>The message that returns the result of a <b>unit</b> to the <b>party</b> that sent the <b>brief</b>. A report is a <b>claim</b>.<span class="avoid">Avoid: summary, output, response, status update</span></dd>
+    <dt id="t-notice">Notice <span class="home">ARA-002</span></dt><dd>A message that carries only a <b>record</b> ID and a new state.<span class="avoid">Avoid: notification, webhook, ping, signal</span></dd>
+    <dt id="t-envelope">Envelope <span class="home">ARA-002</span></dt><dd>The fixed fields around each message: route, type, state, <b>origin</b>, key, trace, body and pointers.<span class="avoid">Avoid: header, metadata, schema</span></dd>
+    <dt id="t-origin">Origin <span class="home">ARA-002</span></dt><dd>The label AGENT or PRINCIPAL that is set where a message enters the system. It is not a <b>root</b>.<span class="avoid">Avoid: sender, source, author</span></dd>
+    <dt id="t-record">Record <span class="home">ARA-002</span></dt><dd>One stored entry that a different <b>party</b> can open again.<span class="avoid">Avoid: document, note, file, entry</span></dd>
+    <dt id="t-goal-record">Goal record <span class="home">ARA-002</span></dt><dd>The <b>record</b> of one <b>goal</b>: <b>contents</b>, goal, parties, decisions, open matters, <b>units</b> and log.<span class="avoid">Avoid: plan file, project doc, epic, map</span></dd>
+    <dt id="t-contents">Contents <span class="home">ARA-002</span></dt><dd>The small first page of a <b>goal record</b>. Each <b>session</b> reads it first. It points to the detail.<span class="avoid">Avoid: index, map, summary, table of contents file</span></dd>
+    <dt id="t-store">Store <span class="home">ARA-002</span></dt><dd>A place where <b>records</b> are kept. Each store has a <b>store location</b> and a <b>store class</b>.<span class="avoid">Avoid: database, backend, memory</span></dd>
+    <dt id="t-store-location">Store location <span class="home">ARA-002</span></dt><dd>Where a <b>record</b> is and what it outlives: CONTEXT, SCRIPT, FILE or SERVICE.<span class="avoid">Avoid: storage tier, store type</span></dd>
+    <dt id="t-lease">Lease <span class="home">ARA-002</span></dt><dd>The exclusive hold of one <b>worker</b> on one <b>unit</b>. It has an expiry.<span class="avoid">Avoid: claim, lock, assignment, checkout</span></dd>
+    <dt id="t-life-signal">Life signal <span class="home">ARA-002</span></dt><dd>A message which shows that a <b>worker</b> is active. It is not a <b>signal</b>.<span class="avoid">Avoid: heartbeat, ping, keep-alive</span></dd>
+    <dt id="t-channel">Channel <span class="home">ARA-002</span></dt><dd>How a message moves between <b>parties</b>: CALL, RECORD or NOTICE.<span class="avoid">Avoid: transport, protocol, bus</span></dd>
+    <dt id="t-steer-interface">STEER interface <span class="home">ARA-002</span></dt><dd>The interface from a program to a <b>runtime</b>: start, steer, resume and stop a <b>session</b>.<span class="avoid">Avoid: control interface, remote control, control plane</span></dd>
+    <dt id="t-limit">Limit <span class="home">ARA-002</span></dt><dd>A bound that the <b>runtime</b> holds: depth, width, spend, time, stall or repeat.<span class="avoid">Avoid: budget, quota, guardrail</span></dd>
+  </dl>
+</section>
+<section id="s5">
+  <h2><span class="n">5</span>Standing, reach and view</h2>
+  <p><a href="#s3-manual">ARA-003</a>. Who is in charge, who a session talks to, and what the owner can see.</p>
+  <dl class="gl">
+    <dt id="t-standing">Standing <span class="home">ARA-003</span></dt><dd>The set of actions that the <b>record</b> permits a <b>party</b> to do for one <b>goal</b>: OWNER, WORKER, ADVISER or OBSERVER.<span class="avoid">Avoid: role, permission, control, authority</span></dd>
+    <dt id="t-adviser">Adviser <span class="home">ARA-003</span></dt><dd>A <b>party</b> that is asked for findings. It does not change the <b>plan</b> or the <b>artifact</b>.<span class="avoid">Avoid: consultant, reviewer, critic</span></dd>
+    <dt id="t-observer">Observer <span class="home">ARA-003</span></dt><dd>A <b>party</b> that can read the <b>store</b> and that the <b>record</b> does not name. The default <b>standing</b>.<span class="avoid">Avoid: watcher, subscriber, lurker</span></dd>
+    <dt id="t-award">Award <span class="home">ARA-003</span></dt><dd>The act that gives a <b>unit</b> to a <b>worker</b>. Only the <b>owner</b> or the <b>principal</b> can do it.<span class="avoid">Avoid: assign, delegate, dispatch</span></dd>
+    <dt id="t-announce">Announce <span class="home">ARA-003</span></dt><dd>To make a <b>unit</b> or a <b>card</b> visible. It gives no <b>standing</b>.<span class="avoid">Avoid: broadcast, post, publish to all</span></dd>
+    <dt id="t-enforcement-ladder">Enforcement ladder <span class="home">ARA-003</span></dt><dd>Six <b>rungs</b> that limit who can act on a <b>unit</b>, in order of strength.<span class="avoid">Avoid: control ladder, layers</span></dd>
+    <dt id="t-rung">Rung <span class="home">ARA-003</span></dt><dd>One mechanism of the <b>enforcement ladder</b>: IDENTITY, DELIVERY, LEASE, FENCE, EXPIRY or INSTRUCTION.<span class="avoid">Avoid: control, layer, level</span></dd>
+    <dt id="t-fence">Fence <span class="home">ARA-003</span></dt><dd>A test at a resource that refuses a write from a <b>party</b> that no longer holds the <b>lease</b>.<span class="avoid">Avoid: fencing token, lock, guard</span></dd>
+    <dt id="t-transfer">Transfer <span class="home">ARA-003</span></dt><dd>The <b>record</b> by which the <b>owner</b> moves a <b>unit</b> from one <b>worker</b> to another.<span class="avoid">Avoid: handoff, reassignment</span></dd>
+    <dt id="t-question-path">Question path <span class="home">ARA-003</span></dt><dd>The route of a question when the <b>counterpart</b> is an <b>agent</b>: the <b>worker</b> sets NEEDS INPUT, and the <b>owner</b> answers or asks the <b>principal</b>.<span class="avoid">Avoid: conversation, escalation, chat between agents</span></dd>
+    <dt id="t-reach">Reach <span class="home">ARA-003</span></dt><dd>The resources that a <b>party</b> can use with its own tools and identity.<span class="avoid">Avoid: access, capability, scope</span></dd>
+    <dt id="t-probe">Probe <span class="home">ARA-003</span></dt><dd>One attempt to use a resource, made to find out if it is in <b>reach</b>.<span class="avoid">Avoid: retry, test call</span></dd>
+    <dt id="t-routing-rule">Routing rule <span class="home">ARA-003</span></dt><dd>A stored <b>rule</b> that tells a <b>party</b> when to send work out, and to which party. Its kind is CAPABILITY or POLICY.<span class="avoid">Avoid: delegation rule, handoff rule</span></dd>
+    <dt id="t-policy-boundary">Policy boundary <span class="home">ARA-003</span></dt><dd>A <b>rule</b> of the organization that says where a type of data or work must stay.<span class="avoid">Avoid: compliance rule, data residency</span></dd>
+    <dt id="t-view">View <span class="home">ARA-003</span></dt><dd>What the <b>owner</b> can see and steer of other <b>sessions</b>: LIST, PRESENCE, HOLDS, SEND, START and STOP.<span class="avoid">Avoid: dashboard, session list, visibility</span></dd>
+    <dt id="t-registry">Registry <span class="home">ARA-003</span></dt><dd>A <b>view</b> of the <b>sessions</b> in one <b>trust domain</b>. It gives no <b>standing</b>.<span class="avoid">Avoid: catalog, directory, package list</span></dd>
+    <dt id="t-presence">Presence <span class="home">ARA-003</span></dt><dd>The observed condition of a <b>session</b>: ACTIVE, WAITING, IDLE, OFFLINE or STALE.<span class="avoid">Avoid: status, health, state of a unit</span></dd>
+  </dl>
+</section>
+<section id="s6">
+  <h2><span class="n">6</span>Solutions and convergence</h2>
+  <p><a href="#s4-manual">ARA-004</a>. How to find what exists, and how two goals come to one solution.</p>
+  <dl class="gl">
+    <dt id="t-solution">Solution <span class="home">ARA-004</span></dt><dd>A thing that other work will depend on: a module, a tool, a format, a language, a protocol, a schema, a service or a dependency.<span class="avoid">Avoid: component, library, asset, capability</span></dd>
+    <dt id="t-need">Need <span class="home">ARA-004</span></dt><dd>One sentence that says what a <b>solution</b> is for.<span class="avoid">Avoid: requirement, use case, problem statement</span></dd>
+    <dt id="t-ring">Ring <span class="home">ARA-004</span></dt><dd>How far a <b>look</b> goes: SELF, WORKSPACE, PORTFOLIO, ORGANIZATION or WORLD. It is not a <b>span</b>.<span class="avoid">Avoid: span, scope, level, radius</span></dd>
+    <dt id="t-look">Look <span class="home">ARA-004</span></dt><dd>One search of the <b>rings</b> for a <b>solution</b> that meets a <b>need</b>.<span class="avoid">Avoid: research, prior-art search, discovery, survey</span></dd>
+    <dt id="t-look-record">Look record <span class="home">ARA-004</span></dt><dd>The stored result of a <b>look</b>: need, rings, <b>sources</b>, <b>options</b>, <b>verdict</b>, risks and <b>beat</b>.<span class="avoid">Avoid: research report, findings, decision doc</span></dd>
+    <dt id="t-source">Source <span class="home">ARA-004</span></dt><dd>One place that a <b>look</b> searches, or one place that a statement comes from.<span class="avoid">Avoid: reference, link, citation; the signal behind a case</span></dd>
+    <dt id="t-option">Option <span class="home">ARA-004</span></dt><dd>A <b>solution</b> that a <b>look</b> found.<span class="avoid">Avoid: candidate, alternative, match, hit</span></dd>
+    <dt id="t-card">Card <span class="home">ARA-004</span></dt><dd>A small description of one <b>solution</b>: its <b>need</b>, its interface, its state and its <b>steward</b>. A card is a <b>knowledge item</b>.<span class="avoid">Avoid: catalog entry, decision record, spec, README</span></dd>
+    <dt id="t-intent">Intent <span class="home">ARA-004</span></dt><dd>A <b>card</b> for a <b>solution</b> that is decided and not yet made.<span class="avoid">Avoid: plan, proposal, draft, RFC</span></dd>
+    <dt id="t-catalog">Catalog <span class="home">ARA-004</span></dt><dd>The set of <b>cards</b> that the <b>parties</b> of one <b>ring</b> can read.<span class="avoid">Avoid: registry, index, portal, inventory</span></dd>
+    <dt id="t-twin">Twin <span class="home">ARA-004</span></dt><dd>One of two <b>solutions</b>, made or intended by different <b>goals</b>, that meet the same <b>need</b>.<span class="avoid">Avoid: duplicate, copy, duplicate work</span></dd>
+    <dt id="t-overlap">Overlap <span class="home">ARA-004</span></dt><dd>The condition where <b>twins</b> exist.<span class="avoid">Avoid: duplication, conflict, collision</span></dd>
+    <dt id="t-verdict">Verdict <span class="home">ARA-004</span></dt><dd>The decision on an <b>option</b> (ADOPT, EXTEND, COMPOSE or BUILD) or on an <b>overlap</b> (SEPARATE, ALIGN, JOIN or EXTRACT).<span class="avoid">Avoid: outcome, recommendation, ruling</span></dd>
+    <dt id="t-proposal">Proposal <span class="home">ARA-004</span></dt><dd>The message of the <b>reviewer</b> about one <b>overlap</b>. The <b>principal</b> decides.<span class="avoid">Avoid: candidate, recommendation, suggestion</span></dd>
+    <dt id="t-beat">Beat <span class="home">ARA-004</span></dt><dd>An <b>event</b> at which a <b>party</b> looks again: START, DECISION, CARD, MILESTONE, SCHEDULE or OUTSIDE.<span class="avoid">Avoid: checkpoint, sync, review meeting, life signal</span></dd>
+    <dt id="t-shared-goal">Shared goal <span class="home">ARA-004</span></dt><dd>A <b>goal</b> whose outcome is one <b>solution</b> that two or more <b>goals</b> depend on.<span class="avoid">Avoid: platform project, common component, shared map</span></dd>
+  </dl>
+</section>
+<section id="s7">
+  <h2><span class="n">7</span>Evidence and trust</h2>
+  <p><a href="#s5-manual">ARA-005</a>. How a claim gets evidence, and how strong the evidence is.</p>
+  <dl class="gl">
+    <dt id="t-claim">Claim <span class="home">ARA-005</span></dt><dd>One statement that a <b>party</b> gives as true.<span class="avoid">Avoid: assertion, finding, fact; a hold on a unit (use lease)</span></dd>
+    <dt id="t-evidence">Evidence <span class="home">ARA-005</span></dt><dd>A <b>record</b> that a <b>party</b> other than the <b>claimant</b> can open again.<span class="avoid">Avoid: proof (as a general word), citation, justification</span></dd>
+    <dt id="t-item">Item <span class="home">ARA-005</span></dt><dd>One stored piece of <b>evidence</b>, with its six fields.<span class="avoid">Avoid: artifact, attachment, entry; a knowledge item</span></dd>
+    <dt id="t-pointer">Pointer <span class="home">ARA-005</span></dt><dd>An address that a different <b>party</b> can open: a version and a line, a <b>record</b> ID, or a stored copy and its hash.<span class="avoid">Avoid: link, reference, citation</span></dd>
+    <dt id="t-quote">Quote <span class="home">ARA-005</span></dt><dd>The exact words of a <b>source</b> that a <b>claim</b> depends on.<span class="avoid">Avoid: excerpt, snippet, paraphrase</span></dd>
+    <dt id="t-capture">Capture <span class="home">ARA-005</span></dt><dd>The act that makes an <b>item</b> at the moment the <b>evidence</b> is read or made.<span class="avoid">Avoid: logging, citing after the work</span></dd>
+    <dt id="t-proxy">Proxy <span class="home">ARA-005</span></dt><dd>A thing that is easier to observe than the thing the <b>claim</b> is about.<span class="avoid">Avoid: indicator, signal, stand-in</span></dd>
+    <dt id="t-root">Root <span class="home">ARA-005</span></dt><dd>The first place that a statement came from. Two <b>sources</b> with one root are one source. It is not an <b>origin</b>.<span class="avoid">Avoid: original, primary (as a count)</span></dd>
+    <dt id="t-basis">Basis <span class="home">ARA-005</span></dt><dd>One word on each <b>claim</b>: MEASURED, INFERRED or GUESS.<span class="avoid">Avoid: confidence, certainty score</span></dd>
+    <dt id="t-grade">Grade <span class="home">ARA-005</span></dt><dd>One letter, A to E, calculated from the fields of an <b>item</b>: WITNESSED, RECORDED, JUDGED, DERIVED or ASSERTED.<span class="avoid">Avoid: confidence, score, quality, layer</span></dd>
+    <dt id="t-support">Support <span class="home">ARA-005</span></dt><dd>What the <b>evidence</b> says about one specific <b>claim</b>: REPRODUCED, CONSISTENT, CONTESTED or NOT JUDGED.<span class="avoid">Avoid: relevance, grounding, state</span></dd>
+    <dt id="t-floor">Floor <span class="home">ARA-005</span></dt><dd>The lowest <b>grade</b> that a step accepts.<span class="avoid">Avoid: threshold, bar, need</span></dd>
+    <dt id="t-ledger">Ledger <span class="home">ARA-005</span></dt><dd>The list of <b>claims</b> and <b>items</b> of one <b>goal</b>.<span class="avoid">Avoid: log, evidence section, audit trail</span></dd>
+    <dt id="t-handoff">Handoff <span class="home">ARA-005</span></dt><dd>A point where a <b>claim</b> goes from one <b>party</b> or one <b>store</b> to the next.<span class="avoid">Avoid: transfer, delegation, pass-off</span></dd>
+    <dt id="t-handoff-check">Handoff check <span class="home">ARA-005</span></dt><dd>The ordered tests on a <b>claim</b> at a <b>handoff</b>. Steps 1 to 4 are <b>checks</b>. Step 5 is a <b>judge</b>. Step 6 is the <b>sample</b>.<span class="avoid">Avoid: review, verification pass, end check</span></dd>
+    <dt id="t-sample">Sample <span class="home">ARA-005</span></dt><dd>The step in which a person examines a small random part of what the <b>checks</b> and <b>judges</b> passed.<span class="avoid">Avoid: spot check, audit, human review</span></dd>
+    <dt id="t-calibration">Calibration <span class="home">ARA-005</span></dt><dd>A measurement of how frequently a <b>judge</b> agrees with labels that people made.<span class="avoid">Avoid: tuning, validation of the judge</span></dd>
+    <dt id="t-store-class">Store class <span class="home">ARA-005</span></dt><dd>How a <b>store</b> changes: EVIDENCE, KNOWLEDGE, TASK STATE, MEMORY or INDEX.<span class="avoid">Avoid: store type, storage tier, store location</span></dd>
+    <dt id="t-evidence-store">Evidence store <span class="home">ARA-005</span></dt><dd>A <b>store</b> where <b>items</b> are added and not changed.<span class="avoid">Avoid: log, archive, raw data</span></dd>
+    <dt id="t-knowledge-item">Knowledge item <span class="home">ARA-005</span></dt><dd>A stored statement that points to its <b>evidence</b>. When it is replaced, the old one points to the new one. It is not an <b>item</b>.<span class="avoid">Avoid: fact, note, wiki page, memory</span></dd>
+    <dt id="t-task-store">Task store <span class="home">ARA-005</span></dt><dd>A <b>store</b> of the class TASK STATE: <b>goals</b>, <b>units</b>, states and <b>leases</b>. One writer for each <b>record</b>.<span class="avoid">Avoid: tracker, board, issue system</span></dd>
+    <dt id="t-memory">Memory <span class="home">ARA-005</span></dt><dd>A <b>store</b> that one <b>party</b> writes for itself. It has the lowest authority. It is not a <b>source</b>.<span class="avoid">Avoid: knowledge, notes, context, learned rules</span></dd>
+    <dt id="t-index">Index <span class="home">ARA-005</span></dt><dd>A search structure that is calculated from a <b>store</b>. It can be deleted and made again.<span class="avoid">Avoid: contents, catalog, summary, the record</span></dd>
+  </dl>
+</section>
+<section id="s8">
+  <h2><span class="n">8</span>Improvement and the corpus</h2>
+  <p><a href="#s6-manual">ARA-006</a>. How the system gets better, and how you show it.</p>
+  <dl class="gl">
+    <dt id="t-corpus">Corpus <span class="home">ARA-006</span></dt><dd>The versioned set of <b>instructions</b>, <b>procedures</b>, tool definitions, <b>controls</b> and <b>cases</b> that makes an <b>agent</b> behave as it does.<span class="avoid">Avoid: prompt library, configuration, harness, rules</span></dd>
+    <dt id="t-part">Part <span class="home">ARA-006</span></dt><dd>One section of the <b>corpus</b> with one load rule: CONTROLS, MAP, PROCEDURES, TOOL TEXT, JUDGE TEXT or SUITE.<span class="avoid">Avoid: component, module, file</span></dd>
+    <dt id="t-map">Map <span class="home">ARA-006</span></dt><dd>The <b>part</b> of the <b>corpus</b> that loads in every <b>session</b>. It is small. It points to the other parts.<span class="avoid">Avoid: always set, always-loaded text, memory file, system prompt, contents</span></dd>
+    <dt id="t-procedure">Procedure <span class="home">ARA-001</span></dt><dd>A method in ordered steps that loads on demand, with a short description of when to use it.<span class="avoid">Avoid: skill, playbook, runbook, command</span></dd>
+    <dt id="t-package">Package <span class="home">ARA-001</span></dt><dd>The versioned unit that carries a <b>corpus</b> to a <b>scope</b>.<span class="avoid">Avoid: plugin, bundle, extension</span></dd>
+    <dt id="t-run-time">Run time <span class="home">ARA-006</span></dt><dd>The period in which a <b>session</b> does work for a <b>goal</b>. It is not the <b>runtime</b>.<span class="avoid">Avoid: inference time, execution</span></dd>
+    <dt id="t-build-time">Build time <span class="home">ARA-006</span></dt><dd>The period in which the <b>corpus</b> is changed, tested and released. No <b>goal</b> work occurs.<span class="avoid">Avoid: compile time, training, offline</span></dd>
+    <dt id="t-session-record">Session record <span class="home">ARA-006</span></dt><dd>The full record of one <b>session</b> that the <b>runtime</b> keeps. It is <b>evidence</b>.<span class="avoid">Avoid: transcript, log, history, trace</span></dd>
+    <dt id="t-signal">Signal <span class="home">ARA-006</span></dt><dd>One place in a <b>session record</b> that shows a <b>fault</b> or a confirmed good method.<span class="avoid">Avoid: lesson, feedback, learning, event, notice</span></dd>
+    <dt id="t-candidate">Candidate <span class="home">ARA-006</span></dt><dd>A proposed change to the <b>corpus</b>, with its <b>signals</b>. No <b>session</b> loads it.<span class="avoid">Avoid: proposal, suggestion, lesson, memory note; a solution that a look found (use option)</span></dd>
+    <dt id="t-staging">Staging <span class="home">ARA-006</span></dt><dd>The place where <b>candidates</b> are kept. No <b>session</b> loads it.<span class="avoid">Avoid: inbox, drafts, pending memory</span></dd>
+    <dt id="t-case">Case <span class="home">ARA-006</span></dt><dd>One request with a start state, a <b>grader</b> and a <b>reference</b>.<span class="avoid">Avoid: eval, test, task, benchmark item</span></dd>
+    <dt id="t-trial">Trial <span class="home">ARA-006</span></dt><dd>One run of one <b>case</b>.<span class="avoid">Avoid: run, attempt, sample</span></dd>
+    <dt id="t-grader">Grader <span class="home">ARA-006</span></dt><dd>The <b>check</b> or <b>judge</b> that gives a <b>trial</b> the result PASS or FAIL.<span class="avoid">Avoid: checker, scorer, evaluator</span></dd>
+    <dt id="t-reference">Reference <span class="home">ARA-006</span></dt><dd>A known correct result for a <b>case</b>.<span class="avoid">Avoid: golden answer, expected output, source</span></dd>
+    <dt id="t-null-worker">Null worker <span class="home">ARA-006</span></dt><dd>A <b>worker</b> that does no work and returns. A <b>grader</b> that passes it has a <b>fault</b>.<span class="avoid">Avoid: no-op, empty run</span></dd>
+    <dt id="t-suite">Suite <span class="home">ARA-006</span></dt><dd>The set of <b>cases</b> of one <b>corpus</b>.<span class="avoid">Avoid: benchmark, eval set, test suite</span></dd>
+    <dt id="t-delta">Delta <span class="home">ARA-006</span></dt><dd>The difference in <b>suite</b> results with a change and without it.<span class="avoid">Avoid: improvement, gain, lift</span></dd>
+    <dt id="t-effect-test">Effect test <span class="home">ARA-001</span></dt><dd>Paired <b>trials</b> with one <b>rule</b> or one <b>part</b> and without it. It gives the <b>delta</b> and the spread.<span class="avoid">Avoid: A/B test, ablation, vibe check</span></dd>
+    <dt id="t-promotion">Promotion <span class="home">ARA-006</span></dt><dd>The act that puts a proved <b>candidate</b> into the <b>corpus</b>. A person does it.<span class="avoid">Avoid: merge, approval, gate, auto-apply</span></dd>
+    <dt id="t-release">Release <span class="home">ARA-006</span></dt><dd>One version of the <b>corpus</b>, with the model version and the <b>suite</b> result that it was proved on.<span class="avoid">Avoid: deploy, version, snapshot</span></dd>
+    <dt id="t-consolidation">Consolidation <span class="home">ARA-006</span></dt><dd>A job that compares <b>memory</b> and <b>knowledge items</b> with the <b>session records</b> and makes <b>candidates</b>.<span class="avoid">Avoid: memory cleanup, compaction, dreaming, reflection</span></dd>
+  </dl>
+</section>
+<section id="s9">
+  <h2><span class="n">9</span>Terms that look alike</h2>
+  <p>These pairs caused the differences that issue 2 resolved. Keep them apart.</p>
+  <div class="scroll">
+    <table class="txt">
+      <thead><tr><th>Not the same</th><th>Difference</th></tr></thead>
+      <tbody>
+        <tr><td>Span · Ring</td><td>A span says how far the work travels. A ring says how far the look goes. A session at Span 1 can look at Ring 5.</td></tr>
+        <tr><td>Layer · Rung · Grade</td><td>A layer ranks an enforcer. A rung ranks a mechanism that limits who can act. A grade ranks an item of evidence. Do not calculate one from another.</td></tr>
+        <tr><td>Store location · Store class</td><td>The location says where a record is and what it outlives. The class says how it changes. One product can hold two classes.</td></tr>
+        <tr><td>Claim · Lease</td><td>A claim is a statement. A lease is the hold of a worker on a unit.</td></tr>
+        <tr><td>Option · Candidate</td><td>An option is a solution that a look found. A candidate is a proposed change to the corpus.</td></tr>
+        <tr><td>Origin · Root</td><td>The origin says who put a message into the system. The root says where a statement first came from.</td></tr>
+        <tr><td>Handoff · Transfer</td><td>A handoff is a point where a claim goes to the next party. A transfer moves a unit to a new worker.</td></tr>
+        <tr><td>Check · Judge · Checker · Grader</td><td>A check is a command. A judge is a model. A checker is the party that tests work. A grader is the check or judge of one case.</td></tr>
+        <tr><td>Reviewer · Checker</td><td>The reviewer reads across goals and proposes. A checker tests one unit or one goal.</td></tr>
+        <tr><td>Owner · Steward · Principal</td><td>The owner holds one goal. The steward owns a solution, a corpus or a suite after it is made. The principal is the person with authority.</td></tr>
+        <tr><td>Operator · Principal · Counterpart</td><td>The operator configures. The principal has authority. The counterpart is at the other end of the session. They can be three parties.</td></tr>
+        <tr><td>Signal · Life signal · Notice</td><td>A signal shows a fault or a good method in a session record. A life signal shows that a worker is active. A notice carries a record ID and a state.</td></tr>
+        <tr><td>Map · Contents · Index</td><td>The map is the corpus part that loads in each session. The contents is the first page of a goal record. An index is calculated and can be made again.</td></tr>
+        <tr><td>Runtime · Run time</td><td>The runtime is software. Run time is a period.</td></tr>
+        <tr><td>Control · Standing</td><td>A control is an enforcer that a mechanism decides. Standing is what a party is permitted to do for a goal.</td></tr>
+        <tr><td>Item · Knowledge item · Case</td><td>An item is one piece of evidence. A knowledge item is a statement that points to evidence. A case is one request with a grader.</td></tr>
+        <tr><td>Proposal · Candidate · Intent</td><td>A proposal is the message of the reviewer. A candidate is a change to the corpus that is not proved. An intent is a card for a solution that is not yet made.</td></tr>
+        <tr><td>Scope · the whole goal</td><td>A scope is where a rule is true. The extent of the work is "the whole goal" or "the unit".</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<p class="xref">Form: one glossary, opinionated terms, tight definitions, aliases to avoid. Changes: see "Read first", Section 7.</p>
+</article>

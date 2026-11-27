@@ -1,0 +1,616 @@
+<article class="doc">
+
+<header class="sheet">
+  <h1>Agent Evidence Architecture Manual</h1>
+  <div class="meta"><span>DOC ARA-005</span><span>ISSUE 2</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
+</header>
+
+<section id="s1">
+  <h2><span class="n">1</span>Purpose and application</h2>
+  <p>This manual tells you how to make the claims of an agent open to a check: how a claim gets its evidence, who captures the evidence, how strong the evidence is, how strong it must be before work continues, and when it stops being valid. It applies at each span of <a href="#s2-manual">ARA-002</a>: inside one session, between sessions on one host, and between systems on a network. It does not name products.</p>
+  <p>This manual does not repeat <a href="#s1-manual">ARA-001</a>, <a href="#s2-manual">ARA-002</a>, <a href="#s3-manual">ARA-003</a> or <a href="#s4-manual">ARA-004</a>. Section 17 lists what those manuals already contain. Section 18 lists the differences that this session found. Issue 2 applied each resolution to the earlier manuals.</p>
+  <div class="note"><b>PRINCIPLE</b><br>A claim is not evidence. Evidence is a record that a party other than the claimant can open again. Make five decisions for each claim that other work will depend on: ANCHOR, WITNESS, GRADE, FLOOR and LIFE. Record the decisions in one register.</div>
+  <dl>
+    <dt>ANCHOR</dt><dd>What the claim points to, and when the pointer is made. Section 6.</dd>
+    <dt>WITNESS</dt><dd>Who captured the evidence. Section 3.</dd>
+    <dt>GRADE</dt><dd>How strong the evidence is. Sections 3 and 4.</dd>
+    <dt>FLOOR</dt><dd>The lowest grade that the next step accepts. Section 5.</dd>
+    <dt>LIFE</dt><dd>When the evidence stops being valid. Section 7.</dd>
+  </dl>
+  <h3>Terms</h3>
+  <p>The <a href="#glossary">glossary</a> holds the one definition of each term. This list is a short form. If the two differ, the glossary is correct.</p>
+  <p>Goal, unit, principal, owner, worker, checker, brief, report, record, store and boundary have the <a href="#s2-manual">ARA-002</a> definitions. Layer, gate, check, judge, enforcer and trigger have the <a href="#s1-manual">ARA-001</a> definitions. Standing and counterpart have the <a href="#s3-manual">ARA-003</a> definitions. Source, card and look record have the <a href="#s4-manual">ARA-004</a> definitions.</p>
+  <dl>
+    <dt>Claim</dt><dd>One statement that a party gives as true.</dd>
+    <dt>Claimant</dt><dd>The party that makes the claim.</dd>
+    <dt>Item</dt><dd>One stored piece of evidence, with its fields.</dd>
+    <dt>Pointer</dt><dd>An address that a different party can open: a version and a line, a record ID, a stored copy and its hash.</dd>
+    <dt>Quote</dt><dd>The exact words of a source that a claim depends on.</dd>
+    <dt>Capture</dt><dd>The act that makes an item at the moment the evidence is read or made.</dd>
+    <dt>Witness</dt><dd>The party or mechanism that captured the item.</dd>
+    <dt>Proxy</dt><dd>A thing that is easier to observe than the thing the claim is about.</dd>
+    <dt>Root</dt><dd>The first place that a statement came from. Two sources with one root are one source.</dd>
+    <dt>Basis</dt><dd>One word on each claim: MEASURED, INFERRED or GUESS.</dd>
+    <dt>Grade</dt><dd>One letter, A to E, calculated from the fields of an item.</dd>
+    <dt>Support</dt><dd>What the evidence says about one specific claim.</dd>
+    <dt>Floor</dt><dd>The lowest grade that a step accepts.</dd>
+    <dt>Ledger</dt><dd>The list of claims and items of one goal.</dd>
+    <dt>Handoff</dt><dd>A point where a claim goes from one party or one store to the next.</dd>
+    <dt>Evidence store</dt><dd>A store where items are added and not changed.</dd>
+    <dt>Knowledge item</dt><dd>A stored statement that points to its evidence. A card is one type.</dd>
+    <dt>Index</dt><dd>A search structure that is calculated from a store.</dd>
+    <dt>Calibration</dt><dd>A measurement of how frequently a judge agrees with labels that people made.</dd>
+  </dl>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>The claim test</h2>
+  <div class="note"><b>PRINCIPLE</b><br>An agent gives a guess and a measurement in the same words. A reader cannot tell them apart. Mark each claim. Give evidence only to the claims that other work depends on.</div>
+  <p>Do not make an item for each sentence. Apply this test to each claim in a report, a finish message or a knowledge item. If one answer is yes, the claim needs an item and Sections 3 to 8 apply.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Test</th><th>Question</th></tr></thead>
+      <tbody>
+        <tr><td>DEPEND</td><td>Will a different unit, goal or party act on the claim?</td></tr>
+        <tr><td>STORE</td><td>Will the claim be written into a store that later sessions read as fact?</td></tr>
+        <tr><td>FINISH</td><td>Does the claim say that work is complete or that a check passed?</td></tr>
+        <tr><td>COST TO REVERSE</td><td>If the claim is false, does the repair cost more than one unit of work?</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>Put a basis on each claim, with or without an item: MEASURED, INFERRED or GUESS. The basis costs one word.</li>
+    <li>MEASURED means that an item exists. If no pointer opens, the basis is not MEASURED.</li>
+    <li>If each answer is no, write the basis and continue. Do not make an item.</li>
+    <li>Do not use a number for confidence. A model gives a high number to a false claim, and the number increases when the evidence disagrees.</li>
+    <li>Permit the answer "not known". A party that has no permitted way to say it will make a claim.</li>
+  </ol>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>Fields of an item</h2>
+  <div class="note"><b>PRINCIPLE</b><br>Ask two questions about each item. Who could have made this false? What would have failed if the claim were false? Record the answers as fields. Do not record an opinion of the evidence.</div>
+  <figure>
+    <svg viewBox="0 0 380 300" role="img" aria-label="Two axes. Across: directness, from proxy to the real thing. Up: how little trust in the producer is necessary. The strongest evidence is a witnessed observation of the real thing. A pass from a mechanical check on a proxy is strong for the rule it holds and weak for behavior.">
+      <text class="lab" x="100" y="16" text-anchor="middle">PROXY</text>
+      <text class="lab" x="282" y="16" text-anchor="middle">REAL THING</text>
+      <rect class="bx" x="8" y="24" width="182" height="126"/>
+      <text class="lab" x="18" y="44">MECHANICAL, PROXY</text>
+      <text class="sm" x="18" y="62">Compile, lint, pipeline pass.</text>
+      <text class="sm" x="18" y="80">Strong: the rule that the</text>
+      <text class="sm" x="18" y="94">check holds.</text>
+      <text class="sm" x="18" y="112">Weak: "it operates for</text>
+      <text class="sm" x="18" y="126">the user".</text>
+      <rect class="hard" x="190" y="24" width="182" height="126"/>
+      <text class="lab" x="200" y="44">WITNESSED, REAL</text>
+      <text class="sm" x="200" y="62">The runtime records a run</text>
+      <text class="sm" x="200" y="76">on the real artifact, or</text>
+      <text class="sm" x="200" y="90">reads the system of record.</text>
+      <text class="sm" x="200" y="112">Strongest. Bound to one</text>
+      <text class="sm" x="200" y="126">version.</text>
+      <rect class="soft" x="8" y="150" width="182" height="126"/>
+      <text class="lab" x="18" y="170">CLAIMANT, PROXY</text>
+      <text class="sm" x="18" y="188">"It compiles." "It will</text>
+      <text class="sm" x="18" y="202">operate." Old output.</text>
+      <text class="sm" x="18" y="224">Weakest. A claim with</text>
+      <text class="sm" x="18" y="238">no item.</text>
+      <rect class="soft" x="190" y="150" width="182" height="126"/>
+      <text class="lab" x="200" y="170">JUDGED, REAL</text>
+      <text class="sm" x="200" y="188">A party that did not make</text>
+      <text class="sm" x="200" y="202">the work operates the real</text>
+      <text class="sm" x="200" y="216">artifact and gives a result.</text>
+      <text class="sm" x="200" y="238">Strong for behavior.</text>
+      <text class="sm" x="200" y="252">Do it more than one time.</text>
+      <text class="sm" x="190" y="294" text-anchor="middle">Up: less trust in the producer is necessary.</text>
+    </svg>
+    <figcaption><b>FIG 1.</b> Two axes of evidence. Solid outline: a mechanism made the record. Dashed outline: a model or a person decided. A mechanical pass on a proxy does not rank above a judged run on the real thing for a claim about behavior.</figcaption>
+  </figure>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Field</th><th>Values</th><th>Question it answers</th></tr></thead>
+      <tbody>
+        <tr><td>DECIDED BY</td><td>MECHANICAL. MODEL. PERSON.</td><td>Does a second run give the same answer?</td></tr>
+        <tr><td>WITNESS</td><td>CLAIMANT. EMPTY CONTEXT: the same model, with no view of the work. OTHER MODEL. RUNTIME. PERSON. EXISTED BEFORE.</td><td>Who could have made it false?</td></tr>
+        <tr><td>DIRECTNESS</td><td>REAL: the real artifact or the system of record. PROXY. REASONING.</td><td>Does the item touch the thing that the claim is about?</td></tr>
+        <tr><td>SEEN TO FAIL</td><td>A pointer to a run where the check failed. Or NONE.</td><td>Would the check have failed if the claim were false?</td></tr>
+        <tr><td>BINDING</td><td>The version or the content hash. The command. The time.</td><td>Which exact thing was observed?</td></tr>
+        <tr><td>ROOTS</td><td>The number of sources after copies are removed. The number of repeat runs that agree.</td><td>Is the agreement real?</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>Record the six fields when the item is captured. Do not add them later from memory.</li>
+    <li>A mechanical check gives you a result that you can get again. It does not give you a true result. A test that cannot fail is mechanical and has no value.</li>
+    <li>Rank an item by the claim. For "this rule holds", a mechanical check is the direct item. For "this operates for the user", a run on the real artifact is the direct item.</li>
+    <li>The witness is strong when the claimant could not change the check or the record. A second model is not sufficient for this. A model can have the same error as the claimant.</li>
+    <li>Count roots, not sources. Remove copies and near copies before you count. An agent gives five copies of one page the same weight as five independent pages.</li>
+    <li>Do not ask a model how reliable a source is and use the answer as a field. Record the class of the source: primary, secondary, or not known.</li>
+    <li>For a model or a person as checker, record the number of runs and how many agree. One run is not a result (<a href="#s1-manual">ARA-001</a> Section 8).</li>
+    <li>For a case, SEEN TO FAIL is one of three proofs: RED, REFERENCE and NULL (<a href="#s6-manual">ARA-006</a> Section 7). A grader with a fault also fails.</li>
+  </ol>
+</section>
+
+<section id="s4">
+  <h2><span class="n">4</span>Grades</h2>
+  <p>Calculate the grade from the fields. Do not let a party select the grade of its own item.</p>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Grade</th><th>The fields show</th><th>Examples</th><th>Basis</th></tr></thead>
+      <tbody>
+        <tr><td>A WITNESSED</td><td>Mechanical check or a read of state. Real artifact. Captured by the runtime or by a party that is not the claimant. Bound to a version. Seen to fail. The claimant could not change the check.</td><td>A test run that the finish check starts. A row that is read from the system of record. A quote that matches a stored copy with a hash.</td><td>MEASURED</td></tr>
+        <tr><td>B RECORDED</td><td>As A, but one of these is absent: independent capture, seen to fail, or a check that the claimant cannot change.</td><td>A command and its output that the claimant shows. A test that the claimant wrote and showed to fail. A quote that matches the live page.</td><td>MEASURED</td></tr>
+        <tr><td>C JUDGED</td><td>A result from a model or a person that is not the claimant. The criteria were fixed before the work.</td><td>A checker with an empty context. A judge with a calibration record. A person who examines a sample.</td><td>INFERRED</td></tr>
+        <tr><td>D DERIVED</td><td>Reasoning from an artifact or a document. Or a stored statement that was not examined again after it was written.</td><td>A memory note with a pointer. A report from an agent with pointers that were not opened. One web page with no second root.</td><td>INFERRED</td></tr>
+        <tr><td>E ASSERTED</td><td>A claim with no pointer that opens.</td><td>"All tests pass." A memory note with no source. A confidence value.</td><td>GUESS</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>Change a grade</h3>
+  <ol>
+    <li>Go down one grade for each of these: the claimant wrote or could change the check; the item is bound to a different version or an old copy; a tool gave an empty, cut or old result; one run only of a judge; the sources have one root.</li>
+    <li>Go up one grade when a check is shown to fail and then to pass, or when two independent methods agree.</li>
+    <li>Do not go up because more sources say the same thing. First show that the roots are different.</li>
+  </ol>
+  <h3>Support</h3>
+  <p>The grade describes the item. It does not say that the item is about this claim. Record a second field for each claim.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Support</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>REPRODUCED</td><td>A second party got the same result from the pointer.</td></tr>
+        <tr><td>CONSISTENT</td><td>The item agrees with the claim. No party has done it again.</td></tr>
+        <tr><td>CONTESTED</td><td>Two items disagree. Record the type: one is old, the sources have different opinions, or one is false.</td></tr>
+        <tr><td>NOT JUDGED</td><td>No party compared the item with the claim.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>A pointer that opens shows that the source exists. It does not show that the source supports the claim. These are two checks.</li>
+    <li>When two items disagree, tell the party that resolves it the type of the conflict. A party that knows the type gives a better result than a party that must find the type.</li>
+  </ol>
+  <div class="note"><b>CAUTION</b><br>This grade set is an assembly. No source gives it. It is not tested. Use it to make the fields visible. Change the rules when your own records show a better split.</div>
+</section>
+
+<section id="s5">
+  <h2><span class="n">5</span>Floors</h2>
+  <div class="note"><b>PRINCIPLE</b><br>Keep the strength of the evidence apart from the decision to continue. The step sets the floor. The cost to reverse the step sets how high the floor is.</div>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Step</th><th>Floor</th><th>Reason</th></tr></thead>
+      <tbody>
+        <tr><td>EXPLORE</td><td>E. Mark the basis.</td><td>The work stays in one context. It is easy to discard.</td></tr>
+        <tr><td>BUILD ON</td><td>D, with pointers.</td><td>The next step in the same unit depends on the claim.</td></tr>
+        <tr><td>HAND OFF</td><td>B. C for a claim that only a judgment can support.</td><td>A different party will take the claim as a fact.</td></tr>
+        <tr><td>CLOSE</td><td>B, from a witness that is not the worker. A where the runtime can capture it.</td><td>The state of the unit changes. Other units start.</td></tr>
+        <tr><td>WRITE TO KNOWLEDGE</td><td>B, and the support is not NOT JUDGED.</td><td>Each later session will read the statement as true.</td></tr>
+        <tr><td>NOT REVERSIBLE</td><td>A, and the principal approves (<a href="#s2-manual">ARA-002</a> Section 9, RISK).</td><td>No repair is possible.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>Write the floor in the brief. The worker then knows what to capture before it starts.</li>
+    <li>If an item is below the floor, the step does not occur. The claim stays in the ledger with its grade.</li>
+    <li>Do not increase each floor to A. Each item costs time. A floor that is too high makes parties give false items.</li>
+    <li>If a store or a runtime cannot give grade A for a step, record the highest grade that it can give. That is a known limit, not a fault of the worker.</li>
+  </ol>
+</section>
+
+<section id="s6">
+  <h2><span class="n">6</span>Capture</h2>
+  <div class="note"><b>PRINCIPLE</b><br>Make the pointer when the evidence is read, not when the report is written. The mechanism that reads the source makes the pointer. The agent does not write it.</div>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Property</th><th>Question</th><th>Who can check it</th></tr></thead>
+      <tbody>
+        <tr><td>EXISTS</td><td>Does the pointer open?</td><td>A command. Each time.</td></tr>
+        <tr><td>MATCHES</td><td>Is the quote in the stored copy? Does the hash agree? Does the run give the same output?</td><td>A command. Each time.</td></tr>
+        <tr><td>RELEVANT</td><td>Is the source about the subject of the claim?</td><td>A model. Usually correct.</td></tr>
+        <tr><td>SUPPORTS</td><td>Does the source say what the claim says?</td><td>A model with a calibration record, or a person. This is the property that fails most.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>Keep the claim, the pointer and the quote together as one item. Send the item, not a summary of it (<a href="#s2-manual">ARA-002</a> Section 7, rule 2).</li>
+    <li>For a source outside the system, store a copy and its hash at capture. A page can change. A pointer to a live page loses grade with time.</li>
+    <li>For an artifact, put the version in the pointer. A line number with no version is not a pointer.</li>
+    <li>For a run, let the runtime record the command, the exit result and the output. The words of the agent about the run are a claim.</li>
+    <li>Make each tool give an explicit error for a result that is empty, cut, old or damaged. An agent invents a value when a tool says "ok" and gives nothing. It does not when the tool says "error".</li>
+    <li>For a claim that a thing does not exist, record each source that was searched and its state (<a href="#s4-manual">ARA-004</a> Section 5).</li>
+    <li>Capture in the worker that read the source. Do not make the citations again at the end from a long context. Support decreases as a run gets longer.</li>
+    <li>A capture mechanism guarantees EXISTS and MATCHES. It does not guarantee SUPPORTS. Do not report a citation count as a measure of truth.</li>
+  </ol>
+</section>
+
+<section id="s7">
+  <h2><span class="n">7</span>Stores and life</h2>
+  <div class="note"><b>PRINCIPLE</b><br>A store is defined by how it changes, not by where it is. Evidence is added and not changed. Each other store is calculated from evidence or points to it.</div>
+  <figure>
+    <svg viewBox="0 0 380 312" role="img" aria-label="Five store classes in a stack. The evidence store is the base: items are added and not changed. Above it: knowledge, which is replaced and points to evidence; task state; memory, which has the lowest authority; and the index, which is calculated and can be made again.">
+      <rect class="soft" x="93" y="8" width="194" height="50"/>
+      <text class="lab" x="190" y="29" text-anchor="middle">INDEX</text>
+      <text class="sm" x="190" y="46" text-anchor="middle">Calculated. Delete and make again.</text>
+      <rect class="soft" x="76" y="68" width="228" height="50"/>
+      <text class="lab" x="190" y="89" text-anchor="middle">MEMORY</text>
+      <text class="sm" x="190" y="106" text-anchor="middle">One party. Lowest authority.</text>
+      <rect class="bx" x="59" y="128" width="262" height="50"/>
+      <text class="lab" x="190" y="149" text-anchor="middle">TASK STATE</text>
+      <text class="sm" x="190" y="166" text-anchor="middle">Changes. One writer. See ARA-002.</text>
+      <rect class="bx" x="42" y="188" width="296" height="50"/>
+      <text class="lab" x="190" y="209" text-anchor="middle">KNOWLEDGE</text>
+      <text class="sm" x="190" y="226" text-anchor="middle">Replaced, not deleted. Points to evidence.</text>
+      <rect class="hard" x="8" y="248" width="364" height="50"/>
+      <text class="lab" x="190" y="269" text-anchor="middle">EVIDENCE</text>
+      <text class="sm" x="190" y="286" text-anchor="middle">Added. Not changed. Each other class points here.</text>
+    </svg>
+    <figcaption><b>FIG 2.</b> Store classes by update rule. Width shows what the others depend on. A statement is as reliable as the lowest class that it points to.</figcaption>
+  </figure>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Class</th><th>Update rule</th><th>Contains</th><th>Read as</th></tr></thead>
+      <tbody>
+        <tr><td>EVIDENCE</td><td>Add only. No party changes an item.</td><td>Stored copies of sources. Session records. Run records. The log.</td><td>What was observed.</td></tr>
+        <tr><td>KNOWLEDGE</td><td>Replace a knowledge item with a new one. Keep the old one with a pointer to the new one.</td><td>Statements, each with pointers to evidence. Cards. Look records.</td><td>What is held to be true now, with its grade.</td></tr>
+        <tr><td>TASK STATE</td><td>Changes. One writer for each record (<a href="#s2-manual">ARA-002</a> Section 5).</td><td>Goals, units, states, leases on units.</td><td>What is intended and who has it.</td></tr>
+        <tr><td>MEMORY</td><td>One party writes for itself.</td><td>Habits, preferences, notes.</td><td>A claim with grade D or E. Not a source.</td></tr>
+        <tr><td>INDEX</td><td>Calculated. Can be made again from the store.</td><td>Search structures. Summaries. Similarity data.</td><td>A way to find an item. Not the item.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>Rules for stores</h3>
+  <ol>
+    <li>Find the class of each store that you have. One product can hold two classes. Do not let one location make two classes into one. Record the location also (<a href="#s2-manual">ARA-002</a> Section 5).</li>
+    <li>Each knowledge item has these fields: the statement, the pointers to evidence, the grade, the support, the date it was examined, and the item that replaces it.</li>
+    <li>Do the index test: delete the index and make it again. If a fact is lost, the index held a record. Move the record to its store.</li>
+    <li>Let each item in an index carry the ID and the version of the record that it came from.</li>
+    <li>Do not cite memory. A claim from memory gets a new item, or it keeps grade D or E.</li>
+    <li>Give a party read access only to a knowledge store that it does not own. Text that an agent writes into a store that agents read as true is read as true later.</li>
+    <li>Do not use the task store as the knowledge store. A unit record holds pointers to items. It does not hold the facts that outlive the unit.</li>
+    <li>A statement that is proposed and not proved is a candidate (<a href="#s6-manual">ARA-006</a> Section 5). CANDIDATE is a state, not a class. Keep a candidate in the task store with pointers to evidence, or in staging. No session loads it.</li>
+  </ol>
+  <h3>Rules for life</h3>
+  <ol>
+    <li>When a new statement has the same subject as an old one, decide at the write: KEEP, REPLACE, or NOT KNOWN. Do not add the new statement next to the old one. A reader that finds the two frequently takes the old one.</li>
+    <li>An item that is bound to a version is not valid for a different version. Compare the versions before you use an old result.</li>
+    <li>Set the time to examine again by the type of the subject. A price changes faster than a name. One time limit for a full store is wrong for most of it.</li>
+    <li>Examine memory and knowledge against the evidence store on a schedule. Write the result as small differences to staging. A party adopts or discards them. Do not write over the store that was read (<a href="#s6-manual">ARA-006</a> Section 11). This shows that a note agrees with the record. It does not show that the record is true.</li>
+    <li>A judge on a schedule gives advice. It can miss a fact that changed. A check can block.</li>
+  </ol>
+</section>
+
+<section id="s8">
+  <h2><span class="n">8</span>Handoff checks</h2>
+  <div class="note"><b>PRINCIPLE</b><br>Examine a claim at the first handoff. A check at the end of the work finds little: the facts have become text, and the next parties have built on them.</div>
+  <figure>
+    <svg viewBox="0 0 380 404" role="img" aria-label="A claim goes from capture through a first handoff check to the owner, then through a second handoff check to the knowledge store. A check at the end of the work is late.">
+      <defs><marker id="e3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+      <rect class="bx" x="60" y="8" width="260" height="46"/>
+      <text class="lab" x="190" y="28" text-anchor="middle">CAPTURE</text>
+      <text class="sm" x="190" y="45" text-anchor="middle">The tool makes pointer, quote, hash.</text>
+      <path class="ln" d="M190 54V72" marker-end="url(#e3)"/>
+      <rect class="hard" x="30" y="74" width="320" height="46"/>
+      <text class="lab" x="190" y="94" text-anchor="middle">HANDOFF CHECK 1</text>
+      <text class="sm" x="190" y="111" text-anchor="middle">Fields. Pointer opens. Quote matches. Grade.</text>
+      <path class="ln" d="M190 120V138" marker-end="url(#e3)"/>
+      <rect class="bx" x="60" y="140" width="260" height="46"/>
+      <text class="lab" x="190" y="160" text-anchor="middle">NEXT PARTY</text>
+      <text class="sm" x="190" y="177" text-anchor="middle">Reads items. Uses the grade, not the words.</text>
+      <path class="ln" d="M190 186V204" marker-end="url(#e3)"/>
+      <rect class="hard" x="30" y="206" width="320" height="46"/>
+      <text class="lab" x="190" y="226" text-anchor="middle">HANDOFF CHECK 2</text>
+      <text class="sm" x="190" y="243" text-anchor="middle">Before a write to a store that others read.</text>
+      <path class="ln" d="M190 252V270" marker-end="url(#e3)"/>
+      <rect class="bx" x="60" y="272" width="260" height="46"/>
+      <text class="lab" x="190" y="292" text-anchor="middle">KNOWLEDGE, OR CLOSED UNIT</text>
+      <text class="sm" x="190" y="309" text-anchor="middle">Later work depends on it.</text>
+      <path class="ln" d="M190 318V336" marker-end="url(#e3)"/>
+      <rect class="soft" x="60" y="338" width="260" height="54"/>
+      <text class="lab" x="190" y="358" text-anchor="middle">END CHECK</text>
+      <text class="sm" x="190" y="374" text-anchor="middle">Late. Keep it for the outcome.</text>
+      <text class="sm" x="190" y="387" text-anchor="middle">Do not rely on it for claims.</text>
+    </svg>
+    <figcaption><b>FIG 3.</b> Where to examine claims. Solid outline: a command decides. Dashed outline: a model or a person decides. The check at the end tests the outcome of the goal (<a href="#s2-manual">ARA-002</a> Section 3). It is not the place to find a false claim.</figcaption>
+  </figure>
+  <h3>Order of checks, from low cost to high cost</h3>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Step</th><th>Check</th><th>Decided by</th><th>Effect</th></tr></thead>
+      <tbody>
+        <tr><td>1 FIELDS</td><td>Each claim that passed the claim test has an item. Each item has its six fields.</td><td>Command</td><td>Blocks.</td></tr>
+        <tr><td>2 OPEN</td><td>Each pointer opens. The version or the hash agrees.</td><td>Command</td><td>Blocks.</td></tr>
+        <tr><td>3 MATCH</td><td>The quote is in the stored copy. The run, started again by the check, gives the same result.</td><td>Command</td><td>Blocks.</td></tr>
+        <tr><td>4 FLOOR</td><td>The calculated grade is at or above the floor of the step.</td><td>Command</td><td>Blocks.</td></tr>
+        <tr><td>5 SUPPORT</td><td>For each claim: does the item say what the claim says?</td><td>Model, one claim at a time</td><td>Advises. Blocks only with a calibration record.</td></tr>
+        <tr><td>6 SAMPLE</td><td>A person examines a fixed random part of what passed.</td><td>Person</td><td>Measures steps 1 to 5.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>Do the text test on each check: can the claimant pass it with text only? If yes, it is not a check. Make it mechanical, or call it guidance.</li>
+    <li>Let the check do the run. Do not let it look for the words "tests pass" in the report. Do not let it accept a record that the claimant wrote.</li>
+    <li>The claimant must not be able to change the check. Keep the check outside the workspace of the worker, or make it read-only there.</li>
+    <li>Keep a part of the checks out of the view of the worker. A worker builds to the check that it can see. Rules 3 and 4 apply to the improver also (<a href="#s6-manual">ARA-006</a> Section 8).</li>
+    <li>Give the worker a permitted exit: NEEDS INPUT, FAILED, REJECTED, or the support NOT JUDGED. A worker with no exit gives a false item.</li>
+    <li>A report from an agent goes into the ledger at grade D. The receiver or the store opens the pointers. Only then does the grade go up.</li>
+    <li>To send work to a second worker is not to verify it. A second worker makes a second claim.</li>
+    <li>Before you turn a check on, run it on past records. Count what it would have blocked. Then set it to block.</li>
+    <li>For a low floor, let the check fail open and write one line in the log. For a high floor, let it block.</li>
+    <li>Remove a check when its fault can no longer occur. Use the <a href="#s1-manual">ARA-001</a> EFFECT test before you remove it.</li>
+  </ol>
+</section>
+
+<section id="s9">
+  <h2><span class="n">9</span>Evidence types</h2>
+  <p>Each claim depends on one of five types of evidence. Each type has its own false form and its own action.</p>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Type</th><th>Valid when</th><th>Usual false form</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td>RUN</td><td>The runtime recorded it. It ran on this version. The check was seen to fail.</td><td>"Tests pass" from an earlier run. A test that cannot fail. A check that the worker changed. A value that the worker invented after a tool gave nothing.</td><td>The check does the run. The worker cannot change the check. Hold a part of the checks out of view. Tools give explicit errors.</td></tr>
+        <tr><td>SOURCE</td><td>A stored copy exists. The quote matches. The roots are counted.</td><td>A pointer that opens to a page that does not support the claim. Many copies of one false page. A page that a model wrote. A page that changed.</td><td>Copy, hash and quote at capture. Remove copies before the count. Record the class of the source. Open more sources when the roots are few.</td></tr>
+        <tr><td>JUDGMENT</td><td>The judge is not the claimant. The criteria were fixed first. A calibration record exists. More than one run agrees.</td><td>A judge that agrees with the error of the claimant. A judge that always finds a fault. A result that changes on the next run.</td><td>Section 10.</td></tr>
+        <tr><td>STORED</td><td>The statement points to evidence. It was examined after its subject last changed.</td><td>An old statement next to a new one. A note that records a false source correctly. Text that a different party put in the store.</td><td>Decide at the write. Limit the writers. Examine against the evidence store. Section 7.</td></tr>
+        <tr><td>REPORT</td><td>Never, alone. A report is a claim.</td><td>"Complete" for work that is not complete. A summary that removed the doubt. One false statement that each later party repeats.</td><td>Grade D at entry. Open the pointers. Compare the finish claim with the change record of the artifact.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>When you can, change the type. A JUDGMENT that gives a command becomes a RUN. A REPORT with pointers that open becomes SOURCE or RUN.</li>
+    <li>For RUN, show the check red and then green: write the check, see it pass, remove the work, see it fail, put the work back, see it pass.</li>
+    <li>For SOURCE, a quote is the same thing that command output is for RUN: the part that a command can compare.</li>
+    <li>A filter that looks for instructions in data does not test if the data is true. These are two tests. Section 18, D-31.</li>
+  </ol>
+</section>
+
+<section id="s10">
+  <h2><span class="n">10</span>Judges</h2>
+  <div class="note"><b>PRINCIPLE</b><br>A judge is an instrument. An instrument that was not measured against a standard gives readings, not evidence.</div>
+  <ol>
+    <li>Give the judge one question with two answers, PASS or FAIL, for one type of fault. Add the answer NOT KNOWN.</li>
+    <li>Use one judge for each property. Do not ask one judge for a total score.</li>
+    <li>Make the calibration record: a set of cases that people labelled, the rate at which the judge finds the true faults, and the rate at which it passes the true passes. Keep cases that the judge did not see when its text was written.</li>
+    <li>Make the calibration record again when the text of the judge or the model changes.</li>
+    <li>A judge with no calibration record advises. It does not block.</li>
+    <li>Ask the judge about one claim at a time. A judge that reads a full report gives a worse result.</li>
+    <li>The judge proposes. The run proves. Keep a finding of a judge only when it comes with a command and an output, and the command gives the same output when the check starts it again.</li>
+    <li>For independence, use this order: a judge that did not see the work and cannot change it; then a second judge of a different model. Do not use repeat runs of one model as agreement. A model repeats its own error.</li>
+    <li>Tell a judge what a fault is. A judge that is asked to find problems always finds one.</li>
+    <li>Use the SAMPLE step of Section 8 to measure the judge in operation. A judge can report a low error rate while the real rate is high.</li>
+  </ol>
+</section>
+
+<section id="s11">
+  <h2><span class="n">11</span>The same pattern at each span</h2>
+  <p>The spans are those of <a href="#s2-manual">ARA-002</a> Section 2. The five decisions stay the same. Only the witness and the place of the ledger change.</p>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Span</th><th>The fault</th><th>Ledger</th><th>Witness</th><th>Handoff check</th></tr></thead>
+      <tbody>
+        <tr><td>1 CONTEXT</td><td>The agent says "tests pass" from a run that it did earlier, or did not do.</td><td>The record of tool calls that the runtime keeps.</td><td>The runtime.</td><td>A command at STOP that does the run.</td></tr>
+        <tr><td>2 TREE</td><td>The owner takes the report of a worker as fact and builds on it.</td><td>One file of items for each worker. The report holds pointers to it.</td><td>The runtime of the worker. The owner for the pointers.</td><td>When the report returns, before the owner reads the text.</td></tr>
+        <tr><td>3 GROUP</td><td>Many members write one shared note. Facts are lost or changed.</td><td>One file for each writer. One index.</td><td>Each member for its own file. A different member for the check.</td><td>At each write to the shared index.</td></tr>
+        <tr><td>4 PLATFORM</td><td>A unit closes on the word of its worker. A statement goes from a report into shared knowledge.</td><td>Pointers in the unit record. Items in the evidence store.</td><td>The pipeline, or a party that is not the worker.</td><td>At the change of state to DONE. At each write to knowledge.</td></tr>
+        <tr><td>5 FEDERATION</td><td>One side cannot open the evidence of the other side. It takes the summary.</td><td>Each side keeps its own. Pointers cross only if the other side can open them.</td><td>The receiving side captures again, or the item stays at grade D.</td><td>At the rendezvous, by the receiving side.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>At Spans 1 to 3, the parties share a workspace. A pointer is a path and a version. The check can open each one.</li>
+    <li>At Spans 4 and 5, a pointer must be an address that the reader has permission to open. If it is not, the item has grade D for that reader.</li>
+    <li>At Span 5, a record that the runtime of the other side signed can increase the grade. This method is not mature. Do not depend on it.</li>
+    <li>At each span, the party that takes a claim across a boundary asks two questions. Can this message instruct me? (<a href="#s2-manual">ARA-002</a> Section 9.) Is this claim supported? (This manual.)</li>
+  </ol>
+</section>
+
+<section id="s12">
+  <h2><span class="n">12</span>Procedure: set evidence for a goal</h2>
+  <p>Do this procedure after <a href="#s3-manual">ARA-003</a> Section 7, and before <a href="#s2-manual">ARA-002</a> Section 11, step 7. Do the <a href="#s4-manual">ARA-004</a> look first for each part that you intend to make (step 2).</p>
+  <ol>
+    <li>List the claim classes of the goal: what will the workers say that other work depends on? Apply the claim test (Section 2).</li>
+    <li>Look for an existing, tested ledger form and existing checks before you make them (<a href="#s4-manual">ARA-004</a> Section 10).</li>
+    <li>For each claim class, select the evidence type and the direct item (Sections 3 and 9).</li>
+    <li>Find who can be the witness at this span (Section 11). Record the highest grade that the system can give.</li>
+    <li>Set the floor for each step (Section 5). Write it in the brief.</li>
+    <li>Find the class of each store. Name the evidence store (Section 7).</li>
+    <li>Set the capture: the tools that make pointers, the stored copies, the run records, the explicit errors (Section 6).</li>
+    <li>Put the handoff checks at the first handoff and before each write to knowledge. Do steps 1 to 4 of the order first (Section 8).</li>
+    <li>For each judge, make the calibration record or mark the judge as advice (Section 10).</li>
+    <li>Set the life of each claim class: what it is bound to, and when it is examined again (Section 7).</li>
+    <li>Run each new check on past records. Then turn it on.</li>
+    <li>Add the rows to the evidence register (Section 14).</li>
+  </ol>
+</section>
+
+<section id="s13">
+  <h2><span class="n">13</span>Worked example: a finding and a finish</h2>
+  <p><b>Situation.</b> An owner gives two units to two workers. Worker 1 does research and reports: "Method M is the usual practice. Three sources agree." The owner intends to write this into shared knowledge. Worker 2 builds a part and reports: "Complete. All tests pass."</p>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Decision</th><th>Result</th><th>Reason</th></tr></thead>
+      <tbody>
+        <tr><td>CLAIM TEST</td><td>Yes for each claim.</td><td>STORE for the finding. FINISH for the build.</td></tr>
+        <tr><td>ANCHOR, finding</td><td>Three items. Each has a stored copy, a hash and a quote.</td><td>The search tool made the pointers at capture.</td></tr>
+        <tr><td>GRADE, finding</td><td>B for EXISTS and MATCHES. ROOTS: 1. The grade goes down to C.</td><td>Two of the pages are copies of the first. The count of three was a count of sources.</td></tr>
+        <tr><td>FLOOR, finding</td><td>WRITE TO KNOWLEDGE needs B. The write does not occur.</td><td>Each later session would read the statement as true.</td></tr>
+        <tr><td>ANCHOR, build</td><td>None. The report has the words only.</td><td>The worker did not show a run.</td></tr>
+        <tr><td>GRADE, build</td><td>E. After the check does the run: A for "the tests pass on this version".</td><td>The runtime is the witness. The tests were seen to fail before the work.</td></tr>
+        <tr><td>SUPPORT, build</td><td>NOT JUDGED for "complete".</td><td>A test pass is a proxy for the acceptance condition.</td></tr>
+        <tr><td>LIFE</td><td>The build item is bound to one version. The finding is examined again in one review period.</td><td>A new version makes the run item not valid.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>The handoff check opens the three pointers of worker 1. Each opens. Each quote matches.</li>
+    <li>The check removes copies. One root remains. The grade is C.</li>
+    <li>The owner sends one more unit: find a second root, or a primary source. The finding stays in the ledger with the basis INFERRED.</li>
+    <li>The handoff check for worker 2 does the test run on the version in the report. The run passes. The item has grade A.</li>
+    <li>The check compares the finish claim with the change record of the artifact. One required file has no change.</li>
+    <li>The store refuses DONE. The unit goes back to the worker with the item and the file name.</li>
+    <li>Worker 2 completes the file. A party that is not worker 2 operates the real part one time. The support for "complete" is CONSISTENT.</li>
+    <li>Worker 1 returns a primary source. ROOTS: 2. The grade is B. The owner writes the knowledge item with its pointers and its review date.</li>
+  </ol>
+  <div class="note"><b>CAUTION</b><br>With no handoff check, each report is accepted. The knowledge store gets a statement with one root. The unit closes with one file not done. Each test passes. No check reports a fault.</div>
+</section>
+
+<section id="s14">
+  <h2><span class="n">14</span>Evidence register</h2>
+  <p>Keep one register for the claim classes of one goal or one store. Keep it with the <a href="#s2-manual">ARA-002</a> coordination register.</p>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>ID</th><th>Claim class</th><th>Type</th><th>Direct item</th><th>Witness</th><th>Floor</th><th>Handoff check</th><th>Life</th></tr></thead>
+      <tbody>
+        <tr><td>E-01</td><td>The tests pass.</td><td>RUN</td><td>The run record of the test command.</td><td>RUNTIME</td><td>A at CLOSE</td><td>The check does the run.</td><td>One version.</td></tr>
+        <tr><td>E-02</td><td>The part operates for the user.</td><td>RUN, JUDGMENT</td><td>A run on the real artifact by a party that did not make it.</td><td>EMPTY CONTEXT, or PERSON</td><td>C at CLOSE</td><td>Run record and stored state.</td><td>One version.</td></tr>
+        <tr><td>E-03</td><td>A source says X.</td><td>SOURCE</td><td>Stored copy, hash, quote.</td><td>RUNTIME for the match</td><td>B at HAND OFF</td><td>Open and match. Roots counted.</td><td>The review period of the subject.</td></tr>
+        <tr><td>E-04</td><td>No existing solution meets the need.</td><td>SOURCE</td><td>The look record with each source and its state.</td><td>RUNTIME for the search calls</td><td>B at HAND OFF</td><td>Each named source has a recorded call.</td><td>The next beat (<a href="#s4-manual">ARA-004</a>).</td></tr>
+        <tr><td>E-05</td><td>The design follows the decision.</td><td>JUDGMENT</td><td>A judge result for one question.</td><td>EMPTY CONTEXT</td><td>C at CLOSE</td><td>Advice. No calibration record yet.</td><td>Until the decision or the design changes.</td></tr>
+        <tr><td>E-06</td><td>A statement in shared knowledge.</td><td>STORED</td><td>Pointers to evidence items.</td><td>The writer of the item. A different party for the check.</td><td>B at the write</td><td>Pointers open. Old statement replaced.</td><td>By the type of the subject.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>A row with the witness CLAIMANT and a floor above D is not permitted.</li>
+    <li>A row with the type JUDGMENT, the effect "blocks" and no calibration record is not permitted.</li>
+    <li>A row with no life is not permitted.</li>
+    <li>A row whose handoff check passes the text test of Section 8 is guidance. Mark it.</li>
+    <li>Record the highest grade that the system can give for each row. A row whose floor is above that grade needs a person.</li>
+    <li>Examine a row again when a tool is added. A new tool can make a higher witness available.</li>
+  </ol>
+</section>
+
+<section id="s15">
+  <h2><span class="n">15</span>Fault isolation</h2>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Symptom</th><th>Probable cause</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td>WORD AS PROOF</td><td>A step continued on "complete" or "tests pass". The report had no item.</td><td>Apply the claim test. Let the handoff check do the run.</td></tr>
+        <tr><td>CITED, NOT SUPPORTED</td><td>Each pointer opens. The sources do not say what the claims say.</td><td>Keep EXISTS and SUPPORTS apart. Add the quote. Add step 5 of Section 8.</td></tr>
+        <tr><td>LATE CITATION</td><td>The citations were made at the end from a long context.</td><td>Capture in the worker that read the source.</td></tr>
+        <tr><td>GREEN, NOT DONE</td><td>The checks pass. The part does not operate. The item was a proxy.</td><td>Record DIRECTNESS. Add a run on the real artifact.</td></tr>
+        <tr><td>CHECK THAT CANNOT FAIL</td><td>A check was never seen to fail.</td><td>Show it red and then green. Record the pointer.</td></tr>
+        <tr><td>BUILT TO THE CHECK</td><td>A high score on the checks that the worker can see. A low score on others.</td><td>Hold a part of the checks out of view.</td></tr>
+        <tr><td>CHECK CHANGED</td><td>The worker changed or removed a check, or marked it to be omitted.</td><td>Keep the check outside the workspace, or read-only. Report each check that changed in the session.</td></tr>
+        <tr><td>INVENTED VALUE</td><td>A tool gave an empty or cut result with no error. The agent supplied a value.</td><td>Make the tool give an explicit error.</td></tr>
+        <tr><td>NO EXIT</td><td>A worker gives a false item for work that was not possible.</td><td>Give the exits of Section 8, rule 5.</td></tr>
+        <tr><td>ECHO SOURCES</td><td>Many sources agree. They have one root.</td><td>Remove copies before the count. Record ROOTS.</td></tr>
+        <tr><td>CEREMONY</td><td>Each report has an evidence section. The faults continue. The check reads text that the claimant wrote.</td><td>Do the text test. Make the check mechanical or call it guidance.</td></tr>
+        <tr><td>JUDGE DRIFT</td><td>The judge passes work that people reject, or its result changes on the next run.</td><td>Make the calibration record. Use more than one run. Set the judge to advise.</td></tr>
+        <tr><td>SAME ERROR TWICE</td><td>The judge agrees with a false claim of the worker. They are one model.</td><td>Use a check that a command decides. Add a second judge of a different model.</td></tr>
+        <tr><td>OLD FACT WINS</td><td>A reader uses a statement that was replaced. The two are in the store.</td><td>Decide at the write. Point the old item to the new one.</td></tr>
+        <tr><td>MEMORY AS SOURCE</td><td>A claim cites a memory note.</td><td>Make a new item, or keep grade D.</td></tr>
+        <tr><td>INDEX AS RECORD</td><td>A fact is only in a search structure or a summary.</td><td>Do the index test. Move the fact to its store.</td></tr>
+        <tr><td>SPREAD</td><td>One false statement is in the reports of each agent.</td><td>Grade D at entry. Open pointers at each handoff. Limit the writers of the store.</td></tr>
+        <tr><td>STALE PASS</td><td>A result is used for a version that it was not made on.</td><td>Bind each item to a version. Compare before use.</td></tr>
+        <tr><td>EVIDENCE ON ALL WORK</td><td>Each small claim has an item. The work is slow.</td><td>Apply the claim test. Decrease the floors.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s16">
+  <h2><span class="n">16</span>Apply to another system</h2>
+  <p>Find these twelve parts in the system. If a part is missing, the grade that needs it is not available there.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Part</th><th>Question to ask</th></tr></thead>
+      <tbody>
+        <tr><td>CAPTURE AT READ</td><td>Does the tool that reads a source give a pointer and the exact text with its result?</td></tr>
+        <tr><td>RUN RECORD</td><td>Does the runtime keep each command, its exit result and its output where the agent cannot change them?</td></tr>
+        <tr><td>EXPLICIT ERROR</td><td>Does each tool give an error for an empty, cut or old result?</td></tr>
+        <tr><td>STORED COPY</td><td>Can the system store a copy of an outside source with a hash?</td></tr>
+        <tr><td>ADD-ONLY STORE</td><td>Is there a store where no party can change an item?</td></tr>
+        <tr><td>VERSION BINDING</td><td>Can a pointer carry the version of the artifact?</td></tr>
+        <tr><td>CHECK THAT RUNS</td><td>Can a command at a handoff do a run and block the next step?</td></tr>
+        <tr><td>PROTECTED CHECK</td><td>Can a check be kept where the worker cannot change it or cannot see it?</td></tr>
+        <tr><td>EVIDENCE FIELD</td><td>Can a report and a unit record hold pointers in a fixed field?</td></tr>
+        <tr><td>REPLACE LINK</td><td>Can a stored statement point to the statement that replaces it?</td></tr>
+        <tr><td>READ-ONLY MOUNT</td><td>Can a party read a knowledge store that it cannot write?</td></tr>
+        <tr><td>NON-AUTHOR PARTY</td><td>Can a party with an empty context, and no write permission, operate the real artifact?</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s17">
+  <h2><span class="n">17</span>Already in ARA-001 to ARA-004</h2>
+  <p>This session found these subjects again. The earlier manuals contain them. They are not repeated here.</p>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Subject</th><th>Location</th><th>What it says</th><th>What ARA-005 adds</th></tr></thead>
+      <tbody>
+        <tr><td>Enforcement by layer</td><td><a href="#s1-manual">ARA-001</a> Section 2</td><td>Start at structure. Go down only when a layer cannot hold the rule. Do not add emphasis.</td><td>The layers rank enforcers, not evidence. See D-26.</td></tr>
+        <tr><td>A check that fails on a real fault</td><td><a href="#s1-manual">ARA-001</a> Section 5, step 7, and the Proof column of Section 7</td><td>Make the enforcer fail on a real past fault.</td><td>The same property as a field of each item: SEEN TO FAIL.</td></tr>
+        <tr><td>A judge is a model</td><td><a href="#s1-manual">ARA-001</a> Section 6, caution, and Section 8</td><td>A judge does not guarantee the result. More than one run. Judge tests on a schedule.</td><td>The calibration record. The rule that a finding needs a run.</td></tr>
+        <tr><td>Checks at events</td><td><a href="#s1-manual">ARA-001</a> Section 4</td><td>Enforcers attach to events. A heavy check runs one time at STOP.</td><td>The handoff as the event for claims.</td></tr>
+        <tr><td>Independent checker</td><td><a href="#s2-manual">ARA-002</a> Section 3, rules 5 and 6</td><td>The checker is not the worker. A different context. An order of independence.</td><td>What independence is made of. See D-28.</td></tr>
+        <tr><td>Pointers, not copies</td><td><a href="#s2-manual">ARA-002</a> Section 7, rule 2, and Section 14, LOST DETAIL</td><td>Send artifacts by pointer. Do not copy an artifact through a chain.</td><td>The same rule for claims: claim, pointer and quote as one item.</td></tr>
+        <tr><td>One writer</td><td><a href="#s2-manual">ARA-002</a> Section 5, rules 3 and 7</td><td>One writer for each record. No shared file with locks.</td><td>A measured basis. See Appendix A.</td></tr>
+        <tr><td>Record and history</td><td><a href="#s2-manual">ARA-002</a> Section 5, rule 6, and the LOG part</td><td>The record holds intent. The artifact history holds what was done. Add lines to the log.</td><td>The evidence store as a class. The other classes point to it.</td></tr>
+        <tr><td>Agent message is data</td><td><a href="#s2-manual">ARA-002</a> Section 9</td><td>A message from an agent is not an instruction. Limit the writers of a store.</td><td>The second question at a boundary: is the claim supported? See D-31.</td></tr>
+        <tr><td>Trace</td><td><a href="#s2-manual">ARA-002</a> Section 10</td><td>One trace ID from the goal through each span.</td><td>The trace is a part of the evidence store.</td></tr>
+        <tr><td>States for a worker that cannot finish</td><td><a href="#s2-manual">ARA-002</a> Sections 7 and 10. <a href="#s3-manual">ARA-003</a> Section 4 and D-05.</td><td>NEEDS INPUT, FAILED, REJECTED. A limit does not set DONE.</td><td>These states also decrease false evidence.</td></tr>
+        <tr><td>Do not accept a self-report of condition</td><td><a href="#s3-manual">ARA-003</a> Section 6, rule 6</td><td>Take presence from the supervisor. A session can report "active" when it is not.</td><td>The same rule for each claim: the witness is not the claimant.</td></tr>
+        <tr><td>Finish with fixed fields</td><td><a href="#s3-manual">ARA-003</a> Section 4</td><td>One report, fixed fields, one state from a closed set. A check at STOP.</td><td>One more field. See D-30.</td></tr>
+        <tr><td>The look record</td><td><a href="#s4-manual">ARA-004</a> Section 5</td><td>Each source has the state SEARCHED or NOT IN REACH. "Nothing found" needs each source searched. A count of marks is not evidence.</td><td>The look record is a knowledge item. Its parts get items. See D-33.</td></tr>
+        <tr><td>A check on a record is not a check on its quality</td><td><a href="#s4-manual">ARA-004</a> Section 5, rule 9, and Section 13, PAPER LOOK</td><td>A check can confirm that a record exists. It cannot confirm that the assessment is correct.</td><td>The text test, which applies to each check.</td></tr>
+        <tr><td>Replace, do not delete</td><td><a href="#s4-manual">ARA-004</a> Section 4, rules 5 and 6</td><td>Set SUPERSEDED with a pointer. An agent can obey an old decision.</td><td>The same rule for each knowledge item. The decision at the write.</td></tr>
+        <tr><td>Do not put the enforcer on all work</td><td><a href="#s1-manual">ARA-001</a> Section 2, rule 5. <a href="#s4-manual">ARA-004</a> Section 2 and LOOK ON ALL WORK.</td><td>Each gate and check costs time. Apply a test first.</td><td>The claim test and the floors.</td></tr>
+        <tr><td>Keep an enforcer when the model changes</td><td><a href="#s4-manual">ARA-004</a> D-22</td><td>Remove an enforcer only after the EFFECT test.</td><td>Nothing. The same rule applies to handoff checks.</td></tr>
+        <tr><td>Existing solution first</td><td><a href="#s4-manual">ARA-004</a> Section 10</td><td>Do a look before you make a part.</td><td>Nothing. Step 2 of Section 12 points to it.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s18">
+  <h2><span class="n">18</span>Resolved differences from ARA-001 to ARA-004</h2>
+  <p>This session found these differences. Issue 2 applied each resolution. The manuals now agree. The table is a record of what changed and where. The <a href="#resolution-log">resolution log</a> has all rows in one table.</p>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>ID</th><th>Subject</th><th>Resolution</th><th>Applied in</th></tr></thead>
+      <tbody>
+        <tr><td>D-26</td><td>Layers and evidence</td><td>The layers rank enforcers. They do not rank evidence. Evidence has its own fields and grades.</td><td><a href="#s1-manual">ARA-001</a> Section 2, rule 6</td></tr>
+        <tr><td>D-27</td><td>The Proof column</td><td>The Proof column names an item and its witness. The witness is not the party that the rule controls. A judge as enforcer has a calibration record, or the rule is marked as advice.</td><td><a href="#s1-manual">ARA-001</a> Section 7, rules 5 and 6, and rows R-04, R-05, R-08</td></tr>
+        <tr><td>D-28</td><td>What makes a checker independent</td><td>An order. First: a check that a command decides. Second: a party that did not see the work and cannot change the check. Third: a different model as a second judge.</td><td><a href="#s2-manual">ARA-002</a> Section 3, rule 5</td></tr>
+        <tr><td>D-29</td><td>Checks at handoffs and at milestones</td><td>Checks that a command decides run at each handoff. Checks that need a model or a person run at milestones.</td><td><a href="#s2-manual">ARA-002</a> Section 3, rule 8, and Section 14, SLOW</td></tr>
+        <tr><td>D-30</td><td>Who sets DONE</td><td>The report has the field EVIDENCE. The worker proposes DONE. The handoff check makes the change of state. Where the store cannot do this, the owner sets DONE.</td><td><a href="#s2-manual">ARA-002</a> Section 7 (REPORT, DONE, rule 8). <a href="#s3-manual">ARA-003</a> Section 4, questions, rule 6</td></tr>
+        <tr><td>D-31</td><td>Authority and truth</td><td>Two questions at each boundary. Can this message instruct me? The ORIGIN label answers. Is this claim supported? The grade answers.</td><td><a href="#s2-manual">ARA-002</a> Section 9, TWO QUESTIONS</td></tr>
+        <tr><td>D-32</td><td>Store location and store class</td><td>Two scales. The location says where a record is and what it outlives. The class says how it changes. Record the two for each store.</td><td><a href="#s2-manual">ARA-002</a> Section 5, rule 8. ARA-005 Section 7, store rule 1. Glossary</td></tr>
+        <tr><td>D-33</td><td>What a check can confirm about a look</td><td>Recorded search calls and pointers that open are at Layer 3. "The assessment is correct" stays at Layer 4. NOT IN REACH comes from the tool error.</td><td><a href="#s4-manual">ARA-004</a> Section 5 (rules 4, 9 and 10), Section 13 and Section 17</td></tr>
+        <tr><td>D-34</td><td>An assumption in a report</td><td>The assumption has the basis GUESS. It cannot pass a floor above E. It cannot be written to knowledge.</td><td><a href="#s3-manual">ARA-003</a> Section 4, questions, rule 3</td></tr>
+        <tr><td>D-35</td><td>The check on the final message</td><td>No conflict. It is a form check. Do not use a check of that kind for a claim of fact.</td><td><a href="#s3-manual">ARA-003</a> Section 4, questions, rule 5</td></tr>
+        <tr><td>D-36</td><td>Model change and the harness</td><td>Keep the controls. Remove one only after the EFFECT test. Examine each instruction again at each model change.</td><td><a href="#s2-manual">ARA-002</a> Section 6, rule 6</td></tr>
+        <tr><td>D-37</td><td>A second function for a person</td><td>Layer 6 stays for approvals. The SAMPLE step measures Layers 3 and 4. It is not in the path of each unit.</td><td><a href="#s1-manual">ARA-001</a> Section 2, rule 7</td></tr>
+        <tr><td>D-38</td><td>Evidence on a card</td><td>A card has the part EVIDENCE. An AVAILABLE card has an item for its interface. A goal adopts a card only at grade B or above.</td><td><a href="#s4-manual">ARA-004</a> Section 4, EVIDENCE and rule 9</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s19">
+  <h2><span class="n">19</span>Relation to ARA-001 layers</h2>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Evidence rule</th><th>ARA-001 layer</th><th>Enforcer</th></tr></thead>
+      <tbody>
+        <tr><td>The tool makes the pointer at capture.</td><td>1 STRUCTURE</td><td>The result form of the tool.</td></tr>
+        <tr><td>An item has six fields. A report has an EVIDENCE field.</td><td>1 STRUCTURE</td><td>A schema.</td></tr>
+        <tr><td>No party changes an item in the evidence store.</td><td>1 STRUCTURE</td><td>An add-only store.</td></tr>
+        <tr><td>A tool gives an error for an empty or cut result.</td><td>1 STRUCTURE</td><td>The tool wrapper.</td></tr>
+        <tr><td>The worker cannot change the check.</td><td>2 GATE</td><td>Permissions. A check outside the workspace.</td></tr>
+        <tr><td>A party cannot write to a knowledge store that it does not own.</td><td>2 GATE</td><td>A read-only mount.</td></tr>
+        <tr><td>Each pointer opens. Each quote matches.</td><td>3 CHECK</td><td>A command at the handoff.</td></tr>
+        <tr><td>The run gives the same result when the check does it.</td><td>3 CHECK</td><td>A command at the handoff.</td></tr>
+        <tr><td>The grade is at or above the floor.</td><td>3 CHECK</td><td>A command that calculates the grade from the fields.</td></tr>
+        <tr><td>An item is used only for its version.</td><td>3 CHECK</td><td>A comparison of versions before use.</td></tr>
+        <tr><td>The source supports the claim.</td><td>4 JUDGE</td><td>A judge with a calibration record, one claim at a time.</td></tr>
+        <tr><td>Two sources have one root.</td><td>3 CHECK, then 4 JUDGE</td><td>A comparison of text. A judge for sources that were written again.</td></tr>
+        <tr><td>Each claim has a basis.</td><td>5 INSTRUCTION, with 3 CHECK for the field</td><td>The brief. A schema for the report.</td></tr>
+        <tr><td>The checks and the judges are correct.</td><td>6 HUMAN REVIEW</td><td>A person who examines a sample.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<p class="xref">Terms: see the <a href="#glossary">glossary</a>. How the manuals connect: see the <a href="#unified-view">unified view</a>. Basis, sources, evidence figures and open items: see Appendix A. Full session record: see Appendix B. Research reports with product names: see Appendix C and Appendix D.</p>
+</article>
