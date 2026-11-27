@@ -2,11 +2,11 @@
 
 <header class="sheet">
   <h1>Glossary</h1>
-  <div class="meta"><span>DOC ARA-000-G</span><span>ISSUE 6</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
+  <div class="meta"><span>DOC ARA-000-G</span><span>ISSUE 7</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
 </header>
 
 <section id="s0">
-  <p>This page holds the one definition of each term in the ten manuals. It has 189 terms in 12 groups. A definition says what the thing is. Bold words in a definition are other terms of this glossary. The line "Avoid" lists words that must not be used for the term. Some of them are terms with a different meaning.</p>
+  <p>This page holds the one definition of each term in the eleven manuals. It has 199 terms in 13 groups. A definition says what the thing is. Bold words in a definition are other terms of this glossary. The line "Avoid" lists words that must not be used for the term. Some of them are terms with a different meaning.</p>
   <div class="note"><b>PRINCIPLE</b><br>One word for one thing. One thing for one word. When more than one word exists for a thing, this glossary selects one. The others are on the "avoid" line.</div>
   <p>Each term shows the manual that owns it. The same glossary as plain text, for a new session: Appendix G.</p>
 </section>
@@ -73,7 +73,7 @@
     <dt id="t-fault">Fault <span class="home">ARA-001</span></dt><dd>A result that breaks a <b>rule</b> or an acceptance condition.<span class="avoid">Avoid: violation, defect, bug, mistake, failure mode</span></dd>
     <dt id="t-finish-check">Finish check <span class="home">ARA-001</span></dt><dd>A <b>check</b> at STOP that can reject the finish of a <b>session</b>.<span class="avoid">Avoid: stop check, completion check, done check</span></dd>
     <dt id="t-form-check">Form check <span class="home">ARA-005</span></dt><dd>A <b>check</b> that reads text which the <b>claimant</b> wrote. It tests the form of the text. It does not test a fact.<span class="avoid">Avoid: evidence check, verification</span></dd>
-    <dt id="t-register">Register <span class="home">ARA-001</span></dt><dd>A table that records the decisions of one manual, one row for each thing decided. There are ten.<span class="avoid">Avoid: log, inventory, backlog, tracker</span></dd>
+    <dt id="t-register">Register <span class="home">ARA-001</span></dt><dd>A table that records the decisions of one manual, one row for each thing decided. There are eleven.<span class="avoid">Avoid: log, inventory, backlog, tracker</span></dd>
     <dt id="t-exception">Exception <span class="home">ARA-001</span></dt><dd>A recorded permission to break a <b>rule</b>, with a reason, an expiry date and an approver.<span class="avoid">Avoid: waiver, override, skip</span></dd>
   </dl>
 </section>
@@ -92,7 +92,7 @@
     <dt id="t-notice">Notice <span class="home">ARA-002</span></dt><dd>A message that carries only a <b>record</b> ID and a new state.<span class="avoid">Avoid: notification, webhook, ping, signal</span></dd>
     <dt id="t-envelope">Envelope <span class="home">ARA-002</span></dt><dd>The fixed fields around each message: route, type, state, <b>origin</b>, key, trace, body and pointers.<span class="avoid">Avoid: header, metadata, schema</span></dd>
     <dt id="t-origin">Origin <span class="home">ARA-002</span></dt><dd>The label AGENT or PRINCIPAL that is set where a message enters the system. It is not a <b>root</b>.<span class="avoid">Avoid: sender, source, author</span></dd>
-    <dt id="t-record">Record <span class="home">ARA-002</span></dt><dd>One stored entry that a different <b>party</b> can open again.<span class="avoid">Avoid: document, note, file, entry</span></dd>
+    <dt id="t-record">Record <span class="home">ARA-002</span></dt><dd>One stored entry that a different <b>party</b> can open again.<span class="avoid">Avoid: document, note (for a record; a note is one statement in a memory), file, entry</span></dd>
     <dt id="t-goal-record">Goal record <span class="home">ARA-002</span></dt><dd>The <b>record</b> of one <b>goal</b>: <b>contents</b>, goal, parties, decisions, open matters, <b>units</b> and log.<span class="avoid">Avoid: plan file, project doc, epic, map</span></dd>
     <dt id="t-contents">Contents <span class="home">ARA-002</span></dt><dd>The small first page of a <b>goal record</b>. Each <b>session</b> reads it first. It points to the detail.<span class="avoid">Avoid: index, map, summary, table of contents file</span></dd>
     <dt id="t-store">Store <span class="home">ARA-002</span></dt><dd>A place where <b>records</b> are kept. Each store has a <b>store location</b> and a <b>store class</b>.<span class="avoid">Avoid: database, backend, memory</span></dd>
@@ -171,8 +171,8 @@
     <dt id="t-sample">Sample <span class="home">ARA-005</span></dt><dd>The step in which a person examines a small random part of what the <b>checks</b> and <b>judges</b> passed.<span class="avoid">Avoid: spot check, audit, human review</span></dd>
     <dt id="t-calibration">Calibration <span class="home">ARA-005</span></dt><dd>A measurement of how frequently a <b>judge</b> agrees with labels that people made.<span class="avoid">Avoid: tuning, validation of the judge</span></dd>
     <dt id="t-store-class">Store class <span class="home">ARA-005</span></dt><dd>How a <b>store</b> changes: EVIDENCE, KNOWLEDGE, TASK STATE, MEMORY or INDEX.<span class="avoid">Avoid: store type, storage tier, store location</span></dd>
-    <dt id="t-evidence-store">Evidence store <span class="home">ARA-005</span></dt><dd>A <b>store</b> where <b>items</b> are added and not changed.<span class="avoid">Avoid: log, archive, raw data</span></dd>
-    <dt id="t-knowledge-item">Knowledge item <span class="home">ARA-005</span></dt><dd>A stored statement that points to its <b>evidence</b>. When it is replaced, the old one points to the new one. It is not an <b>item</b>.<span class="avoid">Avoid: fact, note, wiki page, memory</span></dd>
+    <dt id="t-evidence-store">Evidence store <span class="home">ARA-005</span></dt><dd>A <b>store</b> whose <b>record lines</b> are added and not changed, and whose <b>record content</b> can be erased.<span class="avoid">Avoid: log, archive, raw data</span></dd>
+    <dt id="t-knowledge-item">Knowledge item <span class="home">ARA-005</span></dt><dd>A stored statement that points to its <b>evidence</b>. When it is replaced, the old one points to the new one. It is not an <b>item</b>.<span class="avoid">Avoid: fact, note (for a knowledge item; a note is one statement in a memory), wiki page, memory</span></dd>
     <dt id="t-task-store">Task store <span class="home">ARA-005</span></dt><dd>A <b>store</b> of the class TASK STATE: <b>goals</b>, <b>units</b>, states and <b>leases</b>. One writer for each <b>record</b>.<span class="avoid">Avoid: tracker, board, issue system</span></dd>
     <dt id="t-memory">Memory <span class="home">ARA-005</span></dt><dd>A <b>store</b> that one <b>party</b> writes for itself. It has the lowest authority. It is not a <b>source</b>.<span class="avoid">Avoid: knowledge, notes, context, learned rules</span></dd>
     <dt id="t-index">Index <span class="home">ARA-005</span></dt><dd>A search structure that is calculated from a <b>store</b>. It can be deleted and made again.<span class="avoid">Avoid: contents, catalog, summary, the record</span></dd>
@@ -208,7 +208,7 @@
 </section>
 <section id="s9">
   <h2><span class="n">9</span>Terms that look alike</h2>
-  <p>These pairs caused the differences that issue 2 resolved. Keep them apart. Six rows came with <a href="#s7-manual">ARA-007</a>. Its terms are in Section 10. The four rows after them came with <a href="#s8-manual">ARA-008</a>. Its terms are in Section 11. The eight rows after them came with <a href="#s9-manual">ARA-009</a>. Its terms are in Section 12. The six rows at the end came with <a href="#s10-manual">ARA-010</a>. Its terms are in Section 13.</p>
+  <p>These pairs caused the differences that issue 2 resolved. Keep them apart. Six rows came with <a href="#s7-manual">ARA-007</a>. Its terms are in Section 10. The four rows after them came with <a href="#s8-manual">ARA-008</a>. Its terms are in Section 11. The eight rows after them came with <a href="#s9-manual">ARA-009</a>. Its terms are in Section 12. The six rows after them came with <a href="#s10-manual">ARA-010</a>. Its terms are in Section 13. The nine rows at the end came with <a href="#s11-manual">ARA-011</a>. Its terms are in Section 14.</p>
   <div class="scroll">
     <table class="txt">
       <thead><tr><th>Not the same</th><th>Difference</th></tr></thead>
@@ -255,6 +255,15 @@
         <tr><td>Finder · Look · Index</td><td>A finder returns tool definitions during a session, from the tool list. A look searches the rings for a solution before a decision. An index is a search structure that is calculated from a store.</td></tr>
         <tr><td>General interface · STEER interface</td><td>A general interface is a tool that an agent calls with a text in a language. A STEER interface is how a program starts, steers, resumes and stops a session.</td></tr>
         <tr><td>Tool form · the interface kind · the proof step FORM</td><td>A tool form says what the input of a tool is. An interface kind says what an interface connects (<a href="#s2-manual">ARA-002</a> Section 8). FORM is step 1 of the proof (<a href="#s6-manual">ARA-006</a> Section 7).</td></tr>
+        <tr><td>Record line · Erasure line · the line of a tool</td><td>A record line says that a thing occurred. An erasure line is the record line that says that record content was erased. The line of a tool is its name and one sentence (<a href="#s10-manual">ARA-010</a> Section 1).</td></tr>
+        <tr><td>Erasure · Reduction · a replaced knowledge item</td><td>An erasure takes record content out of a store and out of each copy. A reduction makes one working context shorter during a session. A knowledge item that is replaced stays, with a pointer to the new one.</td></tr>
+        <tr><td>Keeping period · Life · the expiry of a lease</td><td>A keeping period says how long a store keeps a record. LIFE says when evidence, or a change to the corpus, stops being valid. The expiry of a lease releases a unit.</td></tr>
+        <tr><td>Keeper · Steward · Owner · Accountable person</td><td>The keeper answers for a record kind. The steward owns a solution, a corpus or a suite. The owner holds a goal. The accountable person answers for a unit.</td></tr>
+        <tr><td>Suspension · HOLDS · Lease</td><td>A suspension stops the end of a keeping period. HOLDS is the function of the view that says which unit a session has. A lease is the exclusive hold of a worker on a unit.</td></tr>
+        <tr><td>Described person · Principal · Counterpart</td><td>A described person is a person whom record content is about. The principal has authority for a goal. The counterpart is the party at the other end of a session.</td></tr>
+        <tr><td>Copy list · Index · Tool list</td><td>The copy list names each place where record content exists. An index is a search structure that is calculated from a store. A tool list is the tools that one session is permitted to call.</td></tr>
+        <tr><td>Record kind · Store class · the kind of a unit</td><td>A record kind is a set of records with the same content and purpose. A store class says how a store changes. The kind of a unit is LOOK, DECISION or BUILD.</td></tr>
+        <tr><td>Suspension · Exception</td><td>A suspension stops the end of a keeping period for named records. An exception is a recorded permission to break a rule, with a reason, an expiry date and an approver.</td></tr>
       </tbody>
     </table>
   </div>
@@ -272,7 +281,7 @@
     <dt id="t-latitude">Latitude <span class="home">ARA-007</span></dt><dd>How much an <b>agent</b> is permitted to do for one <b>work class</b> before a person acts: ASSIST, JOINT, GUIDED, APPROVED or BOUNDED. It is not a <b>layer</b> and not a <b>standing</b>.<span class="avoid">Avoid: autonomy level, level, mode, trust level, permission mode</span></dd>
     <dt id="t-ceiling">Ceiling <span class="home">ARA-007</span></dt><dd>The highest <b>latitude</b> that a <b>rule</b> permits for one <b>work class</b>.<span class="avoid">Avoid: cap, maximum level, policy</span></dd>
     <dt id="t-operating-range">Operating range <span class="home">ARA-007</span></dt><dd>The data, tools, <b>hosts</b> and conditions in which one <b>latitude</b> setting is valid. It is not a <b>reach</b> and not a <b>scope</b>.<span class="avoid">Avoid: domain, sandbox, envelope, scope</span></dd>
-    <dt id="t-fallback">Fallback <span class="home">ARA-007</span></dt><dd>The person who acts when an <b>agent</b> stops or leaves its <b>operating range</b>, with the time that the person has. Not always the <b>accountable person</b>.<span class="avoid">Avoid: backup, escalation contact, safety driver, on-call</span></dd>
+    <dt id="t-fallback">Fallback <span class="home">ARA-007</span></dt><dd>The person who acts when an <b>agent</b> stops or leaves its <b>operating range</b>, with the time that the person has. Not always the <b>accountable person</b>.<span class="avoid">Avoid: backup (for a person; a backup of a store is a plain word of ARA-011), escalation contact, safety driver, on-call</span></dd>
     <dt id="t-explainer">Explainer <span class="home">ARA-007</span></dt><dd>The person who can explain one area of the <b>artifact</b> with no help from an <b>agent</b>.<span class="avoid">Avoid: expert, code owner, maintainer, steward</span></dd>
     <dt id="t-unaided-test">Unaided test <span class="home">ARA-007</span></dt><dd>A planned piece of work in which a person explains or changes one area of the <b>artifact</b> with no <b>agent</b>.<span class="avoid">Avoid: quiz, manual mode, drill, exam</span></dd>
     <dt id="t-understanding-gap">Understanding gap <span class="home">ARA-007</span></dt><dd>An area of the <b>artifact</b> that has no <b>explainer</b>.<span class="avoid">Avoid: comprehension debt, cognitive debt, technical debt, bus factor</span></dd>
@@ -324,6 +333,23 @@
     <dt id="t-tool-form">Tool form <span class="home">ARA-010</span></dt><dd>What the input of a <b>tool</b> is: ONE PURPOSE, QUERY or PROGRAM. It is not the interface kind of ARA-002.<span class="avoid">Avoid: tool type, tool kind, interface style</span></dd>
     <dt id="t-general-interface">General interface <span class="home">ARA-010</span></dt><dd>A <b>tool</b> of the <b>tool form</b> QUERY or PROGRAM: its input is a text in a query language, a command language or a programming language, and one such tool gives many actions. It is not a <b>STEER interface</b>.<span class="avoid">Avoid: universal tool, code mode, raw interface</span></dd>
     <dt id="t-finder">Finder <span class="home">ARA-010</span></dt><dd>The mechanism that returns, for a request of an <b>agent</b>, <b>tool definitions</b> that are in the <b>tool list</b> and not yet in the <b>working context</b>. It is not a <b>look</b> and not an <b>index</b>.<span class="avoid">Avoid: tool search, retriever, router, registry</span></dd>
+  </dl>
+</section>
+
+<section id="s14">
+  <h2><span class="n">14</span>Records, privacy and retention</h2>
+  <p><a href="#s11-manual">ARA-011</a>. Which part of a record stays, what can be erased, how long a record is kept, and who can read it.</p>
+  <dl class="gl">
+    <dt id="t-record-kind">Record kind <span class="home">ARA-011</span></dt><dd>A set of <b>records</b> that hold the same kind of content, for the same purpose, in one <b>store class</b>.<span class="avoid">Avoid: record type, data category, data class, retention class</span></dd>
+    <dt id="t-record-line">Record line <span class="home">ARA-011</span></dt><dd>One line of a <b>record</b>. It says that one thing occurred: its kind, its time, its <b>parties</b>, its authority and the <b>pointer</b> to its <b>record content</b>. A record has one record line or more.<span class="avoid">Avoid: metadata, ledger line, log entry, audit trail</span></dd>
+    <dt id="t-record-content">Record content <span class="home">ARA-011</span></dt><dd>The words, the files and the data of a <b>record</b> themselves. A <b>pointer</b> of a <b>record line</b> opens them.<span class="avoid">Avoid: payload, raw content, blob</span></dd>
+    <dt id="t-erasure">Erasure <span class="home">ARA-011</span></dt><dd>The act of a <b>store</b> that takes the <b>record content</b> of a <b>record</b>, or one value in it, out of the store and out of each place in the <b>copy list</b>. It is not a <b>reduction</b>.<span class="avoid">Avoid: deletion, purge, wipe, redaction</span></dd>
+    <dt id="t-erasure-line">Erasure line <span class="home">ARA-011</span></dt><dd>The <b>record line</b> that a <b>store</b> adds at an <b>erasure</b>, in the place of the <b>record content</b>.<span class="avoid">Avoid: tombstone, placeholder, deletion marker</span></dd>
+    <dt id="t-keeping-period">Keeping period <span class="home">ARA-011</span></dt><dd>The time for which a <b>store</b> keeps the <b>record content</b>, or the <b>record lines</b>, of one <b>record kind</b>. It is not the LIFE of <a href="#s5-manual">ARA-005</a> and <a href="#s6-manual">ARA-006</a>.<span class="avoid">Avoid: retention period, time to live, shelf life</span></dd>
+    <dt id="t-suspension">Suspension <span class="home">ARA-011</span></dt><dd>A recorded order that stops the end of the <b>keeping period</b> for named <b>records</b>.<span class="avoid">Avoid: legal hold, freeze, preservation order</span></dd>
+    <dt id="t-described-person">Described person <span class="home">ARA-011</span></dt><dd>A person whom <b>record content</b> is about, or whom it can identify. Not always the <b>principal</b>.<span class="avoid">Avoid: data subject, user, individual</span></dd>
+    <dt id="t-copy-list">Copy list <span class="home">ARA-011</span></dt><dd>The list of each place where the <b>record content</b> of one <b>record kind</b> exists. It is not an <b>index</b>.<span class="avoid">Avoid: data map, inventory, copy register, lineage</span></dd>
+    <dt id="t-keeper">Keeper <span class="home">ARA-011</span></dt><dd>The person who answers for one <b>record kind</b>: its <b>keeping period</b>, its readers and its <b>erasures</b>. It is not a <b>steward</b>.<span class="avoid">Avoid: data owner, controller, custodian, record owner</span></dd>
   </dl>
 </section>
 

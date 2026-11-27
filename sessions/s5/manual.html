@@ -2,7 +2,7 @@
 
 <header class="sheet">
   <h1>Agent Evidence Architecture Manual</h1>
-  <div class="meta"><span>DOC ARA-005</span><span>ISSUE 3</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
+  <div class="meta"><span>DOC ARA-005</span><span>ISSUE 4</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
 </header>
 
 <section id="s1">
@@ -36,7 +36,7 @@
     <dt>Floor</dt><dd>The lowest grade that a step accepts.</dd>
     <dt>Ledger</dt><dd>The list of claims and items of one goal.</dd>
     <dt>Handoff</dt><dd>A point where a claim goes from one party or one store to the next.</dd>
-    <dt>Evidence store</dt><dd>A store where items are added and not changed.</dd>
+    <dt>Evidence store</dt><dd>A store where items are added and not changed. In the words of the glossary now: a store whose record lines are added and not changed, and whose record content can be erased.</dd>
     <dt>Knowledge item</dt><dd>A stored statement that points to its evidence. A card is one type.</dd>
     <dt>Index</dt><dd>A search structure that is calculated from a store.</dd>
     <dt>Calibration</dt><dd>A measurement of how frequently a judge agrees with labels that people made.</dd>
@@ -150,6 +150,7 @@
     <li>Go down one grade for each of these: the claimant wrote or could change the check; the item is bound to a different version or an old copy; a tool gave an empty, cut or old result; one run only of a judge; the sources have one root.</li>
     <li>Go up one grade when a check is shown to fail and then to pass, or when two independent methods agree.</li>
     <li>Do not go up because more sources say the same thing. First show that the roots are different.</li>
+    <li>An item whose record content was erased has grade D and the support NOT JUDGED for each new step. An item whose record lines ended has grade E. The grade that was calculated before the erasure stays in the ledger, with its date, and a step that was done then stays done (<a href="#s11-manual">ARA-011</a> Section 8, rules 8 and 9). See D-78.</li>
   </ol>
   <h3>Support</h3>
   <p>The grade describes the item. It does not say that the item is about this claim. Record a second field for each claim.</p>
@@ -203,7 +204,7 @@
       <thead><tr><th>Property</th><th>Question</th><th>Who can check it</th></tr></thead>
       <tbody>
         <tr><td>EXISTS</td><td>Does the pointer open?</td><td>A command. Each time.</td></tr>
-        <tr><td>MATCHES</td><td>Is the quote in the stored copy? Does the hash agree? Does the run give the same output?</td><td>A command. Each time.</td></tr>
+        <tr><td>MATCHES</td><td>Is the quote in the stored copy? Does the hash agree? Does the run give the same output?</td><td>A command. Each time. For content with a keyed hash, the command asks the store for the match: only the store can calculate that hash (<a href="#s11-manual">ARA-011</a> Section 3, rule 4). See D-78.</td></tr>
         <tr><td>RELEVANT</td><td>Is the source about the subject of the claim?</td><td>A model. Usually correct.</td></tr>
         <tr><td>SUPPORTS</td><td>Does the source say what the claim says?</td><td>A model with a calibration record, or a person. This is the property that fails most.</td></tr>
       </tbody>
@@ -211,10 +212,10 @@
   </div>
   <ol>
     <li>Keep the claim, the pointer and the quote together as one item. Send the item, not a summary of it (<a href="#s2-manual">ARA-002</a> Section 7, rule 2).</li>
-    <li>For a source outside the system, store a copy and its hash at capture. A page can change. A pointer to a live page loses grade with time.</li>
+    <li>For a source outside the system, store a copy and its hash at capture. A page can change. A pointer to a live page loses grade with time. Where the copy can hold a value about a described person, the hash is a keyed hash, and only the store can calculate it (<a href="#s11-manual">ARA-011</a> Section 3, rule 4). See D-78.</li>
     <li>For an artifact, put the version in the pointer. A line number with no version is not a pointer.</li>
     <li>For a run, let the runtime record the command, the exit result and the output. The words of the agent about the run are a claim.</li>
-    <li>Make each tool give an explicit error for a result that is empty, cut, old or damaged. An agent invents a value when a tool says "ok" and gives nothing. It does not when the tool says "error".</li>
+    <li>Make each tool give an explicit error for a result that is empty, cut, old or damaged. An agent invents a value when a tool says "ok" and gives nothing. It does not when the tool says "error". An erasure line that a pointer opens is not an empty result and not an error: it says that the content existed and was erased (<a href="#s11-manual">ARA-011</a> Section 8, rule 4). See D-78.</li>
     <li>For a claim that a thing does not exist, record each source that was searched and its state (<a href="#s4-manual">ARA-004</a> Section 5).</li>
     <li>Capture in the worker that read the source. Do not make the citations again at the end from a long context. Support decreases as a run gets longer.</li>
     <li>A capture mechanism guarantees EXISTS and MATCHES. It does not guarantee SUPPORTS. Do not report a citation count as a measure of truth.</li>
@@ -223,7 +224,7 @@
 
 <section id="s7">
   <h2><span class="n">7</span>Stores and life</h2>
-  <div class="note"><b>PRINCIPLE</b><br>A store is defined by how it changes, not by where it is. Evidence is added and not changed. Each other store is calculated from evidence or points to it.</div>
+  <div class="note"><b>PRINCIPLE</b><br>A store is defined by how it changes, not by where it is. Evidence is added and not changed. Each other store is calculated from evidence or points to it. The record content of evidence can be erased, and its record line stays (<a href="#s11-manual">ARA-011</a> Section 3). See D-78.</div>
   <figure>
     <svg viewBox="0 0 380 312" role="img" aria-label="Five store classes in a stack. The evidence store is the base: items are added and not changed. Above it: knowledge, which is replaced and points to evidence; task state; memory, which has the lowest authority; and the index, which is calculated and can be made again.">
       <rect class="soft" x="93" y="8" width="194" height="50"/>
@@ -242,14 +243,14 @@
       <text class="lab" x="190" y="269" text-anchor="middle">EVIDENCE</text>
       <text class="sm" x="190" y="286" text-anchor="middle">Added. Not changed. Each other class points here.</text>
     </svg>
-    <figcaption><b>FIG 2.</b> Store classes by update rule. Width shows what the others depend on. A statement is as reliable as the lowest class that it points to.</figcaption>
+    <figcaption><b>FIG 2.</b> Store classes by update rule. Width shows what the others depend on. A statement is as reliable as the lowest class that it points to. Record content can be erased, and the record line stays: see D-78.</figcaption>
   </figure>
   <div class="scroll">
     <table class="wide">
       <thead><tr><th>Class</th><th>Update rule</th><th>Contains</th><th>Read as</th></tr></thead>
       <tbody>
-        <tr><td>EVIDENCE</td><td>Add only. No party changes an item.</td><td>Stored copies of sources. Session records. Run records. The log.</td><td>What was observed.</td></tr>
-        <tr><td>KNOWLEDGE</td><td>Replace a knowledge item with a new one. Keep the old one with a pointer to the new one.</td><td>Statements, each with pointers to evidence. Cards. Look records.</td><td>What is held to be true now, with its grade.</td></tr>
+        <tr><td>EVIDENCE</td><td>Add only. No party changes an item. The store can erase the record content of an item, and it then adds an erasure line. The record line stays (<a href="#s11-manual">ARA-011</a> Sections 3 and 8). See D-78.</td><td>Stored copies of sources. Session records. Run records. The log.</td><td>What was observed.</td></tr>
+        <tr><td>KNOWLEDGE</td><td>Replace a knowledge item with a new one. Keep the old one with a pointer to the new one. The old one stays, with its pointer to the new one. Its other content can be erased (<a href="#s11-manual">ARA-011</a> Section 8, rule 11). See D-78.</td><td>Statements, each with pointers to evidence. Cards. Look records.</td><td>What is held to be true now, with its grade.</td></tr>
         <tr><td>TASK STATE</td><td>Changes. One writer for each record (<a href="#s2-manual">ARA-002</a> Section 5).</td><td>Goals, units, states, leases on units.</td><td>What is intended and who has it.</td></tr>
         <tr><td>MEMORY</td><td>One party writes for itself.</td><td>Habits, preferences, notes.</td><td>A claim with grade D or E. Not a source.</td></tr>
         <tr><td>INDEX</td><td>Calculated. Can be made again from the store.</td><td>Search structures. Summaries. Similarity data.</td><td>A way to find an item. Not the item.</td></tr>
@@ -274,6 +275,7 @@
     <li>Set the time to examine again by the type of the subject. A price changes faster than a name. One time limit for a full store is wrong for most of it.</li>
     <li>Examine memory and knowledge against the evidence store on a schedule. Write the result as small differences to staging. A party adopts or discards them. Do not write over the store that was read (<a href="#s6-manual">ARA-006</a> Section 11). This shows that a note agrees with the record. It does not show that the record is true.</li>
     <li>A judge on a schedule gives advice. It can miss a fact that changed. A check can block.</li>
+    <li>Evidence has a keeping period also: a time after which the store erases its record content, and a longer time after which its record lines end. That time is not the time at which the evidence stops being valid (rules 2 and 3). Examine a knowledge item again before the keeping period of its evidence ends (<a href="#s11-manual">ARA-011</a> Section 5, rules 1 and 12). See D-78.</li>
   </ol>
 </section>
 
@@ -316,7 +318,7 @@
       <thead><tr><th>Step</th><th>Check</th><th>Decided by</th><th>Effect</th></tr></thead>
       <tbody>
         <tr><td>1 FIELDS</td><td>Each claim that passed the claim test has an item. Each item has its six fields.</td><td>Command</td><td>Blocks.</td></tr>
-        <tr><td>2 OPEN</td><td>Each pointer opens. The version or the hash agrees.</td><td>Command</td><td>Blocks.</td></tr>
+        <tr><td>2 OPEN</td><td>Each pointer opens. The version or the hash agrees. For content with a keyed hash, the command asks the store if the hash agrees (<a href="#s11-manual">ARA-011</a> Section 3, rule 4). See D-78.</td><td>Command</td><td>Blocks.</td></tr>
         <tr><td>3 MATCH</td><td>The quote is in the stored copy. The run, started again by the check, gives the same result.</td><td>Command</td><td>Blocks.</td></tr>
         <tr><td>4 FLOOR</td><td>The calculated grade is at or above the floor of the step.</td><td>Command</td><td>Blocks.</td></tr>
         <tr><td>5 SUPPORT</td><td>For each claim: does the item say what the claim says?</td><td>Model, one claim at a time</td><td>Advises. Blocks only with a calibration record.</td></tr>
@@ -335,6 +337,7 @@
     <li>Before you turn a check on, run it on past records. Count what it would have blocked. Then set it to block.</li>
     <li>For a low floor, let the check fail open and write one line in the log. For a high floor, let it block.</li>
     <li>Remove a check when its fault can no longer occur. Use the <a href="#s1-manual">ARA-001</a> EFFECT test before you remove it.</li>
+    <li>A pointer that opens an erasure line passes steps 2 and 3 only for a floor of D or lower: the hash and the quote cannot be compared again, and the two steps do not block such a claim at that floor. The check reports that the content was erased, with the date. It does not report a pointer that does not open (<a href="#s11-manual">ARA-011</a> Section 8, rules 4 and 9). See D-78.</li>
   </ol>
 </section>
 
@@ -395,7 +398,7 @@
     </table>
   </div>
   <ol>
-    <li>At Spans 1 to 3, the parties share a workspace. A pointer is a path and a version. The check can open each one.</li>
+    <li>At Spans 1 to 3, the parties share a workspace. A pointer is a path and a version. The check can open each one. Record content that can hold a value about a described person or a credential does not go into the history of the workspace, which cannot erase one content. The record line and the pointer do, and the content is kept where it can be erased (<a href="#s11-manual">ARA-011</a> Section 3, rule 6). See D-81.</li>
     <li>At Spans 4 and 5, a pointer must be an address that the reader has permission to open. If it is not, the item has grade D for that reader.</li>
     <li>At Span 5, a record that the runtime of the other side signed can increase the grade. This method is not mature. Do not depend on it.</li>
     <li>At each span, the party that takes a claim across a boundary asks two questions. Can this message instruct me? (<a href="#s2-manual">ARA-002</a> Section 9.) Is this claim supported? (This manual.)</li>
@@ -519,7 +522,7 @@
         <tr><td>RUN RECORD</td><td>Does the runtime keep each command, its exit result and its output where the agent cannot change them?</td></tr>
         <tr><td>EXPLICIT ERROR</td><td>Does each tool give an error for an empty, cut or old result?</td></tr>
         <tr><td>STORED COPY</td><td>Can the system store a copy of an outside source with a hash?</td></tr>
-        <tr><td>ADD-ONLY STORE</td><td>Is there a store where no party can change an item?</td></tr>
+        <tr><td>ADD-ONLY STORE</td><td>Is there a store where no party can change an item? Can that store erase the record content of one item and leave its record line (<a href="#s11-manual">ARA-011</a> Section 14, ERASE ONE CONTENT)? See D-78.</td></tr>
         <tr><td>VERSION BINDING</td><td>Can a pointer carry the version of the artifact?</td></tr>
         <tr><td>CHECK THAT RUNS</td><td>Can a command at a handoff do a run and block the next step?</td></tr>
         <tr><td>PROTECTED CHECK</td><td>Can a check be kept where the worker cannot change it or cannot see it?</td></tr>
@@ -596,7 +599,7 @@
       <tbody>
         <tr><td>The tool makes the pointer at capture.</td><td>1 STRUCTURE</td><td>The result form of the tool.</td></tr>
         <tr><td>An item has six fields. A report has an EVIDENCE field.</td><td>1 STRUCTURE</td><td>A schema.</td></tr>
-        <tr><td>No party changes an item in the evidence store.</td><td>1 STRUCTURE</td><td>An add-only store.</td></tr>
+        <tr><td>No party changes an item in the evidence store. The store can erase record content, and the record line stays (D-78).</td><td>1 STRUCTURE</td><td>An add-only store. An erasure is an act of the store only (<a href="#s11-manual">ARA-011</a> Section 8, rule 1).</td></tr>
         <tr><td>A tool gives an error for an empty or cut result.</td><td>1 STRUCTURE</td><td>The tool wrapper.</td></tr>
         <tr><td>The worker cannot change the check.</td><td>2 GATE</td><td>Permissions. A check outside the workspace.</td></tr>
         <tr><td>A party cannot write to a knowledge store that it does not own.</td><td>2 GATE</td><td>A read-only mount.</td></tr>

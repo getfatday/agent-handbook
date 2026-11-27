@@ -2,7 +2,7 @@
 
 <header class="sheet">
   <h1>Agent Improvement Architecture Manual</h1>
-  <div class="meta"><span>DOC ARA-006</span><span>ISSUE 4</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
+  <div class="meta"><span>DOC ARA-006</span><span>ISSUE 5</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
 </header>
 
 <section id="s1">
@@ -103,7 +103,7 @@
   </div>
   <ol>
     <li>Keep the two loops apart. A session does not change the rules that it runs under.</li>
-    <li>The session record is the input of the build-time loop. Keep it in the evidence store (<a href="#s5-manual">ARA-005</a> Section 7).</li>
+    <li>The session record is the input of the build-time loop. Keep it in the evidence store (<a href="#s5-manual">ARA-005</a> Section 7). The store keeps its record content for a keeping period, which is not shorter than the interval of the build-time jobs that read it, and then erases it. The record lines stay longer (<a href="#s11-manual">ARA-011</a> Section 5, rule 4). See D-78.</li>
     <li>A candidate is data. A party does not take an instruction from a candidate (<a href="#s2-manual">ARA-002</a> Section 9).</li>
     <li>If the principal is present, the principal can approve a change to text in the session. The change is then in use with no proof. Give it a case before the next release.</li>
     <li>Do not make a change to a control (<a href="#s1-manual">ARA-001</a> Layers 1 to 3) in a session. A control that is wrong blocks each later session.</li>
@@ -243,7 +243,7 @@
   <h3>Parts of a case</h3>
   <dl>
     <dt>REQUEST</dt><dd>The request, as a session receives it.</dd>
-    <dt>START STATE</dt><dd>The workspace and the context at the start. For a case from a fault: the real session record up to the fault.</dd>
+    <dt>START STATE</dt><dd>The workspace and the context at the start. For a case from a fault: the real session record up to the fault. That start state is a copy of record content. While it holds a real credential or a real value about a described person, it is erased with its session record. Before the case goes into the suite, the steward of the suite puts a value that was made for the case in the place of each such value, and the case passes RED, REFERENCE and NULL after that. It then does not depend on the keeping period of the session record (<a href="#s11-manual">ARA-011</a> Section 8, rule 14). See D-79.</dd>
     <dt>GRADER</dt><dd>One or more mechanisms that give PASS or FAIL.</dd>
     <dt>REFERENCE</dt><dd>A known correct result that passes each grader.</dd>
     <dt>SIGNAL</dt><dd>A pointer to the signal that the case came from, and the party that approved it.</dd>
@@ -347,7 +347,7 @@
       <tbody>
         <tr><td>TWO SIDES</td><td>Each case has passed RED, REFERENCE and NULL (Section 7).</td></tr>
         <tr><td>ISOLATION</td><td>The grader does not run where the worker can write. The grader does not read a result file that the worker wrote as its only input.</td></tr>
-        <tr><td>SIGNAL</td><td>Each case has a pointer to its signal and a person who approved it. A case with no signal is not in REGRESSION or HELD-OUT.</td></tr>
+        <tr><td>SIGNAL</td><td>Each case has a pointer to its signal and a person who approved it. A case with no signal is not in REGRESSION or HELD-OUT. A pointer that opens an erasure line still counts: the line shows that the signal existed (<a href="#s11-manual">ARA-011</a> Section 8, rule 12). See D-78.</td></tr>
         <tr><td>ONE WRITER</td><td>A person, or a pipeline that the person controls, writes the suite. The improver does not.</td></tr>
         <tr><td>JUDGES</td><td>Each judge in a grader has a calibration record. Measure true faults found and true passes passed, on labels that the judge text was not made from.</td></tr>
         <tr><td>READ</td><td>A person reads a sample of trial records in each period, pass and fail.</td></tr>

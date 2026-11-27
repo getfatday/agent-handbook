@@ -2,7 +2,7 @@
 
 <header class="sheet">
   <h1>Agent Standing Architecture Manual</h1>
-  <div class="meta"><span>DOC ARA-003</span><span>ISSUE 3</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
+  <div class="meta"><span>DOC ARA-003</span><span>ISSUE 4</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
 </header>
 
 <section id="s1">
@@ -59,7 +59,7 @@
       <text class="sm" x="28" y="186">Asked for findings. Does not change the artifact.</text>
       <text class="sm" x="18" y="228">A party that the record does not name can read. It cannot act.</text>
     </svg>
-    <figcaption><b>FIG 1.</b> Standing comes from the record. The arrow is the award. The ability to see a unit gives no standing.</figcaption>
+    <figcaption><b>FIG 1.</b> Standing comes from the record. The arrow is the award. The ability to see a unit gives no standing. What a party can read of the store is set by the list of readers of each record kind (D-80).</figcaption>
   </figure>
   <div class="scroll">
     <table class="wide">
@@ -68,12 +68,12 @@
         <tr><td>OWNER</td><td>The principal names it in the goal record.</td><td>Yes.</td><td>Only when it is also the worker of the unit.</td><td>Briefs, awards, stand-down notices.</td></tr>
         <tr><td>WORKER</td><td>The owner awards the unit, or the worker leases it from a pool.</td><td>No.</td><td>Yes. Only the artifact of its unit.</td><td>One report to the owner.</td></tr>
         <tr><td>ADVISER</td><td>The owner or the worker asks it for one result.</td><td>No.</td><td>No.</td><td>One result to the party that asked.</td></tr>
-        <tr><td>OBSERVER</td><td>It can read the store. No other condition.</td><td>No.</td><td>No.</td><td>A comment that is marked as advice. Nothing else.</td></tr>
+        <tr><td>OBSERVER</td><td>It can read the store. No other condition. What it can read of the store: <a href="#s11-manual">ARA-011</a> Section 6, rule 1. See D-80.</td><td>No.</td><td>No.</td><td>A comment that is marked as advice. Nothing else.</td></tr>
       </tbody>
     </table>
   </div>
   <ol>
-    <li>Give each party OBSERVER standing unless the record names it.</li>
+    <li>Give each party OBSERVER standing unless the record names it. What an observer can read of the store is set by the list of readers of each record kind. Where that list is silent, an observer reads the fixed fields of the unit records that it can reach, which are the state and the party that has the unit, and not the record content (<a href="#s11-manual">ARA-011</a> Section 6, rule 1). See D-80.</li>
     <li>Do not let a party give standing to itself. An offer to help is a comment. It is not a lease.</li>
     <li>Keep one writer for each artifact. Add advisers when you need more analysis. Do not add writers.</li>
     <li>Name the owner in the goal record when the goal is made. Do not change the owner when the surface changes.</li>

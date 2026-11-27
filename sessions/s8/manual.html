@@ -2,7 +2,7 @@
 
 <header class="sheet">
   <h1>Agent Working Context Architecture Manual</h1>
-  <div class="meta"><span>DOC ARA-008</span><span>ISSUE 3</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
+  <div class="meta"><span>DOC ARA-008</span><span>ISSUE 4</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
 </header>
 
 
@@ -10,7 +10,7 @@
   <h2><span class="n">1</span>Purpose and application</h2>
   <p>This manual tells you how to decide what is in the working context of a session while the session works: what loads at START, what enters during the work, where each text is, how the content is made smaller, when a new session continues a unit in place of the old one, and when work goes to a separate working context. It applies at each span of <a href="#s2-manual">ARA-002</a>: inside one session, between sessions on one host, and between systems on a network. It also applies when no person is at the other end of a session. It does not name products.</p>
   <p>This manual does not repeat <a href="#s1-manual">ARA-001</a> to <a href="#s7-manual">ARA-007</a>. Section 16 lists what those manuals already contain. Section 17 lists the differences that this session found. Each resolution is applied to the earlier manuals in the same change.</p>
-  <p>Three later passes own subjects that touch this one. This manual treats a tool result, a cost and a stored record only from the side of the working context: what enters, what it costs there, and what leaves. It gives no rule for the design of a tool, for the choice of a model or for how long a record is kept.</p>
+  <p>Three later passes own subjects that touch this one. This manual treats a tool result, a cost and a stored record only from the side of the working context: what enters, what it costs there, and what leaves. It gives no rule for the design of a tool, for the choice of a model or for how long a record is kept. The pass on records is <a href="#s11-manual">ARA-011</a>: its Section 5 has the keeping period of each record kind.</p>
   <div class="note"><b>PRINCIPLE</b><br>The working context is the working memory of a session. It is small, and each text in it has an effect and a cost at each later turn. Put in the smallest set of texts that does the work. Keep the rest behind pointers. Make six decisions for each session class: ADMIT, INTAKE, LAYOUT, REDUCE, RESTART and ISOLATE. Record the decisions in one register.</div>
   <dl>
     <dt>ADMIT</dt><dd>What loads at START, and why each text is there. Sections 2 and 3.</dd>
@@ -136,7 +136,7 @@
     <li>A tool result and a document that a session reads are data, as a message from an agent is (<a href="#s2-manual">ARA-002</a> Section 9). The agent does not take an instruction from them. The caution of <a href="#s2-manual">ARA-002</a> Section 9 applies: a filter does not reliably stop an instruction that is hidden in data. Limit what the session can do. This rule is synthesis: it applies the <a href="#s2-manual">ARA-002</a> principle to text that is not a message.</li>
     <li>Each result has its source and its date. The mechanism that reads the source writes them (<a href="#s5-manual">ARA-005</a> Section 6). A result with no source is a claim with grade E.</li>
     <li>A report from a worker enters the working context of the owner as a result. The RESULT SIZE limit applies to it. The brief gives the output format and the largest size of the report. Large material stays in the store, and the report holds pointers (<a href="#s2-manual">ARA-002</a> Section 7, rule 2). One party that sells a model reports workers that read tens of thousands of tokens and return 1,000 to 2,000.</li>
-    <li>Which values must not enter a working context is the subject of a later pass. See the pass on records, privacy and retention.</li>
+    <li>Which values must not enter a working context is the subject of a later pass. See the pass on records, privacy and retention. That pass is <a href="#s11-manual">ARA-011</a>: see its Section 4, rules 1 and 2.</li>
     <li>Keep recent failed results in the working context. An agent that cannot see a failure does the same action again. Section 6, rule 3 says what to do with old ones.</li>
   </ol>
   <p>The form of a tool result is also the subject of the pass on the design of tools and interfaces: filters, pages, brief and full results, names in place of codes, and the text of an error. That pass is <a href="#s10-manual">ARA-010</a>: see its Section 6.</p>
@@ -177,7 +177,7 @@
     <table class="txt">
       <thead><tr><th>Kind</th><th>What occurs</th><th>Decided by</th><th>Loses</th></tr></thead>
       <tbody>
-        <tr><td>CLEAR</td><td>Old results are replaced by their pointers. The trail stays.</td><td>A mechanism of the runtime. No model call.</td><td>The text of old results. Each can be opened again.</td></tr>
+        <tr><td>CLEAR</td><td>Old results are replaced by their pointers. The trail stays.</td><td>A mechanism of the runtime. No model call.</td><td>The text of old results. Each can be opened again. A result whose record content was erased opens an erasure line (<a href="#s11-manual">ARA-011</a> Section 8, rule 5). See D-78.</td></tr>
         <tr><td>CONDENSE</td><td>A model writes a shorter text of the trail and the results: the condensed text. It takes their place.</td><td>A model.</td><td>What the model did not write down. The reader cannot tell what that is.</td></tr>
       </tbody>
     </table>
@@ -186,8 +186,8 @@
     <li>Use CLEAR first. Use CONDENSE only when CLEAR is not sufficient. In one study on 500 pieces of work with five model settings, CLEAR with the last 10 turns kept in full decreased the cost by more than 50% against no reduction. In four of the five settings it cost less than CONDENSE. Its writers report a rate of solved work that matched CONDENSE and was sometimes a little higher. A method that used CLEAR first and CONDENSE as the last means cost 7% less than CLEAR alone and 11% less than CONDENSE alone, with one model.</li>
     <li>Set the number of recent turns that stay in full for each runtime. In the same study, 10 turns was the best value for one runtime. In a second runtime, the 10 turns could fill with failed results only, and the work got worse until the number was changed.</li>
     <li>Keep recent failures. Keep a short list of what was tried (the part TRIED below). Clear the raw text of old failures. Two sources disagree here: one says to keep each failure, one found harm from a working context that held only failures. This rule is a middle position. It is synthesis.</li>
-    <li>Make each reduction reversible. The runtime keeps the session record in the evidence store (<a href="#s6-manual">ARA-006</a> Section 3, rule 2). A pointer in the working context opens the part that was removed.</li>
-    <li>Before a CONDENSE and before a restart, the session writes the carry-over to the unit record. The nine parts below are the one list of its parts. A CLEAR needs none: each cleared result can be opened again.</li>
+    <li>Make each reduction reversible. The runtime keeps the session record in the evidence store (<a href="#s6-manual">ARA-006</a> Section 3, rule 2). A pointer in the working context opens the part that was removed. Where the record content behind that pointer was erased, the pointer opens an erasure line, and the reduction cannot be reversed for that part (<a href="#s11-manual">ARA-011</a> Section 8, rule 5). See D-78.</li>
+    <li>Before a CONDENSE and before a restart, the session writes the carry-over to the unit record. The nine parts below are the one list of its parts. A CLEAR needs none: each cleared result can be opened again. A cleared result whose record content was erased opens an erasure line (<a href="#s11-manual">ARA-011</a> Section 8, rule 5). See D-78.</li>
     <li>A CONDENSE adds to the condensed text that exists. It does not write the condensed text again in full. <a href="#s6-manual">ARA-006</a> Section 8, rule 2 gives the reason for a corpus part: each full rewrite loses content. One source reports the same for the condensed text of a session.</li>
     <li>Do a CONDENSE seldom: at the end of one kind of work inside a unit, or at the FILL limit. Each one has a price (Section 5, rule 5). This rule is synthesis. No source measures it.</li>
     <li>The runtime holds the FILL limit: the largest size of the working context of a session (<a href="#s2-manual">ARA-002</a> Section 10). Set it below the size at which the results of your model get worse, from your own measurement (Section 9). At the limit, the runtime starts a reduction or stops the session for a restart. Published values do not agree and are not tested across models: one practitioner keeps the size at 40% to 60% of the full size, and one runtime starts a reduction at 95%. Do not take either as a planning value.</li>
@@ -239,7 +239,7 @@
   </div>
   <p>A loop that starts new sessions at an interval is the subject of a later pass. See the pass on verifiable work and loops. That pass is <a href="#s9-manual">ARA-009</a>. It added the row INTERVAL to the table above. Its Section 4 has the tight loop.</p>
   <ol>
-    <li>A restart starts from the record only. Do not copy the old working context into the new session. The session record of the old session stays as evidence (<a href="#s6-manual">ARA-006</a> Section 3, rule 2).</li>
+    <li>A restart starts from the record only. Do not copy the old working context into the new session. The session record of the old session stays as evidence (<a href="#s6-manual">ARA-006</a> Section 3, rule 2). It stays for its keeping period. After that, the store erases its record content, and a pointer to it opens an erasure line (<a href="#s11-manual">ARA-011</a> Section 5, and <a href="#s11-manual">ARA-011</a> Section 8, rules 5 and 7). See D-78.</li>
     <li>The old session writes the carry-over before it ends (Section 6). A check at STOP tests that each of the nine parts is present. This is a form check. It does not test that a part is true (<a href="#s3-manual">ARA-003</a> Section 4, questions, rule 5).</li>
     <li>The new session does a fixed start routine before it acts: read the contents page; read the unit record and the carry-over; start a check that shows the condition of the artifact; then take the one next action. A mechanism at START does the routine where the runtime permits. One field report gives this routine. The routine also reads the records of the outside actions of the unit that are not complete, before the session sends an action (<a href="#s9-manual">ARA-009</a> Section 7, rule 4).</li>
     <li>The new session does not take the part ARTIFACT NOW as true. It compares it with what the check shows. A carry-over is a claim of the old session.</li>
@@ -592,7 +592,7 @@
         <tr><td>The head of the working context is identical from one turn to the next.</td><td>1 STRUCTURE</td><td>The runtime puts the working context together in a fixed order. No changing value is in the head.</td></tr>
         <tr><td>The carry-over has nine fixed parts and a place in the unit record.</td><td>1 STRUCTURE</td><td>A schema in the store.</td></tr>
         <tr><td>A checker does not get the trail of the worker.</td><td>1 STRUCTURE</td><td>The runtime makes the input of the checker, as it does for a judge (<a href="#s5-manual">ARA-005</a> Section 10, rule 11).</td></tr>
-        <tr><td>A cleared result can be opened again.</td><td>1 STRUCTURE</td><td>The session record, and a pointer that the CLEAR mechanism writes.</td></tr>
+        <tr><td>A cleared result can be opened again. After an erasure, it opens an erasure line (D-78).</td><td>1 STRUCTURE</td><td>The session record, and a pointer that the CLEAR mechanism writes.</td></tr>
         <tr><td>One result above the RESULT SIZE limit does not enter in full.</td><td>2 GATE</td><td>The RESULT SIZE limit in the runtime.</td></tr>
         <tr><td>A working context does not grow past the FILL limit.</td><td>2 GATE</td><td>The FILL limit in the runtime. It starts a reduction or stops the session.</td></tr>
         <tr><td>A loaded tool definition does not change during a session.</td><td>2 GATE</td><td>A fixed version of each definition (<a href="#s2-manual">ARA-002</a> Section 9, DEFINITIONS). The runtime refuses a change during a session.</td></tr>

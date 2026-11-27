@@ -2,7 +2,7 @@
 
 <header class="sheet">
   <h1>Agent Coordination Architecture Manual</h1>
-  <div class="meta"><span>DOC ARA-002</span><span>ISSUE 6</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
+  <div class="meta"><span>DOC ARA-002</span><span>ISSUE 7</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
 </header>
 
 <section id="s1">
@@ -173,7 +173,7 @@
       <tbody>
         <tr><td>CONTEXT</td><td>The working memory of one agent.</td><td>One session at most.</td><td>That agent.</td><td>Span 1. Short work.</td></tr>
         <tr><td>SCRIPT</td><td>Code that holds the loop for one run.</td><td>One run.</td><td>The runtime.</td><td>Many units of the same type in one run.</td></tr>
-        <tr><td>FILE</td><td>The workspace, under version control.</td><td>Sessions and restarts.</td><td>Each party that has the workspace.</td><td>Spans 2 and 3. Span 4 on one workspace.</td></tr>
+        <tr><td>FILE</td><td>The workspace, under version control.</td><td>Sessions and restarts.</td><td>Each party that has the workspace.</td><td>Spans 2 and 3. Span 4 on one workspace. Record content that can hold a value about a described person or a credential does not go into this history, which cannot erase one content. The record line and the pointer do (<a href="#s11-manual">ARA-011</a> Section 3, rule 6). See D-81.</td></tr>
         <tr><td>SERVICE</td><td>A shared store with identities and history.</td><td>Sessions, hosts and platforms.</td><td>Each party with access. People.</td><td>Spans 4 and 5. Work that people must see.</td></tr>
       </tbody>
     </table>
@@ -186,7 +186,7 @@
     <dt>DECISIONS</dt><dd>What is decided, with the reason. A decision that makes a solution also gets a card (<a href="#s4-manual">ARA-004</a> Section 4).</dd>
     <dt>OPEN</dt><dd>What is not decided.</dd>
     <dt>UNITS</dt><dd>Each unit with its state, blockers, lease and acceptance condition. A unit record also points to the records of the outside actions of the unit (<a href="#s9-manual">ARA-009</a> Section 7).</dd>
-    <dt>LOG</dt><dd>What each session did. Add lines. Do not rewrite lines.</dd>
+    <dt>LOG</dt><dd>What each session did. Add lines. Do not rewrite lines. A line is a record line: it holds fixed fields and pointers, and it stays. Text that can hold a credential or a value about a described person is record content behind a pointer, and the store can erase it (<a href="#s11-manual">ARA-011</a> Section 3, rule 1, and <a href="#s11-manual">ARA-011</a> Section 8). See D-78.</dd>
     <dt>CARRY-OVER</dt><dd>In the record of a unit that is not complete: what a new session must read to continue the unit. Each write replaces the one before it (<a href="#s8-manual">ARA-008</a> Section 6).</dd>
   </dl>
   <ol>

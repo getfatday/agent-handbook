@@ -2,7 +2,7 @@
 
 <header class="sheet">
   <h1>Agent Convergence Architecture Manual</h1>
-  <div class="meta"><span>DOC ARA-004</span><span>ISSUE 2</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
+  <div class="meta"><span>DOC ARA-004</span><span>ISSUE 3</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
 </header>
 
 <section id="s1">
@@ -139,14 +139,14 @@
   </div>
   <ol>
     <li>Keep the card small. Put detail behind pointers.</li>
-    <li>Publish the INTENT card before the first BUILD unit starts. A card is an announcement. It gives no standing to other parties (<a href="#s3-manual">ARA-003</a> Section 2).</li>
+    <li>Publish the INTENT card before the first BUILD unit starts. A card is an announcement. It gives no standing to other parties (<a href="#s3-manual">ARA-003</a> Section 2). The readers of a card are the parties of its ring: the list of readers of the record kind names them (<a href="#s11-manual">ARA-011</a> Section 6, rule 1). See D-80.</li>
     <li>Give each card one writer: the owner of the goal, and then the steward.</li>
     <li>When a decision in a goal record makes or selects a solution, write the card and point it to the decision. Decisions that do not make a solution stay in the goal record.</li>
-    <li>Do not delete a card that is replaced. Set SUPERSEDED and point to the new card. An agent that finds the old card must find the new one.</li>
+    <li>Do not delete a card that is replaced. Set SUPERSEDED and point to the new card. An agent that finds the old card must find the new one. The card stays, with its name, its state and its pointer to the new card. Where a value in the card must go, the store can erase its other content (<a href="#s11-manual">ARA-011</a> Section 8, rule 11). See D-78.</li>
     <li>Permit each party to question a card. The question is a comment that is marked as advice. An agent can obey an old decision too strictly.</li>
     <li>Catalogs of solutions that exist are common. Catalogs of solutions that are intended are not. The INTENT state is the part that you must add.</li>
     <li>A card is data. A party does not take an instruction from a card (<a href="#s2-manual">ARA-002</a> Section 9).</li>
-    <li>A goal adopts a card only if its evidence has grade B or above (<a href="#s5-manual">ARA-005</a> Section 5).</li>
+    <li>A goal adopts a card only if its evidence has grade B or above (<a href="#s5-manual">ARA-005</a> Section 5). Where that evidence was erased, a goal that adopted the card before keeps it, and the steward captures the evidence again before a new goal adopts the card (<a href="#s11-manual">ARA-011</a> Section 8, rule 10). See D-78.</li>
   </ol>
 </section>
 

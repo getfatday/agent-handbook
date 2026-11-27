@@ -1,6 +1,6 @@
 # Agent Rule Architecture
 
-One architecture for systems of AI agents, in ten manuals (ARA-001 to ARA-010): rules, coordination, standing, convergence, evidence, improvement, oversight, the working context, verifiable work, and tools and interfaces. This glossary is the one definition of each term. It is vendor-neutral and names no products.
+One architecture for systems of AI agents, in eleven manuals (ARA-001 to ARA-011): rules, coordination, standing, convergence, evidence, improvement, oversight, the working context, verifiable work, tools and interfaces, and records. This glossary is the one definition of each term. It is vendor-neutral and names no products.
 
 ## Language
 
@@ -205,7 +205,7 @@ A **check** that reads text which the **claimant** wrote. It tests the form of t
 _Avoid_: evidence check, verification
 
 **Register**:
-A table that records the decisions of one manual, one row for each thing decided. There are ten.
+A table that records the decisions of one manual, one row for each thing decided. There are eleven.
 _Avoid_: log, inventory, backlog, tracker
 
 **Exception**:
@@ -262,7 +262,7 @@ _Avoid_: sender, source, author
 
 **Record**:
 One stored entry that a different **party** can open again.
-_Avoid_: document, note, file, entry
+_Avoid_: document, note (for a record; a note is one statement in a memory), file, entry
 
 **Goal record**:
 The **record** of one **goal**: **contents**, goal, parties, decisions, open matters, **units** and log.
@@ -517,12 +517,12 @@ How a **store** changes: EVIDENCE, KNOWLEDGE, TASK STATE, MEMORY or INDEX.
 _Avoid_: store type, storage tier, store location
 
 **Evidence store**:
-A **store** where **items** are added and not changed.
+A **store** whose **record lines** are added and not changed, and whose **record content** can be erased.
 _Avoid_: log, archive, raw data
 
 **Knowledge item**:
 A stored statement that points to its **evidence**. When it is replaced, the old one points to the new one. It is not an **item**.
-_Avoid_: fact, note, wiki page, memory
+_Avoid_: fact, note (for a knowledge item; a note is one statement in a memory), wiki page, memory
 
 **Task store**:
 A **store** of the class TASK STATE: **goals**, **units**, states and **leases**. One writer for each **record**.
@@ -630,7 +630,7 @@ _Avoid_: memory cleanup, compaction, dreaming, reflection
 
 ### Terms that look alike
 
-Span is not Ring. Layer is not Rung is not Grade. Store location is not Store class. Claim is not Lease. Option is not Candidate. Origin is not Root. Handoff is not Transfer. Check is not Judge is not Checker is not Grader. Reviewer is not Checker. Owner is not Steward is not Principal. Operator is not Principal is not Counterpart. Signal is not Life signal is not Notice. Map is not Contents is not Index. Runtime is not Run time. Control is not Standing. Latitude is not Layer is not Standing. Operating range is not Reach is not Scope. Capacity is not Limit. Challenge is not Objection. Accountable person is not Fallback is not Explainer. Referral is not Proposal is not Question path. Working context is not Memory is not the store location CONTEXT. Reduction is not Consolidation. Restart is not Transfer is not a resume is not a new unit. Carry-over is not Report is not Handoff is not Contents is not Log. Round is not Trial is not a turn. Tight loop is not the coordination loop is not Build time. Loop measure is not Grader is not Delta. Compensation is not a revert. Recovery class is not Latitude is not Floor. False pass is not Fault. Reliability target is not Floor is not Ceiling is not Limit. Run spread is not the spread across trials is not the fault SPREAD. Tool is not Solution is not Procedure. Tool definition is not Card. Tool list is not Catalog is not Registry. Finder is not Look is not Index. General interface is not STEER interface. Tool form is not the interface kind is not the proof step FORM.
+Span is not Ring. Layer is not Rung is not Grade. Store location is not Store class. Claim is not Lease. Option is not Candidate. Origin is not Root. Handoff is not Transfer. Check is not Judge is not Checker is not Grader. Reviewer is not Checker. Owner is not Steward is not Principal. Operator is not Principal is not Counterpart. Signal is not Life signal is not Notice. Map is not Contents is not Index. Runtime is not Run time. Control is not Standing. Item is not Knowledge item is not Case. Proposal is not Candidate is not Intent. Scope is not the whole goal. Latitude is not Layer is not Standing. Operating range is not Reach is not Scope. Capacity is not Limit. Challenge is not Objection. Accountable person is not Fallback is not Explainer. Referral is not Proposal is not Question path. Working context is not Memory is not the store location CONTEXT. Reduction is not Consolidation. Restart is not Transfer is not a resume is not a new unit. Carry-over is not Report is not Handoff is not Contents is not Log. Round is not Trial is not a turn. Tight loop is not the coordination loop is not Build time. Loop measure is not Grader is not Delta. Compensation is not a revert. Recovery class is not Latitude is not Floor. False pass is not Fault. Reliability target is not Floor is not Ceiling is not Limit. Run spread is not the spread across trials is not the fault SPREAD. Tool is not Solution is not Procedure. Tool definition is not Card. Tool list is not Catalog is not Registry. Finder is not Look is not Index. General interface is not STEER interface. Tool form is not the interface kind is not the proof step FORM. Record line is not Erasure line is not the line of a tool. Erasure is not Reduction is not a replaced knowledge item. Keeping period is not Life is not the expiry of a lease. Keeper is not Steward is not Owner is not Accountable person. Suspension is not HOLDS is not Lease. Described person is not Principal is not Counterpart. Copy list is not Index is not Tool list. Record kind is not Store class is not the kind of a unit. Suspension is not Exception.
 
 ### Oversight and the person
 
@@ -674,7 +674,7 @@ _Avoid_: domain, sandbox, envelope, scope
 
 **Fallback**:
 The person who acts when an **agent** stops or leaves its **operating range**, with the time that the person has. Not always the **accountable person**.
-_Avoid_: backup, escalation contact, safety driver, on-call
+_Avoid_: backup (for a person; a backup of a store is a plain word of ARA-011), escalation contact, safety driver, on-call
 
 **Explainer**:
 The person who can explain one area of the **artifact** with no help from an **agent**.
@@ -811,3 +811,47 @@ _Avoid_: universal tool, code mode, raw interface
 **Finder**:
 The mechanism that returns, for a request of an **agent**, **tool definitions** that are in the **tool list** and not yet in the **working context**. It is not a **look** and not an **index**.
 _Avoid_: tool search, retriever, router, registry
+
+### Records, privacy and retention
+
+ARA-011. Which part of a record stays, what can be erased, how long a record is kept, and who can read it.
+
+**Record kind**:
+A set of **records** that hold the same kind of content, for the same purpose, in one **store class**.
+_Avoid_: record type, data category, data class, retention class
+
+**Record line**:
+One line of a **record**. It says that one thing occurred: its kind, its time, its **parties**, its authority and the **pointer** to its **record content**. A record has one record line or more.
+_Avoid_: metadata, ledger line, log entry, audit trail
+
+**Record content**:
+The words, the files and the data of a **record** themselves. A **pointer** of a **record line** opens them.
+_Avoid_: payload, raw content, blob
+
+**Erasure**:
+The act of a **store** that takes the **record content** of a **record**, or one value in it, out of the store and out of each place in the **copy list**. It is not a **reduction**.
+_Avoid_: deletion, purge, wipe, redaction
+
+**Erasure line**:
+The **record line** that a **store** adds at an **erasure**, in the place of the **record content**.
+_Avoid_: tombstone, placeholder, deletion marker
+
+**Keeping period**:
+The time for which a **store** keeps the **record content**, or the **record lines**, of one **record kind**. It is not the LIFE of ARA-005 and ARA-006.
+_Avoid_: retention period, time to live, shelf life
+
+**Suspension**:
+A recorded order that stops the end of the **keeping period** for named **records**.
+_Avoid_: legal hold, freeze, preservation order
+
+**Described person**:
+A person whom **record content** is about, or whom it can identify. Not always the **principal**.
+_Avoid_: data subject, user, individual
+
+**Copy list**:
+The list of each place where the **record content** of one **record kind** exists. It is not an **index**.
+_Avoid_: data map, inventory, copy register, lineage
+
+**Keeper**:
+The person who answers for one **record kind**: its **keeping period**, its readers and its **erasures**. It is not a **steward**.
+_Avoid_: data owner, controller, custodian, record owner

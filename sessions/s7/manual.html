@@ -2,7 +2,7 @@
 
 <header class="sheet">
   <h1>Agent Oversight Architecture Manual</h1>
-  <div class="meta"><span>DOC ARA-007</span><span>ISSUE 2</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
+  <div class="meta"><span>DOC ARA-007</span><span>ISSUE 3</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
 </header>
 
 
@@ -475,7 +475,7 @@
     <li>Each agent that does work has its own identity (<a href="#s2-manual">ARA-002</a> Section 9, IDENTITY). The identity points to the party that supervises it: an owner, a person or a part of the organization.</li>
     <li>Keep one list of the agent identities that can act in a trust domain. An identity that is not in the list has no standing.</li>
     <li>Each action that reaches outside the workspace has a record with four parts: the agent, the standing that it had, the row of the oversight register that set its latitude, and the approval or the gate that permitted the action. The record gets three more parts: the action key, the send state and the answer pointer (<a href="#s9-manual">ARA-009</a> Section 7).</li>
-    <li>The runtime writes this record when the action occurs. Do not make it later from the records of calls. A record that one service called a second service does not show that the call was permitted. "When the action occurs" means this: the runtime writes the record, with its action key, before it sends the action, and it adds one line for each later send state. No line is changed (<a href="#s9-manual">ARA-009</a> Section 7, rule 2).</li>
+    <li>The runtime writes this record when the action occurs. Do not make it later from the records of calls. A record that one service called a second service does not show that the call was permitted. "When the action occurs" means this: the runtime writes the record, with its action key, before it sends the action, and it adds one line for each later send state. No line is changed (<a href="#s9-manual">ARA-009</a> Section 7, rule 2). No line ends while the unit is open. The captured answer behind a line is record content, and the store can erase it at the end of its keeping period (<a href="#s11-manual">ARA-011</a> Section 5, the table). See D-78.</li>
     <li>The record says for which principal the agent acted (the FOR field, <a href="#s2-manual">ARA-002</a> Section 7).</li>
     <li>Bind what a party is permitted to do to a goal and to a time. It does not pass to the next party. A person cannot give an agent more than the person holds.</li>
   </ol>
