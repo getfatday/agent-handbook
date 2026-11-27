@@ -1,6 +1,6 @@
 # Agent Rule Architecture
 
-One architecture for systems of AI agents, in eight manuals (ARA-001 to ARA-008): rules, coordination, standing, convergence, evidence, improvement, oversight and the working context. This glossary is the one definition of each term. It is vendor-neutral and names no products.
+One architecture for systems of AI agents, in nine manuals (ARA-001 to ARA-009): rules, coordination, standing, convergence, evidence, improvement, oversight, the working context and verifiable work. This glossary is the one definition of each term. It is vendor-neutral and names no products.
 
 ## Language
 
@@ -205,7 +205,7 @@ A **check** that reads text which the **claimant** wrote. It tests the form of t
 _Avoid_: evidence check, verification
 
 **Register**:
-A table that records the decisions of one manual, one row for each thing decided. There are eight.
+A table that records the decisions of one manual, one row for each thing decided. There are nine.
 _Avoid_: log, inventory, backlog, tracker
 
 **Exception**:
@@ -630,7 +630,7 @@ _Avoid_: memory cleanup, compaction, dreaming, reflection
 
 ### Terms that look alike
 
-Span is not Ring. Layer is not Rung is not Grade. Store location is not Store class. Claim is not Lease. Option is not Candidate. Origin is not Root. Handoff is not Transfer. Check is not Judge is not Checker is not Grader. Reviewer is not Checker. Owner is not Steward is not Principal. Operator is not Principal is not Counterpart. Signal is not Life signal is not Notice. Map is not Contents is not Index. Runtime is not Run time. Control is not Standing. Latitude is not Layer is not Standing. Operating range is not Reach is not Scope. Capacity is not Limit. Challenge is not Objection. Accountable person is not Fallback is not Explainer. Referral is not Proposal is not Question path. Working context is not Memory is not the store location CONTEXT. Reduction is not Consolidation. Restart is not Transfer is not a resume is not a new unit. Carry-over is not Report is not Handoff is not Contents is not Log.
+Span is not Ring. Layer is not Rung is not Grade. Store location is not Store class. Claim is not Lease. Option is not Candidate. Origin is not Root. Handoff is not Transfer. Check is not Judge is not Checker is not Grader. Reviewer is not Checker. Owner is not Steward is not Principal. Operator is not Principal is not Counterpart. Signal is not Life signal is not Notice. Map is not Contents is not Index. Runtime is not Run time. Control is not Standing. Latitude is not Layer is not Standing. Operating range is not Reach is not Scope. Capacity is not Limit. Challenge is not Objection. Accountable person is not Fallback is not Explainer. Referral is not Proposal is not Question path. Working context is not Memory is not the store location CONTEXT. Reduction is not Consolidation. Restart is not Transfer is not a resume is not a new unit. Carry-over is not Report is not Handoff is not Contents is not Log. Round is not Trial is not a turn. Tight loop is not the coordination loop is not Build time. Loop measure is not Grader is not Delta. Compensation is not a revert. Recovery class is not Latitude is not Floor. False pass is not Fault. Reliability target is not Floor is not Ceiling is not Limit. Run spread is not the spread across trials is not the fault SPREAD.
 
 ### Oversight and the person
 
@@ -731,3 +731,55 @@ _Avoid_: context reset, fresh start, new chat, handoff
 **Carry-over**:
 The fixed set of parts that a **session** writes to the **record** of its **unit** before a CONDENSE **reduction** or before it ends, so that a new **working context** can continue the unit. It is not a **report** and not a **handoff**.
 _Avoid_: handoff note, progress file, summary, checkpoint
+
+### Verifiable work and reliability
+
+ARA-009. If a mechanism can decide a result, do the work again and put it back, and how reliable the work must be.
+
+**Round**:
+One cycle of work on one **unit** at **run time**: one change to the **artifact**, one run of a **check** or of the **loop measure**, and one decision to keep the change or to put the earlier state back. It is not a **trial**.
+_Avoid_: iteration, attempt, retry, experiment, epoch
+
+**Tight loop**:
+The arrangement in which one **unit** is done in many **rounds**, with one area of the **artifact** that the **worker** can change, one **loop measure**, one fixed size for each round and one fixed rule to keep a change or to revert it. It is not the coordination loop of ARA-002 and it is not **build time**.
+_Avoid_: optimization loop, autonomous loop, self-improvement loop, hill climb, agent loop
+
+**Loop measure**:
+The one value that a command calculates from the **artifact** after each **round** of a **tight loop**. It is a **proxy** for the outcome of the **unit**. It is not a **grader** and not a **delta**.
+_Avoid_: metric, score, reward, objective, fitness
+
+**Recovery class**:
+The means by which the state that was there before one kind of action on one resource is put back: READ ONLY, REVERT, COMPENSATE or NOT REVERSIBLE. A class whose return was not tested has the mark NOT TESTED. It is not a **latitude** and not a **floor**.
+_Avoid_: effect class, reversibility level, risk tier, blast radius
+
+**Compensation**:
+An action that puts back, as far as it can, the state that an earlier **outside action** changed. It is not a revert.
+_Avoid_: rollback, reversal; a revert inside the workspace
+
+**False pass**:
+A **fault** that a **check**, a **judge** or a **grader** passed.
+_Avoid_: false positive, false accept, escape, slip
+
+**Reliability target**:
+The lowest part of the **units** of one **work class** that must reach DONE with no **false pass**, as a **goal** needs it, with the pass rule and the number of **trials** that show it. It is not a **floor**, not a **ceiling** and not a **limit**.
+_Avoid_: SLO, service level, accuracy goal, quality bar, threshold, number of nines
+
+**Measure run**:
+One run of the command that calculates the **loop measure**.
+_Avoid_: evaluation, eval run, benchmark run, experiment
+
+**Kept state**:
+The version of the area of a **tight loop** after the last **round** that was kept.
+_Avoid_: baseline, champion, best so far, checkpoint
+
+**Run spread**:
+The difference between the highest and the lowest **loop measure** of repeated **measure runs** on one state that did not change.
+_Avoid_: noise, noise floor, variance, error bar; spread alone, for a loop measure
+
+**Outside action**:
+An action that reaches outside the **workspace**: it changes a state there, or it sends data there.
+_Avoid_: side effect, effect, external call
+
+**Action key**:
+A key that identifies one **outside action**. Each sending of the same action carries the same key.
+_Avoid_: idempotency key, request ID, token

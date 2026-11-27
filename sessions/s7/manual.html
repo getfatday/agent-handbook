@@ -2,7 +2,7 @@
 
 <header class="sheet">
   <h1>Agent Oversight Architecture Manual</h1>
-  <div class="meta"><span>DOC ARA-007</span><span>ISSUE 1</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
+  <div class="meta"><span>DOC ARA-007</span><span>ISSUE 2</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
 </header>
 
 
@@ -291,7 +291,7 @@
     <li>The maker of a runtime can fix a part of the logic that decides an action. The operator sets the facts that the logic uses. Record which party holds which part.</li>
     <li>Increase a setting by one value, for one function, at one time. Do it only with evidence from real session records, and only after the enforcer of the new value exists.</li>
     <li>After a fault in a work class, lower the setting immediately. Record the reason. A new increase needs new evidence.</li>
-    <li>A small number of units with no fault is weak evidence for an action that is not reversible. If one action in a hundred can do harm, twenty units with no fault show little. This rule is synthesis. No source gives a number of units that is sufficient.</li>
+    <li>A small number of units with no fault is weak evidence for an action that is not reversible. If one action in a hundred can do harm, twenty units with no fault show little. This rule is synthesis. No source gives a number of units that is sufficient. A later pass found a bound from statistics: with no fault in n independent units, the rate of faults is below about 3 in n, with a statistical certainty of 95%, for n above 30. About 300 units with no fault are necessary to show a rate below one in a hundred. Units that have one brief, one procedure or one release are not independent, and the number is then higher (<a href="#s9-manual">ARA-009</a> Section 8, rules 9 and 10). The bound gives the number of units for a rate. It does not say which rate is sufficient for an action that is not reversible.</li>
     <li>Each setting has an expiry. Examine it again when the model, the corpus release, a tool or the range changes (<a href="#s6-manual">ARA-006</a> Section 10, MODEL CHANGE).</li>
     <li>When no party on the approval path can be reached and no permission rule permits the action, the action does not occur (<a href="#s3-manual">ARA-003</a> Section 4, approvals, rule 1). An action that cannot be reversed waits (<a href="#s1-manual">ARA-001</a> Section 6, step 7). An approval path that fails must not permit the action.</li>
     <li>Count the actions that were denied in a session. After a fixed count, the runtime stops the session and sets FAILED or NEEDS INPUT (<a href="#s2-manual">ARA-002</a> Section 10, rule 2). An agent that is denied can try a different path to the same end. The count comes from one published runtime. The statement about the different path has no source in the research of this session.</li>
@@ -474,8 +474,8 @@
   <ol>
     <li>Each agent that does work has its own identity (<a href="#s2-manual">ARA-002</a> Section 9, IDENTITY). The identity points to the party that supervises it: an owner, a person or a part of the organization.</li>
     <li>Keep one list of the agent identities that can act in a trust domain. An identity that is not in the list has no standing.</li>
-    <li>Each action that reaches outside the workspace has a record with four parts: the agent, the standing that it had, the row of the oversight register that set its latitude, and the approval or the gate that permitted the action.</li>
-    <li>The runtime writes this record when the action occurs. Do not make it later from the records of calls. A record that one service called a second service does not show that the call was permitted.</li>
+    <li>Each action that reaches outside the workspace has a record with four parts: the agent, the standing that it had, the row of the oversight register that set its latitude, and the approval or the gate that permitted the action. The record gets three more parts: the action key, the send state and the answer pointer (<a href="#s9-manual">ARA-009</a> Section 7).</li>
+    <li>The runtime writes this record when the action occurs. Do not make it later from the records of calls. A record that one service called a second service does not show that the call was permitted. "When the action occurs" means this: the runtime writes the record, with its action key, before it sends the action, and it adds one line for each later send state. No line is changed (<a href="#s9-manual">ARA-009</a> Section 7, rule 2).</li>
     <li>The record says for which principal the agent acted (the FOR field, <a href="#s2-manual">ARA-002</a> Section 7).</li>
     <li>Bind what a party is permitted to do to a goal and to a time. It does not pass to the next party. A person cannot give an agent more than the person holds.</li>
   </ol>

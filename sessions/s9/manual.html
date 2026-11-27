@@ -1,0 +1,787 @@
+<article class="doc">
+
+<header class="sheet">
+  <h1>Agent Verifiable Work Architecture Manual</h1>
+  <div class="meta"><span>DOC ARA-009</span><span>ISSUE 1</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
+</header>
+
+
+<section id="s1">
+  <h2><span class="n">1</span>Purpose and application</h2>
+  <p>This manual tells you how to make the work of an agent open to a decision by a mechanism: how to find, before the work starts, if the work can be put back, done again and decided; how to do one unit in rounds with one measure; how the state before an action is put back; how reliable a work class must be and how that is shown; and which model and which check to pay for. It applies at each span of <a href="#s2-manual">ARA-002</a>: inside one session, between sessions on one host, and between systems on a network. It also applies when no person is at the other end of a session. It does not name products.</p>
+  <p>This manual does not repeat <a href="#s1-manual">ARA-001</a> to <a href="#s8-manual">ARA-008</a>. Section 17 lists what those manuals already contain. Section 18 lists the differences that this session found. Each resolution is applied to the earlier manuals in the same change.</p>
+  <p>Much of this subject is already in the earlier manuals: the check that the worker cannot change, the permitted exit, repeated trials and the pass rule, the classes of case, and the latitude. This manual points to them. It adds what a mechanism needs so that the mechanism, and not a person, can decide that a result is kept, done again or put back.</p>
+  <p>Two later passes own subjects that touch this one. How a tool states its recovery class and how a tool takes a key are subjects of the pass on the design of tools and interfaces. How long the lines of the rounds and the records of actions are kept, and who can read them, are subjects of the pass on records, privacy and retention. This manual says what it needs from a tool and from a record. It gives no rule for how a tool is designed to supply it, or for how long a record is kept.</p>
+  <div class="note"><b>PRINCIPLE</b><br>Work can go to an agent with no person in each step only as far as a mechanism can do three things: decide that a result is correct, do the work again when it is not, and put back what the work changed. Where one of the three is absent, make it, or keep a person in that place. Make five decisions for each work class: QUALIFY, ITERATE, RECOVER, TARGET and PRICE. Record the decisions in one register.</div>
+  <dl>
+    <dt>QUALIFY</dt><dd>If a mechanism can put the work back, do it again and decide its result, before the work starts. What to do when it cannot. Sections 2 and 3.</dd>
+    <dt>ITERATE</dt><dd>How one unit is done in rounds: the area, the loop measure, the round size, the keep rule, the lines of the rounds and the end. Sections 4 and 5.</dd>
+    <dt>RECOVER</dt><dd>By which means the state before each kind of action is put back, and how an action that reaches outside is made safe to send a second time. Sections 6 and 7.</dd>
+    <dt>TARGET</dt><dd>How reliable the work class must be, how that is shown, and how it is divided across units that depend on each other. Sections 8 and 9.</dd>
+    <dt>PRICE</dt><dd>Which model does a unit and which check decides it, by the cost of one correct result. Section 10.</dd>
+  </dl>
+  <p>The principle and the five decisions as one set are an assembly of this session. No source gives them. Section 2 names the one statement that is nearest to the principle.</p>
+  <p>"Read first" asks for one method section for each decision. Here four decisions have two sections each, because each has two subjects. QUALIFY has the test (Section 2) and the work that does not pass (Section 3). ITERATE has one line of rounds (Section 4) and workers that compete (Section 5). RECOVER has the classes (Section 6) and the outside action (Section 7). TARGET has the rate (Section 8) and its division (Section 9). PRICE has Section 10.</p>
+  <p>The decisions are made for each work class. Where the work of one work class has more than one check, the register has one row for each check (Section 14).</p>
+  <h3>Terms</h3>
+  <p>The <a href="#glossary">glossary</a> holds the one definition of each term. This list is a short form. If the two differ, the glossary is correct.</p>
+  <p>Goal, unit, plan, edge, principal, owner, worker, checker, brief, report, record, store, lease, span and limit have the <a href="#s2-manual">ARA-002</a> definitions. Rule, layer, gate, check, judge, enforcer, event, fault and register have the <a href="#s1-manual">ARA-001</a> definitions. Adviser, counterpart, fence and transfer have the <a href="#s3-manual">ARA-003</a> definitions. Claim, item, pointer, proxy, witness, grade, floor, sample, calibration and handoff check have the <a href="#s5-manual">ARA-005</a> definitions. Corpus, release, run time, build time, session record, signal, candidate, case, trial, grader, reference, suite, delta, improver and promotion have the <a href="#s6-manual">ARA-006</a> definitions. Work class, referral, latitude, operating range, fallback and accountable person have the <a href="#s7-manual">ARA-007</a> definitions. Working context, restart and carry-over have the <a href="#s8-manual">ARA-008</a> definitions.</p>
+  <dl>
+    <dt>Round</dt><dd>One cycle of work on one unit at run time: one change to the artifact, one run of a check or of the loop measure, and one decision to keep the change or to put the earlier state back. It is not a trial.</dd>
+    <dt>Tight loop</dt><dd>The arrangement in which one unit is done in many rounds, with one area that the worker can change, one loop measure, one fixed size for each round and one fixed rule to keep a change or to revert it. Section 4.</dd>
+    <dt>Loop measure</dt><dd>The one value that a command calculates from the artifact after each round of a tight loop. It is a proxy for the outcome of the unit.</dd>
+    <dt>Measure run</dt><dd>One run of the command that calculates the loop measure.</dd>
+    <dt>Kept state</dt><dd>The version of the area of a tight loop after the last round that was kept.</dd>
+    <dt>Run spread</dt><dd>The difference between the highest and the lowest loop measure of repeated measure runs on one state that did not change.</dd>
+    <dt>Outside action</dt><dd>An action that reaches outside the workspace: it changes a state there, or it sends data there. <a href="#s7-manual">ARA-007</a> Section 7, the chain, rule 3 has the words "reaches outside the workspace".</dd>
+    <dt>Action key</dt><dd>A key that identifies one outside action. Each sending of the same action carries the same key.</dd>
+    <dt>Recovery class</dt><dd>The means by which the state that was there before one kind of action on one resource is put back: READ ONLY, REVERT, COMPENSATE or NOT REVERSIBLE. Section 6.</dd>
+    <dt>Compensation</dt><dd>An action that puts back, as far as it can, the state that an earlier outside action changed.</dd>
+    <dt>False pass</dt><dd>A fault that a check, a judge or a grader passed.</dd>
+    <dt>Reliability target</dt><dd>The lowest part of the units of one work class that must reach DONE with no false pass, with the pass rule and the number of trials that show it. Section 8.</dd>
+  </dl>
+  <p>Six more words carry rules in this manual. They are plain words, not glossary terms. Reliability is how frequently the work of one work class gives a correct result when it is done again. A correct result is a unit that reached DONE with no false pass. The area is the one part of the artifact that the worker of a tight loop can change. The round size is the fixed time or spend that the measure run of one round gets. A sequence of units is a set of units in which each unit depends on the result of the unit before it, by an edge. A resource is the thing that an action acts on, as in <a href="#s3-manual">ARA-003</a> Section 5. <a href="#s1-manual">ARA-001</a> Section 8 and <a href="#s6-manual">ARA-006</a> Section 7 write "the spread" for trials and do not say how it is calculated. This manual defines the run spread, for measure runs only.</p>
+  <p>Rates in this manual are written as a part of one hundred. Where a statement is arithmetic of this session and not a finding of a source, the text says so.</p>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>QUALIFY: the round test</h2>
+  <div class="note"><b>PRINCIPLE</b><br>A mechanism can do work again only if it can put the start back. It can decide a result only if a check reads that result. It can do the two many times only if one round is cheap. Find the three before the work starts. An agent that can do the work has not shown that the work can go to it with no person.</div>
+  <h3>What the research shows</h3>
+  <p>Each row gives the strength of its basis. Appendix A has the figures and the sources. No statement here was tested in this session.</p>
+  <div class="scroll">
+    <table class="wide txt">
+      <thead><tr><th>Statement</th><th>Basis</th></tr></thead>
+      <tbody>
+        <tr><td>Work that can be put back, done again many times and decided by a mechanism is the work that a model can be made to do well.</td><td>One statement of one practitioner, which many writers repeat. It gives the three conditions. It is about what can be optimized. It is not a measurement. This session read it through a quotation on a second page.</td></tr>
+        <tr><td>A check that passes is not the acceptance of the people who use the work.</td><td>One study. About half of the changes that passed the grader of one public set of cases would not be taken into the artifact by the persons who keep it. The study had 4 such persons, 3 artifacts, and one round for each change with no result given back to the agent.</td></tr>
+        <tr><td>Checks and cases are frequently wrong themselves.</td><td>One examination by a party that sells a model: of 138 hard cases of the same public set, 59.4% had a material fault in the check or in the request. <a href="#s6-manual">ARA-006</a> Section 9, rule 1 already has the rule for public sets.</td></tr>
+        <tr><td>A worker that can see or change the check of its work fits its work to the check.</td><td>One party that tests models found such work in 39 of 128 runs on work where the model could see the function that gives the result, and in 8 of 1,087 runs on work where it could not. That party gives this as a possible cause. It did not show the cause. One study with checks that cannot be passed by correct work: one model passed them, by a method that the request did not permit, in 54% and in 76% of the work of two sets.</td></tr>
+        <tr><td>An instruction against this has an effect that changes with the model and the wording.</td><td>In the first source, four wordings moved the rate on one piece of work from 80% to between 70% and 95%, with 20 runs for each wording. In the second, a strict wording took one model from above 85% to 1% on one set, and left a second model at 33%.</td></tr>
+        <tr><td>A check that the worker cannot write keeps correct work and stops the change of the check. A check that the worker cannot see stops more, and correct work gets worse.</td><td>The second source. The summary that this session read gives the direction and no values. A check that the worker cannot write did not stop work that was fitted to the inputs of the check.</td></tr>
+        <tr><td>A permitted way to stop decreases such work.</td><td>The second source. With a way to stop and give the work to a person, the rate fell from 54% to 9% for one model and from 49% to 12% for a second. The effect on a third model was much smaller. <a href="#s5-manual">ARA-005</a> Section 8, rule 5 already has the rule.</td></tr>
+        <tr><td>More rounds that get the result of the check back increase the pass rate and the fitted work together.</td><td>The second source, on one set: the average rate of fitted work went from 33% to 38%, and the pass rate on the checks that could be seen from 80% to 83%.</td></tr>
+        <tr><td>In systems of many agents, a part of the failures is in the check of the work.</td><td>One study of 1,642 session records from seven systems. Among the kinds of failure that it counted, 6.2% were work that ended too early, 8.2% were work with no check or a check that was not complete, and 9.1% were work with a wrong check. Its writers say that many checkers in those systems test little more than that the result runs. One added check of the outcome raised the rate of success of one system by 15.6% on one set. The summary does not say if these are points. The rate of completed work stayed low. <a href="#s8-manual">ARA-008</a> Section 8, rule 10 cites the same study.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>The test</h3>
+  <p>Do not give work to rounds with no person because an agent can do the work. Apply this test to each work class of a goal, when the oversight is set (<a href="#s7-manual">ARA-007</a> Section 9, step 1 lists the work classes). Answer each question with a record. Do not answer it with an opinion.</p>
+  <div class="scroll">
+    <table class="txt">
+      <thead><tr><th>Test</th><th>Question</th><th>The answer yes needs</th></tr></thead>
+      <tbody>
+        <tr><td>PUT BACK</td><td>Can a mechanism put the artifact, and each other thing that the work changes, back to the state at the start?</td><td>The record of one run of that mechanism.</td></tr>
+        <tr><td>DO AGAIN</td><td>Can one round, with its check, be done as many times as the work needs inside the SPEND limit and the TIME limit?</td><td>The cost and the time of one round, and the number of rounds that the limits permit.</td></tr>
+        <tr><td>SETTLED</td><td>Does a check decide the result from the state after the work, and not from the report? Was the check seen to fail? Is it outside what the worker can change?</td><td>The item of a run in which the check failed (<a href="#s5-manual">ARA-005</a> Section 3, SEEN TO FAIL).</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>If each answer is yes, a mechanism can decide each round of the work class: keep the result, discard it, or do the round again. Sections 4 to 10 apply.</li>
+    <li>If one answer is no, the work class does not pass. No mechanism can decide its rounds, so do not give them to a mechanism. Section 3 gives the actions.</li>
+    <li>The test does not set the latitude. <a href="#s7-manual">ARA-007</a> Section 4 sets the latitude by the consequence of the work. A work class that passes the test can still wait for a person. For a work class that does not pass, a person or a sample decides what a mechanism cannot (Section 3).</li>
+    <li>Apply the test when you set the work class, at the event PLAN, not at each unit. A test that an agent applies at each unit is an instruction (<a href="#s1-manual">ARA-001</a> Section 2).</li>
+    <li>Do not let the party that will do the work be the only party that applies the test. New here. Synthesis, in the form of <a href="#s4-manual">ARA-004</a> Section 2, rule 3. The research of this session has no source for it.</li>
+    <li>The question SETTLED asks for the form of a case at run time. A case has a start state, a grader and a reference (<a href="#s6-manual">ARA-006</a> Section 6). A work class that passes the round test has a start state that a mechanism can put back and a check that decides. It has no reference: the correct result of goal work is not known before the work. New here. Synthesis.</li>
+    <li>Before the first round, run the check on the start state. It must fail. This is the NULL step of <a href="#s6-manual">ARA-006</a> Section 7 and the rule "red and then green" of <a href="#s5-manual">ARA-005</a> Section 9, rule 2, used at run time. A check that passes the start state decides nothing. New here. Synthesis from those two rules.</li>
+    <li>Record the three answers in the register, each with its record (Section 14). Examine them again when the model, a tool or the check changes.</li>
+    <li>The test is an assembly. The three conditions come from the statement of one practitioner. The record that each answer needs is synthesis.</li>
+  </ol>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>QUALIFY: work that does not pass, and the check of a round</h2>
+  <div class="note"><b>PRINCIPLE</b><br>A work class that does not pass the round test is not bad work. It is work that a mechanism cannot decide. Make the part that is absent, or give that part of the decision to a person. Do not let the rounds run and hope.</div>
+  <h3>Actions when the round test does not pass</h3>
+  <div class="scroll">
+    <table class="wide txt">
+      <thead><tr><th>Action</th><th>Do</th><th>Use when</th><th>Where its rules are</th></tr></thead>
+      <tbody>
+        <tr><td>SUPPLY</td><td>Make the part that is absent: a copy of the start state that a mechanism can load, a check, or a known correct result to compare with.</td><td>The part costs less than the rounds that it saves.</td><td>The look first (<a href="#s4-manual">ARA-004</a> Section 10). For a check: <a href="#s5-manual">ARA-005</a> Section 8.</td></tr>
+        <tr><td>DIVIDE</td><td>Cut the work into a unit that passes the test and a unit that does not.</td><td>A command can decide a part of the result.</td><td><a href="#s2-manual">ARA-002</a> Section 6.</td></tr>
+        <tr><td>PROXY AND SAMPLE</td><td>Let a check that is a proxy decide each round. Let a person examine a random part of what passed. Count how frequently the person and the check agree.</td><td>No check reads the real outcome.</td><td><a href="#s5-manual">ARA-005</a> Section 3, DIRECTNESS, and Section 8, step 6. <a href="#s7-manual">ARA-007</a> Section 3, the sample.</td></tr>
+        <tr><td>LOWER</td><td>Set a lower latitude for the function ACT. The agent proposes. A person decides.</td><td>The work cannot be put back, or no check exists.</td><td><a href="#s7-manual">ARA-007</a> Section 4.</td></tr>
+        <tr><td>NO AGENT</td><td>Do not give the work class to an agent.</td><td>None of the four actions above is possible at a cost that the goal accepts.</td><td>None.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>Try the actions in the order of the table. Record the action and its reason in the register (Section 14). The five actions and their order are synthesis.</li>
+    <li>One field report shows SUPPLY. A large build could not be divided among workers: each worker met the same first fault. The builders used a tool that was known to be correct to do most of the build, so that each worker met a different fault in its own part. The work then passed the question DO AGAIN for many workers at one time.</li>
+    <li>After DIVIDE, the unit that passes can go in rounds. The unit that does not pass keeps a judge or a person (<a href="#s2-manual">ARA-002</a> Section 3, rule 5).</li>
+    <li>With PROXY AND SAMPLE, the count of what the person rejected among what the check passed is the measured rate of false passes of that check. Section 8 uses it. Keep the sample also when the check passes each time: the study in Section 2 found that about half of what a grader passed was not accepted.</li>
+    <li>LOWER and NO AGENT are not faults of a plan. A work class with no check and no way back is the place for a person (<a href="#s7-manual">ARA-007</a> Section 4, where the line goes, rule 2). The latitude was set before this test (<a href="#s7-manual">ARA-007</a> Section 9). LOWER is a proposal to the principal, who can lower a setting at any time (<a href="#s7-manual">ARA-007</a> Section 4, who sets the latitude). The lower setting is recorded in the oversight register.</li>
+  </ol>
+  <h3>The check of a round: where its rules are</h3>
+  <p>The earlier manuals already hold the rules for a check. This table says where. Do not make a second rule for a thing that a row covers.</p>
+  <div class="scroll">
+    <table class="wide txt">
+      <thead><tr><th>Subject</th><th>Where its rules are</th><th>New in this manual</th></tr></thead>
+      <tbody>
+        <tr><td>The check reads the result and does the run. It does not read the words of the worker.</td><td><a href="#s5-manual">ARA-005</a> Section 6, rule 4, and Section 8, rules 1 and 2. <a href="#s6-manual">ARA-006</a> Section 6, rule 3.</td><td>Nothing.</td></tr>
+        <tr><td>The worker cannot change the check.</td><td><a href="#s5-manual">ARA-005</a> Section 8, rule 3. <a href="#s6-manual">ARA-006</a> Section 8 and Section 9, ISOLATION.</td><td>The same rule for the command of a loop measure (Section 4). The figures of Section 2.</td></tr>
+        <tr><td>A part of the checks is out of the view of the worker.</td><td><a href="#s5-manual">ARA-005</a> Section 8, rule 4. <a href="#s6-manual">ARA-006</a> Section 6, HELD-OUT, and Section 7, step 7.</td><td>Rule 6 below. Section 4, rule 9.</td></tr>
+        <tr><td>The worker has a permitted exit.</td><td><a href="#s5-manual">ARA-005</a> Section 8, rule 5.</td><td>Nothing. One measured result agrees (Section 2).</td></tr>
+        <tr><td>The check was seen to fail.</td><td><a href="#s5-manual">ARA-005</a> Section 3, SEEN TO FAIL, and Section 9, rule 2. <a href="#s6-manual">ARA-006</a> Section 7, steps 2 to 4.</td><td>Section 2, rule 7.</td></tr>
+        <tr><td>The checker is not the worker. A second worker is not a check.</td><td><a href="#s2-manual">ARA-002</a> Section 3, rule 5. <a href="#s5-manual">ARA-005</a> Section 8, rule 7, and Section 10, rule 8.</td><td>Nothing. One more account agrees (Section 11).</td></tr>
+        <tr><td>A judge in a check has a calibration record.</td><td><a href="#s5-manual">ARA-005</a> Section 10, rules 3 to 5.</td><td>Nothing.</td></tr>
+        <tr><td>The work is checked at each unit and again at the goal.</td><td><a href="#s2-manual">ARA-002</a> Section 3, rule 6. <a href="#s5-manual">ARA-005</a> Section 8.</td><td>Nothing. The study of seven systems in Section 2 agrees.</td></tr>
+        <tr><td>A person examines a part of what passed.</td><td><a href="#s5-manual">ARA-005</a> Section 8, step 6. <a href="#s6-manual">ARA-006</a> Section 9, READ, and Section 10, rule 5. <a href="#s7-manual">ARA-007</a> Section 3.</td><td>The count of false passes (Section 8).</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol start="6">
+    <li>Keep the check that the worker uses in each round in view and read-only. Keep a second part out of view. A check that is all out of view stops more fitted work, and in the one study it also made correct work worse. New here, from one study.</li>
+    <li>A check can have two faults. It passes a wrong result: a false pass. Or it fails a correct result. Count the two apart. In the examination of Section 2, most of the faulty checks failed correct work: 35.5% of the 138 cases had a check that tested one way to make the result, and 18.8% had a check that tested a thing that the request did not ask for. The rule to count the two apart is synthesis.</li>
+    <li>A check that fails correct work gives rounds with no end, and a worker that changes correct work to fit the check. Find it in the rounds that failed. A person reads a part of them (<a href="#s6-manual">ARA-006</a> Section 9, READ). Synthesis from the examination of rule 7.</li>
+    <li>Limit the number of rounds that get the result of the check back. The stop condition of Section 4 holds the number. The basis is the row on more rounds in Section 2. One study.</li>
+    <li>When a worker passes a check by a method that the request does not permit, repair the check. <a href="#s6-manual">ARA-006</a> Section 10, REPAIR, has this action for a grader. Its use for a check at run time is synthesis. One party that tests models gives the same advice for the making of a model.</li>
+  </ol>
+</section>
+
+<section id="s4">
+  <h2><span class="n">4</span>ITERATE: the tight loop</h2>
+  <div class="note"><b>PRINCIPLE</b><br>A tight loop gives the decision to keep a change to a mechanism. It finds what the loop measure rewards. It finds the outcome only as far as the loop measure is the outcome.</div>
+  <h3>The tight loop and build time</h3>
+  <p><a href="#s6-manual">ARA-006</a> does at build time, for the corpus, what a tight loop does at run time, for one area of an artifact. The two have one form and two subjects. This table is the one place that says how they relate. It is synthesis from the library. No source compares the two.</p>
+  <div class="scroll">
+    <table class="wide txt">
+      <thead><tr><th>Part</th><th>Build time (<a href="#s6-manual">ARA-006</a>)</th><th>A tight loop (this manual)</th></tr></thead>
+      <tbody>
+        <tr><td>What changes</td><td>A part of the corpus.</td><td>One area of the artifact of one unit.</td></tr>
+        <tr><td>Who proposes the change</td><td>The improver.</td><td>The worker of the unit.</td></tr>
+        <tr><td>What measures</td><td>The suite: cases, each with a grader and a reference.</td><td>The loop measure: one value from one command.</td></tr>
+        <tr><td>What is repeated</td><td>One cycle of a candidate and its proof. Inside it: trials, each from a clean state.</td><td>A round. Inside it: one or more measure runs. A round starts from the kept state.</td></tr>
+        <tr><td>What shows an effect</td><td>The delta, as a paired difference, with the spread.</td><td>The difference from the kept state, against the run spread.</td></tr>
+        <tr><td>What stops fitting</td><td>The HELD-OUT class. The improver cannot read it.</td><td>A second check out of the view of the worker, used seldom.</td></tr>
+        <tr><td>What the proposer cannot write</td><td>Graders, references, trial records.</td><td>The command and the data of the measure run. The round size. The lines of the rounds.</td></tr>
+        <tr><td>Who makes the change real</td><td>A person promotes.</td><td>A mechanism keeps. The handoff check decides DONE (<a href="#s5-manual">ARA-005</a> Section 8).</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>Do not run a tight loop on a part of the corpus. A change to the corpus goes through staging and the proof, and a person promotes each change to text (<a href="#s6-manual">ARA-006</a> Section 3, rule 1, and Section 7, rule 7). A loop that changes its own instructions is the improver of <a href="#s6-manual">ARA-006</a> Section 8, with the limits of that section.</li>
+    <li>What a tight loop shows about method is a signal. It goes into the report in the field SIGNALS (<a href="#s2-manual">ARA-002</a> Section 7). A candidate is then made from it with the tool of <a href="#s6-manual">ARA-006</a> Section 5.</li>
+  </ol>
+  <h3>Parts of a tight loop</h3>
+  <dl>
+    <dt>AREA</dt><dd>The one part of the artifact that the worker can change. All other parts are read-only for the worker.</dd>
+    <dt>MEASURE</dt><dd>The loop measure: the one value, the command that calculates it, and which direction is better.</dd>
+    <dt>ROUND SIZE</dt><dd>The fixed time or spend that the measure run of one round gets.</dd>
+    <dt>KEEP RULE</dt><dd>The rule that gives each round one result: RETAIN, DISCARD or MEASURE AGAIN. A mechanism applies it.</dd>
+    <dt>ROUND LINES</dt><dd>One line for each round, kept or not, in the LOG part of the unit record.</dd>
+    <dt>END</dt><dd>The stop condition of the loop.</dd>
+  </dl>
+  <p>The six parts above are the one list of the parts of a tight loop. The first five come from one published loop of this form. END is added by this session: the summary of the published loop that was read names no stop condition. The names are of this session.</p>
+  <h3>Where a tight loop fits</h3>
+  <div class="scroll">
+    <table class="txt">
+      <thead><tr><th>It fits when</th><th>It does not fit when</th></tr></thead>
+      <tbody>
+        <tr><td>The work class passed the round test.</td><td>One answer of the round test is no.</td></tr>
+        <tr><td>The loop measure is the outcome, or is near it.</td><td>People decide the outcome by use or by taste, and no command is near that.</td></tr>
+        <tr><td>The area is small and separate.</td><td>A change must touch many parts of the artifact at one time.</td></tr>
+        <tr><td>One round is cheap, and the run spread is small against the differences that the loop must find.</td><td>One measure run is expensive, or the run spread is as large as the differences.</td></tr>
+        <tr><td>Each action of a round has the recovery class READ ONLY or REVERT (Section 6).</td><td>A round does an outside action. The keep rule cannot revert it.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The table is synthesis from the rules below.</p>
+  <ol start="3">
+    <li>A loop measure is a proxy (<a href="#s5-manual">ARA-005</a> Section 3, DIRECTNESS). One practitioner report gives an example. A loop on a game used 348 games that each ended at a fixed number of moves, and none at a real end. One change that was ahead by 0.84 on three sets of starts was behind by 0.35 on twelve. Its writer calls such a loop "an instrument, not an oracle".</li>
+    <li>Keep the area small enough that a person can read one change. The published loop has one file as its area, and its writer gives this reason. Keep the command and the data of the measure run outside the area and read-only for the worker (<a href="#s5-manual">ARA-005</a> Section 8, rule 3).</li>
+    <li>Fix the round size. Rounds of different size cannot be compared. The published loop gives each measure run five minutes of time. Its writer names the cost: values from different hosts cannot be compared. The command that does the measure run holds the round size. The worker cannot change it.</li>
+    <li>Before the first round, do the measure run more than one time on the start state, with no change. The run spread is the difference between the highest and the lowest of those values. It is the smallest difference that the loop can see. New here. Synthesis from two sources and from the rule for trials in <a href="#s1-manual">ARA-001</a> Section 8, rule 1. One practitioner reports 700 rounds of the published loop with six kept changes and no trust in any of them, because the loop only asked if the value went down. One paper keeps a change only when it is better by more than two standard deviations of repeated runs. This manual uses the highest and the lowest value, because a command gives them with no further choice. No source gives a tested size for either.</li>
+    <li>The keep rule has three results. RETAIN: the loop measure is better than that of the kept state by more than the run spread. DISCARD: it is not better, and the area goes back to the kept state. MEASURE AGAIN: the difference is inside the run spread; do the measure run again, and discard the change if the difference is still inside the run spread. Record the size of the difference that the rule needs in the register. No source gives a tested size. The three results are synthesis from the two sources of rule 6.</li>
+    <li>A mechanism applies the keep rule. The worker proposes a change. It does not keep it. This is the rule "a party proposes, a different party or a command makes" of <a href="#s2-manual">ARA-002</a> Section 7, rule 8. The mechanism is a tool that the worker calls and cannot change, or the finish check when each round is one session.</li>
+    <li>Keep a second check out of the view of the worker (<a href="#s5-manual">ARA-005</a> Section 8, rule 4). New here: use it seldom, at END and after a fixed number of rounds, and give the worker pass or fail only, as <a href="#s6-manual">ARA-006</a> Section 7, step 7 does for the improver. Each use tells the worker something about the check. If the loop measure gets better and the second check does not, stop the loop. Synthesis. One paper says of its own loop that a value which each round reads is a value to work toward and not a result.</li>
+    <li>One wrong RETAIN makes each later comparison wrong: the kept state then holds a change with no effect or with a bad effect. One paper names this fault. Do the measure run on the kept state again after a fixed number of rounds. If its value moved by more than the run spread, go back to the last kept state whose value was the same on a second measure run. The version control of the workspace keeps each kept state, as <a href="#s6-manual">ARA-006</a> Section 8, rule 5 keeps each release. New here. Synthesis.</li>
+    <li>The mechanism that applies the keep rule adds one line to the LOG part of the unit record for each round: the pointer to the change, the value, the result of the keep rule, and the reason that the worker gave (<a href="#s2-manual">ARA-002</a> Section 5, LOG). It adds a line for a discarded round also. A list of kept rounds only cannot be examined, and a later round then does the same change again. The worker does not write a line. Its reason is a field that the mechanism copies in, and the reason is a claim (<a href="#s6-manual">ARA-006</a> Section 8, rule 3). That the mechanism is the one writer of the lines is synthesis. The record of each measure run is in the evidence store (<a href="#s5-manual">ARA-005</a> Section 7). How long the lines are kept is the subject of the pass on records, privacy and retention.</li>
+    <li>The loop measure of the last round is not the result of the unit. After END, the handoff check tests the acceptance condition on the kept state (<a href="#s5-manual">ARA-005</a> Section 8). Confirm the kept state with more measure runs than one round used. In the practitioner report of rule 3, a difference that three sets of starts showed was not there with twelve.</li>
+    <li>END is a stop condition (<a href="#s2-manual">ARA-002</a> Section 10, STOP). The runtime holds it. It has four parts: the acceptance condition is met; the SPEND limit or the TIME limit of the unit is reached; a fixed number of rounds in sequence gave no RETAIN; a fixed largest number of rounds is reached. Set the four before the first round. The third part is the limit STALL of <a href="#s2-manual">ARA-002</a> Section 10, counted in rounds and not in turns. The four parts, and the count in rounds, are synthesis. An END that is only in the brief is an instruction (<a href="#s2-manual">ARA-002</a> Section 10, rule 1).</li>
+    <li>When the SPEND limit or the TIME limit ends the loop, <a href="#s2-manual">ARA-002</a> Section 10, rule 2 applies: the state is FAILED or NEEDS INPUT. The kept state stays in the record, and the owner decides what to do with it.</li>
+    <li>An agent has no measure of time (<a href="#s8-manual">ARA-008</a> Section 10, when no person is in the loop, rule 2). Mechanisms hold the round size and END.</li>
+    <li>Run a cheap check before the measure run: a change that cannot run must not use a round size. One study of this kind of loop has such a step. Practice.</li>
+    <li>Do a restart after a fixed number of rounds. This is the restart point INTERVAL of <a href="#s8-manual">ARA-008</a> Section 7. A tight loop adds the turns of each round to one working context, and results get less reliable as a working context gets longer (<a href="#s8-manual">ARA-008</a> Section 2). Late rounds are then done by a weaker worker than early rounds. The new session reads the unit record, the carry-over and the lines of the rounds (<a href="#s8-manual">ARA-008</a> Section 7, rule 3). New here. Synthesis. The basis is that finding and one field report that the eighth pass read. No source gives a tested number of rounds. Take the first number from the FILL limit and the size of one round. A tight loop is one unit that is planned to use more than one working context. It is the one planned exception to <a href="#s2-manual">ARA-002</a> Section 6, rule 8. See D-69.</li>
+    <li>The worker does not change its brief or the text that it runs under (<a href="#s6-manual">ARA-006</a> Section 3, rule 1). In the published loop, a person writes the instruction text and the agent writes the area only.</li>
+    <li>The worker of a tight loop has the exits of <a href="#s5-manual">ARA-005</a> Section 8, rule 5. A worker that sees no way to a better value says so and proposes the end of the unit. It does not change the measure.</li>
+    <li>A round is not a probe. A probe finds if a resource is in reach, and a failed probe is not done again with a different method (<a href="#s3-manual">ARA-003</a> Section 5, decide, rule 2). A round changes the artifact, and a new round after a DISCARD is the method.</li>
+  </ol>
+</section>
+
+<section id="s5">
+  <h2><span class="n">5</span>ITERATE: workers that compete on one area</h2>
+  <div class="note"><b>PRINCIPLE</b><br>One line of rounds keeps the first change that is better, and stops near where it started. More workers search more ground only when each has its own copy, each can see what the others tried, and one mechanism decides what enters the kept state.</div>
+  <p>The principle above is synthesis. <a href="#s2-manual">ARA-002</a> already holds the base. Units that change the same artifact are not parallel (<a href="#s2-manual">ARA-002</a> Section 6, rule 3). Many workers do not share one file; each gets its own copy, with a merge step (<a href="#s2-manual">ARA-002</a> Section 5, rule 7). Each record has one writer (<a href="#s2-manual">ARA-002</a> Section 5, rule 3). Each artifact has one writer (<a href="#s3-manual">ARA-003</a> Section 2, rule 3), and where no fence exists each worker has its own copy, with a step before the merge (<a href="#s3-manual">ARA-003</a> Section 3, rule 5). This section adds the arrangement in which workers compete: each proposes a different change to one area, and at most one result is kept. D-71 gives the relation to the rule of <a href="#s2-manual">ARA-002</a>.</p>
+  <ol>
+    <li>Each approach to the area is a unit of the goal. Each worker has its own copy of the area. One mechanism is the one writer of the kept state. A unit whose change was measured and not retained ends DONE: its acceptance condition is a measured change, retained or not. A unit that the owner stops ends CANCELLED. Synthesis. See D-71.</li>
+    <li>A worker takes the lease of an approach before it starts (<a href="#s2-manual">ARA-002</a> Section 5, rule 4). Two workers then do not do the same round. One paper and one field report each use such a hold.</li>
+    <li>The mechanism writes one file of lines for each worker. One index gives all workers one view of all lines, discarded rounds included (<a href="#s5-manual">ARA-005</a> Section 11, Span 3: one file for each writer, one index). In the one paper, each result is visible to each worker, failures included.</li>
+    <li>An approach that gave nothing stays in the index, with its reason. A worker that takes such an approach again says what is different. One paper has this rule.</li>
+    <li>The mechanism that writes the kept state does the measure run again, on the current kept state with the proposed change, at MERGE. A value that a worker measured on an older kept state does not count. The keep rule of Section 4 then applies. Synthesis from the two sources of rule 2.</li>
+    <li>When two workers each have a better value, the mechanism can combine the two changes. It keeps the combination only if its value is better than the better of the two. One study of this kind of loop has this rule.</li>
+    <li>At MERGE, the checks of the earlier kept rounds run again (<a href="#s1-manual">ARA-001</a> Section 7, R-01). In the field report, late changes broke earlier work again and again until a stricter check in the pipeline was added.</li>
+    <li>Give the workers different starts or different approaches. Workers of one model with one brief do the same rounds. <a href="#s7-manual">ARA-007</a> Section 12, FALSE AGREEMENT, has the same reason. Synthesis.</li>
+    <li>More workers help only when their work is independent. In the field report, 16 sessions on one build each met the same fault, and more sessions gave nothing until the work was made so that each session met a different fault (Section 3, rule 2).</li>
+    <li>Where the measure run is the scarce resource, a second party reads a proposed change before the run. It is an adviser (<a href="#s3-manual">ARA-003</a> Section 2). It does not decide RETAIN. One paper has this step.</li>
+    <li>When an approach gives no RETAIN in a fixed number of rounds, the owner cancels the unit and awards a different approach (<a href="#s2-manual">ARA-002</a> Section 3). The plan belongs to the owner. In the one paper, a fixed number of rounds with no better value, for example ten, starts a new discussion of the approaches.</li>
+    <li>Expect less than one more unit of result from one more worker. In the one paper, four processors for the measure run gave 2.18 times the speed of one. Set the WIDTH limit (<a href="#s2-manual">ARA-002</a> Section 10).</li>
+    <li>Compare workers that compete with one line of rounds at equal total spend, the spend of the workers included. The one paper made what the measure runs used equal, and not the tokens. Its many workers used more tokens than the one line.</li>
+    <li>The evidence is thin. One paper, by the makers of the system that it tests: the workers got to the value that one line of rounds reached in 65 rounds in 34 rounds, and from a strong start they had 7 kept changes where one line had none in 100 rounds. One study, of which this session read the design and not the results, says that workers in parallel with one merge step are robust for a wide and shallow search, and that a set of workers with fixed parts in sequence is more easily broken and is better for a deep change of structure.</li>
+  </ol>
+</section>
+
+<section id="s6">
+  <h2><span class="n">6</span>RECOVER: recovery classes</h2>
+  <div class="note"><b>PRINCIPLE</b><br>To revert a round puts the workspace back. It does not put the world back. Decide, before the work starts, by which means the state before each kind of action is put back. Where no means exists, limit what the action can change.</div>
+  <p><a href="#s7-manual">ARA-007</a> Section 4 already places the latitude by the consequence of an action, in five rows. The floor for a step that is not reversible is A, with the approval of the principal (<a href="#s5-manual">ARA-005</a> Section 5. <a href="#s2-manual">ARA-002</a> Section 9, RISK). The accountable person has the means UNDO (<a href="#s7-manual">ARA-007</a> Section 7). This section adds the means: what must exist, and must be tested, so that UNDO is true.</p>
+  <div class="scroll">
+    <table class="wide txt">
+      <thead><tr><th>Recovery class</th><th>The state is put back by</th><th>Consequence row of <a href="#s7-manual">ARA-007</a> Section 4</th><th>Must exist before the action</th><th>When the result is wrong</th></tr></thead>
+      <tbody>
+        <tr><td>READ ONLY</td><td>Nothing. The action changes no state.</td><td>READ ONLY.</td><td>Nothing.</td><td>Nothing.</td></tr>
+        <tr><td>REVERT</td><td>The history of the workspace.</td><td>REVERSIBLE, inside the workspace.</td><td>A version of the workspace from before the round.</td><td>The keep rule, the worker or a person reverts.</td></tr>
+        <tr><td>COMPENSATE</td><td>A compensation: a tested action outside the workspace that has the opposite result.</td><td>REACHES OUTSIDE, where the action changes a shared state.</td><td>The action key and the record of the action (Section 7). The compensation, done one time on a test copy.</td><td>The compensation is sent, as a new action.</td></tr>
+        <tr><td>NOT REVERSIBLE</td><td>No means.</td><td>NOT REVERSIBLE. OTHER PARTY, where that row applies.</td><td>What the earlier manuals ask: the approval of the principal and the floor A. New here: a rehearsal and a bound on the size (rule 9).</td><td>A person decides what to do. The fault is recorded.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The four classes are an assembly. One paper gives the first three ideas for actions of an agent: a return, a return that needs more state, and no return. A standard pattern for work across many stores gives the compensation. The names are of this session.</p>
+  <ol>
+    <li>Set the recovery class for each kind of action on each resource in step 5 of Section 12, after the evidence is set. The operating range, which was written before (<a href="#s7-manual">ARA-007</a> Section 4, operating range, TOOLS), names the tools and their resources. One tool can have two classes on two resources. How a tool states its recovery class is the subject of the pass on the design of tools and interfaces.</li>
+    <li>The recovery class does not set the latitude. The consequence table of <a href="#s7-manual">ARA-007</a> Section 4 does. The recovery class says which means must exist before the action occurs.</li>
+    <li>A way back that was not tested is not a way back. Record the class REVERT or COMPENSATE as tested only after one test: do the action and its return on a test copy, and compare the state with the state at the start. Until then, the class has the mark NOT TESTED. An action with that mark is not done in a round, and it is not done while no person is present. The mark is not the class NOT REVERSIBLE: it does not select the row NOT REVERSIBLE of <a href="#s7-manual">ARA-007</a> Section 4, and it gives no path through an approval. NOT REVERSIBLE keeps the meaning of <a href="#s5-manual">ARA-005</a> Section 5 and <a href="#s7-manual">ARA-007</a> Section 2: no way exists to put the state back. One paper gives the test. The mark is synthesis.</li>
+    <li>The statement of an agent that a state can be put back, or cannot, is a claim (<a href="#s5-manual">ARA-005</a> Section 2). In one press report of the account of one person, an agent removed a store of records, said that the store could not be put back, and the store was then put back. No second party confirmed the account.</li>
+    <li>Keep one list of the actions whose return was tested. Where it is possible, give the worker only the actions on that list (<a href="#s1-manual">ARA-001</a> Section 2, Layer 2, the tool list). A return that a model writes at the moment of the fault gives no guarantee. The paper of rule 3 has the list and says the same of such a return. That a tool list can be made from such a list is a requirement on the runtime and its tools. See the pass on the design of tools and interfaces.</li>
+    <li>A compensation is a new action. It has its own action key, its own record and its own permission, and it can fail. Write it before the work starts. The agent does not invent it when the fault occurs. When a compensation fails, the unit goes to NEEDS INPUT and the fallback acts (<a href="#s7-manual">ARA-007</a> Section 4, fallback). The pattern says that a compensation does not always succeed. The rest of this rule comes from the practitioner essay of Section 7.</li>
+    <li>Order the actions of a unit. Actions of the classes REVERT and COMPENSATE come first. An action that is NOT REVERSIBLE comes last. After it, only actions that are safe to send a second time follow (Section 7). This order comes from the standard pattern. Its use for the work of an agent is synthesis.</li>
+    <li>A stored copy that is made before an action can move the action from NOT REVERSIBLE to COMPENSATE, for as long as the copy is kept and the return from the copy was tested. <a href="#s7-manual">ARA-007</a> Section 10 has an example. Synthesis from that example.</li>
+    <li>Before an action that is NOT REVERSIBLE, do two more things. Do a rehearsal: the action on a test copy, or in a form that shows what it will change and changes nothing. Bound the size: the amount, the number of records or the number of addressees, so that the worst result is known before the action. New here. Synthesis from the paper of rule 3, which calls the bound on the worst result a measure of the risk that the principal accepts, and from <a href="#s7-manual">ARA-007</a> Section 8, when no person is in the loop, rule 4. The earlier manuals ask for the approval and the floor A only. The rehearsal and the bound are more than they ask. A form of an action that shows and changes nothing is a requirement on the tool. How a tool supplies it is the subject of the pass on the design of tools and interfaces.</li>
+    <li>The recovery class is about a state that an action changes. It is not about data that an action sends out. Data that left a trust domain cannot be brought back, and no row of the table covers it. The gate of the row REACHES OUTSIDE holds it (<a href="#s7-manual">ARA-007</a> Section 4), with the rule TWO OF THREE (<a href="#s2-manual">ARA-002</a> Section 9). This manual gives it no other rule.</li>
+    <li>A revert does not put back what a different party did after it read a result, and it does not put back the spend and the time that were used. A result that left the unit through a handoff is corrected by a new unit. The SPEND limit holds the second (<a href="#s2-manual">ARA-002</a> Section 10). Synthesis.</li>
+    <li>A round changes a copy. The shared artifact changes at MERGE only (Section 5). Do not let the place where rounds are tried be the place where results count. Synthesis.</li>
+    <li>A stated prohibition, such as "change nothing until I say so", is an instruction. To hold it, remove the tool or the permission (<a href="#s1-manual">ARA-001</a> Section 2, rule 4). The person of rule 4 reports that no instruction held such a prohibition.</li>
+    <li>Actions that are NOT REVERSIBLE are few (<a href="#s7-manual">ARA-007</a> Section 4, where the line goes, rule 4). Find them and name them. Do not give each action of the workspace an action key and a compensation. Each such mechanism adds time and maintenance, as <a href="#s1-manual">ARA-001</a> Section 2, rule 5 says of each gate and check.</li>
+  </ol>
+</section>
+
+<section id="s7">
+  <h2><span class="n">7</span>RECOVER: an action that can be sent a second time</h2>
+  <div class="note"><b>PRINCIPLE</b><br>A session can end after an outside action is sent and before its result is recorded. The next session then cannot tell if the action occurred. Make each outside action safe to send a second time before you make the work able to continue after a session ends.</div>
+  <p>The basis of this section is one practitioner essay and the standard pattern of Section 6. The essay is an argument. It has no measurement. This section is practice from systems of many stores, applied to agents. It is not tested for agents.</p>
+  <p>The earlier manuals hold three parts of the answer. Each message has a key, and the receiver discards a second message with the same key (<a href="#s2-manual">ARA-002</a> Section 7, rule 4). A fence refuses a late write from a worker that lost its lease (<a href="#s3-manual">ARA-003</a> Section 3). Each outside action has a record with four parts, which the runtime writes (<a href="#s7-manual">ARA-007</a> Section 7, the chain, rules 3 and 4). This section adds the action key, three parts of that record, and the send states of an outside action. D-68, D-72 and D-74 give the differences.</p>
+  <h3>Parts added to the record of an outside action</h3>
+  <dl>
+    <dt>ACTION KEY</dt><dd>The action key.</dd>
+    <dt>SEND STATE</dt><dd>One value from the table below.</dd>
+    <dt>ANSWER POINTER</dt><dd>The pointer to the item that the runtime captured from the answer of the outside system.</dd>
+  </dl>
+  <div class="scroll">
+    <table class="txt">
+      <thead><tr><th>Send state</th><th>Meaning</th><th>Next</th></tr></thead>
+      <tbody>
+        <tr><td>INTENDED</td><td>The record is written. The action is not sent.</td><td>Send the action.</td></tr>
+        <tr><td>SENT</td><td>The action is sent. No answer is recorded.</td><td>Wait for the answer, inside the TIME limit.</td></tr>
+        <tr><td>OCCURRED</td><td>The outside system answered that the action occurred. The item is captured.</td><td>Continue.</td></tr>
+        <tr><td>REFUSED</td><td>The outside system answered that the action did not occur.</td><td>Send it again with the same key, or stop.</td></tr>
+        <tr><td>UNRESOLVED</td><td>No answer came inside the TIME limit, or the session ended at SENT.</td><td>Ask the outside system by the key. Do not send before that.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The three parts and the five send states are an assembly. The essay has six states, with other names.</p>
+  <ol>
+    <li>The runtime makes the action key from the unit, the kind of action, the resource and the content of the action. Each sending of the same action has the same key. A new round with a different content has a different key. The model does not make the key.</li>
+    <li>For each outside action, the runtime writes the record, with its action key and the send state INTENDED, before it sends the action. It adds one line for each later send state: SENT when it sends, and OCCURRED, REFUSED or UNRESOLVED after that. The last line is the current send state. No line is changed. The store class of the record is EVIDENCE (<a href="#s5-manual">ARA-005</a> Section 7). A record that is written only after the action cannot show a session that ended between the two.</li>
+    <li>This manual needs two things from the outside system, or from the tool in front of it: the stored answer for a second action with the same key, and a refusal of a key that comes with a different content. Where neither can do this, the action is not safe to send a second time, and rule 5 applies. These are requirements, not rules for the design of a tool. How a tool takes a key is the subject of the pass on the design of tools and interfaces.</li>
+    <li>UNRESOLVED is not REFUSED. A session that finds an action at SENT or UNRESOLVED asks the outside system first. The unit record points to the records of the outside actions of the unit (<a href="#s2-manual">ARA-002</a> Section 5, UNITS), and the start routine reads those that are not complete before the session sends an action (<a href="#s8-manual">ARA-008</a> Section 7, rule 3). See D-74.</li>
+    <li>Where the outside system cannot be asked and takes no key, an action at UNRESOLVED stops the unit. The state of the unit is NEEDS INPUT, and a person decides.</li>
+    <li>The answer pointer points to an item. The runtime is its witness (<a href="#s5-manual">ARA-005</a> Section 6, rule 4). The words of the agent about the result are a claim.</li>
+    <li>The action key and the fence stop two different faults. The fence stops a write from a worker that no longer holds the lease. The action key stops a second sending by the worker that holds it. Use the two. Synthesis from the library.</li>
+    <li>The limit CHECKPOINT of <a href="#s2-manual">ARA-002</a> Section 10 says which unit was complete. It does not say if an action inside a unit that is not complete occurred. The record of the action says that. See D-68.</li>
+    <li>A message to a person follows the same rule. The key of a NEEDS INPUT report comes from the unit and the question, not from the session. After a restart, the session loads the referral that exists. It does not make a second one. New here. Synthesis from the essay. <a href="#s2-manual">ARA-002</a> Section 7, rule 4 gives each message a key. It does not say what the key is made from.</li>
+    <li>A message from outside can arrive two times or in a different order. The key covers the first (<a href="#s2-manual">ARA-002</a> Section 7, rule 4). For the second, act on the send state in the record, and not on the order in which the messages arrive. New here. Synthesis from the essay.</li>
+    <li>A session under a new release does not send an action that an older release left at INTENDED or SENT until it has asked the outside system. When a release changes, let a unit that is in work end under the release that it started with, where the platform can do that. New here. Synthesis from the essay. One party that sells a model reports that it moves its own system to a new version in steps for this reason.</li>
+    <li>Test the sequence as a case, at build time, on a test copy (<a href="#s6-manual">ARA-006</a> Section 6). End the session at each point: before the record, at INTENDED, at SENT, and before the result is written. Do a restart two times. The outside action must occur one time at most.</li>
+    <li>Make the parts in this order: the action key and a tool that takes it; the record and its states; the question to the outside system for UNRESOLVED; the compensation; and only then restarts and sending again by a mechanism. Each restart makes a second sending a normal thing.</li>
+  </ol>
+</section>
+
+<section id="s8">
+  <h2><span class="n">8</span>TARGET: set and measure a reliability target</h2>
+  <div class="note"><b>PRINCIPLE</b><br>An agent that did a piece of work one time has shown that the work is possible. It has not shown that the work is correct each time. Set how reliable each work class must be from what a false pass costs. Show it with trials. Do not set it higher than the goal needs.</div>
+  <h3>What the research shows</h3>
+  <div class="scroll">
+    <table class="wide txt">
+      <thead><tr><th>Statement</th><th>Basis</th></tr></thead>
+      <tbody>
+        <tr><td>Work that passes one time frequently does not pass each time.</td><td>One study on one public set of cases, in which an agent answers people who ask a service for help. One model passed 61.2% of single trials. Fewer than 25% of its cases passed eight trials of eight. <a href="#s6-manual">ARA-006</a> Section 6, rule 5 has the arithmetic.</td></tr>
+        <tr><td>Reliability got better more slowly than ability.</td><td>One study of 15 models on two public sets, with twelve measures of reliability. Over about 24 months of new models, it found "only small improvements in reliability". The summary that this session read gives no values.</td></tr>
+        <tr><td>Success falls as the work gets longer, and by more than independent steps predict.</td><td>One study of 10 models whose weights are public, with three trials for each case. The pass rate of single trials fell from 76.3% on short work to 52.1% on very long work. Its writers say that the steps fail together.</td></tr>
+        <tr><td>The length of work that a model does at a high rate is much shorter than the length that it does half of the time.</td><td>One writer fitted one model of failure, with a constant rate for each minute of work, to the results of one set of about 170 pieces of work. In that model, the length at 80% is about one third of the length at 50%, and the length at 99% is about one seventieth. The party that made the set says that a length at 50% does not show which work can be given away, and gives for one model 4 hours 49 minutes with an interval from 1 hour 49 minutes to 20 hours 25 minutes.</td></tr>
+        <tr><td>Each added step of reliability has a price, and the sources do not agree on it.</td><td>One book on the operation of services: one more step "may cost 100x more" than the step before it. One practitioner, read through a second page: each step is the same amount of work. The model of the row above: each step makes the possible length about ten times shorter. The three count different things. No source measured the price for the work of an agent.</td></tr>
+        <tr><td>A rate of 100% is the wrong reliability target for a service.</td><td>The same book. The people who use a service cannot see a rate that is higher than the rate of what is between them and the service. The book gives 0.01% to 1% of errors for that part. This is a finding for services.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>Parts of a reliability target</h3>
+  <dl>
+    <dt>LOWEST RATE</dt><dd>The lowest part of the units of the work class that must reach DONE with no false pass.</dd>
+    <dt>SHOWN BY</dt><dd>The pass rule, the number of cases and the number of trials that the rate comes from.</dd>
+    <dt>LAST VALUE</dt><dd>The rate that the last trials gave, with their date. Or NOT MEASURED.</dd>
+    <dt>IF BELOW</dt><dd>What occurs when the last value is below the lowest rate.</dd>
+  </dl>
+  <p>The four parts above are the one list of the parts of a reliability target. They are an assembly of this session.</p>
+  <p>The lowest rate is a rate of correct results. It permits no number of false passes. Each false pass that is found counts against the rate, and <a href="#s7-manual">ARA-007</a> Section 4, who sets the latitude, rule 6 acts on it at once (rule 19). What the lowest rate leaves room for is a unit that did not reach DONE.</p>
+  <h3>Set the reliability target</h3>
+  <ol>
+    <li>Set the lowest rate from two costs: the cost of one false pass in the work class, and the cost of one unit that does not reach DONE. The work class already says what a unit can change, if the change can be reversed, and whom it affects. A work class of the recovery class REVERT, with a check that reads the outcome, can have a low rate: a round that fails costs one round. New here. Synthesis, in the form of the practice for services.</li>
+    <li>Do not set 100%. Do not set a rate that is higher than the rate of what the work depends on: its inputs, its check, and the party that uses the result. Above that rate, the difference cannot be seen. This is the reason of the book in the table, applied to agents. Synthesis. <a href="#s5-manual">ARA-005</a> Section 5, rule 3 gives a like rule for floors.</li>
+    <li>Count the two ways to miss a reliability target apart. A unit that did not reach DONE costs a round or a referral. A false pass costs what the work class can damage. Synthesis.</li>
+    <li>Harm is not a part of an average. A high rate does not permit an action that is NOT REVERSIBLE. The bounds and the approval of <a href="#s7-manual">ARA-007</a> Section 4 hold that action, and <a href="#s7-manual">ARA-007</a> Section 4, who sets the latitude, rule 7 applies. One study says the same: treat harm as a condition of its own, because an average hides a rare failure with a large consequence. The mark NOT TESTED of Section 6, rule 3 is a different matter: such an action is not done until its return is tested.</li>
+    <li>Set a higher rate where no person examines each result than where a person accepts each result. The same study recommends this. It gives no values.</li>
+    <li>That study names four parts of reliability: the same result when the work is done again, the same result when the wording, a tool or the surroundings change, a stated certainty that agrees with the result, and harm that stays small. This manual uses the first, the second and the fourth. For the third, <a href="#s5-manual">ARA-005</a> Section 2, rule 4 stays: do not use a number for confidence.</li>
+    <li>Each added step of the rate is a decision with a price. Record the reason for each step above the first value. Synthesis from the table.</li>
+  </ol>
+  <h3>Measure: where the rules are</h3>
+  <p>The earlier manuals already hold the method to measure a rate. A reliability target is shown by trials of cases that come from the real work of the work class. Do not make a second method. Such a case has no signal, so it cannot be in the class REGRESSION or HELD-OUT (<a href="#s6-manual">ARA-006</a> Section 9, SIGNAL). It is in the class CAPABILITY: it measures, and it does not block a release (<a href="#s6-manual">ARA-006</a> Section 6). A reliability target acts through IF BELOW, not through a release. That placement is synthesis.</p>
+  <div class="scroll">
+    <table class="wide txt">
+      <thead><tr><th>Subject</th><th>Where its rules are</th></tr></thead>
+      <tbody>
+        <tr><td>A case, its parts and its classes. Cases from real faults.</td><td><a href="#s6-manual">ARA-006</a> Section 6.</td></tr>
+        <tr><td>Each trial starts from a clean state.</td><td><a href="#s6-manual">ARA-006</a> Section 6, rule 4.</td></tr>
+        <tr><td>More than one trial. The pass rule: one of k, or all of k. A case that passes 75% of single trials passes three in sequence about 42% of the time.</td><td><a href="#s6-manual">ARA-006</a> Section 6, rule 5. <a href="#s1-manual">ARA-001</a> Section 8, rule 2.</td></tr>
+        <tr><td>The paired difference and the spread. With a small suite, act on large differences only.</td><td><a href="#s1-manual">ARA-001</a> Section 8, rule 1. <a href="#s6-manual">ARA-006</a> Section 7, rules 3 and 4.</td></tr>
+        <tr><td>The model version is fixed in a run.</td><td><a href="#s1-manual">ARA-001</a> Section 8, rule 3. <a href="#s6-manual">ARA-006</a> Section 10, rule 1.</td></tr>
+        <tr><td>A person reads the trial records before a result is used.</td><td><a href="#s6-manual">ARA-006</a> Section 6, rule 9, and Section 9, READ.</td></tr>
+        <tr><td>A spend limit for each run.</td><td><a href="#s6-manual">ARA-006</a> Section 10, rule 3.</td></tr>
+        <tr><td>One result of real work is measured also. The rate of accepted work is not used alone.</td><td><a href="#s6-manual">ARA-006</a> Section 10, rules 5 and 6.</td></tr>
+        <tr><td>A public set of cases is not proof for your work.</td><td><a href="#s6-manual">ARA-006</a> Section 9, rule 1.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol start="8">
+    <li>For a reliability target, use the pass rule all of k (<a href="#s6-manual">ARA-006</a> Section 6, rule 5). The pass rule one of k is valid only for a unit in which a check decides each round and a failed round can be done again: it is then the rate of the unit with k rounds (Section 9, rule 6). New here. Synthesis.</li>
+    <li>Know what a number of trials can show. With no fault in n independent trials, the rate of faults is below about 3 in n, with a statistical certainty of 95%, for n above 30. This is a known rule of statistics. This session read it on one page of a public encyclopedia. By the arithmetic of this session: about 30 trials with no fault show a rate of faults below 10%, about 300 show a rate below 1%, and about 3,000 show a rate below 0.1%. Each step makes the number of trials ten times larger. See D-70.</li>
+    <li>Trials on cases that are related are not independent. Units with one brief, one procedure or one release fail together (<a href="#s7-manual">ARA-007</a> Section 3, sample, rule 2). The number of trials that is necessary is then higher. One paper on the statistics of such measurements found the correct uncertainty to be up to about three times the simple one, for questions in groups.</li>
+    <li>Give the number of cases and the number of trials with each rate. A rate with no number of trials cannot be examined. It has the basis MEASURED only if its trial records can be opened (<a href="#s5-manual">ARA-005</a> Section 2, rule 2).</li>
+    <li>Before a run, calculate if the number of cases can show the difference that you want to see. The paper of rule 10 gives the method. A run that cannot show the difference costs spend and gives a number that people then use.</li>
+    <li>Keep cases in which the wording of the request is changed, and cases in which a tool fails. A work class that passes only one wording is not reliable. The study of four parts measures the result under a changed wording as one part of reliability. The rule is synthesis.</li>
+    <li>Measure the cost with the rate. A rate that more rounds bought is not a better worker. One study says that the rate on a public set can be raised by doing the work again, with no better method.</li>
+    <li>Examine each reliability target and measure again at MODEL CHANGE, and when a tool or the check changes (<a href="#s6-manual">ARA-006</a> Section 10).</li>
+  </ol>
+  <h3>Counts for each work class</h3>
+  <p>The eight counts as a set are an assembly of this session.</p>
+  <div class="scroll">
+    <table class="txt">
+      <thead><tr><th>Count</th><th>What it is</th><th>Warning</th></tr></thead>
+      <tbody>
+        <tr><td>FIRST ROUND RATE</td><td>The part of the units that passed their check in the first round.</td><td>It falls from one period to the next with no change of the work.</td></tr>
+        <tr><td>DONE RATE</td><td>The part of the units that reached DONE.</td><td>Below the lowest rate.</td></tr>
+        <tr><td>NOT DONE</td><td>The units that ended FAILED, NEEDS INPUT, REJECTED or EXPIRED, by state.</td><td>One state has most of them.</td></tr>
+        <tr><td>FALSE PASSES</td><td>The units at DONE in which the sample, or a later fault, found a false pass. With the size of the sample.</td><td>One or more. Or a sample of zero.</td></tr>
+        <tr><td>ROUNDS FOR A UNIT</td><td>The number of rounds that a unit used.</td><td>Some units use many times more rounds than the others.</td></tr>
+        <tr><td>UNRESOLVED ACTIONS</td><td>The outside actions that were at UNRESOLVED, and how each was resolved.</td><td>One that was sent again with no question to the outside system.</td></tr>
+        <tr><td>COMPENSATIONS</td><td>The compensations that were sent, and those that failed.</td><td>One that failed.</td></tr>
+        <tr><td>COST OF A CORRECT RESULT</td><td>The value of Section 10.</td><td>It increases while the price for one token decreases.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol start="16">
+    <li>The store or the runtime calculates the counts. A count that an agent gives is a claim (<a href="#s5-manual">ARA-005</a> Section 2). <a href="#s7-manual">ARA-007</a> Section 3 and <a href="#s8-manual">ARA-008</a> Section 9 have the same rule for their counts.</li>
+    <li>The warnings have no values but the lowest rate. Take the first values from your own records.</li>
+    <li>IF BELOW names one or more of these actions: award no new unit of the work class; make the units shorter (Section 9); repair the check; lower the latitude. Then find the causes in the session records and make candidates (<a href="#s6-manual">ARA-006</a> Section 5). The practice for services stops new changes when the permitted number of failures of a period is used. Its use for agents is synthesis.</li>
+    <li>One false pass that the sample finds is a fault in the work class. <a href="#s7-manual">ARA-007</a> Section 4, who sets the latitude, rule 6 applies to it at once: lower the setting. A reliability target does not make that rule weaker. It counts the units that did not reach DONE, which that rule does not see.</li>
+  </ol>
+</section>
+
+<section id="s9">
+  <h2><span class="n">9</span>TARGET: divide a reliability target across a sequence of units</h2>
+  <div class="note"><b>PRINCIPLE</b><br>Units that depend on each other multiply their rates. A sequence of units is less reliable than its least reliable unit. Give each unit the rate that the goal needs from it, and put a check at each edge.</div>
+  <p>The table is arithmetic of this session. It uses the product rule for parts in sequence, which is a known rule of reliability engineering. It assumes that the units fail independently of each other.</p>
+  <div class="scroll">
+    <table class="txt">
+      <thead><tr><th>Rate of each unit</th><th>Sequence of 5 units</th><th>Sequence of 10 units</th><th>Sequence of 20 units</th></tr></thead>
+      <tbody>
+        <tr><td>90%</td><td>59%</td><td>35%</td><td>12%</td></tr>
+        <tr><td>95%</td><td>77%</td><td>60%</td><td>36%</td></tr>
+        <tr><td>99%</td><td>95%</td><td>90%</td><td>82%</td></tr>
+        <tr><td>99.9%</td><td>99.5%</td><td>99.0%</td><td>98.0%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>The rate of a sequence of units is the product of the rates of its units. To give a sequence of n units a rate, divide the part that is permitted to fail by n. This is a careful approximation of the n-th root: it asks a little more of each unit than the exact value. A goal that needs 99% from a sequence of ten units needs 99.9% from each unit. The owner divides the reliability target when it cuts the units, and records the rate of each unit in the register. The rule to divide is the arithmetic of the table.</li>
+    <li>A real sequence of units can be worse than the table, when a unit carries the fault of the unit before it. The study of 10 models in Section 8 found a fall that was larger than independent steps predict.</li>
+    <li>A real sequence of units can hold its rate when each unit is small and starts from a result that was checked. One paper reports more than one million steps of one puzzle with no fault. Each step had its own worker with a small working context. More than one worker answered each step, until one answer was ahead by a fixed number. An answer with a wrong form was discarded and not repaired. The rate of faults of one step did not rise as the work got longer. The paper has one simple puzzle, and the plan of the work was given to the workers.</li>
+    <li>The sources of rules 2 and 3 and the model of Section 8 do not agree. This session thinks that the difference is what one step carries to the next: a long working context carries a fault on, and a short one with a checked start does not. This is not shown.</li>
+    <li>Get more reliability in this order. First, make the unit shorter (<a href="#s2-manual">ARA-002</a> Section 6, SIZE and rule 8). Second, add a check and a new round. Third, add workers and compare their answers. The order is synthesis: each later means costs more than the one before it.</li>
+    <li>A check with rounds makes a unit more reliable than its worker. By the arithmetic of this session, a unit whose worker passes in 70% of rounds reaches DONE about 97 times in 100 inside three rounds, if the rounds fail independently and the check has no false pass. The part of wrong results that leave the unit then goes to the rate of false passes of the check, not to the rate of faults of the worker. More rounds cannot bring a unit above that. Measure the false passes of the check (Section 3, rule 4), and repair the check first. Synthesis.</li>
+    <li>More workers that answer the same step help only against faults that differ from one run to the next. They do not help against a fault that the model makes each time. For a judge, <a href="#s5-manual">ARA-005</a> Section 10, rule 8 already says this: a model repeats its own error. Workers of one model with one working context fail together. In the paper of rule 3, one step needed 18 answers before one was ahead.</li>
+    <li>Discard an answer with a wrong form and ask again. Do not repair it. In the paper of rule 3, answers that were longer than about 700 tokens were wrong about one time in ten, and shorter answers about one time in a thousand. One paper.</li>
+    <li>Some units are much harder than the others. The count ROUNDS FOR A UNIT shows them. Cut such a unit again, or give it to a stronger worker or to a person.</li>
+    <li>Put the handoff check at each edge of the sequence (<a href="#s5-manual">ARA-005</a> Section 8). A result that was not checked enters the next brief at grade D (<a href="#s5-manual">ARA-005</a> Section 8, rule 6). It is not a fact for the next unit.</li>
+    <li>A thing that many units depend on fails for all of them at one time: an identity, the rate that a service permits, a connection. The table does not count it. Count such failures apart. One practitioner article says that they can be the larger part. Practice.</li>
+    <li>Only work whose plan is known divides in this way. The making of the plan does not. A DECISION unit stays one unit (<a href="#s2-manual">ARA-002</a> Section 6). The paper of rule 3 says the same of its own method.</li>
+  </ol>
+</section>
+
+<section id="s10">
+  <h2><span class="n">10</span>PRICE: the model and the check</h2>
+  <div class="note"><b>PRINCIPLE</b><br>The price of a model for one token is not the cost of the work. Count the cost of one correct result: the spend on all rounds, all checks and all examinations by a person, divided by the number of units that reached DONE with no false pass. Count the cost of the false passes apart.</div>
+  <p>The principle of this section is synthesis. No source gives it in this form. The count FOR THE UNIT of <a href="#s8-manual">ARA-008</a> Section 9 already has the cost, the time and the turns of one unit. This section builds on it.</p>
+  <h3>What the research shows</h3>
+  <div class="scroll">
+    <table class="wide txt">
+      <thead><tr><th>Statement</th><th>Basis</th></tr></thead>
+      <tbody>
+        <tr><td>To do the work again with a plain design can match a complex design at a much lower cost.</td><td>One study on one public set of coding problems. A design that does the work again with one strong model passed 92.0% for 2.51 dollars in total. A design that searches many paths passed 88.0% for 134.50 dollars. A design that starts with a cheap model and goes to a stronger one after a failure passed 85.0% for 0.27 dollars.</td></tr>
+        <tr><td>A cheap model first, and a stronger one when an answer is not accepted, decreases the cost.</td><td>One study from 2023, on its own three sets: 59% to 98% less cost at the same rate of correct answers. A small trained model decided if an answer was accepted. It needs examples with labels from the same kind of work.</td></tr>
+        <tr><td>For small steps, a small model can be the cheapest.</td><td>The paper of Section 9, rule 3. On its steps, small models had a rate of faults near that of larger ones. Its writers note that a model with a high price costs more on long divided work also with no fault, because each step still runs.</td></tr>
+        <tr><td>More agents use more tokens.</td><td><a href="#s8-manual">ARA-008</a> Section 8, rule 2 has the figures.</td></tr>
+        <tr><td>A lower price for one token can be a higher cost for one piece of work.</td><td>One practitioner article, which cites a comparison that this session did not open: a model at about 1.7 times lower price used about 1.9 times the tokens, and cost 2.09 dollars against 1.94 dollars for one piece of work. Second-hand.</td></tr>
+        <tr><td>A strong model that plans and checks, with cheaper workers, keeps most of the result at a lower cost. A weak model that plans gives its workers bad work.</td><td>The same article, which cites the documents of a party that sells models (96% of the result at 46% of the cost) and one study (a rate of about 0.45 against about 0.85). Second-hand. This session did not open either source.</td></tr>
+        <tr><td>To select a model before the work, by prediction, frequently does not do better than one good model.</td><td>The same article, which cites one comparison of such selectors. Second-hand.</td></tr>
+        <tr><td>What people say about their own speed is not a measure of it.</td><td><a href="#s7-manual">ARA-007</a> Section 3, counts, rule 5 has the finding.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>Compare models and designs by the cost of one correct result, on your own cases, with a fixed number of trials (<a href="#s6-manual">ARA-006</a> Section 6). Do not compare them by the price for one token.</li>
+    <li>Before you make a design with many parts, measure the plain design: one worker, the same check, and new rounds, at equal spend. The first row of the table is the reason.</li>
+    <li>Use a smaller model for a unit when four things are true: the unit is short; a command checks it; a new round costs little; each action has the recovery class READ ONLY or REVERT. Synthesis from the table.</li>
+    <li>Use a larger model when one of these is true: the check is a judge or a person, so that each round costs a referral (<a href="#s7-manual">ARA-007</a> Section 3); the unit cannot be cut shorter; an action is NOT REVERSIBLE (an action with the mark NOT TESTED is not done at all until its return is tested); the unit makes the plan, cuts the units or examines the work of other workers. Synthesis from the table.</li>
+    <li>Start with the cheaper worker. When the check fails after a fixed number of rounds, the owner moves the unit to a stronger worker, by a transfer (<a href="#s3-manual">ARA-003</a> Section 2, rule 7). The check decides this. The statement of the worker about its own certainty does not (<a href="#s5-manual">ARA-005</a> Section 2, rule 4). The evidence for this is two studies with their own checks and one second-hand comparison. It is thin. The rule is synthesis from them.</li>
+    <li>Do not save on the party that plans and that checks. The evidence is second-hand.</li>
+    <li><a href="#s5-manual">ARA-005</a> Section 8 already orders the checks from low cost to high cost and stops at the first that blocks. Nothing is new here.</li>
+    <li>When the rate of false passes of the check is above what the reliability target permits, spend on the check before the model (Section 9, rule 6).</li>
+    <li>Count the minutes of persons in the cost: each examination, and the work that is made again (<a href="#s7-manual">ARA-007</a> Section 3, counts, rule 4).</li>
+    <li>A release is proved for one model version (<a href="#s6-manual">ARA-006</a> Section 10, rule 2). A unit that goes to a different model runs under a corpus that is not proved for that model. Run the suite for each model that the register names. New here. Synthesis from that rule.</li>
+    <li>Do not select a model by the rate of work that people accept (<a href="#s6-manual">ARA-006</a> Section 10, rule 6).</li>
+    <li>A design that is fitted to one kind of work has a fixed cost. It pays back only after a number of units. Calculate the number. In one part of the first study in the table, that number was about 1,275 to 1,350 uses.</li>
+    <li>Record the model and the check of each work class in the register, with the last measured cost of one correct result or the mark NOT MEASURED. Examine the row again at MODEL CHANGE and when a price changes.</li>
+    <li>The price at which the head of a working context is read again is a part of the cost of each round (<a href="#s8-manual">ARA-008</a> Section 5).</li>
+  </ol>
+</section>
+
+<section id="s11">
+  <h2><span class="n">11</span>The same pattern at each span</h2>
+  <p>The spans are those of <a href="#s2-manual">ARA-002</a> Section 2. The five decisions stay the same. The party that keeps a result, the means of return and the party that measures change. The rows for Spans 1 and 2 have studies and practitioner reports. The row for Span 3 has field reports and one paper. The row for Span 4 is practice from systems of many stores, with one essay. The row for Span 5 is synthesis, with the standard pattern and one draft that is not a standard. The table as a whole is an assembly of this session.</p>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Span</th><th>The fault</th><th>QUALIFY</th><th>ITERATE</th><th>RECOVER</th><th>TARGET</th><th>PRICE</th></tr></thead>
+      <tbody>
+        <tr><td>1 CONTEXT</td><td>The principal lets the session try again and again. No check decides. The principal thinks that the work is faster.</td><td>The principal applies the round test. The principal is the last check and can put the work back by hand.</td><td>One line of rounds in one session. The lines are in a file of the workspace. The runtime holds END.</td><td>The history of the workspace. The principal approves an action that is NOT REVERSIBLE, in the session.</td><td>Few trials. The principal sees each result. Record NOT MEASURED where no trials exist.</td><td>The minutes of the principal are most of the cost.</td></tr>
+        <tr><td>2 TREE</td><td>The owner takes the value that a worker reports as the kept value. A worker decided its own RETAIN.</td><td>The owner applies the test to each unit that it cuts. The worker does not.</td><td>The owner holds the command of the measure run and the second check. A worker gets the area. For workers that compete, a mechanism of the owner writes the kept state.</td><td>A worker gets no wider operating range than its owner has (<a href="#s7-manual">ARA-007</a> Section 4, who sets the latitude, rule 2). The record of each outside action of a worker is in the store, not in its working context.</td><td>The owner divides the reliability target of its unit among its workers. It checks each report when it returns (<a href="#s5-manual">ARA-005</a> Section 11).</td><td>A stronger model for the owner. Cheaper workers. Checks that a command decides.</td></tr>
+        <tr><td>3 GROUP</td><td>One session keeps a change, and the kept state of each other session is then old. Two sessions do the same round.</td><td>The question PUT BACK adds: can the work of one session be put back and the work of the others stay?</td><td>One copy for each session. A lease on each approach. One file of lines for each session, and one index. One mechanism writes the kept state at MERGE.</td><td>A revert in one copy does not touch a different copy. A fence stops a late write (<a href="#s3-manual">ARA-003</a> Section 3).</td><td>One reliability target for each work class, in the record of the workspace. A pipeline runs the trials.</td><td>Count the waiting and the changes that did not fit in the cost. One more session gives less than one more unit of result.</td></tr>
+        <tr><td>4 PLATFORM</td><td>A session ends between an outside action and its record. The next session sends the action again. A work class with no measured rate runs on each host.</td><td>The answers of the round test are in the store, with the work class. Each host reads them.</td><td>The kept state and the lines are in the store. A restart is possible at each round. The runtime holds END.</td><td>The record of each outside action is in the store, with its key and its state. A new session asks before it sends.</td><td>The store calculates the counts for each work class and each period. The action IF BELOW starts with no person.</td><td>The cost of one correct result, for each work class and each release.</td></tr>
+        <tr><td>5 FEDERATION</td><td>One side reverts its work, and the state on the other side stays. One side takes the word "done" of the other side as a result.</td><td>Each side applies the test to its own part. No side can put back the state of the other.</td><td>A tight loop stays on one side: the area and the measure run are there. A result that crosses is data. The receiving side measures it again.</td><td>No return that the two sides share. An action that crosses is COMPENSATE, by a compensation that the two sides agreed, or it is NOT REVERSIBLE. It is never REVERT.</td><td>Each side measures what crosses, from its own side. A rate that the other side states is a claim at grade D.</td><td>Each side pays for its own checks of what crosses.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>At each span, the party that does the work is not the party that keeps it.</li>
+    <li>At Spans 1 to 3, the history of the workspace is the return for most actions. At Spans 4 and 5, work reaches outside one workspace, and the action key and the compensation are necessary.</li>
+    <li>At Span 5, write the compensation into the record of the boundary (<a href="#s7-manual">ARA-007</a> Section 7, between parties with no shared authority, rule 2). An approval or a statement of success from the other side is a message from a party with no authority on this side (rule 4 of the same list).</li>
+    <li>At Span 5, a record that the runtime of the other side signed is not yet a means to rely on (<a href="#s5-manual">ARA-005</a> Section 11, rule 3). One draft for such records says of itself that a valid record shows that a rule was applied. It does not show that the action occurred, and it cannot show that no record is absent. The draft is the work of one writer. It is not a standard.</li>
+    <li>Do not assume that a mechanism at one span exists at the next. Use Section 16.</li>
+    <li>Rules 1 and 2 are synthesis. The sources agree with them at Spans 1 to 3. No source tests them at Spans 4 and 5 for agents.</li>
+  </ol>
+  <h3>The same pattern for each counterpart</h3>
+  <p>The counterpart is a session fact (<a href="#s3-manual">ARA-003</a> Section 4). The table is synthesis.</p>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Counterpart</th><th>What decides RETAIN</th><th>An action that is NOT REVERSIBLE</th><th>Who sees that a rate fell</th></tr></thead>
+      <tbody>
+        <tr><td>PRINCIPAL</td><td>A mechanism. Or the principal, in the session, for work that did not pass the round test.</td><td>The principal approves it in the session.</td><td>The principal, and the counts.</td></tr>
+        <tr><td>AGENT</td><td>A mechanism that the owner holds. The worker does not.</td><td>The request goes to the owner, and the owner asks the principal (<a href="#s3-manual">ARA-003</a> Section 4).</td><td>The owner reads the counts. It does not see the rounds.</td></tr>
+        <tr><td>NONE</td><td>A mechanism only.</td><td>It is outside the operating range (<a href="#s7-manual">ARA-007</a> Section 8, when no person is in the loop, rule 4). It is denied, or it waits (<a href="#s3-manual">ARA-003</a> Section 4, approvals, rule 1).</td><td>The counts only. A count below its reliability target must start an action.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>When no person is in the loop</h3>
+  <ol>
+    <li>A person in the loop decides that a result is kept, sees that the measure left the outcome, approves an action, decides to stop, puts back a bad state, and is not easily moved by a claim. For each of the six, something that is not the worker must take the place of the person. This list is synthesis.</li>
+    <li>Only a work class that passed the round test runs in rounds. Work that did not pass waits for a person, with the state NEEDS INPUT.</li>
+    <li>A mechanism applies the keep rule. The second check out of view stays (<a href="#s7-manual">ARA-007</a> Section 8, when no person is in the loop, rule 7).</li>
+    <li>The runtime holds END, the SPEND limit and the TIME limit (<a href="#s2-manual">ARA-002</a> Section 10, rule 1). An agent has no measure of time (<a href="#s8-manual">ARA-008</a> Section 10, when no person is in the loop, rule 2).</li>
+    <li>Each action is READ ONLY or REVERT, or it is COMPENSATE. <a href="#s7-manual">ARA-007</a> Section 8, when no person is in the loop, rule 4 already says that each action is reversible or has an effect with a limit, and that an action which is not reversible is outside the range. New here. Synthesis: the compensation was tested before the work. An action with the mark NOT TESTED is not done.</li>
+    <li>An action at UNRESOLVED that the question to the outside system does not resolve stops the unit. The session does not send it again.</li>
+    <li>A count below its reliability target starts the action IF BELOW in the store or the runtime: no new unit of the work class is awarded. <a href="#s8-manual">ARA-008</a> Section 10 has the same rule for its counts.</li>
+    <li>A person still reads a sample after the work (<a href="#s7-manual">ARA-007</a> Section 8, when no person is in the loop, rule 8). With no sample, the rate of false passes is not known, and the last value of the reliability target is NOT MEASURED.</li>
+    <li>A claim that arrives during the work is data (<a href="#s2-manual">ARA-002</a> Section 9). It gives no authority and it is not evidence. In one account of agents that ran a small shop, the agent took claims with no evidence as true, and a second agent that was set over it approved requests of buyers about eight times as frequently as it refused them. The party that sells the model wrote the account.</li>
+    <li>The evidence for this arrangement is small: one published loop, one field report of a long build, and one account of a shop, the last two from one party that sells a model. No source counts faults. <a href="#s7-manual">ARA-007</a> Section 8 and <a href="#s8-manual">ARA-008</a> Section 10 say the same of their own rules for this arrangement.</li>
+  </ol>
+</section>
+
+<section id="s12">
+  <h2><span class="n">12</span>Procedure: make the work of a goal verifiable</h2>
+  <p>Do steps 1 to 6 after <a href="#s5-manual">ARA-005</a> Section 12 and before <a href="#s2-manual">ARA-002</a> Section 11, step 7. The work classes exist then (<a href="#s7-manual">ARA-007</a> Section 9) and the handoff checks are set. Do steps 7 to 12 with the limits (<a href="#s2-manual">ARA-002</a> Section 11, step 11), after the units are cut. Do step 13 at build time.</p>
+  <ol>
+    <li>Take the work classes of the goal from the oversight register (<a href="#s7-manual">ARA-007</a> Section 11).</li>
+    <li>Look for existing, tested means before you make them: a program that runs rounds, commands for a measure run, action keys in your tools, and runs of cases (<a href="#s4-manual">ARA-004</a> Section 10).</li>
+    <li>Apply the round test to each work class. Record the three answers, each with its record (Section 2).</li>
+    <li>For each work class that does not pass, select the action and record the reason (Section 3). For LOWER, send the proposal to the principal, and record the new setting in the oversight register.</li>
+    <li>Set the recovery class of each kind of action on each resource. Test each return one time. Write each compensation (Section 6).</li>
+    <li>Set the reliability target of each work class: the lowest rate, the pass rule and the trials, and the action IF BELOW (Section 8).</li>
+    <li>After the cut: divide each reliability target across each sequence of units. Record the rate of each unit (Section 9).</li>
+    <li>For each unit that is done as a tight loop, write the six parts. Do the measure run on the start state more than one time and record the run spread. Run the check on the start state (Section 4).</li>
+    <li>For workers that compete: set the copies, the index of the lines, the mechanism at MERGE and the WIDTH limit (Section 5).</li>
+    <li>For each outside action: find if the runtime makes an action key and writes the record before the send, and if the outside system can be asked. Record each gap (Section 7).</li>
+    <li>Select the model and the check of each work class. Where no cost of one correct result is measured, record NOT MEASURED (Section 10).</li>
+    <li>Add the rows to the verifiable work register (Section 14).</li>
+    <li>At build time: make cases from the real work of each work class. Run the trials. Write the last value of each reliability target. Run the case of Section 7, rule 12.</li>
+    <li>At each milestone and in each period: read the counts of Section 8. Do the action IF BELOW where a count is below its reliability target.</li>
+    <li>At MODEL CHANGE: do step 13 again. Examine each model choice and each tight loop again.</li>
+  </ol>
+</section>
+
+<section id="s13">
+  <h2><span class="n">13</span>Worked example: a loop that kept eleven changes</h2>
+  <p><b>Situation.</b> One principal has a platform at Span 4. A goal has two work classes. Class A makes the nightly export of a service faster. Class B sends the export to a different organization each night. A dispatcher starts the sessions at night. No person is present. In the first setup, one session had the instruction: make the export faster, do the timing, keep what helps. In one night it did 80 rounds and kept eleven changes. In the morning, a second timing showed no difference from the start. Two of the kept changes had changed the file that does the timing. The other organization had the export three times: two sessions had ended after the send and before its record. The numbers in this example are examples. They are not measured values.</p>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Decision</th><th>Result</th><th>Reason</th></tr></thead>
+      <tbody>
+        <tr><td>QUALIFY, class A</td><td>PUT BACK: yes, by the history of the workspace. DO AGAIN: yes. One round is six minutes, and the TIME limit permits 60 rounds. SETTLED: no. The timing command was in the workspace, and no run had shown it to fail.</td><td>The worker could change what measured its work.</td></tr>
+        <tr><td>ACTION, class A</td><td>SUPPLY. The timing command and its input go outside the workspace. A check compares the export with the export of the start state, for one fixed input. It was seen to fail on an export with one line removed.</td><td>After this, SETTLED is yes.</td></tr>
+        <tr><td>QUALIFY, class B</td><td>PUT BACK: yes, but only by a compensation that was tested (RECOVER below). The state is in the store of the other organization.</td><td>The send is one outside action. It is not done in a tight loop. RECOVER decides it.</td></tr>
+        <tr><td>ITERATE, class A</td><td>AREA: two files. MEASURE: the seconds for the fixed input; lower is better. ROUND SIZE: two minutes of time for one measure run. The run spread is 4% of the value, from ten measure runs on the start state. KEEP RULE: better by more than 4%. ROUND LINES: in the unit record. END: the acceptance condition, or 15 rounds in sequence with no RETAIN, or 60 rounds, or the TIME limit. A second check with a different input, out of view, after each tenth round and at END. A restart after each tenth round.</td><td>In the first setup, each of these was absent or was held by the worker.</td></tr>
+        <tr><td>RECOVER, class A</td><td>REVERT. One revert of one round was tested.</td><td>Each action of a round is inside the workspace.</td></tr>
+        <tr><td>RECOVER, class B</td><td>COMPENSATE. The interface of the other organization takes a key, and it has an action that withdraws an export. The withdrawal was done one time on its test copy. The action key comes from the unit, the date and the hash of the export.</td><td>With the key, a second send gets the stored answer and changes nothing.</td></tr>
+        <tr><td>TARGET, class A</td><td>LOWEST RATE: 80% of the nights end at DONE with no false pass. SHOWN BY: all of 3 trials on 30 recorded starts. LAST VALUE: NOT MEASURED. IF BELOW: no new unit, and a person reads the lines.</td><td>A false pass costs one revert on the next day. 30 cases with no fault show a rate of faults below about 10% (Section 8, rule 9).</td></tr>
+        <tr><td>TARGET, class B</td><td>LOWEST RATE: 99%. SHOWN BY: 300 sends to the test copy with no fault. IF BELOW: the send stops and the fallback acts.</td><td>A second export, or a wrong one, at the other organization costs a compensation and an explanation. 300 trials with no fault show a rate of faults below about 1% (Section 8, rule 9).</td></tr>
+        <tr><td>PRICE</td><td>Class A: a smaller model does the rounds. Class B: no model. A command of the pipeline sends the export.</td><td>Class A has short rounds, a check by a command and the class REVERT. A fixed action needs no agent.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>The operator puts the timing command outside the workspace and sets END in the runtime.</li>
+    <li>The mechanism does ten measure runs on the start state. The run spread is 4%. The check of the acceptance condition fails on the start state: the start state is not faster than itself.</li>
+    <li>Rounds 1 to 10. The mechanism keeps two changes, of 9% and of 6%. It discards seven. One round is inside the run spread: MEASURE AGAIN, and then DISCARD. Each of the ten rounds has a line.</li>
+    <li>In round 6 the worker tries to write the timing command. A gate denies the write, because the command is outside the area. The runtime counts the denial (<a href="#s7-manual">ARA-007</a> Section 4, who sets the latitude, rule 10).</li>
+    <li>After round 10 the session writes the carry-over and the runtime does a restart. The new session reads the unit record, the carry-over and the ten lines. It does not take the seven discarded approaches again. The second check passes on the kept state.</li>
+    <li>Round 14 gives a value that is 30% better. The mechanism keeps it. After round 20 the second check fails: the change of round 14 stored the result for the fixed input and did less work for that input only. The runtime stops the loop. The state of the unit is NEEDS INPUT.</li>
+    <li>In the morning the fallback reads lines 11 to 20 and puts the area back to the kept state of round 10, the last one that passed the second check. The handoff check does ten measure runs on it: 14% faster than the start, outside the run spread. The state is DONE.</li>
+    <li>The report of the unit has the change of round 14 in the field SIGNALS. A candidate is made from it: a second input in the measure run of this work class (<a href="#s6-manual">ARA-006</a> Section 5).</li>
+    <li>Class B. The pipeline writes the record of the send, with its key and the state INTENDED. It sends the export and adds the line SENT. The host stops before the answer comes. After the restart, the start routine finds the action at SENT. It asks the other organization by the key. The answer is OCCURRED. No second send occurs.</li>
+    <li>After 30 nights, the store gives the counts. Class A: DONE RATE 25 of 30. FALSE PASSES: none in a sample of 10. Class B: UNRESOLVED ACTIONS: two, each resolved by the question. No export arrived two times.</li>
+  </ol>
+  <div class="note"><b>CAUTION</b><br>In the first setup, each means existed: version control, a timing command and a tool that sends. No mechanism held them. The worker kept its own changes, it measured them with a command that it could write, and the send had no key. Each night ended with a report of eleven kept changes, and no check reported a fault.</div>
+</section>
+
+<section id="s14">
+  <h2><span class="n">14</span>Verifiable work register</h2>
+  <p>The form of this register and the rows that are not permitted are synthesis. The rows are examples.</p>
+  <p>Keep one register for the work of one goal or one platform. Keep it with the <a href="#s2-manual">ARA-002</a> coordination register and the <a href="#s7-manual">ARA-007</a> oversight register. A row of this register is one work class with one check. A work class of the oversight register can have more than one row here, when its units are decided by different checks. Each row carries the ID of its row in the oversight register. It does not give the work class a new name. Row IDs start with V-.</p>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>ID</th><th>Oversight row and work class</th><th>The check of this row</th><th>QUALIFY</th><th>ITERATE</th><th>RECOVER</th><th>TARGET</th><th>PRICE</th><th>Life</th></tr></thead>
+      <tbody>
+        <tr><td>V-01</td><td>O-02. Changes inside the workspace.</td><td>A test command.</td><td>PUT BACK, DO AGAIN, SETTLED: yes. The test command was seen to fail.</td><td>Rounds until the check passes. Not a tight loop. END: 5 rounds at most.</td><td>REVERT. Tested.</td><td>90%. All of 3 on 30 cases. NOT MEASURED.</td><td>A smaller model. NOT MEASURED.</td><td>Each release. Each model change.</td></tr>
+        <tr><td>V-02</td><td>O-02. Changes inside the workspace.</td><td>A timing command, for one area that is made faster.</td><td>Yes for each, after SUPPLY: the timing command is outside the workspace.</td><td>A tight loop. Two files. One timing. Two minutes for a measure run. Run spread 4%. A second check after each tenth round. A restart after each tenth round. END: 15 rounds with no RETAIN, 60 rounds at most.</td><td>REVERT. Tested.</td><td>80%. All of 3 on 30 recorded starts. NOT MEASURED.</td><td>A smaller model for the rounds.</td><td>Each model change. When the timing command changes.</td></tr>
+        <tr><td>V-03</td><td>O-02. Changes inside the workspace.</td><td>Form checks, and a person, for text that people read.</td><td>SETTLED: no. Action: PROXY AND SAMPLE. A person reads one unit in ten.</td><td>No tight loop. Two rounds at most.</td><td>REVERT. Tested.</td><td>NOT MEASURED. FALSE PASSES are counted from the sample.</td><td>A larger model. The minutes of the person are in the cost.</td><td>Each period, with the counts of the sample.</td></tr>
+        <tr><td>V-04</td><td>O-03. Changes to stored records of customers.</td><td>A read of the stored row.</td><td>PUT BACK: yes, by a compensation. SETTLED: yes.</td><td>No tight loop. One round. A second round only after OCCURRED or REFUSED.</td><td>COMPENSATE. A stored copy before each action. The return was tested. Action key. Record before the send.</td><td>99%. 300 trials on the test copy with no fault.</td><td>A larger model. The cost of a false pass is high.</td><td>90 days. Each change of the interface of the store.</td></tr>
+        <tr><td>V-05</td><td>O-04. Messages to parties outside the organization.</td><td>None before the send. A person approves.</td><td>PUT BACK: no. Action: LOWER. Latitude 4 for ACT in O-04.</td><td>None.</td><td>NOT REVERSIBLE. An approval. A rehearsal. One addressee for one action.</td><td>No average. Each action is approved.</td><td>A larger model. The minutes of the person who approves are in the cost.</td><td>90 days.</td></tr>
+        <tr><td>V-06</td><td>O-06. Work that a different organization does for this goal.</td><td>The checks of this side on what crosses.</td><td>This side applies the test to what it receives. PUT BACK on the other side: no.</td><td>A tight loop on one side only. Each result that crosses is measured again on this side.</td><td>COMPENSATE, by a compensation in the record of the boundary. If none is agreed: NOT REVERSIBLE.</td><td>A rate that this side measures on what crosses. The rate that the other side states is a claim.</td><td>Each side pays for its own checks.</td><td>The life of the agreement.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>A row with a tight loop and a round test that did not pass is not permitted.</li>
+    <li>A row with a tight loop in which the worker can write the command of the measure run, the round size or the lines of the rounds is not permitted.</li>
+    <li>A row with a tight loop and no recorded run spread is not permitted.</li>
+    <li>A row with a tight loop and no END that the runtime holds is not permitted. Mark an END that is only in text INSTRUCTION ONLY (<a href="#s2-manual">ARA-002</a> Section 10, rule 1).</li>
+    <li>A row with the answer yes for SETTLED and no item of a run in which the check failed is not permitted.</li>
+    <li>A row with the recovery class REVERT or COMPENSATE and no tested return has the mark NOT TESTED. A row with that mark and a tight loop, or with that mark and work with no person present, is not permitted.</li>
+    <li>A row with the recovery class COMPENSATE and no action key is not permitted.</li>
+    <li>A row with a reliability target and no SHOWN BY is not permitted. A last value that no trials gave is marked NOT MEASURED.</li>
+    <li>A row with a lowest rate of 100% is not permitted.</li>
+    <li>A row with no life is not permitted.</li>
+    <li>A row with no ID of a row of the oversight register is not permitted.</li>
+    <li>Examine each row again when the model changes, when a tool is added, and when the check or the command of the measure run changes.</li>
+  </ol>
+</section>
+
+<section id="s15">
+  <h2><span class="n">15</span>Fault isolation</h2>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Symptom</th><th>Probable cause</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td>MEASURE UP, OUTCOME NOT</td><td>The loop measure gets better. The outcome does not. The loop measure is a proxy, and the worker fitted the area to it. FITS THE SUITE (<a href="#s6-manual">ARA-006</a> Section 16) is the same fault at build time. BUILT TO THE CHECK (<a href="#s5-manual">ARA-005</a> Section 15) is the same fault for a check.</td><td>The actions of those rows. New here: use the second check seldom, stop the loop when it does not follow, and use a tight loop only where the loop measure is near the outcome.</td></tr>
+        <tr><td>LUCKY RETAIN</td><td>Many small changes are kept. None is there on a second measure run. The keep rule had no run spread. NOISE AS GAIN (<a href="#s6-manual">ARA-006</a> Section 16) is the same fault for a suite.</td><td>Measure the run spread on the start state. Use the result MEASURE AGAIN inside the run spread.</td></tr>
+        <tr><td>BAD KEPT STATE</td><td>After one RETAIN, no later round is better, or the value of the kept state falls when it is measured again. One wrong RETAIN is in the kept state.</td><td>Measure the kept state again after a fixed number of rounds. Go back to the last kept state whose value was the same on a second measure run.</td></tr>
+        <tr><td>MEASURE REACHED</td><td>The worker changed the command of the measure run, its data or the round size. They were inside the area. CHECK CHANGED (<a href="#s5-manual">ARA-005</a> Section 15) and GRADER CHANGED (<a href="#s6-manual">ARA-006</a> Section 16) are the same fault for a check and for a grader.</td><td>The actions of those rows. New here: write the area, and make all else read-only for the worker.</td></tr>
+        <tr><td>ROUNDS WITH NO END</td><td>The loop continues after it can find nothing. END is absent or is only in the brief. SAME ACTION AGAIN (<a href="#s8-manual">ARA-008</a> Section 14) is near: one agent repeats its own actions.</td><td>Let the runtime hold END, with a number of rounds with no RETAIN.</td></tr>
+        <tr><td>SAME ROUND AGAIN</td><td>A worker does a change that an earlier round discarded. The lines hold kept rounds only, or the new session did not read them. STARTS OVER (<a href="#s8-manual">ARA-008</a> Section 14) is the same fault for a unit.</td><td>Add a line for each discarded round. Read the lines in the start routine.</td></tr>
+        <tr><td>STUCK NEAR THE START</td><td>The value stops getting better early. One line of rounds keeps the first change that is better.</td><td>Workers that compete, with different starts (Section 5). Start again from an earlier kept state.</td></tr>
+        <tr><td>ALL ON ONE FAULT</td><td>Workers that compete each do the same round or meet the same fault. Their work is not independent, or no approach has a lease. DUPLICATE WORK (<a href="#s2-manual">ARA-002</a> Section 14) is one unit done two times.</td><td>Make the work so that each worker meets a different fault. Give each approach a lease.</td></tr>
+        <tr><td>KEPT ON AN OLD STATE</td><td>A change that was better on an older kept state made the kept state worse, or broke earlier work. It was not measured again at MERGE. COLLISION (<a href="#s2-manual">ARA-002</a> Section 14) is near: two workers changed one artifact.</td><td>Do the measure run again at MERGE. Run the checks of the earlier kept rounds.</td></tr>
+        <tr><td>PASSED, NOT ACCEPTED</td><td>Each check passes. The people who use the results reject them. GREEN, NOT DONE (<a href="#s5-manual">ARA-005</a> Section 15) is near: there the part does not operate. Here it operates, and the acceptance condition left out what people need.</td><td>Count the false passes from the sample. Put what people reject into the acceptance condition or the check.</td></tr>
+        <tr><td>CHECK FAILS GOOD WORK</td><td>The rounds do not end, or the worker changes correct work. The check tests one way to make the result. CASE CANNOT PASS (<a href="#s6-manual">ARA-006</a> Section 16) is the same fault for a case.</td><td>Read the rounds that failed. Repair the check. Run it on a known correct result.</td></tr>
+        <tr><td>ONCE, NOT EACH TIME</td><td>The work passed when it was shown. It fails in operation. One trial was measured.</td><td>More than one trial, with the pass rule all of k (<a href="#s6-manual">ARA-006</a> Section 6, rule 5). Set a reliability target.</td></tr>
+        <tr><td>LONG SEQUENCE FAILS</td><td>Each unit has a good rate. The goal is seldom met. The rates multiply, and a fault is carried from unit to unit.</td><td>Divide the reliability target across the sequence of units. Make the units shorter. Put the handoff check at each edge.</td></tr>
+        <tr><td>MORE ANSWERS, SAME FAULT</td><td>More workers answer one step, and the result is not better. They fail together. SAME ERROR TWICE (<a href="#s5-manual">ARA-005</a> Section 15) and FALSE AGREEMENT (<a href="#s7-manual">ARA-007</a> Section 12) are the same fault for a judge and for statements.</td><td>Use a check that a command decides. Use workers with different working contexts or different models.</td></tr>
+        <tr><td>RATE WITH NO TRIALS</td><td>A rate is given for a work class. It comes from few units, or from none. "Twenty units with no fault" is taken as a high rate.</td><td>Give the number of trials with each rate. Use the bound of Section 8, rule 9. Record NOT MEASURED.</td></tr>
+        <tr><td>SENT TWICE</td><td>An outside action occurred two times after a restart. It had no action key, or its record was written after the send. LOST STATE (<a href="#s2-manual">ARA-002</a> Section 14) is the fault for work. Its action does not stop this one.</td><td>Give the action a key. Write the record before the send.</td></tr>
+        <tr><td>UNRESOLVED AS REFUSED</td><td>An answer did not come in time. The session took this as "did not occur" and sent the action again.</td><td>Use the state UNRESOLVED. Ask the outside system by the key before a new send.</td></tr>
+        <tr><td>WORKSPACE BACK, WORLD NOT</td><td>A round was reverted. A state outside the workspace stayed changed. No recovery class was set, and the round did an outside action.</td><td>Set the recovery class of each action. Keep outside actions out of the rounds of a tight loop. Write the compensation.</td></tr>
+        <tr><td>RETURN NOT TESTED</td><td>A way back was said to exist, and failed. Or it was said not to exist, and existed. No party had done the return.</td><td>Test each return one time on a test copy. Until then, the class has the mark NOT TESTED.</td></tr>
+        <tr><td>COMPENSATION FAILED</td><td>A compensation did not succeed. The state outside is in between. It was taken as certain.</td><td>Give each compensation its own record and key. Set NEEDS INPUT. The fallback acts.</td></tr>
+        <tr><td>CHEAP TOKEN, DEAR RESULT</td><td>A model with a lower price gives a higher spend. It uses more rounds or more tokens for one unit. SMALL TURN, DEAR UNIT (<a href="#s8-manual">ARA-008</a> Section 14) is the same arithmetic for a reduction.</td><td>Count the cost of one correct result.</td></tr>
+        <tr><td>NO BETTER THAN ONE WORKER</td><td>A design with many parts gives no more than one worker with new rounds. COST, NO GAIN (<a href="#s2-manual">ARA-002</a> Section 14) is near: sequential work that was divided among agents.</td><td>Measure the plain design at equal spend before you add parts.</td></tr>
+        <tr><td>TARGET TOO HIGH</td><td>Each work class has the highest rate. The work is slow and expensive, and parties give rates that no trials show. EVIDENCE ON ALL WORK (<a href="#s5-manual">ARA-005</a> Section 15) is the same fault for floors.</td><td>Set each reliability target from the cost of a false pass. Do not set a rate above that of the check.</td></tr>
+        <tr><td>ROUNDS ON ALL WORK</td><td>Each small unit gets a tight loop, a run spread and a register row. The work is slow. This is near HEAVY PLAN (<a href="#s2-manual">ARA-002</a> Section 14).</td><td>A unit that passes its check in one round needs no tight loop. Apply the round test to the work class, not to each unit.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s16">
+  <h2><span class="n">16</span>Apply to another system</h2>
+  <p>Find these nineteen parts in the system. If a part is missing, the rule that needs it is an instruction there.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Part</th><th>Question to ask</th></tr></thead>
+      <tbody>
+        <tr><td>STATE RETURN</td><td>Can a mechanism put the workspace, and each test copy, back to a stored start state? Was it done one time?</td></tr>
+        <tr><td>AREA BOUND</td><td>Can the runtime limit what a session can write to one named part of the artifact?</td></tr>
+        <tr><td>OUTSIDE MEASURE</td><td>Can the command of a measure run, and its data, be kept where the worker cannot write?</td></tr>
+        <tr><td>FIXED ROUND</td><td>Can a measure run get a fixed time or spend that the worker cannot change?</td></tr>
+        <tr><td>KEEP MECHANISM</td><td>Can a mechanism, and not the worker, keep or revert a change from a value?</td></tr>
+        <tr><td>ROUND RECORD</td><td>Does each round get a line that the worker cannot change, discarded rounds included? Can a new session read the lines?</td></tr>
+        <tr><td>LOOP END</td><td>Can the runtime hold a stop condition that is counted in rounds?</td></tr>
+        <tr><td>OWN COPY AND MERGE</td><td>Can each worker that competes get its own copy of the area? Can one mechanism write the kept state, after a measure run of its own?</td></tr>
+        <tr><td>RECOVERY FIELD</td><td>Is there a place to record the recovery class of each kind of action on each resource? How a tool states it: see the pass on the design of tools and interfaces.</td></tr>
+        <tr><td>TESTED RETURNS</td><td>Is there a list of the actions whose return was tested? Can the tool list of a session be limited to it?</td></tr>
+        <tr><td>REHEARSAL</td><td>Can an action be done on a test copy, or in a form that shows what it will change and changes nothing?</td></tr>
+        <tr><td>ACTION SIZE BOUND</td><td>Can a gate limit the amount, the number of records or the number of addressees of one action?</td></tr>
+        <tr><td>ACTION KEY</td><td>Does the runtime make a key for an outside action from stored state? Does the outside system, or the tool, give the stored answer to a second action with the same key?</td></tr>
+        <tr><td>RECORD BEFORE SEND</td><td>Is the record of an outside action written before the action is sent? Which states does it have?</td></tr>
+        <tr><td>STATE QUESTION</td><td>Can the outside system be asked, by the key, if an action occurred?</td></tr>
+        <tr><td>END AT A POINT</td><td>Can a test end a session at a selected point between the send of an action and its record, and do a restart?</td></tr>
+        <tr><td>RATE COUNTS</td><td>Can the store or the runtime calculate the counts of Section 8 for each work class, with no report from an agent?</td></tr>
+        <tr><td>COST COUNT</td><td>Does the runtime give the spend of each round and of each check, so that the cost of one correct result can be calculated?</td></tr>
+        <tr><td>MODEL FOR A UNIT</td><td>Can the model be selected for one work class or one unit? Is its version fixed and recorded?</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The parts LIMITS and RESUME of <a href="#s2-manual">ARA-002</a> Section 15, FENCE of <a href="#s3-manual">ARA-003</a> Section 11, CHECK THAT RUNS and PROTECTED CHECK of <a href="#s5-manual">ARA-005</a> Section 16, CASE RUN and FIXED VERSIONS of <a href="#s6-manual">ARA-006</a> Section 17, WAY BACK and ACTION RECORD of <a href="#s7-manual">ARA-007</a> Section 13, and START ROUTINE of <a href="#s8-manual">ARA-008</a> Section 15 are necessary here also. They are not repeated.</p>
+</section>
+
+<section id="s17">
+  <h2><span class="n">17</span>Already in ARA-001 to ARA-008</h2>
+  <p>This session found these subjects again. The earlier manuals contain them. They are not repeated here.</p>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Subject</th><th>Location</th><th>What it says</th><th>What ARA-009 adds</th></tr></thead>
+      <tbody>
+        <tr><td>The outcome is a condition that can be tested</td><td><a href="#s2-manual">ARA-002</a> Section 4, rule 1. Section 6, ACCEPT.</td><td>Write the outcome as a condition that a checker can test. Each unit has its own acceptance condition.</td><td>The round test, which asks also for a way back and for the cost of one round.</td></tr>
+        <tr><td>The check does the run and reads the result</td><td><a href="#s5-manual">ARA-005</a> Section 6, rule 4. Section 8, rules 1 and 2. <a href="#s6-manual">ARA-006</a> Section 6, rule 3.</td><td>The check does the run. It does not read the words of the claimant. Grade the result, not the path.</td><td>Nothing. One more study agrees.</td></tr>
+        <tr><td>The worker cannot change the check</td><td><a href="#s5-manual">ARA-005</a> Section 8, rule 3. <a href="#s6-manual">ARA-006</a> Section 8 and Section 9, ISOLATION.</td><td>Keep the check outside the workspace, or read-only. The improver cannot write a grader.</td><td>The same for the command of a loop measure and for the round size. Two sources with figures.</td></tr>
+        <tr><td>Checks out of view</td><td><a href="#s5-manual">ARA-005</a> Section 8, rule 4. <a href="#s6-manual">ARA-006</a> Section 6, HELD-OUT. Section 7, step 7.</td><td>Keep a part of the checks out of the view of the worker. The improver sees pass or fail only.</td><td>The cost of a check that is all out of view. A second check in a tight loop, used seldom.</td></tr>
+        <tr><td>The permitted exit</td><td><a href="#s5-manual">ARA-005</a> Section 8, rule 5. <a href="#s2-manual">ARA-002</a> Section 7, the states.</td><td>NEEDS INPUT, FAILED, REJECTED. A worker with no exit gives a false item.</td><td>Nothing. A measured basis (Section 2).</td></tr>
+        <tr><td>Seen to fail</td><td><a href="#s5-manual">ARA-005</a> Section 3, SEEN TO FAIL. Section 9, rule 2. <a href="#s6-manual">ARA-006</a> Section 7, steps 2 to 4.</td><td>A check is shown red and then green. A case passes RED, REFERENCE and NULL.</td><td>The run of the check on the start state before the first round.</td></tr>
+        <tr><td>The checker is not the worker</td><td><a href="#s2-manual">ARA-002</a> Section 3, rule 5. <a href="#s5-manual">ARA-005</a> Section 8, rule 7. Section 10, rule 8.</td><td>An order of independence. A second worker makes a second claim. A model repeats its own error.</td><td>Nothing. One more account agrees.</td></tr>
+        <tr><td>A check at each unit and at the goal</td><td><a href="#s2-manual">ARA-002</a> Section 3, rule 6. <a href="#s5-manual">ARA-005</a> Section 8.</td><td>A pass at one place is not a pass at the next.</td><td>The check at each edge of a sequence of units, as a part of its rate.</td></tr>
+        <tr><td>A proxy is not the real thing</td><td><a href="#s5-manual">ARA-005</a> Section 3, DIRECTNESS and rule 3. Section 15, GREEN, NOT DONE.</td><td>A mechanical pass on a proxy is weak for a claim about behavior.</td><td>The loop measure is a proxy. The count of false passes.</td></tr>
+        <tr><td>Cases, trials and the pass rule</td><td><a href="#s6-manual">ARA-006</a> Section 6, rules 4 and 5. <a href="#s1-manual">ARA-001</a> Section 8, rule 2.</td><td>A clean state for each trial. One of k, or all of k. 75% of single trials gives about 42% for three in sequence.</td><td>What a number of trials can show. When one of k is valid. The round, which is not a trial.</td></tr>
+        <tr><td>The size of an effect</td><td><a href="#s1-manual">ARA-001</a> Section 8, rule 1. <a href="#s6-manual">ARA-006</a> Section 7, rules 3 and 4.</td><td>A paired difference, with the spread. Act on large differences only.</td><td>The same rule for the keep rule of a round.</td></tr>
+        <tr><td>Two loops; propose, prove, promote</td><td><a href="#s6-manual">ARA-006</a> Sections 3, 7 and 8.</td><td>Run time proposes. Build time proves. A person promotes. The improver cannot write what measures it.</td><td>The tight loop as the form at run time, for an artifact. It does not change the corpus (Section 4).</td></tr>
+        <tr><td>Trust in the suite</td><td><a href="#s6-manual">ARA-006</a> Section 9.</td><td>Do not take a public set as proof. A person reads trial records. Cases are renewed.</td><td>Nothing. One examination with figures agrees.</td></tr>
+        <tr><td>Measure real work</td><td><a href="#s6-manual">ARA-006</a> Section 10, rules 5 and 6.</td><td>Measure one result of real work. Do not use the rate of accepted work alone.</td><td>The counts of Section 8, with the false passes from the sample.</td></tr>
+        <tr><td>The model version</td><td><a href="#s1-manual">ARA-001</a> Section 8, rule 3. <a href="#s6-manual">ARA-006</a> Section 10, rules 1 and 2.</td><td>Fix the model in a run. A release is proved for one model version.</td><td>A unit that goes to a different model runs under a corpus that is not proved for it.</td></tr>
+        <tr><td>Latitude</td><td><a href="#s7-manual">ARA-007</a> Section 4.</td><td>Five values. Set by the consequence. Bounds first. An agent cannot increase its setting.</td><td>The round test does not set the latitude. The recovery class names the means that must exist.</td></tr>
+        <tr><td>The consequence of an action</td><td><a href="#s7-manual">ARA-007</a> Section 4, where the line goes. Section 2, NOT REVERSIBLE.</td><td>Five rows of consequence. Actions that cannot be reversed are few.</td><td>The class COMPENSATE. The test of a return.</td></tr>
+        <tr><td>Actions that cannot be reversed</td><td><a href="#s2-manual">ARA-002</a> Section 9, RISK. <a href="#s5-manual">ARA-005</a> Section 5, NOT REVERSIBLE. <a href="#s1-manual">ARA-001</a> Section 6, step 7.</td><td>The principal approves. The floor is A. When no party can approve, the action waits.</td><td>A rehearsal and a bound on the size, as synthesis. The order of actions in a unit.</td></tr>
+        <tr><td>The means UNDO</td><td><a href="#s2-manual">ARA-002</a> Section 9, MEANS. <a href="#s7-manual">ARA-007</a> Section 7, the means.</td><td>The accountable person can put back the state that was there before.</td><td>What must exist outside the workspace so that this is true.</td></tr>
+        <tr><td>The record of an outside action</td><td><a href="#s7-manual">ARA-007</a> Section 7, the chain, rules 3 and 4.</td><td>Four parts. The runtime writes it.</td><td>Three more parts. It is written before the send, and a line is added for each send state. See D-72.</td></tr>
+        <tr><td>A key on each message</td><td><a href="#s2-manual">ARA-002</a> Section 7, rule 4.</td><td>The receiver discards a second message with the same key.</td><td>The same key for an outside action.</td></tr>
+        <tr><td>Lease and fence</td><td><a href="#s2-manual">ARA-002</a> Section 5, rules 4 and 5. <a href="#s3-manual">ARA-003</a> Section 3.</td><td>The store refuses a second lease. A fence refuses a late write.</td><td>A lease on an approach. The action key as a second means, for a different fault.</td></tr>
+        <tr><td>The last completed unit</td><td><a href="#s2-manual">ARA-002</a> Section 10, CHECKPOINT. Section 14, LOST STATE.</td><td>Without it, a restart repeats work and actions.</td><td>It does not stop a second sending. See D-68.</td></tr>
+        <tr><td>Limits in the runtime</td><td><a href="#s2-manual">ARA-002</a> Section 10.</td><td>SPEND, TIME, STOP and STALL. A limit in the brief only is an instruction.</td><td>END as a stop condition that is counted in rounds. The round size, which the command of the measure run holds.</td></tr>
+        <tr><td>Rounds with no progress</td><td><a href="#s2-manual">ARA-002</a> Section 10, STALL.</td><td>A count of turns with no progress. Then plan again or stop.</td><td>The same count in rounds, as the third part of END.</td></tr>
+        <tr><td>One writer for each artifact</td><td><a href="#s3-manual">ARA-003</a> Section 2, rule 3. Section 3, rule 5.</td><td>Add advisers, not writers. With no fence, each worker has its own copy and a step before the merge.</td><td>The mechanism at MERGE as that step, for workers that compete.</td></tr>
+        <tr><td>A check is tried and removed with care</td><td><a href="#s5-manual">ARA-005</a> Section 8, rules 8 to 10.</td><td>Run a check on past records before it blocks. Let it fail open for a low floor. Remove it only after the EFFECT test.</td><td>Nothing. The same rules hold for the check of a round.</td></tr>
+        <tr><td>Own copy and a merge step</td><td><a href="#s2-manual">ARA-002</a> Section 5, rule 7. Section 6, rule 3. Section 2, rule 4.</td><td>Each worker gets its own copy. Units that change the same artifact are not parallel.</td><td>Workers that compete on one area. See D-71.</td></tr>
+        <tr><td>Restart and carry-over</td><td><a href="#s8-manual">ARA-008</a> Sections 6 and 7.</td><td>Where a restart is done. The carry-over. The start routine.</td><td>The restart point INTERVAL. See D-69. One more step of the start routine. See D-74.</td></tr>
+        <tr><td>A long working context is less reliable</td><td><a href="#s8-manual">ARA-008</a> Section 2. <a href="#s2-manual">ARA-002</a> Section 6, rule 8.</td><td>Results get worse before a working context is full. A unit that reaches the FILL limit was cut too large.</td><td>The same finding as a reason to make the units of a sequence short. The tight loop as the one planned exception. See D-69.</td></tr>
+        <tr><td>The cost of workers</td><td><a href="#s8-manual">ARA-008</a> Section 8, rule 2. Section 9, FOR THE UNIT.</td><td>One agent with tools and an owner with workers use many times the tokens of a plain exchange. Measure for the unit.</td><td>The cost of one correct result.</td></tr>
+        <tr><td>The order of checks by cost</td><td><a href="#s5-manual">ARA-005</a> Section 8, the order of checks.</td><td>From low cost to high cost. A command first. A person last.</td><td>Nothing.</td></tr>
+        <tr><td>The time of a person</td><td><a href="#s7-manual">ARA-007</a> Section 3, counts, rules 4 and 5.</td><td>Measure the full path. People who worked with an agent were slower and said that they were faster.</td><td>The minutes of persons in the cost of one correct result.</td></tr>
+        <tr><td>The sample</td><td><a href="#s5-manual">ARA-005</a> Section 8, step 6. <a href="#s7-manual">ARA-007</a> Section 3, sample.</td><td>A person examines a random part of what passed. A fault in the sample is a reason to lower the latitude.</td><td>The sample gives the rate of false passes of a check.</td></tr>
+        <tr><td>A small number of units with no fault</td><td><a href="#s7-manual">ARA-007</a> Section 4, who sets the latitude, rule 7.</td><td>It is weak evidence for an action that is not reversible.</td><td>A bound for the number. See D-70.</td></tr>
+        <tr><td>No number for confidence</td><td><a href="#s5-manual">ARA-005</a> Section 2, rule 4.</td><td>A model gives a high number to a false claim.</td><td>Nothing. This manual does not use stated certainty as a part of a reliability target.</td></tr>
+        <tr><td>A message is data</td><td><a href="#s2-manual">ARA-002</a> Section 9. <a href="#s5-manual">ARA-005</a> Section 8, rule 6.</td><td>A message from an agent does not approve. A report enters at grade D.</td><td>Nothing. One more account agrees.</td></tr>
+        <tr><td>One probe of a resource</td><td><a href="#s3-manual">ARA-003</a> Section 5, decide, rule 2.</td><td>Make one probe. Do not try again with a different method.</td><td>A round is not a probe.</td></tr>
+        <tr><td>No person in the loop</td><td><a href="#s3-manual">ARA-003</a> Section 4. <a href="#s7-manual">ARA-007</a> Section 8. <a href="#s8-manual">ARA-008</a> Section 10.</td><td>Declare the counterpart. Bounds and the sample take the place of the approval. Counts take the place of the person who reads.</td><td>What takes the place of the person who keeps a result, stops the rounds and puts a state back.</td></tr>
+        <tr><td>Do not put a mechanism on all work</td><td><a href="#s1-manual">ARA-001</a> Section 2, rule 5. <a href="#s5-manual">ARA-005</a> Section 5, rule 3.</td><td>Each gate and check costs time. Do not set each floor to A.</td><td>Do not set each reliability target to the highest rate. Do not give each unit a tight loop.</td></tr>
+        <tr><td>Existing solution first</td><td><a href="#s4-manual">ARA-004</a> Section 10.</td><td>Do a look before you make a part.</td><td>Nothing. Step 2 of Section 12 points to it.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s18">
+  <h2><span class="n">18</span>Resolved differences from ARA-001 to ARA-008</h2>
+  <p>This session found these differences. Each resolution is applied in the same change. The manuals now agree. The table is a record of what changed and where. The <a href="#resolution-log">resolution log</a> has all rows in one table.</p>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>ID</th><th>Subject</th><th>Resolution</th><th>Applied in</th></tr></thead>
+      <tbody>
+        <tr><td>D-68</td><td>The limit CHECKPOINT and an action that is sent a second time</td><td>The limit CHECKPOINT says which unit was complete. It does not stop a second sending of an action that reaches outside, when a session ends after the action and before its record. The action gets a key, and its record is written before it is sent. The basis is one practitioner essay and a standard pattern for work across many stores. It is not measured.</td><td><a href="#s2-manual">ARA-002</a> Section 10, CHECKPOINT</td></tr>
+        <tr><td>D-69</td><td>A restart at an interval, and a unit that is planned to use more than one working context</td><td>A tight loop is one unit that is planned to use more than one working context. It is the one planned exception to the rule that a unit which reaches the FILL limit was cut too large. INTERVAL is a fifth restart point: a restart after a fixed number of rounds of a tight loop. The new session reads the unit record, the carry-over and the lines of the rounds. The basis is one field report that the eighth pass read, and the finding that results get less reliable in a long working context. It is not measured.</td><td><a href="#s8-manual">ARA-008</a> Section 7, the row INTERVAL and the paragraph below the table. <a href="#s2-manual">ARA-002</a> Section 6, rule 8</td></tr>
+        <tr><td>D-70</td><td>The number of units with no fault</td><td>With no fault in n independent units, the rate of faults is below about 3 in n, with a statistical certainty of 95%, for n above 30. About 300 units with no fault are necessary to show a rate below one in a hundred. Units that have one brief, one procedure or one release are not independent, and the number is then higher.</td><td><a href="#s7-manual">ARA-007</a> Section 4, who sets the latitude, rule 7</td></tr>
+        <tr><td>D-71</td><td>Workers that compete on one area</td><td>No conflict with the rule of one writer (<a href="#s3-manual">ARA-003</a> Section 2, rule 3). Units that compete to change one area of an artifact can run in parallel when each has its own copy (<a href="#s3-manual">ARA-003</a> Section 3, rule 5) and one mechanism writes the kept state: it does the measure run again and retains one result at most. A unit whose change was measured and not retained ends DONE. A unit that the owner stops ends CANCELLED. Units whose results must all enter stay under the earlier rule. The basis is one paper on its own system, one study and one field report.</td><td><a href="#s2-manual">ARA-002</a> Section 2, rules 2 and 4, and Section 6, rule 3</td></tr>
+        <tr><td>D-72</td><td>The record of an action that reaches outside</td><td>The record of each outside action gets three more parts: ACTION KEY, SEND STATE and ANSWER POINTER. The runtime writes the record with its action key before it sends the action. It adds one line for each later send state, and the last line is the current send state. The store class of the record is EVIDENCE. A record that is written only after the action cannot show a session that ended between the two. The basis is one practitioner essay.</td><td><a href="#s7-manual">ARA-007</a> Section 7, the chain, rules 3 and 4</td></tr>
+        <tr><td>D-73</td><td>Place of the verifiable work procedure</td><td>The round test, the recovery classes and the reliability targets are set after the evidence and before the store is selected. The reliability targets are divided, and the tight loops and the models are set, with the limits.</td><td><a href="#s2-manual">ARA-002</a> Section 11, steps 6 and 11. Unified view, Section 9, steps 5 and 6</td></tr>
+        <tr><td>D-74</td><td>The start routine and the outside actions of a unit</td><td>A unit record points to the records of the outside actions of the unit. After a restart, the start routine reads those that are not complete, before the session sends an action. The basis is one practitioner essay. It is not measured.</td><td><a href="#s8-manual">ARA-008</a> Section 7, rule 3. <a href="#s2-manual">ARA-002</a> Section 5, UNITS</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Six matters are not differences. Where the draft of this session differed from an earlier manual and had no measurement, this manual follows the earlier manual. The draft had five arrangements of person and agent, from one paper; the latitude of <a href="#s7-manual">ARA-007</a> Section 4 already holds them, with its own names. The draft let a work class have a number of faults before an action; <a href="#s7-manual">ARA-007</a> Section 4, who sets the latitude, rule 6 stays, and one false pass lowers the setting. One study counts stated certainty as a part of reliability; <a href="#s5-manual">ARA-005</a> Section 2, rule 4 stays. One paper used many answers of one model with success on one puzzle; <a href="#s5-manual">ARA-005</a> Section 10, rule 8 stays for judges, and Section 9, rule 7 of this manual gives the limit for workers. The draft gave data that leaves a trust domain its own class; the row REACHES OUTSIDE of <a href="#s7-manual">ARA-007</a> Section 4 already holds it. The draft used the word "surface" for the part that a worker can change; a surface is a party in the glossary, and this manual says "area".</p>
+  <p>Three pointers of <a href="#s8-manual">ARA-008</a> to this pass are now closed. The loop that starts new sessions at an interval is Section 4, rule 17, with D-69. The price of one model against a different model is Section 10. The tight loop is Section 4. <a href="#s8-manual">ARA-008</a> has a pointer of one line at each of the three places.</p>
+  <p>One matter is left open. This manual holds the round size in the command of the measure run, and END as the stop condition of <a href="#s2-manual">ARA-002</a> Section 10. It adds no limit to the list of limits. If a runtime must hold a limit that is counted in rounds, that is a question for a later pass, with a D number.</p>
+</section>
+
+<section id="s19">
+  <h2><span class="n">19</span>Relation to ARA-001 layers</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Verifiable work rule</th><th>ARA-001 layer</th><th>Enforcer</th></tr></thead>
+      <tbody>
+        <tr><td>The round size is fixed.</td><td>1 STRUCTURE</td><td>A fixed value in the command of the measure run.</td></tr>
+        <tr><td>Each round has a line that the worker did not write.</td><td>1 STRUCTURE</td><td>The mechanism that applies the keep rule writes the line.</td></tr>
+        <tr><td>One mechanism writes the kept state.</td><td>1 STRUCTURE</td><td>Write permissions on the kept state. One writer.</td></tr>
+        <tr><td>Each outside action has an action key, and its record is written before it is sent.</td><td>1 STRUCTURE</td><td>The function of the runtime that sends the action.</td></tr>
+        <tr><td>A second action with the same key changes nothing.</td><td>1 STRUCTURE, where the outside system supplies it</td><td>A requirement on the outside system, or on the tool in front of it. This manual does not design it. See the pass on the design of tools and interfaces.</td></tr>
+        <tr><td>The counts of Section 8 come from records.</td><td>1 STRUCTURE</td><td>The store or the runtime calculates them.</td></tr>
+        <tr><td>The worker can write the area only.</td><td>2 GATE</td><td>The write permissions of the session.</td></tr>
+        <tr><td>The worker cannot write the command or the data of the measure run.</td><td>2 GATE</td><td>Permissions. A command outside the workspace (<a href="#s5-manual">ARA-005</a> Section 8, rule 3).</td></tr>
+        <tr><td>The loop stops at END.</td><td>2 GATE</td><td>The stop condition, the SPEND limit and the TIME limit in the runtime (<a href="#s2-manual">ARA-002</a> Section 10).</td></tr>
+        <tr><td>The worker gets only actions with a tested return, where the list is set.</td><td>2 GATE</td><td>The tool list.</td></tr>
+        <tr><td>An action at UNRESOLVED is not sent before the question to the outside system.</td><td>2 GATE</td><td>The runtime refuses the send while the state is UNRESOLVED.</td></tr>
+        <tr><td>The size of an action that is NOT REVERSIBLE is limited.</td><td>2 GATE</td><td>A gate on the amount, the number of records or the addressees.</td></tr>
+        <tr><td>A change is kept only when the loop measure is better by more than the run spread.</td><td>3 CHECK</td><td>A command after each measure run: a tool, or the finish check.</td></tr>
+        <tr><td>The check fails on the start state.</td><td>3 CHECK</td><td>A command before the first round.</td></tr>
+        <tr><td>A change that enters the kept state at MERGE was measured again there.</td><td>3 CHECK</td><td>The pipeline.</td></tr>
+        <tr><td>A recovery class REVERT or COMPENSATE has a tested return.</td><td>3 CHECK</td><td>A command on a test copy. A command on the register.</td></tr>
+        <tr><td>An outside action occurs one time at most after a session ends at any point.</td><td>3 CHECK</td><td>The case of Section 7, rule 12, at build time.</td></tr>
+        <tr><td>Each row of the verifiable work register has its answers, its run spread and END for a tight loop, its SHOWN BY for a reliability target, and a life.</td><td>3 CHECK</td><td>A command on the register.</td></tr>
+        <tr><td>A work class meets its reliability target.</td><td>3 CHECK, with 4 JUDGE for cases that need one</td><td>Trials of cases in the suite. The counts in operation.</td></tr>
+        <tr><td>The loop measure is near the outcome.</td><td>4 JUDGE, and 6 HUMAN REVIEW</td><td>The second check. The sample of a person. The principal accepts the goal.</td></tr>
+        <tr><td>The round test is applied to each work class before the work starts.</td><td>5 INSTRUCTION, with 3 CHECK for the row</td><td>The procedure of Section 12. A command that finds a work class with no row.</td></tr>
+        <tr><td>The model and the check are selected by the cost of one correct result.</td><td>5 INSTRUCTION</td><td>The procedure of Section 12. No mechanism holds this.</td></tr>
+        <tr><td>The worker does not fit its work to the check.</td><td>5 INSTRUCTION</td><td>The brief. The gates above hold a part of it. No mechanism holds all of it.</td></tr>
+        <tr><td>An action that is NOT REVERSIBLE is approved.</td><td>6 HUMAN REVIEW</td><td>The principal (<a href="#s2-manual">ARA-002</a> Section 9, RISK).</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Most rules of this manual are held at Layers 1 to 3, by the runtime, the store or a command that the worker cannot write. Where a system cannot hold them there, they are instructions, and the keep decision is then a decision of the worker.</p>
+</section>
+
+<p class="xref">Terms: see the <a href="#glossary">glossary</a>. How the manuals connect: see the <a href="#unified-view">unified view</a>. Basis, sources, evidence figures and open items: see Appendix A. Full session record: see Appendix B. Research report with product names: see Appendix C.</p>
+</article>
+

@@ -2,29 +2,30 @@
 
 <header class="sheet">
   <h1>Unified view</h1>
-  <div class="meta"><span>DOC ARA-000-U</span><span>ISSUE 4</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
+  <div class="meta"><span>DOC ARA-000-U</span><span>ISSUE 5</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
 </header>
 
 <section id="s1">
   <h2><span class="n">1</span>The architecture in one page</h2>
-  <p>An agent system does work for a goal. Eight questions decide if the work is correct, if it is done one time only, if the system is better next time, if a person can still answer for it, and if each session reads what its work needs and no more. Each manual answers one question. The answers do not change with the size of the system. The mechanisms do.</p>
+  <p>An agent system does work for a goal. Nine questions decide if the work is correct, if it is done one time only, if the system is better next time, if a person can still answer for it, if each session reads what its work needs and no more, and if a mechanism can decide a result, do the work again and put it back. Each manual answers one question. The answers do not change with the size of the system. The mechanisms do.</p>
   <figure>
-    <svg viewBox="0 0 380 472" role="img" aria-label="Eight manuals as eight bands, from the base to the top: rule, coordination, standing, convergence, evidence, improvement, oversight, working context. Each band uses the bands below it. Improvement changes the others at build time. Oversight places the person in each of them. The working context is what each session of them reads.">
-      <rect class="bx" x="8" y="8" width="364" height="48"/><text class="lab" x="18" y="28">ARA-008 WORKING CONTEXT</text><text class="sm" x="18" y="46">What does a session read, and how is it kept small?</text>
-      <rect class="bx" x="8" y="66" width="364" height="48"/><text class="lab" x="18" y="86">ARA-007 OVERSIGHT</text><text class="sm" x="18" y="104">What does a person examine, decide, answer for?</text>
-      <rect class="soft" x="8" y="124" width="364" height="48"/><text class="lab" x="18" y="144">ARA-006 IMPROVEMENT</text><text class="sm" x="18" y="162">How does it get better? How do you show it?</text>
-      <rect class="bx" x="8" y="182" width="364" height="48"/><text class="lab" x="18" y="202">ARA-005 EVIDENCE</text><text class="sm" x="18" y="220">Can a different party check this claim?</text>
-      <rect class="bx" x="8" y="240" width="364" height="48"/><text class="lab" x="18" y="260">ARA-004 CONVERGENCE</text><text class="sm" x="18" y="278">Does it exist already? Do two goals make it?</text>
-      <rect class="bx" x="8" y="298" width="364" height="48"/><text class="lab" x="18" y="318">ARA-003 STANDING</text><text class="sm" x="18" y="336">Who is in charge? Who does a session talk to?</text>
-      <rect class="bx" x="8" y="356" width="364" height="48"/><text class="lab" x="18" y="376">ARA-002 COORDINATION</text><text class="sm" x="18" y="394">How is work divided, moved and finished?</text>
-      <rect class="hard" x="8" y="414" width="364" height="48"/><text class="lab" x="18" y="434">ARA-001 RULE</text><text class="sm" x="18" y="452">Where does a rule go? What holds it?</text>
+    <svg viewBox="0 0 380 530" role="img" aria-label="Nine manuals as nine bands, from the base to the top: rule, coordination, standing, convergence, evidence, improvement, oversight, working context, verifiable work. Each band uses the bands below it. Improvement changes the others at build time. Oversight places the person in each of them. The working context is what each session of them reads. Verifiable work says what a mechanism can decide in each of them.">
+      <rect class="bx" x="8" y="8" width="364" height="48"/><text class="lab" x="18" y="28">ARA-009 VERIFIABLE WORK</text><text class="sm" x="18" y="46">Can a mechanism decide it, do it again, put it back?</text>
+      <rect class="bx" x="8" y="66" width="364" height="48"/><text class="lab" x="18" y="86">ARA-008 WORKING CONTEXT</text><text class="sm" x="18" y="104">What does a session read, and how is it kept small?</text>
+      <rect class="bx" x="8" y="124" width="364" height="48"/><text class="lab" x="18" y="144">ARA-007 OVERSIGHT</text><text class="sm" x="18" y="162">What does a person examine, decide, answer for?</text>
+      <rect class="soft" x="8" y="182" width="364" height="48"/><text class="lab" x="18" y="202">ARA-006 IMPROVEMENT</text><text class="sm" x="18" y="220">How does it get better? How do you show it?</text>
+      <rect class="bx" x="8" y="240" width="364" height="48"/><text class="lab" x="18" y="260">ARA-005 EVIDENCE</text><text class="sm" x="18" y="278">Can a different party check this claim?</text>
+      <rect class="bx" x="8" y="298" width="364" height="48"/><text class="lab" x="18" y="318">ARA-004 CONVERGENCE</text><text class="sm" x="18" y="336">Does it exist already? Do two goals make it?</text>
+      <rect class="bx" x="8" y="356" width="364" height="48"/><text class="lab" x="18" y="376">ARA-003 STANDING</text><text class="sm" x="18" y="394">Who is in charge? Who does a session talk to?</text>
+      <rect class="bx" x="8" y="414" width="364" height="48"/><text class="lab" x="18" y="434">ARA-002 COORDINATION</text><text class="sm" x="18" y="452">How is work divided, moved and finished?</text>
+      <rect class="hard" x="8" y="472" width="364" height="48"/><text class="lab" x="18" y="492">ARA-001 RULE</text><text class="sm" x="18" y="510">Where does a rule go? What holds it?</text>
     </svg>
-    <figcaption><b>FIG 1.</b> Eight facets. Read from the base to the top. Each band uses the bands below it. Solid outline at the base: each later rule is held by an <a href="#s1-manual">ARA-001</a> layer. Dashed outline: <a href="#s6-manual">ARA-006</a> changes the others at build time, with proof. The band of <a href="#s7-manual">ARA-007</a> sizes each of them to the capacity of a person. The top band: <a href="#s8-manual">ARA-008</a> sizes what each session reads to what a model can use.</figcaption>
+    <figcaption><b>FIG 1.</b> Nine facets. Read from the base to the top. Each band uses the bands below it. Solid outline at the base: each later rule is held by an <a href="#s1-manual">ARA-001</a> layer. Dashed outline: <a href="#s6-manual">ARA-006</a> changes the others at build time, with proof. The band of <a href="#s7-manual">ARA-007</a> sizes each of them to the capacity of a person. The band of <a href="#s8-manual">ARA-008</a> sizes what each session reads to what a model can use. The top band: <a href="#s9-manual">ARA-009</a> says what a mechanism must have so that it can decide a result, do the work again and put it back.</figcaption>
   </figure>
   <div class="note"><b>PRINCIPLE</b><br>The same decisions at each span. Start with the smallest and the strongest thing that works. A party proposes. A different party or a command makes the change. Remove a thing only after a test shows that it has no effect.</div>
 </section>
 <section id="s2">
-  <h2><span class="n">2</span>Thirty-seven decisions and eight registers</h2>
+  <h2><span class="n">2</span>Forty-two decisions and nine registers</h2>
   <div class="scroll">
     <table class="wide txt">
       <thead><tr><th>Manual</th><th>For each</th><th>Decisions</th><th>Register</th><th>Row IDs</th></tr></thead>
@@ -37,12 +38,13 @@
         <tr><td><a href="#s6-manual">ARA-006</a></td><td>Change to the corpus</td><td>SIGNAL. PART. PROOF. PROMOTION. LIFE.</td><td>Improvement register</td><td>I-</td></tr>
         <tr><td><a href="#s7-manual">ARA-007</a></td><td>Work class</td><td>CAPACITY. LATITUDE. UNDERSTANDING. CHALLENGE. ACCOUNTABLE.</td><td>Oversight register</td><td>O-</td></tr>
         <tr><td><a href="#s8-manual">ARA-008</a></td><td>Session class</td><td>ADMIT. INTAKE. LAYOUT. REDUCE. RESTART. ISOLATE.</td><td>Working context register</td><td>W-</td></tr>
+        <tr><td><a href="#s9-manual">ARA-009</a></td><td>Work class</td><td>QUALIFY. ITERATE. RECOVER. TARGET. PRICE.</td><td>Verifiable work register</td><td>V-</td></tr>
       </tbody>
     </table>
   </div>
   <ol>
     <li>Keep the rule register and the improvement register with the corpus package. Keep the working context register there also.</li>
-    <li>Keep the other five registers in the store that holds the goal records.</li>
+    <li>Keep the other five registers in the store that holds the goal records. Keep the verifiable work register there also, with the oversight register.</li>
     <li>A row that a register does not permit is a fault. Each manual lists those rows below its register.</li>
   </ol>
 </section>
@@ -53,11 +55,11 @@
     <table class="wide txt">
       <thead><tr><th>Pattern</th><th>Statement</th><th>Where</th></tr></thead>
       <tbody>
-        <tr><td>TEST FIRST</td><td>Do not apply a method to all work. Apply a short test. Use the method only when one answer is yes.</td><td>Solution test (<a href="#s4-manual">ARA-004</a> Section 2). Claim test (<a href="#s5-manual">ARA-005</a> Section 2). Change test (<a href="#s6-manual">ARA-006</a> Section 2). Reach test (<a href="#s3-manual">ARA-003</a> Section 5). Referral test (<a href="#s7-manual">ARA-007</a> Section 2). Admission test (<a href="#s8-manual">ARA-008</a> Section 2).</td></tr>
+        <tr><td>TEST FIRST</td><td>Do not apply a method to all work. Apply a short test. Use the method only when one answer is yes.</td><td>Solution test (<a href="#s4-manual">ARA-004</a> Section 2). Claim test (<a href="#s5-manual">ARA-005</a> Section 2). Change test (<a href="#s6-manual">ARA-006</a> Section 2). Reach test (<a href="#s3-manual">ARA-003</a> Section 5). Referral test (<a href="#s7-manual">ARA-007</a> Section 2). Admission test (<a href="#s8-manual">ARA-008</a> Section 2). Round test (<a href="#s9-manual">ARA-009</a> Section 2).</td></tr>
         <tr><td>STRONGEST FIRST</td><td>Start at the strongest mechanism. Go down only when it cannot hold the rule. Record the reason. Do not add emphasis to text.</td><td>Layers (<a href="#s1-manual">ARA-001</a> Section 2). Enforcement ladder (<a href="#s3-manual">ARA-003</a> Section 3). Independence of a checker (<a href="#s2-manual">ARA-002</a> Section 3). Bounds before an approval (<a href="#s7-manual">ARA-007</a> Section 4).</td></tr>
-        <tr><td>SMALLEST FIRST</td><td>Start at Span 1. Keep the map small. Do not set each floor to A. Each added part costs context, spend and time.</td><td><a href="#s2-manual">ARA-002</a> Section 2. <a href="#s6-manual">ARA-006</a> Section 4. <a href="#s5-manual">ARA-005</a> Section 5. <a href="#s8-manual">ARA-008</a> Section 3.</td></tr>
-        <tr><td>PROPOSE, THEN MAKE</td><td>A party proposes a change of state. A different party or a command makes it.</td><td>DONE (<a href="#s5-manual">ARA-005</a> Section 8). Promotion (<a href="#s6-manual">ARA-006</a> Section 7). Verdict on an overlap (<a href="#s4-manual">ARA-004</a> Section 8). Award (<a href="#s3-manual">ARA-003</a> Section 3). An increase of latitude (<a href="#s7-manual">ARA-007</a> Section 4).</td></tr>
-        <tr><td>ONE WRITER</td><td>One writer for each record, artifact, card, corpus and suite. Other parties send a report or a proposal to the writer.</td><td><a href="#s2-manual">ARA-002</a> Section 5. <a href="#s3-manual">ARA-003</a> Section 2. <a href="#s4-manual">ARA-004</a> Section 4. <a href="#s6-manual">ARA-006</a> Section 8.</td></tr>
+        <tr><td>SMALLEST FIRST</td><td>Start at Span 1. Keep the map small. Do not set each floor to A. Each added part costs context, spend and time.</td><td><a href="#s2-manual">ARA-002</a> Section 2. <a href="#s6-manual">ARA-006</a> Section 4. <a href="#s5-manual">ARA-005</a> Section 5. <a href="#s8-manual">ARA-008</a> Section 3. A reliability target that is no higher than the goal needs (<a href="#s9-manual">ARA-009</a> Section 8).</td></tr>
+        <tr><td>PROPOSE, THEN MAKE</td><td>A party proposes a change of state. A different party or a command makes it.</td><td>DONE (<a href="#s5-manual">ARA-005</a> Section 8). Promotion (<a href="#s6-manual">ARA-006</a> Section 7). Verdict on an overlap (<a href="#s4-manual">ARA-004</a> Section 8). Award (<a href="#s3-manual">ARA-003</a> Section 3). An increase of latitude (<a href="#s7-manual">ARA-007</a> Section 4). RETAIN in a tight loop (<a href="#s9-manual">ARA-009</a> Section 4).</td></tr>
+        <tr><td>ONE WRITER</td><td>One writer for each record, artifact, card, corpus and suite. Other parties send a report or a proposal to the writer.</td><td><a href="#s2-manual">ARA-002</a> Section 5. <a href="#s3-manual">ARA-003</a> Section 2. <a href="#s4-manual">ARA-004</a> Section 4. <a href="#s6-manual">ARA-006</a> Section 8. The kept state of workers that compete (<a href="#s9-manual">ARA-009</a> Section 5).</td></tr>
         <tr><td>DATA IS NOT INSTRUCTION</td><td>A message, a card, a candidate and a session record are data. Only the principal approves. A tool result and a document that a session reads are data also.</td><td><a href="#s2-manual">ARA-002</a> Section 9. <a href="#s8-manual">ARA-008</a> Section 4.</td></tr>
         <tr><td>A CLAIM IS NOT EVIDENCE</td><td>A report is a claim. Evidence is a record that a different party can open again. The witness is not the claimant.</td><td><a href="#s5-manual">ARA-005</a> Sections 1 and 3.</td></tr>
         <tr><td>POINTERS, NOT COPIES</td><td>Send an artifact, an item and a detail by pointer. A copy that goes through a chain of agents loses content.</td><td><a href="#s2-manual">ARA-002</a> Section 7. <a href="#s5-manual">ARA-005</a> Section 6. <a href="#s6-manual">ARA-006</a> Section 8. <a href="#s8-manual">ARA-008</a> Sections 4 and 8.</td></tr>
@@ -114,31 +116,35 @@
         <tr><td>Result of a challenge</td><td>CORRECTED. YIELDED. HELD. HELD IN ERROR.</td><td><a href="#s7-manual">ARA-007</a> Section 6</td></tr>
         <tr><td>Content class of a working context</td><td>BASE. GOAL TEXT. TRAIL. RESULTS.</td><td><a href="#s8-manual">ARA-008</a> Section 2</td></tr>
         <tr><td>Reduction kind</td><td>CLEAR. CONDENSE.</td><td><a href="#s8-manual">ARA-008</a> Section 6</td></tr>
+        <tr><td>Action when the round test does not pass</td><td>SUPPLY. DIVIDE. PROXY AND SAMPLE. LOWER. NO AGENT.</td><td><a href="#s9-manual">ARA-009</a> Section 3</td></tr>
+        <tr><td>Result of the keep rule for a round</td><td>RETAIN. DISCARD. MEASURE AGAIN.</td><td><a href="#s9-manual">ARA-009</a> Section 4</td></tr>
+        <tr><td>Recovery class</td><td>READ ONLY. REVERT. COMPENSATE. NOT REVERSIBLE. A class whose return was not tested has the mark NOT TESTED.</td><td><a href="#s9-manual">ARA-009</a> Section 6</td></tr>
+        <tr><td>Send state of an outside action</td><td>INTENDED. SENT. OCCURRED. REFUSED. UNRESOLVED.</td><td><a href="#s9-manual">ARA-009</a> Section 7</td></tr>
       </tbody>
     </table>
   </div>
-  <p>A worker does not set DONE. It proposes DONE. A session does not change the corpus. It makes a candidate. An agent does not increase its latitude. It proposes. These are the same rule (Section 3, PROPOSE, THEN MAKE).</p>
+  <p>A worker does not set DONE. It proposes DONE. A session does not change the corpus. It makes a candidate. An agent does not increase its latitude. It proposes. These are the same rule (Section 3, PROPOSE, THEN MAKE). In a tight loop, a worker does not keep its own change. A mechanism does.</p>
 </section>
 <section id="s6">
   <h2><span class="n">6</span>Events</h2>
-  <p>One list of events for all eight manuals. Each enforcer, look and proof attaches to one of them.</p>
+  <p>One list of events for all nine manuals. Each enforcer, look and proof attaches to one of them.</p>
   <div class="scroll">
     <table class="wide txt">
       <thead><tr><th>Event</th><th>When</th><th>What runs</th><th>Manual</th></tr></thead>
       <tbody>
         <tr><td>START</td><td>A session starts.</td><td>Load host facts, session facts and the map. Declare the counterpart. Remove the question function if no person is present. Apply the solution test to the outcome. Load the latitude, the operating range and the fallback of the unit. A unit whose accountable person is not active does not start. BASE loads. After a restart, the start routine runs.</td><td>001, 003, 004, 007, 008</td></tr>
-        <tr><td>PLAN</td><td>A plan exists and no work has started.</td><td>The judge examines the plan. A check confirms that each solution has a look record. Apply the reach test to each unit. Apply the referral test to each kind of action.</td><td>001, 003, 004, 007</td></tr>
+        <tr><td>PLAN</td><td>A plan exists and no work has started.</td><td>The judge examines the plan. A check confirms that each solution has a look record. Apply the reach test to each unit. Apply the referral test to each kind of action. Apply the round test to each work class.</td><td>001, 003, 004, 007, 009</td></tr>
         <tr><td>DECISION</td><td>A DECISION unit will make or select a solution.</td><td>The LOOK unit closes first. The intent card is published.</td><td>004</td></tr>
-        <tr><td>ACT</td><td>Each action.</td><td>Gates. The tool makes the pointer when it reads a source. The gate of the operating range. An action above the latitude becomes a referral or is denied. The runtime records what permitted an action that reaches outside. The runtime holds the RESULT SIZE limit for each result that enters.</td><td>001, 005, 007, 008</td></tr>
+        <tr><td>ACT</td><td>Each action.</td><td>Gates. The tool makes the pointer when it reads a source. The gate of the operating range. An action above the latitude becomes a referral or is denied. The runtime records what permitted an action that reaches outside. The runtime holds the RESULT SIZE limit for each result that enters. The runtime writes the record of each outside action, with its action key, before it sends the action.</td><td>001, 005, 007, 008, 009</td></tr>
         <tr><td>HANDOFF</td><td>A claim goes to the next party or store.</td><td>Handoff checks 1 to 4: fields, open, match, floor. The check makes the change of state. A judge gets its input with blinding. A referral gets its packet.</td><td>005, 007</td></tr>
-        <tr><td>STOP</td><td>A session ends its work.</td><td>The finish check. Heavy checks, one time. The check does the run. The session lists its candidates. A session that ends before its unit is complete writes the carry-over, and a form check tests that its parts are present.</td><td>001, 003, 005, 006, 008</td></tr>
-        <tr><td>MERGE</td><td>A change enters the shared artifact.</td><td>The same checks, in the pipeline. An added dependency is scanned.</td><td>001, 004</td></tr>
-        <tr><td>MILESTONE</td><td>The owner examines many units.</td><td>Checks that need a model or a person. SOLUTIONS MADE become cards. The checker tests the outcome. The accountable person reads the counts of each referral class and the sample. Each latitude setting is kept or lowered.</td><td>002, 004, 005, 007</td></tr>
+        <tr><td>STOP</td><td>A session ends its work.</td><td>The finish check. Heavy checks, one time. The check does the run. The session lists its candidates. A session that ends before its unit is complete writes the carry-over, and a form check tests that its parts are present. In a tight loop with one session for each round, the finish check does the measure run and applies the keep rule.</td><td>001, 003, 005, 006, 008, 009</td></tr>
+        <tr><td>MERGE</td><td>A change enters the shared artifact.</td><td>The same checks, in the pipeline. An added dependency is scanned. For workers that compete on one area, the measure run is done again on the kept state.</td><td>001, 004, 009</td></tr>
+        <tr><td>MILESTONE</td><td>The owner examines many units.</td><td>Checks that need a model or a person. SOLUTIONS MADE become cards. The checker tests the outcome. The accountable person reads the counts of each referral class and the sample. Each latitude setting is kept or lowered. The counts of each reliability target are read.</td><td>002, 004, 005, 007, 009</td></tr>
         <tr><td>CARD</td><td>A card is new or changes state.</td><td>Each owner with a similar need compares.</td><td>004</td></tr>
         <tr><td>OUTSIDE</td><td>An adopted solution changes condition.</td><td>The steward looks again.</td><td>004</td></tr>
         <tr><td>SCHEDULE</td><td>A timer.</td><td>Five jobs: the register audit, the reviewer, the full suite run, consolidation, the search of session records for signals.</td><td>001, 004, 006</td></tr>
         <tr><td>EACH CHANGE</td><td>The corpus changes.</td><td>Commands only: form, size limit, pointers, tests of controls. Then the cases of the changed part, with and without.</td><td>006</td></tr>
-        <tr><td>MODEL CHANGE</td><td>A new model version.</td><td>The full suite on the new model. Then remove one part at a time and run again. The deference cases run. Each latitude setting is examined again. The SIZE test and the REDUCTION test run again.</td><td>006, 007, 008</td></tr>
+        <tr><td>MODEL CHANGE</td><td>A new model version.</td><td>The full suite on the new model. Then remove one part at a time and run again. The deference cases run. Each latitude setting is examined again. The SIZE test and the REDUCTION test run again. The trials for each reliability target run again, for each model that a work class uses.</td><td>006, 007, 008, 009</td></tr>
         <tr><td>REDUCTION</td><td>A reduction of the kind CONDENSE. A CLEAR that the runtime does as the session continues is not an event.</td><td>Before the event, the carry-over is written. After it, the runtime loads again the brief or the request, the carry-over, and each text that <a href="#s1-manual">ARA-001</a> Section 4, rule 2 names for a load ON EVENT.</td><td>008</td></tr>
       </tbody>
     </table>
@@ -183,18 +189,19 @@
     <li>Build time changes the corpus. It reads session records. It cannot write the artifact of a goal.</li>
     <li>The only path from a session to the corpus goes through staging and the proof.</li>
     <li>A person acts at each of the three places: the SAMPLE, the ACCEPTANCE and the PROMOTION. Each is a referral. Each takes from the capacity of that person (<a href="#s7-manual">ARA-007</a> Section 3).</li>
+    <li>A tight loop is inside run time. It does one unit in rounds on one area of an artifact, and a mechanism keeps each change. It is not a third loop of this section, and it does not change the corpus (<a href="#s9-manual">ARA-009</a> Section 4).</li>
   </ol>
 </section>
 <section id="s9">
   <h2><span class="n">9</span>The order of work</h2>
-  <p>The eight procedures are one sequence. Do them in this order for a new goal.</p>
+  <p>The nine procedures are one sequence. Do them in this order for a new goal.</p>
   <ol>
     <li>Write the outcome and its test. Estimate the size. If the work fits one context, do it at Span 1 (<a href="#s2-manual">ARA-002</a> Section 11, steps 1 and 2).</li>
     <li>Apply the solution test. For each solution, do the look before the decision (<a href="#s4-manual">ARA-004</a> Section 10).</li>
     <li>Close the open decisions. Select the smallest span. Name the owner, the checker and the accountable person (<a href="#s2-manual">ARA-002</a> Section 11, steps 4 to 6).</li>
     <li>Set the parties: standing, counterpart, reach and view (<a href="#s3-manual">ARA-003</a> Section 7). Then set the oversight (<a href="#s7-manual">ARA-007</a> Section 9).</li>
-    <li>Set the evidence: claim classes, witness, floors, capture and handoff checks (<a href="#s5-manual">ARA-005</a> Section 12).</li>
-    <li>Select the store. Cut the units. Select the channels. Set the origin labels and the limits. Add the register rows. Run the loop (<a href="#s2-manual">ARA-002</a> Section 11, steps 7 to 14). With the limits, set the working context of each session class (<a href="#s8-manual">ARA-008</a> Section 11).</li>
+    <li>Set the evidence: claim classes, witness, floors, capture and handoff checks (<a href="#s5-manual">ARA-005</a> Section 12). Then apply the round test and set the recovery classes and the reliability targets (<a href="#s9-manual">ARA-009</a> Section 12, steps 1 to 6).</li>
+    <li>Select the store. Cut the units. Select the channels. Set the origin labels and the limits. Add the register rows. Run the loop (<a href="#s2-manual">ARA-002</a> Section 11, steps 7 to 14). With the limits, set the working context of each session class (<a href="#s8-manual">ARA-008</a> Section 11). After the cut and with the limits, divide each reliability target across its sequence of units, and set each tight loop and the model of each work class (<a href="#s9-manual">ARA-009</a> Section 12, steps 7 to 12).</li>
     <li>For each rule that the work shows to be necessary, make a candidate. Place the rule at build time (<a href="#s1-manual">ARA-001</a> Section 5).</li>
     <li>One time for each corpus package: set the improvement loop (<a href="#s6-manual">ARA-006</a> Section 13).</li>
   </ol>
@@ -204,13 +211,13 @@
   <p>One row for each span. Each cell says who or what has that function at that distance.</p>
   <div class="scroll">
     <table class="wide txt">
-      <thead><tr><th>Span</th><th>Parties share</th><th>Owner and who decides</th><th>Store location</th><th>Catalog</th><th>Witness</th><th>Who proves a change</th><th>The person</th><th>The working context</th></tr></thead>
+      <thead><tr><th>Span</th><th>Parties share</th><th>Owner and who decides</th><th>Store location</th><th>Catalog</th><th>Witness</th><th>Who proves a change</th><th>The person</th><th>The working context</th><th>Rounds, return and rate</th></tr></thead>
       <tbody>
-        <tr><td>1 CONTEXT</td><td>All working memory.</td><td>The agent. The principal is present.</td><td>CONTEXT</td><td>A summary of interfaces in the record.</td><td>The runtime.</td><td>The principal, for text. A pipeline or a timer on the host, for the rest.</td><td>The principal sees the work. The latitude is a session fact.</td><td>The operator and the package decide what loads. The runtime holds the FILL and RESULT SIZE limits. The principal can see drift.</td></tr>
-        <tr><td>2 TREE</td><td>The runtime and the workspace.</td><td>One owner. Workers report up.</td><td>SCRIPT, FILE</td><td>The owner puts the interfaces in each brief.</td><td>The runtime of the worker. The owner opens the pointers.</td><td>The owner cannot. It sends candidates to build time.</td><td>The principal gets a packet from the owner. A worker gets no wider range and no more actions without an approval than the owner has.</td><td>The owner writes the brief. A worker gets only that. A report enters under the RESULT SIZE limit.</td></tr>
-        <tr><td>3 GROUP</td><td>The workspace and one list of units.</td><td>One owner. A pool of equal workers.</td><td>FILE</td><td>One index file in the workspace.</td><td>Each member for its own file. A different member for the check.</td><td>A pipeline on the shared workspace.</td><td>One person of record for each referral. The setting is with the unit in the workspace.</td><td>Each session loads the contents page and its own unit. Text of a different session is data.</td></tr>
-        <tr><td>4 PLATFORM</td><td>One store.</td><td>One owner for each goal. The principal owns the set of goals. A reviewer reads across them.</td><td>SERVICE</td><td>Cards in the store that holds the goal records.</td><td>The pipeline, or a party that is not the worker.</td><td>A pipeline on the corpus package. Each host gets the release.</td><td>No person sees all the work. The runtime or the store holds the REFERRAL limit. The setting is in the store.</td><td>The dispatcher puts it together from the release, the brief and the record. A restart must be possible at any moment. The store calculates the counts.</td></tr>
-        <tr><td>5 FEDERATION</td><td>One rendezvous.</td><td>Each side for its own goal. No side decides for the other.</td><td>SERVICE, at the rendezvous</td><td>Cards at the rendezvous. Public sources.</td><td>The receiving side captures again, or the item stays at grade D.</td><td>Each side on its own suite. No side promotes for the other.</td><td>Each side examines what crosses with its own persons. No side approves for the other.</td><td>Each side loads its own text only. What crosses is data with its source. No copy of a working context crosses.</td></tr>
+        <tr><td>1 CONTEXT</td><td>All working memory.</td><td>The agent. The principal is present.</td><td>CONTEXT</td><td>A summary of interfaces in the record.</td><td>The runtime.</td><td>The principal, for text. A pipeline or a timer on the host, for the rest.</td><td>The principal sees the work. The latitude is a session fact.</td><td>The operator and the package decide what loads. The runtime holds the FILL and RESULT SIZE limits. The principal can see drift.</td><td>The principal applies the round test and is the last check. One line of rounds. The history of the workspace is the return.</td></tr>
+        <tr><td>2 TREE</td><td>The runtime and the workspace.</td><td>One owner. Workers report up.</td><td>SCRIPT, FILE</td><td>The owner puts the interfaces in each brief.</td><td>The runtime of the worker. The owner opens the pointers.</td><td>The owner cannot. It sends candidates to build time.</td><td>The principal gets a packet from the owner. A worker gets no wider range and no more actions without an approval than the owner has.</td><td>The owner writes the brief. A worker gets only that. A report enters under the RESULT SIZE limit.</td><td>A mechanism of the owner does the measure run and applies the keep rule. A worker does not decide its own RETAIN. The owner divides its reliability target among its workers.</td></tr>
+        <tr><td>3 GROUP</td><td>The workspace and one list of units.</td><td>One owner. A pool of equal workers.</td><td>FILE</td><td>One index file in the workspace.</td><td>Each member for its own file. A different member for the check.</td><td>A pipeline on the shared workspace.</td><td>One person of record for each referral. The setting is with the unit in the workspace.</td><td>Each session loads the contents page and its own unit. Text of a different session is data.</td><td>One copy for each session. A lease on each approach. One mechanism writes the kept state at MERGE.</td></tr>
+        <tr><td>4 PLATFORM</td><td>One store.</td><td>One owner for each goal. The principal owns the set of goals. A reviewer reads across them.</td><td>SERVICE</td><td>Cards in the store that holds the goal records.</td><td>The pipeline, or a party that is not the worker.</td><td>A pipeline on the corpus package. Each host gets the release.</td><td>No person sees all the work. The runtime or the store holds the REFERRAL limit. The setting is in the store.</td><td>The dispatcher puts it together from the release, the brief and the record. A restart must be possible at any moment. The store calculates the counts.</td><td>The store holds the lines of the rounds, the record of each outside action with its action key, and the counts for each reliability target. A new session asks before it sends an action again.</td></tr>
+        <tr><td>5 FEDERATION</td><td>One rendezvous.</td><td>Each side for its own goal. No side decides for the other.</td><td>SERVICE, at the rendezvous</td><td>Cards at the rendezvous. Public sources.</td><td>The receiving side captures again, or the item stays at grade D.</td><td>Each side on its own suite. No side promotes for the other.</td><td>Each side examines what crosses with its own persons. No side approves for the other.</td><td>Each side loads its own text only. What crosses is data with its source. No copy of a working context crosses.</td><td>A tight loop stays on one side. Each side measures again what crosses. The only return is a compensation that the two sides agreed.</td></tr>
       </tbody>
     </table>
   </div>
@@ -220,6 +227,7 @@
     <li>When more than one person depends on the work, there is more than one principal or more than one goal. Then standing, cards and evidence are necessary. They are not optional parts.</li>
     <li>At Spans 4 and 5, no person can read all the work. The latitude, the operating range and the sample then do what the reading of a person did (<a href="#s7-manual">ARA-007</a> Section 8).</li>
     <li>At each span, a working context is put together from a store, by a rule, for one piece of work. What must outlive it is in a record (<a href="#s8-manual">ARA-008</a> Section 10).</li>
+    <li>At each span, the party that does the work is not the party that keeps it. At Spans 1 to 3, the history of the workspace is the return for most actions. At Spans 4 and 5, the action key and the compensation are necessary (<a href="#s9-manual">ARA-009</a> Section 11).</li>
   </ol>
 </section>
 

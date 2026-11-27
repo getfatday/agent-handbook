@@ -2,7 +2,7 @@
 
 <header class="sheet">
   <h1>Agent Coordination Architecture Manual</h1>
-  <div class="meta"><span>DOC ARA-002</span><span>ISSUE 4</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
+  <div class="meta"><span>DOC ARA-002</span><span>ISSUE 5</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
 </header>
 
 <section id="s1">
@@ -75,14 +75,14 @@
     <li>Go out one span only for one of these reasons:
       <ul>
         <li>ISOLATION. The context fills with material that the next step does not need.</li>
-        <li>PARALLEL. Units can run at the same time and do not change the same artifact.</li>
+        <li>PARALLEL. Units can run at the same time and do not change the same artifact. Units that compete on one area, each in its own copy, do not change the same artifact: one mechanism writes the result that is kept (Section 6, rule 3).</li>
         <li>SPECIAL. A unit needs different tools or different permissions.</li>
         <li>DURATION. The work is longer than one session.</li>
         <li>BOUNDARY. The work must run where the current party cannot go.</li>
       </ul>
     </li>
     <li>Record the reason for each step out.</li>
-    <li>Do not go out for sequential work. Do not go out when units change the same artifact.</li>
+    <li>Do not go out for sequential work. Do not go out when units change the same artifact. Units that compete on one area of an artifact, each in its own copy, are a different case (Section 6, rule 3).</li>
     <li>Estimate the cost before each step out. Each added agent adds its own context and its own messages.</li>
     <li>Apply Section 9 at each line in FIG 1.</li>
     <li>Apply the reach test before these reasons. Reach decides where the work can run. The reasons decide if more than one agent is necessary (<a href="#s3-manual">ARA-003</a> Section 5).</li>
@@ -185,7 +185,7 @@
     <dt>PARTIES</dt><dd>The owner, the surface if it is a different party, the pool, and the accountable person (<a href="#s3-manual">ARA-003</a> Section 2).</dd>
     <dt>DECISIONS</dt><dd>What is decided, with the reason. A decision that makes a solution also gets a card (<a href="#s4-manual">ARA-004</a> Section 4).</dd>
     <dt>OPEN</dt><dd>What is not decided.</dd>
-    <dt>UNITS</dt><dd>Each unit with its state, blockers, lease and acceptance condition.</dd>
+    <dt>UNITS</dt><dd>Each unit with its state, blockers, lease and acceptance condition. A unit record also points to the records of the outside actions of the unit (<a href="#s9-manual">ARA-009</a> Section 7).</dd>
     <dt>LOG</dt><dd>What each session did. Add lines. Do not rewrite lines.</dd>
     <dt>CARRY-OVER</dt><dd>In the record of a unit that is not complete: what a new session must read to continue the unit. Each write replaces the one before it (<a href="#s8-manual">ARA-008</a> Section 6).</dd>
   </dl>
@@ -220,12 +220,12 @@
   <ol>
     <li>Close each LOOK unit before the DECISION unit that it informs. Close DECISION units before you cut BUILD units.</li>
     <li>A member of the pool takes the first ready unit. One unit for each session. A party that the record does not name is an observer. It does not take work because it can see the work (<a href="#s3-manual">ARA-003</a> Section 2).</li>
-    <li>Units that change the same artifact are not parallel. Add an edge, or give them to one worker.</li>
+    <li>Units that change the same artifact are not parallel. Add an edge, or give them to one worker. Units that compete to change one area of an artifact are a different case. They can run in parallel when each has its own copy and one mechanism is the one writer of the result that is kept: it measures each result again and keeps one at most (<a href="#s9-manual">ARA-009</a> Section 5).</li>
     <li>Plan near work in detail. Plan far work as an outline. Change the plan locally when a report or a beat shows new facts (<a href="#s4-manual">ARA-004</a> Section 7).</li>
     <li>If the work fits one context, do not cut it.</li>
     <li>Examine the unit size again when the model changes. A cut contains an assumption about the limits of the model. Do not remove an enforcer because the model changed. Remove it only after the EFFECT test shows no difference (<a href="#s1-manual">ARA-001</a> Section 8, <a href="#s6-manual">ARA-006</a> Section 10).</li>
     <li>MODE says if the principal must be present. It does not say how much the worker does before a person acts. The latitude says that, for each of four functions (<a href="#s7-manual">ARA-007</a> Section 4). Latitude 1 and 2 give ATTENDED. Latitude 3 to 5 give UNATTENDED.</li>
-    <li>A unit fits one empty context when its work stays below the FILL limit of the session (Section 10). The FILL limit is below the full size of the context. The results of a model get worse before its context is full (<a href="#s8-manual">ARA-008</a> Sections 2 and 6). A unit that reaches the FILL limit was cut too large. Reduction and restart inside a unit are the recovery. Examine the cut (rule 6).</li>
+    <li>A unit fits one empty context when its work stays below the FILL limit of the session (Section 10). The FILL limit is below the full size of the context. The results of a model get worse before its context is full (<a href="#s8-manual">ARA-008</a> Sections 2 and 6). A unit that reaches the FILL limit was cut too large. Reduction and restart inside a unit are the recovery. Examine the cut (rule 6). A tight loop is the one planned exception: it restarts at INTERVAL (<a href="#s9-manual">ARA-009</a> Section 4).</li>
   </ol>
 </section>
 
@@ -383,7 +383,7 @@
         <tr><td>STALL</td><td>A count of turns with no progress. Then plan again or stop.</td><td>The agent repeats steps.</td></tr>
         <tr><td>REPEAT</td><td>A rate limit for each sender. Discard identical messages.</td><td>Two agents loop.</td></tr>
         <tr><td>LIFE SIGNAL</td><td>The worker reports that it is active.</td><td>A stopped worker keeps its lease.</td></tr>
-        <tr><td>CHECKPOINT</td><td>The last completed unit.</td><td>A restart repeats work and actions.</td></tr>
+        <tr><td>CHECKPOINT</td><td>The last completed unit.</td><td>A restart repeats work and actions. This limit alone does not stop a second sending of an action that reaches outside the workspace, when a session ends after the action and before its record. Such an action has a key, and its record is written before it is sent (<a href="#s9-manual">ARA-009</a> Section 7).</td></tr>
         <tr><td>TRACE</td><td>One trace ID from the goal through each span.</td><td>You cannot find where a fault started.</td></tr>
         <tr><td>REFERRAL</td><td>The maximum number of open referrals for each person, set from the capacity of the person. The owner awards inside it (<a href="#s7-manual">ARA-007</a> Section 3).</td><td>Work waits for a person, or the person approves with no examination.</td></tr>
         <tr><td>FILL</td><td>The largest size of the working context of one session. It is set below the size at which the results of the model get worse. At the limit, the runtime starts a reduction or stops the session for a restart (<a href="#s8-manual">ARA-008</a> Section 6).</td><td>The results get worse late in a long session, and no mechanism acts.</td></tr>
@@ -405,12 +405,12 @@
     <li>Apply the solution test. For each solution, do the look before the decision (<a href="#s4-manual">ARA-004</a> Section 10).</li>
     <li>Close the open decisions (Section 6).</li>
     <li>Select the smallest span (Section 2).</li>
-    <li>Name the owner, the checker and the accountable person (Section 3). Then set the parties (<a href="#s3-manual">ARA-003</a> Section 7) and the evidence (<a href="#s5-manual">ARA-005</a> Section 12). Set the oversight after the parties and before the evidence (<a href="#s7-manual">ARA-007</a> Section 9).</li>
+    <li>Name the owner, the checker and the accountable person (Section 3). Then set the parties (<a href="#s3-manual">ARA-003</a> Section 7) and the evidence (<a href="#s5-manual">ARA-005</a> Section 12). Set the oversight after the parties and before the evidence (<a href="#s7-manual">ARA-007</a> Section 9). After the evidence, apply the round test and set the recovery classes and the reliability targets (<a href="#s9-manual">ARA-009</a> Section 12, steps 1 to 6).</li>
     <li>Select the store that outlives the longest gap. Write the contents page (Section 5).</li>
     <li>Cut the units. Record the edges (Section 6).</li>
     <li>Select the channel for each line between parties (Section 8).</li>
     <li>Set the origin labels and the authority at each boundary (Section 9).</li>
-    <li>Set the limits (Section 10). Set the working context of each session class with them (<a href="#s8-manual">ARA-008</a> Section 11).</li>
+    <li>Set the limits (Section 10). Set the working context of each session class with them (<a href="#s8-manual">ARA-008</a> Section 11). Then divide each reliability target across its sequence of units, and set each tight loop and the model of each work class (<a href="#s9-manual">ARA-009</a> Section 12, steps 7 to 12).</li>
     <li>Add the row to the register (Section 13).</li>
     <li>Run the loop. Change the plan when a report shows new facts.</li>
     <li>Check the goal after the last unit.</li>

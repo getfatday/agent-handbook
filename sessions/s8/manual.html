@@ -2,7 +2,7 @@
 
 <header class="sheet">
   <h1>Agent Working Context Architecture Manual</h1>
-  <div class="meta"><span>DOC ARA-008</span><span>ISSUE 1</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
+  <div class="meta"><span>DOC ARA-008</span><span>ISSUE 2</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
 </header>
 
 
@@ -167,7 +167,7 @@
     <li>A long session can lose the effect of an early instruction while the text is still present (Section 2). <a href="#s1-manual">ARA-001</a> Section 4, rule 2 gives the method for a text that must survive: put it in the map or load it again ON EVENT. One event for that is REDUCTION (Section 6, rule 10).</li>
     <li>Do not let the trail become uniform. An agent that sees the same form of action many times copies the form when it is no longer correct. This comes from one practitioner report. It is weak.</li>
   </ol>
-  <p>The price of one model against a different model is the subject of a later pass. See the pass on verifiable work, reliability targets and the choice of model and cost.</p>
+  <p>The price of one model against a different model is the subject of a later pass. See the pass on verifiable work, reliability targets and the choice of model and cost. That pass is <a href="#s9-manual">ARA-009</a>. Its Section 10 has the choice of a model by the cost of one correct result.</p>
 </section>
 
 <section id="s6">
@@ -233,14 +233,15 @@
         <tr><td>NO ROOM</td><td>The FILL limit is reached and CLEAR does not make sufficient room.</td><td>One report: for one model version, CONDENSE alone was not sufficient and a restart was necessary. For the next version it was not.</td></tr>
         <tr><td>STALL</td><td>The STALL limit is reached: turns with no progress (<a href="#s2-manual">ARA-002</a> Section 10).</td><td><a href="#s2-manual">ARA-002</a> says: plan again or stop. A restart is one way to plan again.</td></tr>
         <tr><td>WRONG START</td><td>An early assumption was wrong, a wrong text is in the working context, or the request changed much.</td><td>Section 2: a model does not recover from an early wrong assumption. One study.</td></tr>
+        <tr><td>INTERVAL</td><td>A fixed number of rounds of a tight loop is complete (<a href="#s9-manual">ARA-009</a> Section 4, rule 17).</td><td>The field report of Section 10, and Section 2: results get less reliable as a working context gets longer. Synthesis of the ninth pass. Not measured. No source gives a tested number of rounds.</td></tr>
       </tbody>
     </table>
   </div>
-  <p>A loop that starts new sessions at an interval is the subject of a later pass. See the pass on verifiable work and loops.</p>
+  <p>A loop that starts new sessions at an interval is the subject of a later pass. See the pass on verifiable work and loops. That pass is <a href="#s9-manual">ARA-009</a>. It added the row INTERVAL to the table above. Its Section 4 has the tight loop.</p>
   <ol>
     <li>A restart starts from the record only. Do not copy the old working context into the new session. The session record of the old session stays as evidence (<a href="#s6-manual">ARA-006</a> Section 3, rule 2).</li>
     <li>The old session writes the carry-over before it ends (Section 6). A check at STOP tests that each of the nine parts is present. This is a form check. It does not test that a part is true (<a href="#s3-manual">ARA-003</a> Section 4, questions, rule 5).</li>
-    <li>The new session does a fixed start routine before it acts: read the contents page; read the unit record and the carry-over; start a check that shows the condition of the artifact; then take the one next action. A mechanism at START does the routine where the runtime permits. One field report gives this routine.</li>
+    <li>The new session does a fixed start routine before it acts: read the contents page; read the unit record and the carry-over; start a check that shows the condition of the artifact; then take the one next action. A mechanism at START does the routine where the runtime permits. One field report gives this routine. The routine also reads the records of the outside actions of the unit that are not complete, before the session sends an action (<a href="#s9-manual">ARA-009</a> Section 7, rule 4).</li>
     <li>The new session does not take the part ARTIFACT NOW as true. It compares it with what the check shows. A carry-over is a claim of the old session.</li>
     <li>At WRONG START, correct the record first. Then do the restart. A correction that is added to a working context which still holds the wrong text competes with that text.</li>
     <li>A restart inside one agent that holds the lease is not a transfer. Where the lease names the session, a new session cannot continue the unit until the owner writes a transfer (<a href="#s3-manual">ARA-003</a> Section 2, rule 7).</li>
@@ -365,7 +366,7 @@
   <ol>
     <li>During the work, no person reads the session. Only the counts of Section 9 can show a fault then. The sample of <a href="#s7-manual">ARA-007</a> Section 8 comes after the work. A count past its warning must start an action of the runtime or the store: a reduction, a restart, or a stop with the state FAILED or NEEDS INPUT (<a href="#s2-manual">ARA-002</a> Section 10, rule 2). This rule is synthesis.</li>
     <li>The runtime holds the FILL, RESULT SIZE, STALL and TIME limits. An agent has no measure of time. One field report says that an agent which is left alone can run tests for hours in place of progress.</li>
-    <li>One field report says that restarts at intervals were necessary against drift in long work with no person. The loop that does this is the subject of the pass on verifiable work and loops.</li>
+    <li>One field report says that restarts at intervals were necessary against drift in long work with no person. The loop that does this is the subject of the pass on verifiable work and loops. That pass is <a href="#s9-manual">ARA-009</a>: see the restart point INTERVAL (Section 7) and <a href="#s9-manual">ARA-009</a> Section 4.</li>
     <li>A proposed DONE is tested by a checker that did not make the work (<a href="#s2-manual">ARA-002</a> Section 3. <a href="#s5-manual">ARA-005</a> Section 8). The same field report warns that tests which pass are easily taken for complete work.</li>
     <li>The corpus parts of BASE change at build time only, through the proof (<a href="#s6-manual">ARA-006</a> Section 3). Memory and text from outside the package are also in BASE, and they are outside the proof. For memory, the caution of <a href="#s6-manual">ARA-006</a> Section 11 applies: do not load memory that no party examined into a session that has high-privilege actions.</li>
     <li>A part of the reductions is tested at build time (Section 9). No person will find a wrong condensed text during the work.</li>

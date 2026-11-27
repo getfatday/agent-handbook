@@ -2,11 +2,11 @@
 
 <header class="sheet">
   <h1>Glossary</h1>
-  <div class="meta"><span>DOC ARA-000-G</span><span>ISSUE 4</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
+  <div class="meta"><span>DOC ARA-000-G</span><span>ISSUE 5</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
 </header>
 
 <section id="s0">
-  <p>This page holds the one definition of each term in the eight manuals. It has 171 terms in 10 groups. A definition says what the thing is. Bold words in a definition are other terms of this glossary. The line "Avoid" lists words that must not be used for the term. Some of them are terms with a different meaning.</p>
+  <p>This page holds the one definition of each term in the nine manuals. It has 183 terms in 11 groups. A definition says what the thing is. Bold words in a definition are other terms of this glossary. The line "Avoid" lists words that must not be used for the term. Some of them are terms with a different meaning.</p>
   <div class="note"><b>PRINCIPLE</b><br>One word for one thing. One thing for one word. When more than one word exists for a thing, this glossary selects one. The others are on the "avoid" line.</div>
   <p>Each term shows the manual that owns it. The same glossary as plain text, for a new session: Appendix G.</p>
 </section>
@@ -73,7 +73,7 @@
     <dt id="t-fault">Fault <span class="home">ARA-001</span></dt><dd>A result that breaks a <b>rule</b> or an acceptance condition.<span class="avoid">Avoid: violation, defect, bug, mistake, failure mode</span></dd>
     <dt id="t-finish-check">Finish check <span class="home">ARA-001</span></dt><dd>A <b>check</b> at STOP that can reject the finish of a <b>session</b>.<span class="avoid">Avoid: stop check, completion check, done check</span></dd>
     <dt id="t-form-check">Form check <span class="home">ARA-005</span></dt><dd>A <b>check</b> that reads text which the <b>claimant</b> wrote. It tests the form of the text. It does not test a fact.<span class="avoid">Avoid: evidence check, verification</span></dd>
-    <dt id="t-register">Register <span class="home">ARA-001</span></dt><dd>A table that records the decisions of one manual, one row for each thing decided. There are eight.<span class="avoid">Avoid: log, inventory, backlog, tracker</span></dd>
+    <dt id="t-register">Register <span class="home">ARA-001</span></dt><dd>A table that records the decisions of one manual, one row for each thing decided. There are nine.<span class="avoid">Avoid: log, inventory, backlog, tracker</span></dd>
     <dt id="t-exception">Exception <span class="home">ARA-001</span></dt><dd>A recorded permission to break a <b>rule</b>, with a reason, an expiry date and an approver.<span class="avoid">Avoid: waiver, override, skip</span></dd>
   </dl>
 </section>
@@ -208,7 +208,7 @@
 </section>
 <section id="s9">
   <h2><span class="n">9</span>Terms that look alike</h2>
-  <p>These pairs caused the differences that issue 2 resolved. Keep them apart. Six rows came with <a href="#s7-manual">ARA-007</a>. Its terms are in Section 10. The four rows after them came with <a href="#s8-manual">ARA-008</a>. Its terms are in Section 11.</p>
+  <p>These pairs caused the differences that issue 2 resolved. Keep them apart. Six rows came with <a href="#s7-manual">ARA-007</a>. Its terms are in Section 10. The four rows after them came with <a href="#s8-manual">ARA-008</a>. Its terms are in Section 11. The eight rows at the end came with <a href="#s9-manual">ARA-009</a>. Its terms are in Section 12.</p>
   <div class="scroll">
     <table class="txt">
       <thead><tr><th>Not the same</th><th>Difference</th></tr></thead>
@@ -241,6 +241,14 @@
         <tr><td>Reduction · Consolidation</td><td>A reduction makes one working context smaller during a session. A consolidation is a build-time job on memory and knowledge items.</td></tr>
         <tr><td>Restart · Transfer · resume · a new unit</td><td>A restart is a new session with an empty working context that continues the same unit. A transfer moves a unit to a new worker. A resumed session keeps its working context. A new session for the next unit is not a restart.</td></tr>
         <tr><td>Carry-over · Report · Handoff · Contents · Log</td><td>The carry-over lets work on a unit continue in a new working context. The report returns the result of a unit. A handoff is a point where a claim goes to the next party. The contents is the first page of a goal record. The log of a record says what each session did.</td></tr>
+        <tr><td>Round · Trial · a turn</td><td>A round is one cycle of work on a unit at run time, and what it keeps stays for the next round. A trial is one run of a case from a clean state. A turn is one reading of the working context by the model. One round has many turns.</td></tr>
+        <tr><td>Tight loop · the coordination loop · Build time</td><td>A tight loop does one unit in many rounds with one loop measure. The coordination loop of <a href="#s2-manual">ARA-002</a> divides a goal into units. Build time changes the corpus, and a person promotes. A tight loop does not change the corpus.</td></tr>
+        <tr><td>Loop measure · Grader · Delta</td><td>A loop measure is one value for one round of a tight loop. A grader gives a trial the result PASS or FAIL. A delta is the difference in suite results with a change and without it.</td></tr>
+        <tr><td>Compensation · a revert</td><td>A compensation is a new action outside the workspace. A revert puts back a version inside the workspace.</td></tr>
+        <tr><td>Recovery class · Latitude · Floor</td><td>A recovery class says by which means the state before an action is put back. A latitude says how much an agent does before a person acts. A floor says which grade a step accepts.</td></tr>
+        <tr><td>False pass · Fault</td><td>Each false pass is a fault. A fault that a check found is not a false pass.</td></tr>
+        <tr><td>Reliability target · Floor · Ceiling · Limit</td><td>A reliability target is a rate that a work class must show. A floor is the lowest grade that a step accepts. A ceiling is the highest latitude that a rule permits. A limit is a bound that the runtime holds.</td></tr>
+        <tr><td>Run spread · the spread across trials · the fault SPREAD</td><td>The run spread is the difference between the highest and the lowest value of repeated measure runs. The earlier manuals write "the spread" for trials and do not say how it is calculated. SPREAD is a fault row of <a href="#s5-manual">ARA-005</a>: one false statement in many reports.</td></tr>
       </tbody>
     </table>
   </div>
@@ -278,6 +286,25 @@
     <dt id="t-reduction">Reduction <span class="home">ARA-008</span></dt><dd>The replacement of content of a <b>working context</b> by a shorter text or by a <b>pointer</b>, during a <b>session</b>: CLEAR or CONDENSE. It is not a <b>consolidation</b>.<span class="avoid">Avoid: compaction, summarization, pruning, trimming, context editing</span></dd>
     <dt id="t-restart">Restart <span class="home">ARA-008</span></dt><dd>The start of a new <b>session</b>, with an empty <b>working context</b>, that continues a <b>unit</b> from the <b>record</b>. It is not a <b>transfer</b>.<span class="avoid">Avoid: context reset, fresh start, new chat, handoff</span></dd>
     <dt id="t-carry-over">Carry-over <span class="home">ARA-008</span></dt><dd>The fixed set of parts that a <b>session</b> writes to the <b>record</b> of its <b>unit</b> before a CONDENSE <b>reduction</b> or before it ends, so that a new <b>working context</b> can continue the unit. It is not a <b>report</b> and not a <b>handoff</b>.<span class="avoid">Avoid: handoff note, progress file, summary, checkpoint</span></dd>
+  </dl>
+</section>
+
+<section id="s12">
+  <h2><span class="n">12</span>Verifiable work and reliability</h2>
+  <p><a href="#s9-manual">ARA-009</a>. If a mechanism can decide a result, do the work again and put it back, and how reliable the work must be.</p>
+  <dl class="gl">
+    <dt id="t-round">Round <span class="home">ARA-009</span></dt><dd>One cycle of work on one <b>unit</b> at <b>run time</b>: one change to the <b>artifact</b>, one run of a <b>check</b> or of the <b>loop measure</b>, and one decision to keep the change or to put the earlier state back. It is not a <b>trial</b>.<span class="avoid">Avoid: iteration, attempt, retry, experiment, epoch</span></dd>
+    <dt id="t-tight-loop">Tight loop <span class="home">ARA-009</span></dt><dd>The arrangement in which one <b>unit</b> is done in many <b>rounds</b>, with one area of the <b>artifact</b> that the <b>worker</b> can change, one <b>loop measure</b>, one fixed size for each round and one fixed rule to keep a change or to revert it. It is not the coordination loop of ARA-002 and it is not <b>build time</b>.<span class="avoid">Avoid: optimization loop, autonomous loop, self-improvement loop, hill climb, agent loop</span></dd>
+    <dt id="t-loop-measure">Loop measure <span class="home">ARA-009</span></dt><dd>The one value that a command calculates from the <b>artifact</b> after each <b>round</b> of a <b>tight loop</b>. It is a <b>proxy</b> for the outcome of the <b>unit</b>. It is not a <b>grader</b> and not a <b>delta</b>.<span class="avoid">Avoid: metric, score, reward, objective, fitness</span></dd>
+    <dt id="t-recovery-class">Recovery class <span class="home">ARA-009</span></dt><dd>The means by which the state that was there before one kind of action on one resource is put back: READ ONLY, REVERT, COMPENSATE or NOT REVERSIBLE. A class whose return was not tested has the mark NOT TESTED. It is not a <b>latitude</b> and not a <b>floor</b>.<span class="avoid">Avoid: effect class, reversibility level, risk tier, blast radius</span></dd>
+    <dt id="t-compensation">Compensation <span class="home">ARA-009</span></dt><dd>An action that puts back, as far as it can, the state that an earlier <b>outside action</b> changed. It is not a revert.<span class="avoid">Avoid: rollback, reversal; a revert inside the workspace</span></dd>
+    <dt id="t-false-pass">False pass <span class="home">ARA-009</span></dt><dd>A <b>fault</b> that a <b>check</b>, a <b>judge</b> or a <b>grader</b> passed.<span class="avoid">Avoid: false positive, false accept, escape, slip</span></dd>
+    <dt id="t-reliability-target">Reliability target <span class="home">ARA-009</span></dt><dd>The lowest part of the <b>units</b> of one <b>work class</b> that must reach DONE with no <b>false pass</b>, as a <b>goal</b> needs it, with the pass rule and the number of <b>trials</b> that show it. It is not a <b>floor</b>, not a <b>ceiling</b> and not a <b>limit</b>.<span class="avoid">Avoid: SLO, service level, accuracy goal, quality bar, threshold, number of nines</span></dd>
+    <dt id="t-measure-run">Measure run <span class="home">ARA-009</span></dt><dd>One run of the command that calculates the <b>loop measure</b>.<span class="avoid">Avoid: evaluation, eval run, benchmark run, experiment</span></dd>
+    <dt id="t-kept-state">Kept state <span class="home">ARA-009</span></dt><dd>The version of the area of a <b>tight loop</b> after the last <b>round</b> that was kept.<span class="avoid">Avoid: baseline, champion, best so far, checkpoint</span></dd>
+    <dt id="t-run-spread">Run spread <span class="home">ARA-009</span></dt><dd>The difference between the highest and the lowest <b>loop measure</b> of repeated <b>measure runs</b> on one state that did not change.<span class="avoid">Avoid: noise, noise floor, variance, error bar; spread alone, for a loop measure</span></dd>
+    <dt id="t-outside-action">Outside action <span class="home">ARA-009</span></dt><dd>An action that reaches outside the <b>workspace</b>: it changes a state there, or it sends data there.<span class="avoid">Avoid: side effect, effect, external call</span></dd>
+    <dt id="t-action-key">Action key <span class="home">ARA-009</span></dt><dd>A key that identifies one <b>outside action</b>. Each sending of the same action carries the same key.<span class="avoid">Avoid: idempotency key, request ID, token</span></dd>
   </dl>
 </section>
 
