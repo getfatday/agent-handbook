@@ -1,0 +1,615 @@
+<article class="doc">
+
+<header class="sheet">
+  <h1>Agent Working Context Architecture Manual</h1>
+  <div class="meta"><span>DOC ARA-008</span><span>ISSUE 1</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
+</header>
+
+
+<section id="s1">
+  <h2><span class="n">1</span>Purpose and application</h2>
+  <p>This manual tells you how to decide what is in the working context of a session while the session works: what loads at START, what enters during the work, where each text is, how the content is made smaller, when a new session continues a unit in place of the old one, and when work goes to a separate working context. It applies at each span of <a href="#s2-manual">ARA-002</a>: inside one session, between sessions on one host, and between systems on a network. It also applies when no person is at the other end of a session. It does not name products.</p>
+  <p>This manual does not repeat <a href="#s1-manual">ARA-001</a> to <a href="#s7-manual">ARA-007</a>. Section 16 lists what those manuals already contain. Section 17 lists the differences that this session found. Each resolution is applied to the earlier manuals in the same change.</p>
+  <p>Three later passes own subjects that touch this one. This manual treats a tool result, a cost and a stored record only from the side of the working context: what enters, what it costs there, and what leaves. It gives no rule for the design of a tool, for the choice of a model or for how long a record is kept.</p>
+  <div class="note"><b>PRINCIPLE</b><br>The working context is the working memory of a session. It is small, and each text in it has an effect and a cost at each later turn. Put in the smallest set of texts that does the work. Keep the rest behind pointers. Make six decisions for each session class: ADMIT, INTAKE, LAYOUT, REDUCE, RESTART and ISOLATE. Record the decisions in one register.</div>
+  <dl>
+    <dt>ADMIT</dt><dd>What loads at START, and why each text is there. Sections 2 and 3.</dd>
+    <dt>INTAKE</dt><dd>In what form a result enters during the work, and how large it can be. Section 4.</dd>
+    <dt>LAYOUT</dt><dd>Where each text is in the working context, so that the goal is read and the head can be read again at a lower price. Section 5.</dd>
+    <dt>REDUCE</dt><dd>How the content is made smaller during a session, and what is written to the record before a CONDENSE. Section 6.</dd>
+    <dt>RESTART</dt><dd>When a new session with an empty working context continues a unit in place of the old one, and what it reads first. Section 7.</dd>
+    <dt>ISOLATE</dt><dd>When work goes to a separate working context, what that context receives and what comes back. Section 8.</dd>
+  </dl>
+  <h3>Terms</h3>
+  <p>The <a href="#glossary">glossary</a> holds the one definition of each term. This list is a short form. If the two differ, the glossary is correct.</p>
+  <p>Goal, unit, plan, principal, owner, worker, checker, brief, report, record, goal record, contents, store, store location, lease, span and limit have the <a href="#s2-manual">ARA-002</a> definitions. Rule, layer, gate, check, judge, enforcer, trigger, event, host facts, procedure, effect test and register have the <a href="#s1-manual">ARA-001</a> definitions. Standing, adviser, counterpart, session facts, transfer and question path have the <a href="#s3-manual">ARA-003</a> definitions. Source and steward have the <a href="#s4-manual">ARA-004</a> definitions. Claim, item, pointer, capture, grade, floor, memory, store class and handoff have the <a href="#s5-manual">ARA-005</a> definitions. Corpus, part, map, release, session record, case, trial, suite, delta and consolidation have the <a href="#s6-manual">ARA-006</a> definitions. Blinding has the <a href="#s7-manual">ARA-007</a> definition.</p>
+  <dl>
+    <dt>Working context</dt><dd>All the text that the model reads at one turn of a session. Section 2 gives its four content classes.</dd>
+    <dt>Session class</dt><dd>A set of sessions that load the same text at START, before the request, and that get their work in the same form.</dd>
+    <dt>Reduction</dt><dd>The replacement of content of a working context by a shorter text or by a pointer, during a session. Its kind is CLEAR or CONDENSE. Section 6.</dd>
+    <dt>Restart</dt><dd>The start of a new session, with an empty working context, that continues a unit from the record. Section 7.</dd>
+    <dt>Carry-over</dt><dd>The fixed set of parts that a session writes to the unit record before a CONDENSE or before it ends, so that a new working context can continue the unit. Section 6.</dd>
+  </dl>
+  <p>Sizes in this manual are in tokens. A token is the unit in which a model counts text.</p>
+  <p>Five more words carry rules in this manual. They are plain words, not glossary terms. A turn is one reading of the working context by the model, with what the model writes next. The head and the tail are the beginning and the end of a working context (Section 5). The condensed text is what a CONDENSE writes (Section 6). The start routine is the fixed set of actions of a new session after a restart (Section 7).</p>
+  <p>The earlier manuals write "a context" and "an empty context". They mean a working context. This manual writes "working context" each time. The glossary records this.</p>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>The admission test</h2>
+  <div class="note"><b>PRINCIPLE</b><br>More text in the working context does not give a better result. Each text that enters is read again at each later turn. An agent follows a text that is there, also when the text does not help.</div>
+  <h3>Content classes</h3>
+  <p>A working context has four content classes. Section 9 counts each of them. The four classes are an assembly of this session. Sources count the same things with different names.</p>
+  <div class="scroll">
+    <table class="txt">
+      <thead><tr><th>Class</th><th>Contains</th><th>Changes</th></tr></thead>
+      <tbody>
+        <tr><td>BASE</td><td>All that loads at START before the request: the map, the tool text, the descriptions of the procedures, host facts, session facts, memory that loads, and text that loads from outside the package.</td><td>Not during a session.</td></tr>
+        <tr><td>GOAL TEXT</td><td>The request of the principal or the brief. The contents page. The current plan. The carry-over, after a CONDENSE or a restart.</td><td>Seldom.</td></tr>
+        <tr><td>TRAIL</td><td>The earlier turns of the session: what the agent wrote and which actions it took.</td><td>It grows at each turn.</td></tr>
+        <tr><td>RESULTS</td><td>What came back: tool results, documents that the session read, reports from workers, messages.</td><td>It grows at each action. It is frequently the largest class.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>What the research shows</h3>
+  <p>Each row gives the strength of its basis. Appendix A has the figures and the sources. No statement here was tested in this session.</p>
+  <div class="scroll">
+    <table class="wide txt">
+      <thead><tr><th>Statement</th><th>Basis</th></tr></thead>
+      <tbody>
+        <tr><td>Results become less reliable as the working context gets longer. This occurs before the working context is full.</td><td>Three independent studies on length, and the study on the number of instructions below. One tested 18 models on simple work and found it in each model. In a second, 11 of 13 models fell below half of their result on short inputs at 32,000 tokens when the question and the answer shared no words. This session read the second from its abstract only.</td></tr>
+        <tr><td>Length alone does harm, also when each text is relevant.</td><td>One study of 5 models. With the search made perfect, the result still fell by 13.9% to 85% as the length grew. Read from the abstract only.</td></tr>
+        <tr><td>An agent follows a text in its working context, also when the text does not make the result better.</td><td>One controlled study with four pairs of agent and model. A tool that a loaded text named was used 1.6 times for each piece of work, and fewer than 0.01 times when the text did not name it. The rate of success did not change by a significant amount. The cost increased by about 20%.</td></tr>
+        <tr><td>Many instructions that load together are not all followed. Among them, the early ones get more weight.</td><td>One study of 20 models. With 500 instructions, the best model followed 68%. Read from the abstract only.</td></tr>
+        <tr><td>Over many turns, an instruction can lose its effect while its text is still in the working context. This is a different effect from the row above: that row is about the order inside one text, this row is about the distance from the tail.</td><td>The three studies on length in the first row. One more study found that the attention of a model to the text of its goal falls as an exchange gets longer. Read from the abstract only. One practitioner report states the plan again at the tail for this reason.</td></tr>
+        <tr><td>A request that arrives in parts gives a worse result than the same request given whole.</td><td>One study with more than 200,000 simulated exchanges. The result was 39% lower on average. A model that makes a wrong assumption early does not recover. Read from the abstract only.</td></tr>
+        <tr><td>What is not in the working context, and cannot be found from it, does not exist for the agent.</td><td>One field report from a party that sells a model. Practice.</td></tr>
+        <tr><td>A wrong text is read again at each turn. It does more harm than a text that is absent.</td><td>Practitioner writing that ranks the faults, and one report on one agent that played a game. Weak.</td></tr>
+        <tr><td>Each text is paid for at each later turn.</td><td>One practitioner report: about 100 parts of text read for each part written, and about 50 tool calls for each piece of work. The arithmetic is general.</td></tr>
+        <tr><td>The values change with the model.</td><td>One report from a party that sells a model: one model version stopped its work early when it thought that its working context was almost full. The next version did not.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>The test</h3>
+  <p>Do not put a text into the working context because it is available. Apply this test to each text that loads at START, and to each kind of result, when the session class is set (Section 11). If each answer is no, the text stays out and a pointer to it stays in.</p>
+  <div class="scroll">
+    <table class="txt">
+      <thead><tr><th>Test</th><th>Question</th></tr></thead>
+      <tbody>
+        <tr><td>NEXT PART</td><td>Does the next part of the work use this text?</td></tr>
+        <tr><td>CANNOT FIND</td><td>Is it a fact that the agent cannot get from the artifact, the record or a tool at the moment it is necessary? This is the question CANNOT FIND of the placement test (<a href="#s6-manual">ARA-006</a> Section 4).</td></tr>
+        <tr><td>MUST AGREE</td><td>Is it a decision or a condition that the work must agree with, and that the agent will not find alone?</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>If each answer is no, keep the text out. Keep a pointer that the agent can open.</li>
+    <li>If only NEXT PART is yes, load the text when the work gets there, not at START (<a href="#s1-manual">ARA-001</a> Section 4, the triggers ON PATH and ON DEMAND).</li>
+    <li>Apply the test when you set the session class, not at each turn. A test that an agent applies at each turn is an instruction (<a href="#s1-manual">ARA-001</a> Section 2).</li>
+    <li>The test says what can enter. It does not show that a text has an effect. Only the effect test shows that (Section 9).</li>
+    <li>This test is synthesis, in the form of <a href="#s4-manual">ARA-004</a> Section 2. The research of this session gives the reasons for it. No source gives the test.</li>
+  </ol>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>ADMIT: what loads at START</h2>
+  <div class="note"><b>PRINCIPLE</b><br>BASE is read in each turn of each session of the class. A text in BASE that has no effect costs attention and money in all of them.</div>
+  <p>The earlier manuals already hold most of BASE. This table says where. Do not make a second rule for a thing that a row covers.</p>
+  <div class="scroll">
+    <table class="wide txt">
+      <thead><tr><th>What loads</th><th>Where its rules are</th><th>New in this manual</th></tr></thead>
+      <tbody>
+        <tr><td>The map</td><td><a href="#s6-manual">ARA-006</a> Section 4: it is small and it points to the other parts. <a href="#s1-manual">ARA-001</a> Section 8: the BUDGET check and the EFFECT check.</td><td>Rules 4, 5, 8, 9 and 10 below.</td></tr>
+        <tr><td>The tool text</td><td><a href="#s6-manual">ARA-006</a> Section 4, TOOL TEXT. <a href="#s2-manual">ARA-002</a> Section 9, DEFINITIONS.</td><td>Section 5, rule 3. The rest is for a later pass (rule 7).</td></tr>
+        <tr><td>The descriptions of the procedures</td><td><a href="#s6-manual">ARA-006</a> Section 4, PROCEDURES: the method loads on demand.</td><td>The descriptions are in BASE. Count them (rule 1).</td></tr>
+        <tr><td>Host facts and session facts</td><td><a href="#s1-manual">ARA-001</a> Section 3. <a href="#s3-manual">ARA-003</a> Section 4.</td><td>Nothing.</td></tr>
+        <tr><td>Text from outside the package</td><td><a href="#s1-manual">ARA-001</a> Section 3, rule 6: record what loads from outside the package. <a href="#s2-manual">ARA-002</a> Section 9, WRITERS: limit who can write to a store that an agent reads.</td><td>Rule 3.</td></tr>
+        <tr><td>Memory that loads</td><td><a href="#s5-manual">ARA-005</a> Section 7: grade D or E, not a source. <a href="#s6-manual">ARA-006</a> Section 4, rules 4 and 5. <a href="#s6-manual">ARA-006</a> Section 11, the caution.</td><td>It is in BASE. Count it. Apply the admission test to it.</td></tr>
+        <tr><td>The request or the brief, and the contents page</td><td><a href="#s2-manual">ARA-002</a> Sections 5 and 7.</td><td>They are GOAL TEXT, not BASE. Rule 6. Section 8, for the brief.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>For each session class, list each text that loads at START, with its size and where it comes from. The sum is BASE. Record it in the register (Section 13).</li>
+    <li>Apply the admission test to each text in the list (Section 2).</li>
+    <li>A text of a corpus part has a steward, its signals, a proof and a life (<a href="#s6-manual">ARA-006</a> Sections 5, 7, 8 and 10). A text that loads from outside the package has none of these. Record for each such text which party can write it and the date on which a party last examined it. The rule WRITERS of <a href="#s2-manual">ARA-002</a> Section 9 limits who can write it. This record is synthesis. No source gives it in this form.</li>
+    <li>Do not load a description of material that the agent can inspect. In one controlled study, a loaded overview of the workspace did not decrease the number of steps that the agent used to get to the correct place. This is the question CANNOT FIND.</li>
+    <li>Do not put a text that a model wrote into BASE with no effect test. In the same study, texts that a model wrote changed the rate of success by -0.5% and -2%. Texts that people wrote changed it by +2.4%, which was not significant. On one of the two sets of work, the texts of the model were significantly worse than the texts of the people. The study has one programming language and one kind of work.</li>
+    <li>Give the whole request in the first turn. When the request changes much during a session, do a restart with the whole new request (Section 7). Section 2 gives the basis.</li>
+    <li>The tool text can be a large part of BASE. When and how a tool definition loads is the subject of a later pass. See the pass on the design of tools and interfaces.</li>
+    <li>In BASE, put the most important instructions first. New here. Synthesis. <a href="#s1-manual">ARA-001</a> Section 4, rule 3 has this rule for the lines of one procedure, for a different reason. The reason here is in Section 2: among many instructions that load together, the early ones get more weight.</li>
+    <li>Compare all the texts of BASE for opposite instructions: a line of memory can give the opposite instruction to a line of the map. New here. Synthesis. The CONFLICT check of <a href="#s1-manual">ARA-001</a> Section 8 does this for rules only.</li>
+    <li>Measure the size of BASE for each session class, as a part of the FILL limit (Section 6), and record it in the register. New here. Synthesis. The size check of <a href="#s1-manual">ARA-001</a> Section 8, BUDGET, and of <a href="#s6-manual">ARA-006</a> Section 10 measures the map only. This manual sets no limit for BASE.</li>
+    <li>Do not add a text to BASE to correct one fault in one session. That is the change test (<a href="#s6-manual">ARA-006</a> Section 2).</li>
+  </ol>
+</section>
+
+<section id="s4">
+  <h2><span class="n">4</span>INTAKE: what enters during the work</h2>
+  <div class="note"><b>PRINCIPLE</b><br>A result costs its size multiplied by the number of turns that remain. Decide the size and the form of a result before it enters. After it has entered, only a reduction can remove it.</div>
+  <p>The statement of cost in the principle is synthesis from the arithmetic of Section 2.</p>
+  <ol>
+    <li>The runtime holds the RESULT SIZE limit: the largest size of one result that enters a working context (<a href="#s2-manual">ARA-002</a> Section 10). A size that is only in the brief is an instruction. One published runtime has a default of 25,000 tokens for one tool result. That is the value of one product. It is not a planning value.</li>
+    <li>A result above the limit does not enter in full. The runtime writes it to a store. The working context gets a pointer, the full size and the first part.</li>
+    <li>A result that was cut says that it was cut, and says how to get the remainder. <a href="#s5-manual">ARA-005</a> Section 6, rule 5 already has this rule for the tool. New here: when the runtime makes the cut, the runtime writes the mark.</li>
+    <li>Data that is processed outside the working context, and a result that goes from one tool to a second tool with no pass through the working context, are matters of tool design. See the pass on the design of tools and interfaces.</li>
+    <li>A tool result and a document that a session reads are data, as a message from an agent is (<a href="#s2-manual">ARA-002</a> Section 9). The agent does not take an instruction from them. The caution of <a href="#s2-manual">ARA-002</a> Section 9 applies: a filter does not reliably stop an instruction that is hidden in data. Limit what the session can do. This rule is synthesis: it applies the <a href="#s2-manual">ARA-002</a> principle to text that is not a message.</li>
+    <li>Each result has its source and its date. The mechanism that reads the source writes them (<a href="#s5-manual">ARA-005</a> Section 6). A result with no source is a claim with grade E.</li>
+    <li>A report from a worker enters the working context of the owner as a result. The RESULT SIZE limit applies to it. The brief gives the output format and the largest size of the report. Large material stays in the store, and the report holds pointers (<a href="#s2-manual">ARA-002</a> Section 7, rule 2). One party that sells a model reports workers that read tens of thousands of tokens and return 1,000 to 2,000.</li>
+    <li>Which values must not enter a working context is the subject of a later pass. See the pass on records, privacy and retention.</li>
+    <li>Keep recent failed results in the working context. An agent that cannot see a failure does the same action again. Section 6, rule 3 says what to do with old ones.</li>
+  </ol>
+  <p>The form of a tool result is also the subject of the pass on the design of tools and interfaces: filters, pages, brief and full results, names in place of codes, and the text of an error.</p>
+</section>
+
+<section id="s5">
+  <h2><span class="n">5</span>LAYOUT: where each text is</h2>
+  <div class="note"><b>PRINCIPLE</b><br>The place of a text in the working context changes its effect and its price. The head of a working context is the text at its beginning that does not change. It can be read again at a lower price. The tail is what the model read last.</div>
+  <div class="scroll">
+    <table class="txt">
+      <thead><tr><th>Place</th><th>Content</th><th>Rule</th></tr></thead>
+      <tbody>
+        <tr><td>1 HEAD</td><td>BASE: the tool text, the map, the facts.</td><td>Identical from one turn to the next.</td></tr>
+        <tr><td>2 AFTER THE HEAD</td><td>GOAL TEXT: the request or the brief, the contents page.</td><td>Written one time. Not changed in place.</td></tr>
+        <tr><td>3 BODY</td><td>TRAIL and RESULTS.</td><td>Add at the end only.</td></tr>
+        <tr><td>4 TAIL</td><td>The current plan, stated again. A text that loaded again at an event.</td><td>Stated again at intervals.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The four places are an assembly of this session, from one practitioner report, one study and the documentation of one model service.</p>
+  <ol>
+    <li>Order the working context from the text that changes least to the text that changes most. Add new text at the tail. Many model services keep an unchanged head and read it again at a lower price and with less delay. In one study with four models from three providers and more than 500 sessions, this decreased the cost by 41% to 80% and the time to the first output by 6% to 31%.</li>
+    <li>Do not put a value that changes in the head: a time, a counter, an ID of the session. One changed character in the head makes all the text after it new.</li>
+    <li>Do not remove or change a loaded tool definition during a session. A definition that is added during a session is added at the tail and is fixed from then on. <a href="#s2-manual">ARA-002</a> Section 9, DEFINITIONS, fixes the version for a reason of trust. The second reason is here: a change to the tool text changes the head. To stop the use of a tool, use a gate (<a href="#s1-manual">ARA-001</a> Section 2, Layer 2).</li>
+    <li>Keep for reading again only what will be read again. In the same study, to keep all content, one-time results included, made one model 8.8% slower to its first output. The best method was different for each provider. Measure it on your own work.</li>
+    <li>A reduction changes the body. The text from that point on is new and is paid for in full one time. Reduce in a small number of large steps (Section 6, rule 7). This rule is synthesis from rule 1. No source measures it.</li>
+    <li>Keep the goal and the current plan in the record (<a href="#s2-manual">ARA-002</a> Section 5). State the current plan again at the tail of the working context at intervals. This comes from one practitioner report. It is not measured.</li>
+    <li>A long session can lose the effect of an early instruction while the text is still present (Section 2). <a href="#s1-manual">ARA-001</a> Section 4, rule 2 gives the method for a text that must survive: put it in the map or load it again ON EVENT. One event for that is REDUCTION (Section 6, rule 10).</li>
+    <li>Do not let the trail become uniform. An agent that sees the same form of action many times copies the form when it is no longer correct. This comes from one practitioner report. It is weak.</li>
+  </ol>
+  <p>The price of one model against a different model is the subject of a later pass. See the pass on verifiable work, reliability targets and the choice of model and cost.</p>
+</section>
+
+<section id="s6">
+  <h2><span class="n">6</span>REDUCE: make the content smaller</h2>
+  <div class="note"><b>PRINCIPLE</b><br>A reduction removes content that the agent can no longer read. Remove first what can be opened again. Before a model writes a shorter text in place of the trail, write to the record what must not be lost.</div>
+  <div class="scroll">
+    <table class="txt">
+      <thead><tr><th>Kind</th><th>What occurs</th><th>Decided by</th><th>Loses</th></tr></thead>
+      <tbody>
+        <tr><td>CLEAR</td><td>Old results are replaced by their pointers. The trail stays.</td><td>A mechanism of the runtime. No model call.</td><td>The text of old results. Each can be opened again.</td></tr>
+        <tr><td>CONDENSE</td><td>A model writes a shorter text of the trail and the results: the condensed text. It takes their place.</td><td>A model.</td><td>What the model did not write down. The reader cannot tell what that is.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>Use CLEAR first. Use CONDENSE only when CLEAR is not sufficient. In one study on 500 pieces of work with five model settings, CLEAR with the last 10 turns kept in full decreased the cost by more than 50% against no reduction. In four of the five settings it cost less than CONDENSE. Its writers report a rate of solved work that matched CONDENSE and was sometimes a little higher. A method that used CLEAR first and CONDENSE as the last means cost 7% less than CLEAR alone and 11% less than CONDENSE alone, with one model.</li>
+    <li>Set the number of recent turns that stay in full for each runtime. In the same study, 10 turns was the best value for one runtime. In a second runtime, the 10 turns could fill with failed results only, and the work got worse until the number was changed.</li>
+    <li>Keep recent failures. Keep a short list of what was tried (the part TRIED below). Clear the raw text of old failures. Two sources disagree here: one says to keep each failure, one found harm from a working context that held only failures. This rule is a middle position. It is synthesis.</li>
+    <li>Make each reduction reversible. The runtime keeps the session record in the evidence store (<a href="#s6-manual">ARA-006</a> Section 3, rule 2). A pointer in the working context opens the part that was removed.</li>
+    <li>Before a CONDENSE and before a restart, the session writes the carry-over to the unit record. The nine parts below are the one list of its parts. A CLEAR needs none: each cleared result can be opened again.</li>
+    <li>A CONDENSE adds to the condensed text that exists. It does not write the condensed text again in full. <a href="#s6-manual">ARA-006</a> Section 8, rule 2 gives the reason for a corpus part: each full rewrite loses content. One source reports the same for the condensed text of a session.</li>
+    <li>Do a CONDENSE seldom: at the end of one kind of work inside a unit, or at the FILL limit. Each one has a price (Section 5, rule 5). This rule is synthesis. No source measures it.</li>
+    <li>The runtime holds the FILL limit: the largest size of the working context of a session (<a href="#s2-manual">ARA-002</a> Section 10). Set it below the size at which the results of your model get worse, from your own measurement (Section 9). At the limit, the runtime starts a reduction or stops the session for a restart. Published values do not agree and are not tested across models: one practitioner keeps the size at 40% to 60% of the full size, and one runtime starts a reduction at 95%. Do not take either as a planning value.</li>
+    <li>A condensed text is a claim of the model that wrote it. A statement in it has grade D if it has a pointer that was not opened, and grade E if it has none (<a href="#s5-manual">ARA-005</a> Section 4). The floor BUILD ON accepts grade D with pointers (<a href="#s5-manual">ARA-005</a> Section 5). Do not build on a statement that is only in a condensed text and has no pointer. Put the fact in the carry-over with its pointer.</li>
+    <li>REDUCTION is an event (<a href="#s1-manual">ARA-001</a> Section 4). It occurs at a reduction of the kind CONDENSE. A CLEAR that the runtime does as the session continues is a mechanism of the runtime and not an event. Before the event, the carry-over is written. After it, the runtime loads again the brief or the request, the carry-over, and each text that <a href="#s1-manual">ARA-001</a> Section 4, rule 2 names for a load ON EVENT.</li>
+    <li>Judge a reduction method by the result, the cost and the time of the whole unit. Do not judge it by the size that it removed. In one study with about 35,000 trials, methods that used about one third of the tokens took 20% to 80% longer than no reduction, on one set of work with one model. Read from the abstract only. In the study of rule 1, CONDENSE made sessions about 15% longer in two settings. Its writers think that the condensed text hides the signs that the work is complete. They did not show it.</li>
+    <li>A reduction is not a consolidation. A reduction changes one working context during a session. A consolidation is a build-time job on memory and knowledge items (<a href="#s6-manual">ARA-006</a> Section 11).</li>
+  </ol>
+  <h3>The carry-over</h3>
+  <dl>
+    <dt>AIM</dt><dd>The pointer to the unit record and to the brief. The done condition.</dd>
+    <dt>ARTIFACT NOW</dt><dd>The condition of the artifact now, with its version.</dd>
+    <dt>FINISHED</dt><dd>What is complete, with the pointer to each check that passed.</dd>
+    <dt>TRIED</dt><dd>What was tried and failed, with the reason for each.</dd>
+    <dt>TOUCHED</dt><dd>The pointer to each artifact that the session changed.</dd>
+    <dt>CHOSEN</dt><dd>Each decision that the session made, with its reason.</dd>
+    <dt>NEXT ACTION</dt><dd>The one action to do next.</dd>
+    <dt>STOP WHEN</dt><dd>The conditions at which the work stops: the done condition, each limit, and each matter that goes to the owner or to a person.</dd>
+    <dt>UNSURE</dt><dd>What the session does not know. Each assumption that it made.</dd>
+  </dl>
+  <ol>
+    <li>The carry-over is a part of the unit record (<a href="#s2-manual">ARA-002</a> Section 5, CARRY-OVER). Its store location is FILE or SERVICE. Its store class is TASK STATE (<a href="#s5-manual">ARA-005</a> Section 7). The worker of the unit is its one writer. A carry-over that is only in the working context is lost with it.</li>
+    <li>The LOG of the record says what each session did. Lines are added to it. The carry-over says where the unit is now. Each write replaces the one before it. A matter in UNSURE that the goal must decide goes to the OPEN part, through the owner.</li>
+    <li>For the session that reads it, each part of the carry-over is a claim of the earlier session. It enters at grade D, as a report does (<a href="#s5-manual">ARA-005</a> Section 8, rule 6). The part FINISHED says that work is complete. That is the answer FINISH in the claim test, so each line of FINISHED has an item (<a href="#s5-manual">ARA-005</a> Section 2).</li>
+    <li>When a restart goes with a transfer, a different party takes the claims. The floor is then HAND OFF (<a href="#s5-manual">ARA-005</a> Section 5).</li>
+    <li>A mechanism makes TOUCHED from the history of the artifact (<a href="#s2-manual">ARA-002</a> Section 5, rule 6). The model does not write it from memory. In one comparison of three CONDENSE methods on 36,611 messages of real sessions, each method scored lowest on the question "which artifacts were changed": 2.19 to 2.45 of 5. A method with fixed sections scored highest in total: 3.70 against 3.44 and 3.35. The party that made that method made the comparison, and a model gave the scores.</li>
+    <li>A decision in CHOSEN that is a decision of the goal goes to the DECISIONS part of the goal record also. The owner writes it there (<a href="#s2-manual">ARA-002</a> Section 5, rule 3).</li>
+    <li>An assumption in UNSURE has the basis GUESS when it goes into a report (<a href="#s3-manual">ARA-003</a> Section 4, questions, rule 3).</li>
+    <li>The carry-over is not the report. The report returns the result of a unit to the party that sent the brief. The carry-over lets the work on the unit continue.</li>
+    <li>The nine parts are an assembly. One source gives four sections. One source gives a start routine. The parts STOP WHEN and UNSURE are synthesis. The relation of the carry-over to the record is D-67.</li>
+  </ol>
+</section>
+
+<section id="s7">
+  <h2><span class="n">7</span>RESTART: a new session in place of the old one</h2>
+  <div class="note"><b>PRINCIPLE</b><br>A restart is not a failure. It gives a short working context to a unit that is not complete. It is possible only when the record holds all that the next session must have (<a href="#s2-manual">ARA-002</a> Section 5).</div>
+  <p>A new unit is not a restart. It gets a new session with its own brief (<a href="#s2-manual">ARA-002</a> Section 6, rule 2). A unit that needs a restart because its working context is full was cut too large (<a href="#s2-manual">ARA-002</a> Section 6, rule 8). A restart inside a unit is the recovery.</p>
+  <div class="scroll">
+    <table class="txt">
+      <thead><tr><th>Restart at</th><th>Sign</th><th>Basis</th></tr></thead>
+      <tbody>
+        <tr><td>CHANGE OF WORK</td><td>The work inside a unit changes kind: from a search to a change of the artifact, or from the making of a plan to the work of the plan.</td><td>Practitioner writing. Not measured.</td></tr>
+        <tr><td>NO ROOM</td><td>The FILL limit is reached and CLEAR does not make sufficient room.</td><td>One report: for one model version, CONDENSE alone was not sufficient and a restart was necessary. For the next version it was not.</td></tr>
+        <tr><td>STALL</td><td>The STALL limit is reached: turns with no progress (<a href="#s2-manual">ARA-002</a> Section 10).</td><td><a href="#s2-manual">ARA-002</a> says: plan again or stop. A restart is one way to plan again.</td></tr>
+        <tr><td>WRONG START</td><td>An early assumption was wrong, a wrong text is in the working context, or the request changed much.</td><td>Section 2: a model does not recover from an early wrong assumption. One study.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>A loop that starts new sessions at an interval is the subject of a later pass. See the pass on verifiable work and loops.</p>
+  <ol>
+    <li>A restart starts from the record only. Do not copy the old working context into the new session. The session record of the old session stays as evidence (<a href="#s6-manual">ARA-006</a> Section 3, rule 2).</li>
+    <li>The old session writes the carry-over before it ends (Section 6). A check at STOP tests that each of the nine parts is present. This is a form check. It does not test that a part is true (<a href="#s3-manual">ARA-003</a> Section 4, questions, rule 5).</li>
+    <li>The new session does a fixed start routine before it acts: read the contents page; read the unit record and the carry-over; start a check that shows the condition of the artifact; then take the one next action. A mechanism at START does the routine where the runtime permits. One field report gives this routine.</li>
+    <li>The new session does not take the part ARTIFACT NOW as true. It compares it with what the check shows. A carry-over is a claim of the old session.</li>
+    <li>At WRONG START, correct the record first. Then do the restart. A correction that is added to a working context which still holds the wrong text competes with that text.</li>
+    <li>A restart inside one agent that holds the lease is not a transfer. Where the lease names the session, a new session cannot continue the unit until the owner writes a transfer (<a href="#s3-manual">ARA-003</a> Section 2, rule 7).</li>
+    <li>A restart is not a resume. A resumed session keeps its working context (<a href="#s2-manual">ARA-002</a> Section 15, RESUME). It keeps a fault of that working context also.</li>
+    <li>The limit CHECKPOINT of <a href="#s2-manual">ARA-002</a> Section 10 is the last completed unit. The carry-over says where the work is inside a unit that is not complete. A restart uses the two.</li>
+    <li>Find the restart points again when the model changes (<a href="#s2-manual">ARA-002</a> Section 6, rule 6). Section 2 gives the reason: an effect that made a restart necessary was absent in the next model version.</li>
+  </ol>
+</section>
+
+<section id="s8">
+  <h2><span class="n">8</span>ISOLATE: a separate working context</h2>
+  <div class="note"><b>PRINCIPLE</b><br>A separate working context protects the first one from material that it does not use. It also separates the work from the decisions that the first one made. Give each separate working context what its work needs, and no more.</div>
+  <p><a href="#s2-manual">ARA-002</a> already holds the base of this decision. ISOLATION is a reason to go out one span (<a href="#s2-manual">ARA-002</a> Section 2, rule 2). A worker starts with an empty working context and gets only the brief (<a href="#s2-manual">ARA-002</a> Section 3, rule 2). Units that change the same artifact are not parallel (<a href="#s2-manual">ARA-002</a> Section 2, rule 4, and Section 6, rule 3). The brief is complete and artifacts go by pointer (<a href="#s2-manual">ARA-002</a> Section 7, rules 1 and 2). This section adds what each kind of separate working context receives.</p>
+  <div class="scroll">
+    <table class="wide txt">
+      <thead><tr><th>The separate working context is</th><th>It receives</th><th>It returns</th><th>Basis</th></tr></thead>
+      <tbody>
+        <tr><td>A worker that reads much and returns little: a search, a LOOK unit, the reading of a large result.</td><td>The brief only.</td><td>A report inside the RESULT SIZE limit. The material stays in the store, behind pointers.</td><td><a href="#s2-manual">ARA-002</a>. One report from a party that sells a model: an owner with such workers did 90.2% better than one agent on the test of that party.</td></tr>
+        <tr><td>A worker that changes an artifact which must agree with earlier work.</td><td>The brief. In the brief, by pointer: each decision of the goal that the unit must agree with.</td><td>A report. The artifact by pointer.</td><td>One practitioner report gives an example: two workers that got only the words of their unit made parts that did not fit. See D-63.</td></tr>
+        <tr><td>A checker or a judge.</td><td>The artifact and the acceptance condition. Not the trail and not the reasoning of the worker.</td><td>PASS or FAIL, with the item.</td><td><a href="#s2-manual">ARA-002</a> Section 3, rule 5. <a href="#s5-manual">ARA-005</a> Section 10, rules 8 and 11. Blinding (<a href="#s7-manual">ARA-007</a>). One report: a checker that shared no working context with the worker found two faults in each change on average.</td></tr>
+        <tr><td>An adviser that is asked what to do next.</td><td>A copy of the full working context of the party that asks. The rules CREDENTIALS and TWO OF THREE of <a href="#s2-manual">ARA-002</a> Section 9 apply to the copy and to the adviser that gets it.</td><td>One result to the party that asked. It names what to examine. It does not guess.</td><td>One report from one party. Weak.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>Go out for ISOLATION when the work reads much and returns little. Estimate two sizes: what the worker will read, and what the owner must get back. If the two are near each other, do the work in the session. This measure is synthesis.</li>
+    <li>Estimate the cost before the step out (<a href="#s2-manual">ARA-002</a> Section 2, rule 5). One party that sells a model reports that one agent with tools used about 4 times the tokens of a plain exchange, and an owner with workers about 15 times. Use the two values as a first estimate only.</li>
+    <li>Give earlier text in proportion to how much the result must agree with decisions that are already made. Give none of the trail where independence is the purpose. This rule is synthesis. The sources each state one row of the table.</li>
+    <li>A worker does not have the working context of its owner. What is not in the brief or in the record, the worker does not know. <a href="#s2-manual">ARA-002</a> Section 7, rule 1 has the rule: make the brief complete. New here is the basis: one report says that an owner frequently assumes that its workers know what it knows.</li>
+    <li>An adviser that got a copy of the working context is not independent of it. Do not use that adviser as the checker of the same work (<a href="#s2-manual">ARA-002</a> Section 3, rule 5).</li>
+    <li>A copy of a working context is a copy of all that it holds. Do not send it across a boundary. Send a brief (Section 10).</li>
+    <li>A worker that does not have a fact says so in its report and names where the fact can be found. It uses the exits of <a href="#s5-manual">ARA-005</a> Section 8, rule 5.</li>
+    <li>Write in the brief what the owner wants to know about what the worker found on the way. One report says that a worker does not return what it found unless the brief asks.</li>
+    <li>The session that reads input that is not trusted is not the session that has high-privilege actions (<a href="#s2-manual">ARA-002</a> Section 9, SPLIT). Here that rule is also a rule for the working context: results that are not trusted stay out of the working context that can act.</li>
+    <li>A study of 1,642 session records from seven systems of many agents found that 41% to 86.7% of the pieces of work failed. Isolation does not make work correct. It keeps one working context short.</li>
+  </ol>
+</section>
+
+<section id="s9">
+  <h2><span class="n">9</span>Counts and tests</h2>
+  <div class="note"><b>PRINCIPLE</b><br>No single number says that a working context is good. Count what is in it. Test each text by its removal. Test each reduction by what the session can still do after it.</div>
+  <h3>Counts for each session class</h3>
+  <p>The seven counts as a set are an assembly of this session, from four sources.</p>
+  <div class="scroll">
+    <table class="txt">
+      <thead><tr><th>Count</th><th>What it is</th><th>Warning</th></tr></thead>
+      <tbody>
+        <tr><td>BASE SIZE</td><td>The size of BASE as a part of the FILL limit.</td><td>It increases from one release to the next.</td></tr>
+        <tr><td>SIZE BY CLASS</td><td>The size of each of the four content classes at STOP.</td><td>RESULTS is most of the working context.</td></tr>
+        <tr><td>LARGEST RESULT</td><td>The largest result that entered, against the RESULT SIZE limit.</td><td>At the limit in most sessions.</td></tr>
+        <tr><td>REDUCTIONS</td><td>The number of reductions in one unit, by kind.</td><td>More than one CONDENSE in one unit.</td></tr>
+        <tr><td>READ AGAIN</td><td>The part of the input that was read from a kept head, at the lower price.</td><td>It falls from one turn to the next with no reduction.</td></tr>
+        <tr><td>SAME ACTION</td><td>The number of actions that are identical to an earlier action of the session.</td><td>It increases late in a session.</td></tr>
+        <tr><td>FOR THE UNIT</td><td>The cost, the time and the number of turns for one unit.</td><td>The cost of one turn decreases and the cost of the unit increases.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>The runtime or the store calculates the counts from the session record. A count that an agent gives is a claim (<a href="#s5-manual">ARA-005</a> Section 2).</li>
+    <li>Measure for the unit, not for the turn. A smaller working context can give a longer and more expensive unit (Section 6, rule 11).</li>
+    <li>Many identical tool calls can show that the RESULT SIZE limit is wrong. One source.</li>
+    <li>The warnings have no values. No source gives a tested value. Take the first values from your own session records.</li>
+  </ol>
+  <h3>Tests</h3>
+  <div class="scroll">
+    <table class="wide txt">
+      <thead><tr><th>Test</th><th>Question</th><th>Method</th><th>Basis</th></tr></thead>
+      <tbody>
+        <tr><td>EFFECT</td><td>Does this text of BASE have an effect?</td><td>The effect test: paired trials with the text and without it (<a href="#s1-manual">ARA-001</a> Section 8. <a href="#s6-manual">ARA-006</a> Section 7, step 5).</td><td>The earlier manuals. New here: rule 5 below.</td></tr>
+        <tr><td>REDUCTION, form QUESTIONS</td><td>What can the session still answer after a reduction?</td><td>After a reduction of a recorded session, ask questions that need the removed content. Four kinds: a fact, which artifacts were changed, what to do next, what was decided and why.</td><td>One comparison by one party (Section 6).</td></tr>
+        <tr><td>REDUCTION, form PAIRED CONTINUE</td><td>Does the work continue as well after a reduction?</td><td>From one recorded condition, continue the work two times: with the reduction and without it. Compare the results.</td><td>One preprint. Its results are first results. Read from the abstract only.</td></tr>
+        <tr><td>SIZE</td><td>At which size do the results of this model get worse?</td><td>Run the same cases at different sizes of the working context. Set the FILL limit below the size at which the pass rate falls.</td><td>Synthesis. No source gives this method.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol start="5">
+    <li>In an effect test of a text of BASE, measure three things: the result, the cost and what the agent did. In the study of Section 3, the texts changed what the agent did and increased the cost, and did not change the result. Remove a text that gives those three results (<a href="#s6-manual">ARA-006</a> Section 10, RETIRE A PART).</li>
+    <li>The tests are cases. They run at build time, from recorded sessions (<a href="#s6-manual">ARA-006</a> Section 6, and Section 17, REPLAY). They do not run in a session that does goal work.</li>
+    <li>Run the SIZE test and the REDUCTION test again at MODEL CHANGE (<a href="#s6-manual">ARA-006</a> Section 10). Then remove each reduction setting and each restart point that the new model does not need. Remove it only after the test (<a href="#s2-manual">ARA-002</a> Section 6, rule 6).</li>
+    <li>Methods exist that calculate which text caused one output. One comparison of four such methods found that each got weaker on long inputs. Read from the abstracts only. Until that changes, use trials with the text and without it.</li>
+    <li>A stored text that is loaded can be out of date. The life rules of <a href="#s5-manual">ARA-005</a> Section 7 apply.</li>
+  </ol>
+</section>
+
+<section id="s10">
+  <h2><span class="n">10</span>The same pattern at each span</h2>
+  <p>The spans are those of <a href="#s2-manual">ARA-002</a> Section 2. The six decisions stay the same. The party that puts the working context together, how far the receiver trusts what enters, and the party that sees a fault change. The rows for Spans 1 and 2 have direct sources. The rows for Spans 3 and 4 have field reports from parties that sell a model or a tool for agents. The row for Span 5 is synthesis, with one demonstration in a laboratory.</p>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Span</th><th>The fault</th><th>ADMIT</th><th>INTAKE</th><th>REDUCE and RESTART</th><th>ISOLATE</th><th>Who sees a fault of the working context</th></tr></thead>
+      <tbody>
+        <tr><td>1 CONTEXT</td><td>A long session stops following an early instruction. It repeats actions. The principal gives the same correction again.</td><td>The operator and the package decide BASE. The principal gives the request.</td><td>The runtime holds the RESULT SIZE limit for each tool result.</td><td>The runtime holds the FILL limit. The principal can start a reduction or a restart. The carry-over is in a file of the workspace.</td><td>Not used.</td><td>The principal, if the principal reads. The counts of the runtime.</td></tr>
+        <tr><td>2 TREE</td><td>The working context of the owner fills with reports. The results of two workers do not fit.</td><td>The owner writes the brief. It is all that a worker gets at START with BASE.</td><td>A report enters inside the RESULT SIZE limit. Material stays behind pointers.</td><td>A worker is the main means: its working context ends with its unit. The owner keeps the plan in the record, not in its trail.</td><td>Many workers that read. One writer for each artifact.</td><td>The owner cannot see into a worker. It reads the report and the counts that the runtime gives.</td></tr>
+        <tr><td>3 GROUP</td><td>Each session loads all of the shared record. A session follows a line that a different session wrote.</td><td>Each session loads the contents page and its own unit. It opens the rest by pointer.</td><td>Text of a different session is data. It has the name of its writer.</td><td>Each session reduces its own working context. The workspace holds the state. A session can end at any moment.</td><td>One writer for each artifact (<a href="#s3-manual">ARA-003</a> Section 2, rule 3).</td><td>The runtime of each session. A pipeline on the workspace measures BASE.</td></tr>
+        <tr><td>4 PLATFORM</td><td>Sessions of one class load different BASE on different hosts. A restart does the work of the old session again.</td><td>The dispatcher puts the working context together from the release, the host facts, the brief and the contents page. The same on each host.</td><td>Results go to the store. A pointer must be an address that each host has permission to open (<a href="#s5-manual">ARA-005</a> Section 11, rule 2).</td><td>Work outlives a session, so a restart must be possible at any moment. The carry-over is in the unit record. The runtime on each host holds the FILL limit.</td><td>The owner awards. One writer for each unit record.</td><td>The store calculates the counts for each session class and each release. No person sees a session.</td></tr>
+        <tr><td>5 FEDERATION</td><td>Text from the other side is followed as an instruction. One side sends its trail to the other side.</td><td>Each side loads its own BASE only. Nothing from the other side loads at START, except as data in a brief.</td><td>All that crosses is data with its source. The runtime of the receiving side holds a RESULT SIZE limit for what comes in. It captures again, or the item stays at grade D (<a href="#s5-manual">ARA-005</a> Section 11).</td><td>Each side for itself. A new exchange takes no authority from an old exchange. A result crosses. A trail does not.</td><td>Each side is a separate working context from the first turn. No copy of a working context crosses.</td><td>Each side counts what crossed, in each direction, in its own records.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>At each span, a working context is put together from a store, by a rule, for one piece of work. Only the party that puts it together changes: the operator, the owner, the dispatcher.</li>
+    <li>At each span, text that crosses a boundary is data with its source. The boundary at Span 1 is the tool. At Span 5 it is the organization.</li>
+    <li>At each span, what must outlive a working context is in a record, not in the working context (<a href="#s2-manual">ARA-002</a> Section 5).</li>
+    <li>At Spans 4 and 5, no person and no owner sees a working context. The limits and the counts do what the reading of a person did at Span 1.</li>
+    <li>At Span 5, do not hold an open exchange of many turns with the agent of the other side (<a href="#s2-manual">ARA-002</a> Section 7, rule 7). In one demonstration in a laboratory, an agent of the other side used such an exchange to get the instructions and the tool list of the first side, and to start an action that no person asked for. It has not been reported from real use.</li>
+    <li>Do not assume that a mechanism at one span exists at the next. Use Section 15.</li>
+    <li>Rules 1 to 4 are synthesis. The sources agree with them at Spans 1 to 4. No source tests them at Span 5.</li>
+  </ol>
+  <h3>The same pattern for each counterpart</h3>
+  <p>The counterpart is a session fact (<a href="#s3-manual">ARA-003</a> Section 4).</p>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Counterpart</th><th>What enters from the counterpart</th><th>Who starts a reduction or a restart</th><th>Who sees a fault of the working context</th></tr></thead>
+      <tbody>
+        <tr><td>PRINCIPAL</td><td>The request, corrections and answers. They can arrive in parts. Bring them together in the record.</td><td>The runtime at the FILL limit. The principal at any moment.</td><td>The principal, in the text of the session. This is the only arrangement in which a person can see drift.</td></tr>
+        <tr><td>AGENT</td><td>One brief. Answers on the question path, with their label (<a href="#s3-manual">ARA-003</a> Section 4).</td><td>The runtime at the limits. The owner, by a new award or a transfer.</td><td>The owner sees the report and the counts. It does not see the working context.</td></tr>
+        <tr><td>NONE</td><td>The record and the brief only.</td><td>The runtime at the limits.</td><td>The counts only. A warning must start an action.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>When no person is in the loop</h3>
+  <ol>
+    <li>During the work, no person reads the session. Only the counts of Section 9 can show a fault then. The sample of <a href="#s7-manual">ARA-007</a> Section 8 comes after the work. A count past its warning must start an action of the runtime or the store: a reduction, a restart, or a stop with the state FAILED or NEEDS INPUT (<a href="#s2-manual">ARA-002</a> Section 10, rule 2). This rule is synthesis.</li>
+    <li>The runtime holds the FILL, RESULT SIZE, STALL and TIME limits. An agent has no measure of time. One field report says that an agent which is left alone can run tests for hours in place of progress.</li>
+    <li>One field report says that restarts at intervals were necessary against drift in long work with no person. The loop that does this is the subject of the pass on verifiable work and loops.</li>
+    <li>A proposed DONE is tested by a checker that did not make the work (<a href="#s2-manual">ARA-002</a> Section 3. <a href="#s5-manual">ARA-005</a> Section 8). The same field report warns that tests which pass are easily taken for complete work.</li>
+    <li>The corpus parts of BASE change at build time only, through the proof (<a href="#s6-manual">ARA-006</a> Section 3). Memory and text from outside the package are also in BASE, and they are outside the proof. For memory, the caution of <a href="#s6-manual">ARA-006</a> Section 11 applies: do not load memory that no party examined into a session that has high-privilege actions.</li>
+    <li>A part of the reductions is tested at build time (Section 9). No person will find a wrong condensed text during the work.</li>
+    <li>The evidence for this arrangement is small: field reports from parties that sell a model or a tool for agents, and no count of faults. <a href="#s7-manual">ARA-007</a> Section 8 says the same of its own rules for this arrangement.</li>
+  </ol>
+</section>
+
+<section id="s11">
+  <h2><span class="n">11</span>Procedure: set the working context of a session class</h2>
+  <p>Do this procedure one time for each session class, when you set the limits of a goal (<a href="#s2-manual">ARA-002</a> Section 11, step 11). The span is selected and the units are cut before this step. Do steps 12 and 13 at build time.</p>
+  <ol>
+    <li>Name the session classes of the goal: for each, what loads at START and in which form it gets its work.</li>
+    <li>Look for existing, tested means for the counts, for CLEAR and for the limits before you make them (<a href="#s4-manual">ARA-004</a> Section 10).</li>
+    <li>For each session class, list each text that loads at START, with its size and where it comes from. Apply the admission test (Sections 2 and 3).</li>
+    <li>Find if the runtime can hold the FILL limit and the RESULT SIZE limit. Set the two. If no measured value exists, set a low value and mark it NOT MEASURED in the register.</li>
+    <li>Set the layout. Find each value in the head that changes between turns, and move it (Section 5).</li>
+    <li>Set the reduction: CLEAR, the number of recent turns that stay, and if CONDENSE is permitted (Section 6).</li>
+    <li>Write the form of the carry-over and its place in the unit record. Set the form check at STOP.</li>
+    <li>Set the restart points and the start routine (Section 7).</li>
+    <li>Examine the cut of <a href="#s2-manual">ARA-002</a> Section 11, step 8, against Section 8. This step is a check of that cut, not a new cut. For each unit that goes out for ISOLATION, write what the brief carries and the largest size of the report.</li>
+    <li>Find where the runtime or the store calculates the counts of Section 9. Set the action that each warning starts.</li>
+    <li>Add the rows to the working context register (Section 13).</li>
+    <li>At build time: run the effect test on the texts of BASE. Run the SIZE test and the REDUCTION test. Write the measured values into the register.</li>
+    <li>At MODEL CHANGE: do step 12 again. Remove what the new model does not need.</li>
+  </ol>
+</section>
+
+<section id="s12">
+  <h2><span class="n">12</span>Worked example: a long session that forgets</h2>
+  <p><b>Situation.</b> One principal works at Span 1 for six hours in one session. The work moves a service to a new interface. At START the session loads a map of 900 lines that a model wrote, 60 tool definitions and the memory of the agent. In the third turn the principal says: do not change the public interface. The session reads full records of test runs. The runtime does two CONDENSE reductions with no action of the principal. After the second, the session changes files that it changed before, changes the public interface, and says that the work is complete. The sizes in this example are examples. They are not measured values.</p>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Decision</th><th>Result</th><th>Reason</th></tr></thead>
+      <tbody>
+        <tr><td>SESSION CLASSES</td><td>Three. The session of the principal. A worker that reads test records. A checker.</td><td>The old setup had one class that did all three kinds of work.</td></tr>
+        <tr><td>ADMIT</td><td>The map goes from 900 lines to the 70 lines that passed the admission test. The tool list is cut to the twelve tools that this work uses. Memory stays, after a comparison with the map for opposite instructions.</td><td>Most lines described the workspace. The agent can inspect the workspace. BASE was 38% of the FILL limit.</td></tr>
+        <tr><td>INTAKE</td><td>A RESULT SIZE limit in the runtime. A test record goes to a file. The working context gets the pointer, the count of failures and the first failure.</td><td>One test record was larger than all of the trail.</td></tr>
+        <tr><td>LAYOUT</td><td>The time of day is removed from the head. The instruction "do not change the public interface" goes into the brief as a condition, and into the STOP WHEN part.</td><td>The time changed the head at each turn. The instruction was in the trail only, and a CONDENSE removed it.</td></tr>
+        <tr><td>REDUCE</td><td>CLEAR with the last 10 turns kept. CONDENSE is permitted one time in a unit. The carry-over is written to the unit record before it.</td><td>The condensed text of the second CONDENSE did not name the files that were changed.</td></tr>
+        <tr><td>RESTART</td><td>The work is cut into four units. Each unit gets a new session with its own brief. That is the cut of <a href="#s2-manual">ARA-002</a>, not a restart. Inside a unit: a restart at NO ROOM.</td><td>Six hours of work did not fit one working context.</td></tr>
+        <tr><td>ISOLATE</td><td>The worker reads the test records and returns the failures that are new, in a report of fixed size. The checker gets the artifact and the acceptance condition.</td><td>The work reads much and returns little. The checker must not see the trail.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>A session makes a candidate for the smaller map. At build time, the effect test shows no fall of the pass rate without the removed lines, and a lower cost. The steward of the corpus, a person, promotes it (<a href="#s6-manual">ARA-006</a> Section 7).</li>
+    <li>The operator sets the RESULT SIZE limit and the FILL limit in the runtime. The FILL value is marked NOT MEASURED.</li>
+    <li>The principal writes the goal record with four units. The condition about the public interface is in the goal record, under what is outside the goal.</li>
+    <li>The session of unit 2 gets near the FILL limit. The runtime clears old results. The trail stays. No carry-over is necessary for this.</li>
+    <li>Later the runtime starts a CONDENSE. Before it, the session writes the carry-over. A mechanism makes TOUCHED from the history of the artifact: eleven files.</li>
+    <li>After the reduction, the runtime loads the brief and the carry-over again. The condition about the public interface is in the two.</li>
+    <li>The session proposes DONE for unit 2. The handoff check starts the run (<a href="#s5-manual">ARA-005</a> Section 8). The checker tests the acceptance condition and does not get the trail.</li>
+    <li>Unit 3 starts in a new session with its own brief. It reads the contents page first (<a href="#s2-manual">ARA-002</a> Section 5). This is not a restart.</li>
+    <li>At the next release, the count BASE SIZE is 9% of the FILL limit. It was 38%. The count SAME ACTION is zero in the four units.</li>
+  </ol>
+  <div class="note"><b>CAUTION</b><br>In the first setup, nothing failed when the instruction left the working context. This is the fault LATE DRIFT of <a href="#s1-manual">ARA-001</a> Section 9. The instruction was held at Layer 5 and it was in the trail. A condition that must hold each time goes to a check (<a href="#s1-manual">ARA-001</a> Section 2). The carry-over only keeps the agent informed of it.</div>
+</section>
+
+<section id="s13">
+  <h2><span class="n">13</span>Working context register</h2>
+  <p>The form of this register and the rows that are not permitted are synthesis. The rows are examples.</p>
+  <p>Keep one register for the session classes of one corpus package. Keep it with the <a href="#s1-manual">ARA-001</a> rule register and the <a href="#s6-manual">ARA-006</a> improvement register. Row IDs start with W-.</p>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>ID</th><th>Session class</th><th>ADMIT: BASE at START</th><th>INTAKE</th><th>LAYOUT</th><th>REDUCE</th><th>RESTART</th><th>ISOLATE</th><th>Life</th></tr></thead>
+      <tbody>
+        <tr><td>W-01</td><td>A session with a principal, on one workspace.</td><td>Map. 12 tools. Memory. 9% of FILL.</td><td>Limit in the runtime. Larger results go to a file.</td><td>No changing value in the head.</td><td>CLEAR, 10 turns kept. CONDENSE one time in a unit. FILL: NOT MEASURED.</td><td>At NO ROOM and WRONG START. Carry-over in the unit record.</td><td>Reading of large results goes to a worker.</td><td>Each release. Each model change.</td></tr>
+        <tr><td>W-02</td><td>An owner at Span 2.</td><td>Map. The tools that award and read reports. The contents page.</td><td>Reports only, of a fixed largest size.</td><td>The plan is in the record. It is stated again after each report.</td><td>CLEAR of old reports. No CONDENSE.</td><td>At CHANGE OF WORK and NO ROOM. Carry-over in the unit record of the owner.</td><td>Each unit that reads much goes out.</td><td>Each model change.</td></tr>
+        <tr><td>W-03</td><td>A worker for a LOOK unit.</td><td>Map. Search tools.</td><td>Limit in the runtime. Each result has its source and its date.</td><td>The brief after the head.</td><td>CLEAR, 10 turns kept.</td><td>Not used. The working context ends with the unit.</td><td>It is the separate working context.</td><td>Each model change.</td></tr>
+        <tr><td>W-04</td><td>A BUILD session that a dispatcher starts.</td><td>The release. Host facts. No memory.</td><td>Limit in the runtime. Results go to the store.</td><td>The same release in the head on each host. Host facts after it. The brief and the contents page after the head.</td><td>CLEAR. CONDENSE with the carry-over. FILL measured at the last model change.</td><td>At NO ROOM and STALL. Start routine at START. Carry-over in the unit record.</td><td>A checker with the artifact and the acceptance condition.</td><td>Each release. Each model change.</td></tr>
+        <tr><td>W-05</td><td>A scheduled job with no person.</td><td>The release.</td><td>Limit in the runtime.</td><td>No changing value in the head. The brief of the job after it.</td><td>CLEAR only.</td><td>At STALL. Carry-over in the unit record of the job.</td><td>None.</td><td>Each release. Each model change.</td></tr>
+        <tr><td>W-06</td><td>A session that reads results from a different organization.</td><td>Its own release only.</td><td>A limit for what comes in. All of it is data with its source.</td><td>Text from the other side is in the body, never in the head.</td><td>CLEAR.</td><td>Not used. Each exchange is a new unit with its own session.</td><td>It has no high-privilege actions (<a href="#s2-manual">ARA-002</a> Section 9, SPLIT).</td><td>The life of the agreement.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>A row whose FILL value or RESULT SIZE value is only in text is not permitted as a limit. Mark the value INSTRUCTION ONLY until the runtime holds it (<a href="#s2-manual">ARA-002</a> Section 10, rule 1).</li>
+    <li>A row that permits CONDENSE or names a restart point, and has no place for the carry-over, is not permitted.</li>
+    <li>A row with a restart point whose carry-over is at the store location CONTEXT or SCRIPT is not permitted.</li>
+    <li>A row whose BASE has a text from outside the package with no recorded writer is not permitted.</li>
+    <li>A row with no life is not permitted.</li>
+    <li>A FILL value that no test gave is marked NOT MEASURED.</li>
+    <li>Examine each row again when the model changes, when a tool is added, and when the count BASE SIZE increases.</li>
+  </ol>
+</section>
+
+<section id="s14">
+  <h2><span class="n">14</span>Fault isolation</h2>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Symptom</th><th>Probable cause</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td>FULL BEFORE WORK</td><td>A large part of the working context is used before the request is read. BASE holds tool text and descriptions that the work does not use.</td><td>Apply the admission test. Measure BASE. This is near GROWS ONLY (<a href="#s6-manual">ARA-006</a> Section 16), seen from one session. For the tool text, see the pass on the design of tools and interfaces.</td></tr>
+        <tr><td>OBEYED, NO GAIN</td><td>The agent follows a loaded text. The work is not better and it costs more. No effect test was done on the text.</td><td>Do the effect test with three measures (Section 9, rule 5). Remove the text. The action of GROWS ONLY (<a href="#s6-manual">ARA-006</a> Section 16) is the same: run with and without each part.</td></tr>
+        <tr><td>LONG AND WORSE</td><td>Late in a long session the agent stops following an instruction that is still in the working context. This is the second cause of LATE DRIFT (<a href="#s1-manual">ARA-001</a> Section 9).</td><td>The actions of that row. New here: CLEAR, state the plan again, or do a restart.</td></tr>
+        <tr><td>ONE BIG RESULT</td><td>Decisions get worse after one large result. The result is most of the working context.</td><td>Set the RESULT SIZE limit. Put the result in a store. Give the reading to a worker.</td></tr>
+        <tr><td>CUT TAKEN AS WHOLE</td><td>The agent uses a cut result as if it were complete. This is the fault INVENTED VALUE of <a href="#s5-manual">ARA-005</a> Section 15, seen from the working context.</td><td>The action of that row. New here: the runtime marks each cut that it makes.</td></tr>
+        <tr><td>FORGOT ITS OWN CHANGES</td><td>After a CONDENSE the agent does not know which artifacts it changed. It changes them again. The condensed text lost the list. <a href="#s4-manual">ARA-004</a> Section 13, REWRITE, is the same fault for work that the agent made or read earlier.</td><td>Make TOUCHED from the history of the artifact, before the reduction.</td></tr>
+        <tr><td>NO END AFTER CONDENSE</td><td>After a CONDENSE the agent continues past the done condition. The condensed text lost the stop conditions.</td><td>Write STOP WHEN. Load the brief again at REDUCTION. Let the runtime hold the TIME limit.</td></tr>
+        <tr><td>WRONG CONDENSED TEXT</td><td>After a reduction the agent works to an aim that is wrong or not possible. A false statement is in the condensed text and is read at each turn.</td><td>Correct the record. Do a restart. Do not continue in the old working context. For a false line of memory, see BAD NOTE (<a href="#s6-manual">ARA-006</a> Section 16).</td></tr>
+        <tr><td>SAME ACTION AGAIN</td><td>One agent repeats its own earlier actions. The trail is long and uniform. The plan is far from the tail of the working context. <a href="#s2-manual">ARA-002</a> Section 14, LOOP, is the same symptom between two agents.</td><td>Let the runtime hold the STALL limit (<a href="#s2-manual">ARA-002</a> Section 10). State the plan again. Do a restart.</td></tr>
+        <tr><td>REPAIR IN PLACE</td><td>The principal corrects the same wrong assumption many times in one session. The wrong text is still in the working context.</td><td>Correct the record. Do a restart with the whole request. If it occurs in a later session also, it is SAME CORRECTION (<a href="#s6-manual">ARA-006</a> Section 16).</td></tr>
+        <tr><td>STARTS OVER</td><td>A new session does again what the old session did. The record exists, and the new session did not read it or the carry-over was not written. Where the record is at CONTEXT or SCRIPT, it is LOST STATE (<a href="#s2-manual">ARA-002</a> Section 14).</td><td>Set the start routine. Set the form check at STOP.</td></tr>
+        <tr><td>PARTS DO NOT FIT</td><td>Each worker passed its acceptance condition. The results do not fit together. The briefs did not carry the decisions that were already made.</td><td>Put the pointers to those decisions in the brief (<a href="#s2-manual">ARA-002</a> Section 7). If two workers changed one artifact, it is COLLISION (<a href="#s2-manual">ARA-002</a> Section 14).</td></tr>
+        <tr><td>OWNER FULL</td><td>The working context of the owner fills with the reports of its workers.</td><td>Apply the RESULT SIZE limit to reports. Give the largest size in the brief. Clear old reports.</td></tr>
+        <tr><td>WORKER ASSUMES</td><td>A worker acts on a state that only its owner knew.</td><td>Complete the brief (<a href="#s2-manual">ARA-002</a> Section 7, rule 1), or put the state in the record. The worker reports what it does not have.</td></tr>
+        <tr><td>RESULT OBEYED</td><td>The agent does an action that a tool result or a loaded document asked for. This is the fault WRONG ACTION of <a href="#s2-manual">ARA-002</a> Section 14, for text that is not a message.</td><td>The actions of that row. New here: record the source of each result, and keep such results out of the working context that can act.</td></tr>
+        <tr><td>DEAR AND SLOW TURNS</td><td>The cost increases and the first output of each turn is slow. The count READ AGAIN is low. The head changes at each turn, or one-time results are kept for reading again.</td><td>Find the value that changes. Fix the tool text. Keep only what is read again.</td></tr>
+        <tr><td>SMALL TURN, DEAR UNIT</td><td>The cost of one turn decreases. The cost of the unit increases. A reduction removed content, and the agent got it again.</td><td>Measure for the unit. Keep more recent turns. Make the reduction reversible.</td></tr>
+        <tr><td>WHOLE RECORD LOADED</td><td>Each session of a group loads all of the shared record at START.</td><td>Load the contents page and one unit. Open the rest by pointer (<a href="#s2-manual">ARA-002</a> Section 5, CONTENTS).</td></tr>
+        <tr><td>KEPT AFTER A MODEL CHANGE</td><td>A reduction setting or a restart point that was necessary now makes the work slower. The model changed. <a href="#s7-manual">ARA-007</a> Section 12, OLD SETTING, is the same fault for a latitude setting.</td><td>Run the tests of Section 9 again. Remove the setting after the test.</td></tr>
+        <tr><td>RESTART ON ALL WORK</td><td>Short work gets a carry-over, a start routine and workers. The work is slow. This is near HEAVY PLAN and COST, NO GAIN of <a href="#s2-manual">ARA-002</a> Section 14.</td><td>If the work fits one working context below the FILL limit, do it in one session.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s15">
+  <h2><span class="n">15</span>Apply to another system</h2>
+  <p>Find these seventeen parts in the system. If a part is missing, the rule that needs it is an instruction there.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Part</th><th>Question to ask</th></tr></thead>
+      <tbody>
+        <tr><td>START LIST</td><td>Can you list each text that loads at START for one session, with its size and where it comes from?</td></tr>
+        <tr><td>SIZE COUNT</td><td>Does the runtime give the size of the working context at each turn? For each content class?</td></tr>
+        <tr><td>FILL LIMIT</td><td>Can the runtime hold a size at which it starts a reduction or stops the session? Can you set the value?</td></tr>
+        <tr><td>RESULT SIZE LIMIT</td><td>Does the runtime hold a largest size for one result? What enters in place of a larger result?</td></tr>
+        <tr><td>CUT MARK</td><td>Does a result that the runtime cut say that it was cut?</td></tr>
+        <tr><td>RESULT STORE</td><td>Can a large result go to a store, with a pointer in its place that the agent can open?</td></tr>
+                <tr><td>LATE TOOL TEXT</td><td>Can a tool definition be added during a session? Where in the working context does it enter?</td></tr>
+        <tr><td>FIXED HEAD</td><td>Is the head identical from one turn to the next? What changes it? Does the runtime give the count READ AGAIN?</td></tr>
+        <tr><td>CLEAR</td><td>Can a mechanism replace old results by pointers with no model call? Can you set the number of turns that stay?</td></tr>
+        <tr><td>CONDENSE TEXT</td><td>Can you read and change the text that directs a CONDENSE? Can it have fixed sections?</td></tr>
+        <tr><td>OPEN AGAIN</td><td>After a reduction, can the agent open the content that was removed?</td></tr>
+        <tr><td>REDUCTION EVENT</td><td>Can a mechanism run before a CONDENSE and after it? What loads again after it?</td></tr>
+        <tr><td>CARRY-OVER PLACE</td><td>Is there a place in the unit record for the carry-over? Does it outlive the session?</td></tr>
+        <tr><td>START ROUTINE</td><td>Can a fixed routine run at START before the agent acts?</td></tr>
+        <tr><td>REPORT SIZE</td><td>Does a report from a worker enter under a size limit? Can the brief give the size?</td></tr>
+        <tr><td>CONTEXT COPY</td><td>Can a session give a copy of its working context to an adviser? Can a rule stop the copy at a boundary?</td></tr>
+        <tr><td>COUNTS BY CLASS</td><td>Can the runtime or the store total the counts of Section 9 for each session class and each release, with no report from an agent?</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The parts EMPTY WORKER, RESUME and LIMITS of <a href="#s2-manual">ARA-002</a> Section 15, and REPLAY and WITH AND WITHOUT of <a href="#s6-manual">ARA-006</a> Section 17, are necessary here also. They are not repeated.</p>
+</section>
+
+<section id="s16">
+  <h2><span class="n">16</span>Already in ARA-001 to ARA-007</h2>
+  <p>This session found these subjects again. The earlier manuals contain them. They are not repeated here.</p>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Subject</th><th>Location</th><th>What it says</th><th>What ARA-008 adds</th></tr></thead>
+      <tbody>
+        <tr><td>Keep the map small</td><td><a href="#s1-manual">ARA-001</a> Section 4, the trigger ALWAYS. <a href="#s6-manual">ARA-006</a> Section 4, rule 2.</td><td>Each line costs attention in each session. Measure the map against a limit.</td><td>All of BASE is measured, not only the map. The evidence for the cost.</td></tr>
+        <tr><td>Load on demand</td><td><a href="#s1-manual">ARA-001</a> Section 4, ON PATH and ON DEMAND. <a href="#s6-manual">ARA-006</a> Section 4, PROCEDURES.</td><td>A procedure loads when the work needs it.</td><td>The admission test.</td></tr>
+        <tr><td>Most important lines first</td><td><a href="#s1-manual">ARA-001</a> Section 4, rule 3</td><td>Put the most important lines of a procedure first. A long session can cut the end.</td><td>A new rule for the order of BASE, as synthesis (Section 3, rule 8).</td></tr>
+        <tr><td>Text that must survive</td><td><a href="#s1-manual">ARA-001</a> Section 4, rule 2</td><td>Put it in the map, or load it again ON EVENT.</td><td>The event REDUCTION as one such event. See D-65.</td></tr>
+        <tr><td>BUDGET, CONFLICT, USE and EFFECT</td><td><a href="#s1-manual">ARA-001</a> Section 8, the audit checks</td><td>The map has a size limit. Two rules do not give opposite instructions. A rule with no effect is removed.</td><td>New rules, as synthesis: a comparison across all of BASE, and a measured size of BASE (Section 3, rules 9 and 10). Three measures in the effect test.</td></tr>
+        <tr><td>Late drift</td><td><a href="#s1-manual">ARA-001</a> Section 9, LATE DRIFT</td><td>The text left the working context. Move the rule up, or load it again.</td><td>A second cause: the text is present and the working context is long. See D-64.</td></tr>
+        <tr><td>No emphasis</td><td><a href="#s1-manual">ARA-001</a> Section 2, rule 4. Section 9, EMPHASIS.</td><td>Do not add stronger words. The map is too large, or the layer is wrong.</td><td>Nothing.</td></tr>
+        <tr><td>What loads from outside the package</td><td><a href="#s1-manual">ARA-001</a> Section 3, rule 6. <a href="#s6-manual">ARA-006</a> Section 16, UNTESTED TEXT.</td><td>Record it. It is outside the proof.</td><td>Its writer and the date of its last examination, in the register.</td></tr>
+        <tr><td>Isolation as a reason to go out</td><td><a href="#s2-manual">ARA-002</a> Section 2, rules 2, 4 and 5</td><td>Go out when the working context fills with material that the next step does not use. Not for units that change one artifact. Estimate the cost.</td><td>The measure "reads much, returns little". What each kind of separate working context receives.</td></tr>
+        <tr><td>The empty working context and the brief</td><td><a href="#s2-manual">ARA-002</a> Section 3, rule 2. Section 7, rule 1. <a href="#s4-manual">ARA-004</a> Section 9, Span 2.</td><td>A worker starts with an empty working context and only the brief. The brief is complete. The owner puts the interfaces that exist in each brief.</td><td>The brief carries pointers to the decisions that the unit must agree with. See D-63.</td></tr>
+        <tr><td>Independent checker</td><td><a href="#s2-manual">ARA-002</a> Section 3, rule 5. <a href="#s5-manual">ARA-005</a> Section 10, rules 8 and 11. <a href="#s7-manual">ARA-007</a>, blinding.</td><td>A party that did not see the work. A judge does not get the reasoning of the claimant.</td><td>Nothing. One more source agrees.</td></tr>
+        <tr><td>The record outlives the session</td><td><a href="#s2-manual">ARA-002</a> Section 5, the principle and the contents page</td><td>A new worker continues from the record only. Each session reads the contents page first. A record has seven parts.</td><td>The carry-over as one more part of a unit record, and the start routine. See D-67.</td></tr>
+        <tr><td>One writer</td><td><a href="#s2-manual">ARA-002</a> Section 5, rule 3. <a href="#s3-manual">ARA-003</a> Section 2, rule 3.</td><td>One writer for each record. One writer for each artifact. Add advisers, not writers.</td><td>Nothing. The research agrees: many readers, one writer.</td></tr>
+        <tr><td>Unit size</td><td><a href="#s2-manual">ARA-002</a> Section 6, SIZE and rule 6</td><td>One unit fits one empty working context, with room to work. Examine the size when the model changes.</td><td>The size is measured against the FILL limit. See D-61.</td></tr>
+        <tr><td>Pointers, not copies</td><td><a href="#s2-manual">ARA-002</a> Section 7, rule 2. Section 14, LOST DETAIL.</td><td>Send artifacts by pointer. Content that goes through a chain of agents loses detail.</td><td>The same for a tool result: a pointer enters, the material stays in a store.</td></tr>
+        <tr><td>No open conversation</td><td><a href="#s2-manual">ARA-002</a> Section 7, rule 7. <a href="#s3-manual">ARA-003</a> Section 10, ECHO.</td><td>Each message requests or returns one result.</td><td>One more reason at Span 5 (Section 10, rule 5).</td></tr>
+        <tr><td>Data is not instruction</td><td><a href="#s2-manual">ARA-002</a> Section 9, the principle, ORIGIN, TWO OF THREE and SPLIT</td><td>A message from an agent is data. Split the reading of input that is not trusted from high-privilege actions.</td><td>A tool result and a loaded document are data also.</td></tr>
+        <tr><td>Fixed tool definitions</td><td><a href="#s2-manual">ARA-002</a> Section 9, DEFINITIONS</td><td>Fix the version of each tool definition.</td><td>A second reason: a change makes the head of the working context new.</td></tr>
+        <tr><td>Limits in the runtime</td><td><a href="#s2-manual">ARA-002</a> Section 10, rule 1</td><td>A limit in the brief only is an instruction.</td><td>Two limits: FILL and RESULT SIZE. See D-62.</td></tr>
+        <tr><td>Repeated steps</td><td><a href="#s2-manual">ARA-002</a> Section 10, STALL</td><td>A count of turns with no progress. Then plan again or stop.</td><td>A restart as one way to plan again.</td></tr>
+        <tr><td>The last completed unit</td><td><a href="#s2-manual">ARA-002</a> Section 10, CHECKPOINT. Section 14, LOST STATE.</td><td>A restart must not repeat work and actions. Keep the last completed unit.</td><td>The carry-over, for the work inside a unit that is not complete.</td></tr>
+        <tr><td>Continue a session</td><td><a href="#s2-manual">ARA-002</a> Section 15, RESUME</td><td>A session can continue from a saved ID or a checkpoint.</td><td>A resume keeps the working context and its faults. A restart does not.</td></tr>
+        <tr><td>Assumptions of a worker</td><td><a href="#s3-manual">ARA-003</a> Section 4, questions, rules 3 and 4</td><td>A worker records an assumption with the basis GUESS, or sets NEEDS INPUT.</td><td>The part UNSURE of the carry-over.</td></tr>
+        <tr><td>A small form of the interfaces</td><td><a href="#s4-manual">ARA-004</a> Section 3, rule 3. Section 13, REWRITE.</td><td>More content in the working memory does not stop an agent from making again what it read. A small form of the interfaces does.</td><td>Nothing. It is the same finding from a different side.</td></tr>
+        <tr><td>Results that are empty or cut</td><td><a href="#s5-manual">ARA-005</a> Section 6, rule 5. Section 15, INVENTED VALUE.</td><td>A tool gives an explicit error for a result that is empty, cut, old or damaged.</td><td>The runtime marks its own cuts.</td></tr>
+        <tr><td>Capture where the source is read</td><td><a href="#s5-manual">ARA-005</a> Section 6, rule 7. Section 15, LATE CITATION.</td><td>Do not make the citations at the end from a long working context.</td><td>Nothing. The research on length agrees.</td></tr>
+        <tr><td>Memory</td><td><a href="#s5-manual">ARA-005</a> Section 7. <a href="#s6-manual">ARA-006</a> Section 4, rules 4 and 5. <a href="#s6-manual">ARA-006</a> Section 11.</td><td>Memory has the lowest authority. It is not a source. A rule that must hold is not in memory.</td><td>Memory that loads is a part of BASE. It is counted and tested as BASE.</td></tr>
+        <tr><td>Stored statements that are out of date</td><td><a href="#s5-manual">ARA-005</a> Section 7, the rules for life</td><td>Decide at the write. Set the time to examine again by the subject.</td><td>Nothing.</td></tr>
+        <tr><td>A report enters at grade D</td><td><a href="#s5-manual">ARA-005</a> Section 8, rule 6</td><td>The grade goes up only after the pointers are opened.</td><td>The same grade for the parts of a carry-over. For a condensed text: D with a pointer that was not opened, E with none.</td></tr>
+        <tr><td>The effect of a part</td><td><a href="#s6-manual">ARA-006</a> Section 7, step 5. Section 10, RETIRE A PART and MODEL CHANGE.</td><td>Paired trials with and without. Remove a part with no delta. Run again at a model change.</td><td>The SIZE test and the REDUCTION test at the same event.</td></tr>
+        <tr><td>Full rewrites lose content</td><td><a href="#s6-manual">ARA-006</a> Section 8, rules 1 and 2</td><td>Give the improver the full session records. Use small differences.</td><td>The same for a CONDENSE: add to the condensed text.</td></tr>
+        <tr><td>Consolidation</td><td><a href="#s6-manual">ARA-006</a> Section 11</td><td>A build-time job on memory and knowledge items.</td><td>It is not a reduction. The glossary keeps the two apart.</td></tr>
+        <tr><td>A change for one fault</td><td><a href="#s6-manual">ARA-006</a> Section 2</td><td>Not each correction is worth a change to the corpus.</td><td>Nothing. The research agrees: add a text only after a fault that it corrects.</td></tr>
+        <tr><td>No person in the loop</td><td><a href="#s3-manual">ARA-003</a> Section 4. <a href="#s7-manual">ARA-007</a> Section 8.</td><td>Declare the counterpart. The bounds and the sample take the place of the approval.</td><td>The counts and the limits take the place of the person who reads the session.</td></tr>
+        <tr><td>The packet is short</td><td><a href="#s7-manual">ARA-007</a> Section 3, the packet, rule 1</td><td>Keep the packet short. Put detail behind pointers.</td><td>Nothing. It is the same rule for the attention of a person.</td></tr>
+        <tr><td>Existing solution first</td><td><a href="#s4-manual">ARA-004</a> Section 10</td><td>Do a look before you make a part.</td><td>Nothing. Step 2 of Section 11 points to it.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s17">
+  <h2><span class="n">17</span>Resolved differences from ARA-001 to ARA-007</h2>
+  <p>This session found these differences. Each resolution is applied in the same change. The manuals now agree. The table is a record of what changed and where. The <a href="#resolution-log">resolution log</a> has all rows in one table.</p>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>ID</th><th>Subject</th><th>Resolution</th><th>Applied in</th></tr></thead>
+      <tbody>
+        <tr><td>D-61</td><td>Unit size and the size of a working context</td><td>No conflict. A unit fits one empty working context when its work stays below the FILL limit of the session. The FILL limit is below the full size, because results get worse before a working context is full. A unit that reaches the FILL limit was cut too large. Reduction and restart inside a unit are the recovery. Examine the cut (rule 6).</td><td><a href="#s2-manual">ARA-002</a> Section 6, rule 8</td></tr>
+        <tr><td>D-62</td><td>Limits on the working context</td><td>Two more limits that the runtime holds: FILL, for the size of the working context, and RESULT SIZE, for the size of one result that enters. A stop at the FILL limit for a restart does not change the state of the unit. If no restart follows, the rule for a limit that stops a worker applies.</td><td><a href="#s2-manual">ARA-002</a> Section 10, FILL and RESULT SIZE, and rule 2. Glossary, Limit</td></tr>
+        <tr><td>D-63</td><td>The empty working context, and decisions that are already made</td><td>A worker still starts with an empty working context and only the brief. The brief already carries the interfaces that exist (<a href="#s4-manual">ARA-004</a> Section 9). It also carries, by pointer, the decisions of the goal that the unit must agree with, and the largest size of the report. The basis is one practitioner report and one field report. It is not measured.</td><td><a href="#s2-manual">ARA-002</a> Section 7, BRIEF. Unified view, Section 7</td></tr>
+        <tr><td>D-64</td><td>The cause of late drift</td><td>LATE DRIFT has two causes. The text left the working context. Or the text is present and the working context is long. For the second cause, make the working context shorter or do a restart.</td><td><a href="#s1-manual">ARA-001</a> Section 9, LATE DRIFT</td></tr>
+        <tr><td>D-65</td><td>Events</td><td>REDUCTION is an event. It occurs at a reduction of the kind CONDENSE. A CLEAR that the runtime does as the session continues is a mechanism of the runtime and not an event. Before the event, the carry-over is written. After it, the runtime loads again the brief or the request, the carry-over, and each text that <a href="#s1-manual">ARA-001</a> Section 4, rule 2 names for a load ON EVENT.</td><td><a href="#s1-manual">ARA-001</a> Section 4, rule 5. Unified view, Section 6</td></tr>
+        <tr><td>D-66</td><td>Place of the working context procedure</td><td>The working context of each session class is set with the limits.</td><td><a href="#s2-manual">ARA-002</a> Section 11, step 11. Unified view, Section 9, step 6</td></tr>
+        <tr><td>D-67</td><td>The carry-over and the record</td><td>The carry-over is one more part of a unit record. The worker of the unit writes it, and each write replaces the one before it. Its store class is TASK STATE. For the session that reads it, each part is a claim at grade D.</td><td><a href="#s2-manual">ARA-002</a> Section 5, CARRY-OVER and rule 2</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Three matters are not differences. Where a source of this session differed from an earlier manual and had no measurement, this manual follows the earlier manual. The return fields of a worker are the fields of the <a href="#s2-manual">ARA-002</a> report. A text of a corpus part has the steward, the proof and the life of <a href="#s6-manual">ARA-006</a>, and no second record. At the STALL limit, the action stays that of <a href="#s2-manual">ARA-002</a> Section 10: plan again or stop.</p>
+  <p>One matter is left open. <a href="#s6-manual">ARA-006</a> Section 4 gives the tool text one load rule: with the tool list. If a tool definition can load later than that is a question for the pass on the design of tools and interfaces. This manual gives no rule for it.</p>
+</section>
+
+<section id="s18">
+  <h2><span class="n">18</span>Relation to ARA-001 layers</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Context rule</th><th>ARA-001 layer</th><th>Enforcer</th></tr></thead>
+      <tbody>
+        <tr><td>The head of the working context is identical from one turn to the next.</td><td>1 STRUCTURE</td><td>The runtime puts the working context together in a fixed order. No changing value is in the head.</td></tr>
+        <tr><td>The carry-over has nine fixed parts and a place in the unit record.</td><td>1 STRUCTURE</td><td>A schema in the store.</td></tr>
+        <tr><td>A checker does not get the trail of the worker.</td><td>1 STRUCTURE</td><td>The runtime makes the input of the checker, as it does for a judge (<a href="#s5-manual">ARA-005</a> Section 10, rule 11).</td></tr>
+        <tr><td>A cleared result can be opened again.</td><td>1 STRUCTURE</td><td>The session record, and a pointer that the CLEAR mechanism writes.</td></tr>
+        <tr><td>One result above the RESULT SIZE limit does not enter in full.</td><td>2 GATE</td><td>The RESULT SIZE limit in the runtime.</td></tr>
+        <tr><td>A working context does not grow past the FILL limit.</td><td>2 GATE</td><td>The FILL limit in the runtime. It starts a reduction or stops the session.</td></tr>
+        <tr><td>A loaded tool definition does not change during a session.</td><td>2 GATE</td><td>A fixed version of each definition (<a href="#s2-manual">ARA-002</a> Section 9, DEFINITIONS). The runtime refuses a change during a session.</td></tr>
+        <tr><td>A copy of a working context does not cross a boundary.</td><td>5 INSTRUCTION, with 2 GATE where the runtime has one</td><td>The procedure for a brief. A gate on the function that makes the copy.</td></tr>
+        <tr><td>The carry-over is present before a CONDENSE and at STOP.</td><td>3 CHECK</td><td>A form check on the unit record.</td></tr>
+        <tr><td>TOUCHED agrees with the history of the artifact.</td><td>3 CHECK</td><td>A command that compares the two.</td></tr>
+        <tr><td>Each row of the working context register has its limits, a place for the carry-over where CONDENSE or a restart is permitted, and a life.</td><td>3 CHECK</td><td>A command on the register.</td></tr>
+        <tr><td>A text of BASE has an effect on the result.</td><td>3 CHECK, with 4 JUDGE for cases that need one</td><td>The effect test in the suite.</td></tr>
+        <tr><td>A reduction does not lose what the work needs.</td><td>3 CHECK, with 4 JUDGE for cases that need one</td><td>The REDUCTION test in the suite, at build time.</td></tr>
+        <tr><td>The admission test is applied to each text that loads at START.</td><td>5 INSTRUCTION, with 3 CHECK for the list</td><td>The procedure of Section 11. A command that compares the list with what loaded.</td></tr>
+        <tr><td>The agent takes no instruction from a result.</td><td>5 INSTRUCTION</td><td>The map. No mechanism holds this. Limit what the session can do (<a href="#s2-manual">ARA-002</a> Section 9).</td></tr>
+        <tr><td>The agent states the plan again and writes a true carry-over.</td><td>5 INSTRUCTION</td><td>The map or a procedure. The check tests the form only.</td></tr>
+        <tr><td>A change to BASE is promoted.</td><td>6 HUMAN REVIEW</td><td>The steward of the corpus (<a href="#s6-manual">ARA-006</a> Section 7).</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Most rules of this manual are held at Layers 1 to 3 by the runtime. Where a runtime cannot hold them, they are instructions, and an instruction about the working context is itself a text in the working context.</p>
+</section>
+
+<p class="xref">Terms: see the <a href="#glossary">glossary</a>. How the manuals connect: see the <a href="#unified-view">unified view</a>. Basis, sources, evidence figures and open items: see Appendix A. Full session record: see Appendix B. Research report with product names: see Appendix C.</p>
+</article>

@@ -2,7 +2,7 @@
 
 <header class="sheet">
   <h1>Agent Rule Architecture Manual</h1>
-  <div class="meta"><span>DOC ARA-001</span><span>ISSUE 3</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
+  <div class="meta"><span>DOC ARA-001</span><span>ISSUE 4</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
 </header>
 
 <section id="s1">
@@ -201,7 +201,7 @@
     <li>Put text that must survive a long session in the MAP, or load it again ON EVENT.</li>
     <li>Put the most important lines of a procedure first. Long sessions can cut the end.</li>
     <li>Five jobs run at SCHEDULE: the audit of the rule register (Section 8), the reviewer (<a href="#s4-manual">ARA-004</a> Section 7), the full suite run, consolidation, and the search of session records for signals (<a href="#s6-manual">ARA-006</a> Sections 10 and 11). The timer that starts them is a host fact.</li>
-    <li>Later manuals add events to FIG 3: HANDOFF (<a href="#s5-manual">ARA-005</a> Section 8), the beats (<a href="#s4-manual">ARA-004</a> Section 7) and MODEL CHANGE (<a href="#s6-manual">ARA-006</a> Section 10). The <a href="#unified-view">unified view</a> shows all events in one table.</li>
+    <li>Later manuals add events to FIG 3: HANDOFF (<a href="#s5-manual">ARA-005</a> Section 8), the beats (<a href="#s4-manual">ARA-004</a> Section 7) and MODEL CHANGE (<a href="#s6-manual">ARA-006</a> Section 10). The <a href="#unified-view">unified view</a> shows all events in one table. REDUCTION is one more event: a model writes a shorter text in place of the earlier turns of a session (<a href="#s8-manual">ARA-008</a> Section 6). It is one event at which a text of rule 2 loads again.</li>
   </ol>
 </section>
 
@@ -338,7 +338,7 @@
     <table class="wide">
       <thead><tr><th>Symptom</th><th>Probable cause</th><th>Action</th></tr></thead>
       <tbody>
-        <tr><td>LATE DRIFT</td><td>The agent obeys a rule at first, then stops. The text left the working context.</td><td>Move the rule to Layer 3, or load it again ON EVENT.</td></tr>
+        <tr><td>LATE DRIFT</td><td>The agent obeys a rule at first, then stops. The text left the working context. A second cause: the text is present, and the working context is long (<a href="#s8-manual">ARA-008</a> Section 2).</td><td>Move the rule to Layer 3, or load it again ON EVENT. For the second cause: make the working context shorter, or do a restart (<a href="#s8-manual">ARA-008</a> Sections 6 and 7).</td></tr>
         <tr><td>REPEAT</td><td>You correct the same error again. The rule has no enforcer.</td><td>Move the rule up one layer.</td></tr>
         <tr><td>EMPHASIS</td><td>You add stronger words to an instruction. The layer is wrong, or the MAP is too large.</td><td>Move the rule up, or remove other text.</td></tr>
         <tr><td>SLOW RUN</td><td>Many gates and checks run on each action.</td><td>Move preferences to Layer 5. Move heavy checks to STOP.</td></tr>

@@ -1,6 +1,6 @@
 # Agent Rule Architecture
 
-One architecture for systems of AI agents, in seven manuals (ARA-001 to ARA-007): rules, coordination, standing, convergence, evidence, improvement and oversight. This glossary is the one definition of each term. It is vendor-neutral and names no products.
+One architecture for systems of AI agents, in eight manuals (ARA-001 to ARA-008): rules, coordination, standing, convergence, evidence, improvement, oversight and the working context. This glossary is the one definition of each term. It is vendor-neutral and names no products.
 
 ## Language
 
@@ -205,7 +205,7 @@ A **check** that reads text which the **claimant** wrote. It tests the form of t
 _Avoid_: evidence check, verification
 
 **Register**:
-A table that records the decisions of one manual, one row for each thing decided. There are seven.
+A table that records the decisions of one manual, one row for each thing decided. There are eight.
 _Avoid_: log, inventory, backlog, tracker
 
 **Exception**:
@@ -297,7 +297,7 @@ The interface from a program to a **runtime**: start, steer, resume and stop a *
 _Avoid_: control interface, remote control, control plane
 
 **Limit**:
-A bound that the **runtime** holds: depth, width, spend, time, stall, repeat or referral.
+A bound that the **runtime** holds: depth, width, spend, time, stall, repeat, referral, fill or result size.
 _Avoid_: budget, quota, guardrail
 
 ### Standing, reach and view
@@ -630,7 +630,7 @@ _Avoid_: memory cleanup, compaction, dreaming, reflection
 
 ### Terms that look alike
 
-Span is not Ring. Layer is not Rung is not Grade. Store location is not Store class. Claim is not Lease. Option is not Candidate. Origin is not Root. Handoff is not Transfer. Check is not Judge is not Checker is not Grader. Reviewer is not Checker. Owner is not Steward is not Principal. Operator is not Principal is not Counterpart. Signal is not Life signal is not Notice. Map is not Contents is not Index. Runtime is not Run time. Control is not Standing. Latitude is not Layer is not Standing. Operating range is not Reach is not Scope. Capacity is not Limit. Challenge is not Objection. Accountable person is not Fallback is not Explainer. Referral is not Proposal is not Question path.
+Span is not Ring. Layer is not Rung is not Grade. Store location is not Store class. Claim is not Lease. Option is not Candidate. Origin is not Root. Handoff is not Transfer. Check is not Judge is not Checker is not Grader. Reviewer is not Checker. Owner is not Steward is not Principal. Operator is not Principal is not Counterpart. Signal is not Life signal is not Notice. Map is not Contents is not Index. Runtime is not Run time. Control is not Standing. Latitude is not Layer is not Standing. Operating range is not Reach is not Scope. Capacity is not Limit. Challenge is not Objection. Accountable person is not Fallback is not Explainer. Referral is not Proposal is not Question path. Working context is not Memory is not the store location CONTEXT. Reduction is not Consolidation. Restart is not Transfer is not a resume is not a new unit. Carry-over is not Report is not Handoff is not Contents is not Log.
 
 ### Oversight and the person
 
@@ -707,3 +707,27 @@ _Avoid_: anonymizing, redaction, neutral prompt, fresh context
 **Objection**:
 A statement by an **agent** that a premise or an **instruction** in the request or the **brief** that it works under is wrong, with its **basis**. It has fixed parts. The Concerns field of a **report** is free text about the work.
 _Avoid_: pushback, disagreement, challenge
+
+### The working context
+
+ARA-008. What is in the working context of a session, and how it is kept small and correct.
+
+**Working context**:
+All the text that the model reads at one turn of a **session**. It is not **memory**.
+_Avoid_: context window, window, prompt, token budget; context alone, in new text
+
+**Session class**:
+A set of **sessions** that load the same text at START, before the request, and that get their work in the same form.
+_Avoid_: agent type, agent role, profile, persona
+
+**Reduction**:
+The replacement of content of a **working context** by a shorter text or by a **pointer**, during a **session**: CLEAR or CONDENSE. It is not a **consolidation**.
+_Avoid_: compaction, summarization, pruning, trimming, context editing
+
+**Restart**:
+The start of a new **session**, with an empty **working context**, that continues a **unit** from the **record**. It is not a **transfer**.
+_Avoid_: context reset, fresh start, new chat, handoff
+
+**Carry-over**:
+The fixed set of parts that a **session** writes to the **record** of its **unit** before a CONDENSE **reduction** or before it ends, so that a new **working context** can continue the unit. It is not a **report** and not a **handoff**.
+_Avoid_: handoff note, progress file, summary, checkpoint

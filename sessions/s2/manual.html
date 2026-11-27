@@ -2,7 +2,7 @@
 
 <header class="sheet">
   <h1>Agent Coordination Architecture Manual</h1>
-  <div class="meta"><span>DOC ARA-002</span><span>ISSUE 3</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
+  <div class="meta"><span>DOC ARA-002</span><span>ISSUE 4</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
 </header>
 
 <section id="s1">
@@ -187,10 +187,11 @@
     <dt>OPEN</dt><dd>What is not decided.</dd>
     <dt>UNITS</dt><dd>Each unit with its state, blockers, lease and acceptance condition.</dd>
     <dt>LOG</dt><dd>What each session did. Add lines. Do not rewrite lines.</dd>
+    <dt>CARRY-OVER</dt><dd>In the record of a unit that is not complete: what a new session must read to continue the unit. Each write replaces the one before it (<a href="#s8-manual">ARA-008</a> Section 6).</dd>
   </dl>
   <ol>
     <li>Keep the contents page small. Put detail behind pointers.</li>
-    <li>Use fixed fields for state. Let a worker change only the state of its unit.</li>
+    <li>Use fixed fields for state. Let a worker change only the state of its unit. A worker also writes the carry-over of its unit (<a href="#s8-manual">ARA-008</a> Section 6).</li>
     <li>Give each record one writer. Other parties send reports to the writer.</li>
     <li>Lease a unit before work starts. The store must refuse a second lease. Only the worker that the owner awarded, or a member of the pool, can take a lease (<a href="#s3-manual">ARA-003</a> Section 3).</li>
     <li>Give each lease an expiry or a life signal. Release the lease when the worker stops. Expiry releases work. It does not protect an artifact. Use a fence for that (<a href="#s3-manual">ARA-003</a> Section 3).</li>
@@ -224,6 +225,7 @@
     <li>If the work fits one context, do not cut it.</li>
     <li>Examine the unit size again when the model changes. A cut contains an assumption about the limits of the model. Do not remove an enforcer because the model changed. Remove it only after the EFFECT test shows no difference (<a href="#s1-manual">ARA-001</a> Section 8, <a href="#s6-manual">ARA-006</a> Section 10).</li>
     <li>MODE says if the principal must be present. It does not say how much the worker does before a person acts. The latitude says that, for each of four functions (<a href="#s7-manual">ARA-007</a> Section 4). Latitude 1 and 2 give ATTENDED. Latitude 3 to 5 give UNATTENDED.</li>
+    <li>A unit fits one empty context when its work stays below the FILL limit of the session (Section 10). The FILL limit is below the full size of the context. The results of a model get worse before its context is full (<a href="#s8-manual">ARA-008</a> Sections 2 and 6). A unit that reaches the FILL limit was cut too large. Reduction and restart inside a unit are the recovery. Examine the cut (rule 6).</li>
   </ol>
 </section>
 
@@ -244,7 +246,7 @@
     <table>
       <thead><tr><th>Type</th><th>Direction</th><th>Contents</th></tr></thead>
       <tbody>
-        <tr><td>BRIEF</td><td>Down</td><td>Objective. Output format. What the unit includes and does not include. Permitted tools and sources. Done condition. Limits. The reason POLICY or GAP if the work was sent out (<a href="#s3-manual">ARA-003</a> Section 5). The floor for each step (<a href="#s5-manual">ARA-005</a> Section 5). The latitude for each function, and the fallback (<a href="#s7-manual">ARA-007</a> Section 4).</td></tr>
+        <tr><td>BRIEF</td><td>Down</td><td>Objective. Output format. What the unit includes and does not include. Permitted tools and sources. Done condition. Limits. The reason POLICY or GAP if the work was sent out (<a href="#s3-manual">ARA-003</a> Section 5). The floor for each step (<a href="#s5-manual">ARA-005</a> Section 5). The latitude for each function, and the fallback (<a href="#s7-manual">ARA-007</a> Section 4). The decisions of the goal that the unit must agree with, by pointer, and the largest size of the report (<a href="#s8-manual">ARA-008</a> Sections 4 and 8).</td></tr>
         <tr><td>REPORT</td><td>Up</td><td>Proposed state. What was done. Deviations from the brief. Concerns. Findings. Pointers to artifacts. SOLUTIONS MADE (<a href="#s4-manual">ARA-004</a> Section 7). EVIDENCE: each claim with its basis and its pointers (<a href="#s5-manual">ARA-005</a> Section 8). SIGNALS: pointers into the session record (<a href="#s6-manual">ARA-006</a> Section 5). OBJECTIONS: each premise or instruction that the worker holds to be wrong, with its basis (<a href="#s7-manual">ARA-007</a> Section 6).</td></tr>
         <tr><td>NOTICE</td><td>Each direction</td><td>The record ID and the new state. No other content.</td></tr>
       </tbody>
@@ -384,12 +386,14 @@
         <tr><td>CHECKPOINT</td><td>The last completed unit.</td><td>A restart repeats work and actions.</td></tr>
         <tr><td>TRACE</td><td>One trace ID from the goal through each span.</td><td>You cannot find where a fault started.</td></tr>
         <tr><td>REFERRAL</td><td>The maximum number of open referrals for each person, set from the capacity of the person. The owner awards inside it (<a href="#s7-manual">ARA-007</a> Section 3).</td><td>Work waits for a person, or the person approves with no examination.</td></tr>
+        <tr><td>FILL</td><td>The largest size of the working context of one session. It is set below the size at which the results of the model get worse. At the limit, the runtime starts a reduction or stops the session for a restart (<a href="#s8-manual">ARA-008</a> Section 6).</td><td>The results get worse late in a long session, and no mechanism acts.</td></tr>
+        <tr><td>RESULT SIZE</td><td>The largest size of one result that enters a working context. The runtime puts a larger result into a store and gives a pointer (<a href="#s8-manual">ARA-008</a> Section 4).</td><td>One result fills the working context.</td></tr>
       </tbody>
     </table>
   </div>
   <ol>
     <li>Put each limit in the runtime. A limit in the brief only is an instruction.</li>
-    <li>When a limit stops a worker, set the state to FAILED or NEEDS INPUT. Do not set DONE.</li>
+    <li>When a limit stops a worker, set the state to FAILED or NEEDS INPUT. Do not set DONE. A stop at the FILL limit for a restart does not change the state of the unit. If no restart follows, this rule applies.</li>
   </ol>
 </section>
 
@@ -406,7 +410,7 @@
     <li>Cut the units. Record the edges (Section 6).</li>
     <li>Select the channel for each line between parties (Section 8).</li>
     <li>Set the origin labels and the authority at each boundary (Section 9).</li>
-    <li>Set the limits (Section 10).</li>
+    <li>Set the limits (Section 10). Set the working context of each session class with them (<a href="#s8-manual">ARA-008</a> Section 11).</li>
     <li>Add the row to the register (Section 13).</li>
     <li>Run the loop. Change the plan when a report shows new facts.</li>
     <li>Check the goal after the last unit.</li>

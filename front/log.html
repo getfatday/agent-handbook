@@ -2,7 +2,7 @@
 
 <header class="sheet">
   <h1>Resolution log</h1>
-  <div class="meta"><span>DOC ARA-000-L</span><span>ISSUE 3</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
+  <div class="meta"><span>DOC ARA-000-L</span><span>ISSUE 4</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
 </header>
 
 <section id="s1">
@@ -49,7 +49,7 @@
 </section>
 <section id="s3">
   <h2><span class="n">3</span>Resolved differences</h2>
-  <p>All rows of the "Resolved differences" sections of <a href="#s3-manual">ARA-003</a> to <a href="#s7-manual">ARA-007</a>, in one table. Rows D-53 to D-60 came with the seventh pass. That pass applied each of them in the same change (Section 6).</p>
+  <p>All rows of the "Resolved differences" sections of <a href="#s3-manual">ARA-003</a> to <a href="#s8-manual">ARA-008</a>, in one table. Rows D-53 to D-60 came with the seventh pass. That pass applied each of them in the same change (Section 6). Rows D-61 to D-67 came with the eighth pass, in the same way (Section 7).</p>
   <div class="scroll">
     <table class="wide txt">
       <thead><tr><th>ID</th><th>Found in</th><th>Subject</th><th>Resolution</th><th>Applied in</th></tr></thead>
@@ -114,6 +114,13 @@
         <tr><td>D-58</td><td><a href="#s7-manual">ARA-007</a></td><td>Acceptance as a measure</td><td>The rate of work that is accepted stays as a measure of real work. It is not used alone, and it is not used to select a model, a release or a change. The suite has deference cases.</td><td><a href="#s6-manual">ARA-006</a> Section 6, rule 10, and Section 10, rule 6</td></tr>
         <tr><td>D-59</td><td><a href="#s7-manual">ARA-007</a></td><td>Message fields</td><td>The brief has the field LATITUDE. The report has the field OBJECTIONS. A NEEDS INPUT report that goes to a person carries the packet.</td><td><a href="#s2-manual">ARA-002</a> Section 7, BRIEF and REPORT. <a href="#s3-manual">ARA-003</a> Section 4, questions, rule 7. Unified view, Section 7</td></tr>
         <tr><td>D-60</td><td><a href="#s7-manual">ARA-007</a></td><td>Position of the oversight procedure</td><td>The oversight is set after the parties and before the evidence.</td><td><a href="#s2-manual">ARA-002</a> Section 11, step 6. <a href="#s5-manual">ARA-005</a> Section 12. Unified view, Section 9, step 4</td></tr>
+        <tr><td>D-61</td><td><a href="#s8-manual">ARA-008</a></td><td>Unit size and the size of a working context</td><td>No conflict. A unit fits one empty working context when its work stays below the FILL limit of the session. The FILL limit is below the full size, because results get worse before a working context is full. A unit that reaches the FILL limit was cut too large. Reduction and restart inside a unit are the recovery. Examine the cut (rule 6).</td><td><a href="#s2-manual">ARA-002</a> Section 6, rule 8</td></tr>
+        <tr><td>D-62</td><td><a href="#s8-manual">ARA-008</a></td><td>Limits on the working context</td><td>Two more limits that the runtime holds: FILL, for the size of the working context, and RESULT SIZE, for the size of one result that enters. A stop at the FILL limit for a restart does not change the state of the unit. If no restart follows, the rule for a limit that stops a worker applies.</td><td><a href="#s2-manual">ARA-002</a> Section 10, FILL and RESULT SIZE, and rule 2. Glossary, Limit</td></tr>
+        <tr><td>D-63</td><td><a href="#s8-manual">ARA-008</a></td><td>The empty working context, and decisions that are already made</td><td>A worker still starts with an empty working context and only the brief. The brief already carries the interfaces that exist (<a href="#s4-manual">ARA-004</a> Section 9). It also carries, by pointer, the decisions of the goal that the unit must agree with, and the largest size of the report. The basis is one practitioner report and one field report. It is not measured.</td><td><a href="#s2-manual">ARA-002</a> Section 7, BRIEF. Unified view, Section 7</td></tr>
+        <tr><td>D-64</td><td><a href="#s8-manual">ARA-008</a></td><td>The cause of late drift</td><td>LATE DRIFT has two causes. The text left the working context. Or the text is present and the working context is long. For the second cause, make the working context shorter or do a restart.</td><td><a href="#s1-manual">ARA-001</a> Section 9, LATE DRIFT</td></tr>
+        <tr><td>D-65</td><td><a href="#s8-manual">ARA-008</a></td><td>Events</td><td>REDUCTION is an event. It occurs at a reduction of the kind CONDENSE. A CLEAR that the runtime does as the session continues is a mechanism of the runtime and not an event. Before the event, the carry-over is written. After it, the runtime loads again the brief or the request, the carry-over, and each text that <a href="#s1-manual">ARA-001</a> Section 4, rule 2 names for a load ON EVENT.</td><td><a href="#s1-manual">ARA-001</a> Section 4, rule 5. Unified view, Section 6</td></tr>
+        <tr><td>D-66</td><td><a href="#s8-manual">ARA-008</a></td><td>Place of the working context procedure</td><td>The working context of each session class is set with the limits.</td><td><a href="#s2-manual">ARA-002</a> Section 11, step 11. Unified view, Section 9, step 6</td></tr>
+        <tr><td>D-67</td><td><a href="#s8-manual">ARA-008</a></td><td>The carry-over and the record</td><td>The carry-over is one more part of a unit record. The worker of the unit writes it, and each write replaces the one before it. Its store class is TASK STATE. For the session that reads it, each part is a claim at grade D.</td><td><a href="#s2-manual">ARA-002</a> Section 5, CARRY-OVER and rule 2</td></tr>
       </tbody>
     </table>
   </div>
@@ -156,6 +163,7 @@
     <li><a href="#s5-manual">ARA-005</a> A9: write the item schema. Run one handoff check on past session records. Make one calibration record. Find the class of each store.</li>
     <li><a href="#s6-manual">ARA-006</a> A10: do a look for a candidate tool. List what each host loads from outside the package. Write the first cases from real past faults. Set the permissions of an improver.</li>
     <li><a href="#s7-manual">ARA-007</a> A10: read the counts of one real approval class for one past period. Write the work classes and the latitude of one real goal. Find where the runtime can hold a REFERRAL limit. Make three deference cases. Do one unaided test.</li>
+    <li><a href="#s8-manual">ARA-008</a> A10: list what one real session loads at START, with sizes. Find if the runtime can hold a FILL limit and a RESULT SIZE limit. Measure the FILL value of one model on real cases. Write one carry-over by hand and do one restart from it. Run the REDUCTION test on one recorded session.</li>
   </ul>
 </section>
 <section id="s5">
@@ -193,5 +201,33 @@
   </ol>
 </section>
 
-<p class="xref">A new difference gets the number D-61. A new term decision gets the number N-21. See "Read first", Section 7.</p>
+<section id="s7">
+  <h2><span class="n">7</span>Changes after issue 3: the eighth pass</h2>
+  <p>The eighth pass added <a href="#s8-manual">ARA-008</a> on 2026-11-27. It followed "Read first", Section 7: glossary first, each difference with a D number, each resolution applied to the earlier manual in the same change. One row for each change.</p>
+  <div class="scroll">
+    <table class="wide txt">
+      <thead><tr><th>Changed</th><th>What changed</th><th>Reason</th></tr></thead>
+      <tbody>
+        <tr><td>Glossary</td><td>5 new terms in a tenth group, "The working context": working context, session class, reduction, restart, carry-over. 171 terms. The group is Section 11 of the glossary page. "Terms that look alike" keeps Section 9 and has four new rows at its end.</td><td>No N number. No existing word got a second meaning. "Compaction" was already on the avoid line of consolidation. The new term for the act in a session is "reduction". The avoid line of working context has "context alone, in new text": the earlier manuals write "a context" and "an empty context" for a working context, and their text is not changed.</td></tr>
+        <tr><td>Glossary: Restart</td><td>"Restart" was a plain word in <a href="#s2-manual">ARA-002</a>: Section 2 (a plan must outlive "a session and a restart"), Section 5 (the location FILE survives "sessions and restarts"), Section 10, CHECKPOINT ("a restart repeats work and actions") and Section 14, LOST STATE ("work starts again after a restart"). It is now a term.</td><td>The term agrees with each of those uses: a new session continues work after an earlier session ended, and it has only what the record holds. The term adds that the working context is empty and that the work is the same unit. No text of <a href="#s2-manual">ARA-002</a> was changed for this.</td></tr>
+        <tr><td>Glossary: Register</td><td>"There are seven" is now "There are eight".</td><td>The working context register, row IDs W-.</td></tr>
+        <tr><td>Glossary: Limit</td><td>The list of limits has "fill" and "result size".</td><td>D-62.</td></tr>
+        <tr><td><a href="#s8-manual">ARA-008</a></td><td>New manual, issue 1. Six decisions for each session class. The working context register.</td><td>The eighth pass.</td></tr>
+        <tr><td><a href="#s1-manual">ARA-001</a></td><td>Issue 4. Section 4, rule 5: added words at the end. Section 9, LATE DRIFT: added words at the end of two cells. No rule number and no section number changed.</td><td>D-64 and D-65.</td></tr>
+        <tr><td><a href="#s2-manual">ARA-002</a></td><td>Issue 4. Section 5: the part CARRY-OVER at the end of the parts of a record, and added words at the end of rule 2. Section 6: rule 8, at the end of the list. Section 7, BRIEF: added words at the end of the cell. Section 10: the rows FILL and RESULT SIZE at the end of the table, and added words at the end of rule 2. Section 11, step 11: added words at the end. No rule number and no section number changed.</td><td>D-61, D-62, D-63, D-66 and D-67.</td></tr>
+        <tr><td><a href="#s3-manual">ARA-003</a>, <a href="#s4-manual">ARA-004</a>, <a href="#s5-manual">ARA-005</a>, <a href="#s6-manual">ARA-006</a>, <a href="#s7-manual">ARA-007</a></td><td>Not changed. Each keeps its issue number.</td><td>The eighth pass found no difference from them. Where a source of the pass differed from one of them and had no measurement, <a href="#s8-manual">ARA-008</a> follows the earlier manual (its Section 17).</td></tr>
+        <tr><td>Unified view</td><td>Issue 4. Eight manuals in FIG 1. Thirty-seven decisions and eight registers. One sentence at the end of rule 1 below the register table. Added words at the end of five of the pattern rows: TEST FIRST, SMALLEST FIRST, DATA IS NOT INSTRUCTION, POINTERS, NOT COPIES and EVENTS, NOT MEMORY. The scales are not changed: fourteen. Two more closed sets. Added words in four of the event rows: START, ACT, STOP and MODEL CHANGE. One more event row at the end: REDUCTION. The BRIEF row. Added words at the end of step 6 of the order of work. No step number changed. One more column and one more rule in the span table.</td><td>The counts and tables that <a href="#s8-manual">ARA-008</a> changes.</td></tr>
+        <tr><td>Read first</td><td>Issue 4. Eight manuals. One more row in Section 3. Section 4: eight procedures, eight registers, and one more manual with a span section. Section 5: more reading for each of the five spans, and five things that change when no person is in the loop.</td><td>The same.</td></tr>
+        <tr><td>Index page</td><td>Session 8 is in the list. The pending place is session 9.</td><td>The same.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>No statement of <a href="#s8-manual">ARA-008</a> was tested on a real system. Its Appendix A says which parts are synthesis and which figures were read from an abstract only.</li>
+    <li>The front pages have issue 4. A manual that did not change keeps its issue number.</li>
+    <li>Three later passes own subjects that <a href="#s8-manual">ARA-008</a> touches: verifiable work and the choice of model and cost, the design of tools and interfaces, and records, privacy and retention. <a href="#s8-manual">ARA-008</a> gives no rule in those subjects. Where it meets one of them, it has a pointer of one line, and its Appendix A lists the pointers. It keeps three things on its own side: the RESULT SIZE limit, the place of a tool definition that is added during a session, and the restart inside a unit.</li>
+  </ol>
+</section>
+
+<p class="xref">A new difference gets the number D-68. A new term decision gets the number N-21. See "Read first", Section 7.</p>
 </article>
