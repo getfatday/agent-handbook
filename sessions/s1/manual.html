@@ -2,7 +2,7 @@
 
 <header class="sheet">
   <h1>Agent Rule Architecture Manual</h1>
-  <div class="meta"><span>DOC ARA-001</span><span>ISSUE 2</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
+  <div class="meta"><span>DOC ARA-001</span><span>ISSUE 3</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
 </header>
 
 <section id="s1">
@@ -75,6 +75,7 @@
     <li>The layers rank enforcers. They do not rank evidence. A pass at Layer 3 is strong for the rule. It can be no evidence for behavior. For evidence, use the fields and the grades of <a href="#s5-manual">ARA-005</a> Sections 3 and 4.</li>
     <li>A person has two functions. At Layer 6, a person approves. In the SAMPLE step, a person examines a small random part of what Layers 3 and 4 passed (<a href="#s5-manual">ARA-005</a> Section 8). The SAMPLE step is not in the path of each unit.</li>
     <li>An enforcer at Layer 1, 2 or 3 is a control. A mechanism decides it. Change a control at build time only (<a href="#s6-manual">ARA-006</a> Section 3).</li>
+    <li>Layer 6 has a capacity. A person who gets more approvals than a person can examine approves with no examination. The enforcer then holds no rule. Count the referrals of each person. Above the capacity, move the rule up a layer or decrease the flow of work (<a href="#s7-manual">ARA-007</a> Section 3). A person has six kinds of referral. The approval and the SAMPLE step are two of them. Each takes from the same capacity.</li>
   </ol>
 </section>
 

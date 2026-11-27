@@ -2,7 +2,7 @@
 
 <header class="sheet">
   <h1>Agent Evidence Architecture Manual</h1>
-  <div class="meta"><span>DOC ARA-005</span><span>ISSUE 2</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
+  <div class="meta"><span>DOC ARA-005</span><span>ISSUE 3</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
 </header>
 
 <section id="s1">
@@ -375,6 +375,7 @@
     <li>For independence, use this order: a judge that did not see the work and cannot change it; then a second judge of a different model. Do not use repeat runs of one model as agreement. A model repeats its own error.</li>
     <li>Tell a judge what a fault is. A judge that is asked to find problems always finds one.</li>
     <li>Use the SAMPLE step of Section 8 to measure the judge in operation. A judge can report a low error rate while the real rate is high.</li>
+    <li>Do not give a judge the reasoning of the claimant or the stance of a party. Give it the request with the stance removed, the claim, the item and the result. This rule is synthesis from one design reason. It is not tested (<a href="#s7-manual">ARA-007</a> Section 6). When the runtime removes the text, this is a control. When the claimant is asked to leave it out, it is an instruction.</li>
   </ol>
 </section>
 
@@ -403,7 +404,7 @@
 
 <section id="s12">
   <h2><span class="n">12</span>Procedure: set evidence for a goal</h2>
-  <p>Do this procedure after <a href="#s3-manual">ARA-003</a> Section 7, and before <a href="#s2-manual">ARA-002</a> Section 11, step 7. Do the <a href="#s4-manual">ARA-004</a> look first for each part that you intend to make (step 2).</p>
+  <p>Do this procedure after <a href="#s3-manual">ARA-003</a> Section 7, and before <a href="#s2-manual">ARA-002</a> Section 11, step 7. Do the <a href="#s4-manual">ARA-004</a> look first for each part that you intend to make (step 2). Set the oversight before this procedure (<a href="#s7-manual">ARA-007</a> Section 9).</p>
   <ol>
     <li>List the claim classes of the goal: what will the workers say that other work depends on? Apply the claim test (Section 2).</li>
     <li>Look for an existing, tested ledger form and existing checks before you make them (<a href="#s4-manual">ARA-004</a> Section 10).</li>

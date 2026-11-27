@@ -124,7 +124,7 @@ pre.raw{margin:0;background:var(--panel);border:1px solid var(--line);padding:14
       <div class="t">Agent Rule Architecture</div>
     </div>
     <nav id="nav"></nav>
-    <div class="rail-foot">Issue 2. Start with "Read first". The glossary holds the one definition of each term. Each manual builds on the ones above it. Raw transcripts are plain text for loading into a new session. They keep the words of their session.</div>
+    <div class="rail-foot">Issue 3: issue 2 and the seventh pass. Start with "Read first". The glossary holds the one definition of each term. Each manual builds on the ones above it. Raw transcripts are plain text for loading into a new session. They keep the words of their session.</div>
   </aside>
   <div class="view">
     <div class="topbar"><button class="btn" id="menuBtn" type="button" aria-controls="rail" aria-expanded="false">Menu</button><span class="cur" id="cur"></span></div>
@@ -134,11 +134,11 @@ pre.raw{margin:0;background:var(--panel);border:1px solid var(--line);padding:14
 <script>
 /* To add a session: put its files under sessions/sN/ and add one entry here. */
 var LIBRARY = [
-  { n: 0, head: "Start here", title: "One view of the six manuals", date: "2026-11-27", items: [
+  { n: 0, head: "Start here", title: "One view of the seven manuals", date: "2026-11-27", items: [
     { id: "read-first", code: "R", label: "Read first · How to read and use", src: "front/read.html", kind: "html" },
     { id: "glossary", code: "G", label: "Glossary · Terms and definitions", src: "front/glossary.html", kind: "html" },
     { id: "unified-view", code: "U", label: "Unified view · The architecture on one page", src: "front/unified.html", kind: "html" },
-    { id: "resolution-log", code: "L", label: "Resolution log · What issue 2 changed", src: "front/log.html", kind: "html" },
+    { id: "resolution-log", code: "L", label: "Resolution log · What issue 2 and later passes changed", src: "front/log.html", kind: "html" },
     { id: "glossary-text", code: "T", label: "Appendix G · Glossary as plain text", src: "front/GLOSSARY.md", kind: "raw" }
   ]},
   { n: 1, title: "First pass: rule placement", date: "2026-11-26", items: [
@@ -177,7 +177,13 @@ var LIBRARY = [
     { id: "s6-transcript", code: "B", label: "Appendix B · Session transcript", src: "sessions/s6/transcript.md", kind: "raw" },
     { id: "s6-report", code: "C", label: "Appendix C · Research report (names products)", src: "sessions/s6/report.md", kind: "raw" }
   ]},
-  { n: 7, title: "Seventh pass", date: "", pending: true, items: [] }
+  { n: 7, title: "Seventh pass: the person", date: "2026-11-27", items: [
+    { id: "s7-manual", code: "M", label: "ARA-007 Manual", src: "sessions/s7/manual.html", kind: "html" },
+    { id: "s7-sources", code: "A", label: "Appendix A · Sources and open items", src: "sessions/s7/sources.html", kind: "html" },
+    { id: "s7-transcript", code: "B", label: "Appendix B · Session transcript", src: "sessions/s7/transcript.md", kind: "raw" },
+    { id: "s7-report", code: "C", label: "Appendix C · Research report (names products)", src: "sessions/s7/report.md", kind: "raw" }
+  ]},
+  { n: 8, title: "Eighth pass", date: "", pending: true, items: [] }
 ];
 var cache = {};
 var nav = document.getElementById("nav"), doc = document.getElementById("doc");

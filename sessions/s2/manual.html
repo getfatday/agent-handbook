@@ -2,7 +2,7 @@
 
 <header class="sheet">
   <h1>Agent Coordination Architecture Manual</h1>
-  <div class="meta"><span>DOC ARA-002</span><span>ISSUE 2</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
+  <div class="meta"><span>DOC ARA-002</span><span>ISSUE 3</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
 </header>
 
 <section id="s1">
@@ -223,6 +223,7 @@
     <li>Plan near work in detail. Plan far work as an outline. Change the plan locally when a report or a beat shows new facts (<a href="#s4-manual">ARA-004</a> Section 7).</li>
     <li>If the work fits one context, do not cut it.</li>
     <li>Examine the unit size again when the model changes. A cut contains an assumption about the limits of the model. Do not remove an enforcer because the model changed. Remove it only after the EFFECT test shows no difference (<a href="#s1-manual">ARA-001</a> Section 8, <a href="#s6-manual">ARA-006</a> Section 10).</li>
+    <li>MODE says if the principal must be present. It does not say how much the worker does before a person acts. The latitude says that, for each of four functions (<a href="#s7-manual">ARA-007</a> Section 4). Latitude 1 and 2 give ATTENDED. Latitude 3 to 5 give UNATTENDED.</li>
   </ol>
 </section>
 
@@ -243,8 +244,8 @@
     <table>
       <thead><tr><th>Type</th><th>Direction</th><th>Contents</th></tr></thead>
       <tbody>
-        <tr><td>BRIEF</td><td>Down</td><td>Objective. Output format. What the unit includes and does not include. Permitted tools and sources. Done condition. Limits. The reason POLICY or GAP if the work was sent out (<a href="#s3-manual">ARA-003</a> Section 5). The floor for each step (<a href="#s5-manual">ARA-005</a> Section 5).</td></tr>
-        <tr><td>REPORT</td><td>Up</td><td>Proposed state. What was done. Deviations from the brief. Concerns. Findings. Pointers to artifacts. SOLUTIONS MADE (<a href="#s4-manual">ARA-004</a> Section 7). EVIDENCE: each claim with its basis and its pointers (<a href="#s5-manual">ARA-005</a> Section 8). SIGNALS: pointers into the session record (<a href="#s6-manual">ARA-006</a> Section 5).</td></tr>
+        <tr><td>BRIEF</td><td>Down</td><td>Objective. Output format. What the unit includes and does not include. Permitted tools and sources. Done condition. Limits. The reason POLICY or GAP if the work was sent out (<a href="#s3-manual">ARA-003</a> Section 5). The floor for each step (<a href="#s5-manual">ARA-005</a> Section 5). The latitude for each function, and the fallback (<a href="#s7-manual">ARA-007</a> Section 4).</td></tr>
+        <tr><td>REPORT</td><td>Up</td><td>Proposed state. What was done. Deviations from the brief. Concerns. Findings. Pointers to artifacts. SOLUTIONS MADE (<a href="#s4-manual">ARA-004</a> Section 7). EVIDENCE: each claim with its basis and its pointers (<a href="#s5-manual">ARA-005</a> Section 8). SIGNALS: pointers into the session record (<a href="#s6-manual">ARA-006</a> Section 5). OBJECTIONS: each premise or instruction that the worker holds to be wrong, with its basis (<a href="#s7-manual">ARA-007</a> Section 6).</td></tr>
         <tr><td>NOTICE</td><td>Each direction</td><td>The record ID and the new state. No other content.</td></tr>
       </tbody>
     </table>
@@ -359,6 +360,7 @@
         <tr><td>ACCOUNTABLE</td><td>One person stays accountable for each unit that is given to an agent.</td></tr>
         <tr><td>RISK</td><td>Get approval from the principal for actions that cannot be reversed.</td></tr>
         <tr><td>TWO QUESTIONS</td><td>At each boundary, ask two questions. Can this message instruct me? The ORIGIN label answers. Is this claim supported? The grade answers (<a href="#s5-manual">ARA-005</a> Section 4). Do not use one enforcer for the two.</td></tr>
+        <tr><td>MEANS</td><td>The accountable person has five means: to see the work, to get it stopped, to put back the state that was there before it, to understand what was made, and to examine its referrals inside the capacity. A person who is not the principal gets the work stopped through the owner or the principal (<a href="#s3-manual">ARA-003</a> Section 6). A name with no means is not an accountable person (<a href="#s7-manual">ARA-007</a> Section 7).</td></tr>
       </tbody>
     </table>
   </div>
@@ -381,6 +383,7 @@
         <tr><td>LIFE SIGNAL</td><td>The worker reports that it is active.</td><td>A stopped worker keeps its lease.</td></tr>
         <tr><td>CHECKPOINT</td><td>The last completed unit.</td><td>A restart repeats work and actions.</td></tr>
         <tr><td>TRACE</td><td>One trace ID from the goal through each span.</td><td>You cannot find where a fault started.</td></tr>
+        <tr><td>REFERRAL</td><td>The maximum number of open referrals for each person, set from the capacity of the person. The owner awards inside it (<a href="#s7-manual">ARA-007</a> Section 3).</td><td>Work waits for a person, or the person approves with no examination.</td></tr>
       </tbody>
     </table>
   </div>
@@ -398,7 +401,7 @@
     <li>Apply the solution test. For each solution, do the look before the decision (<a href="#s4-manual">ARA-004</a> Section 10).</li>
     <li>Close the open decisions (Section 6).</li>
     <li>Select the smallest span (Section 2).</li>
-    <li>Name the owner, the checker and the accountable person (Section 3). Then set the parties (<a href="#s3-manual">ARA-003</a> Section 7) and the evidence (<a href="#s5-manual">ARA-005</a> Section 12).</li>
+    <li>Name the owner, the checker and the accountable person (Section 3). Then set the parties (<a href="#s3-manual">ARA-003</a> Section 7) and the evidence (<a href="#s5-manual">ARA-005</a> Section 12). Set the oversight after the parties and before the evidence (<a href="#s7-manual">ARA-007</a> Section 9).</li>
     <li>Select the store that outlives the longest gap. Write the contents page (Section 5).</li>
     <li>Cut the units. Record the edges (Section 6).</li>
     <li>Select the channel for each line between parties (Section 8).</li>
@@ -479,7 +482,7 @@
         <tr><td>DUPLICATE WORK</td><td>Two workers did the same unit. The lease was not atomic, or the brief was not clear.</td><td>Make the store refuse a second lease. Complete the brief.</td></tr>
         <tr><td>TWINS</td><td>Two goals made the same solution in different units. A lease cannot stop this.</td><td>Publish an intent card before the build. See <a href="#s4-manual">ARA-004</a> Section 13.</td></tr>
         <tr><td>SLOW</td><td>All workers wait for one gate.</td><td>Run command checks at each handoff. Run model and person checks at milestones. Remove the central integrator.</td></tr>
-        <tr><td>REVIEW QUEUE</td><td>Output arrives faster than people can examine it.</td><td>Decrease the width. Run automatic checks before human review.</td></tr>
+        <tr><td>REVIEW QUEUE</td><td>Output arrives faster than people can examine it.</td><td>Decrease the width. Run automatic checks before human review. Set the REFERRAL limit (Section 10). Do not keep an approval that a person gives with no examination: narrow the operating range, or use bounds and a sample (<a href="#s7-manual">ARA-007</a> Section 3).</td></tr>
         <tr><td>COST, NO GAIN</td><td>Sequential work was divided among agents.</td><td>Go back to Span 1.</td></tr>
         <tr><td>HEAVY PLAN</td><td>Small work has large plan documents. People do not read them.</td><td>Do not cut work that fits one context.</td></tr>
       </tbody>

@@ -2,7 +2,7 @@
 
 <header class="sheet">
   <h1>Agent Standing Architecture Manual</h1>
-  <div class="meta"><span>DOC ARA-003</span><span>ISSUE 2</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
+  <div class="meta"><span>DOC ARA-003</span><span>ISSUE 3</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
 </header>
 
 <section id="s1">
@@ -198,6 +198,7 @@
     <li>For a doubt that is outside the unit or that cannot be reversed, the worker sets NEEDS INPUT and stops.</li>
     <li>At STOP, examine the final message. If it ends with a question or an offer and the state is not NEEDS INPUT, reject the finish. Return this instruction: decide, or set NEEDS INPUT. This is a form check. It tests the form of the finish. Do not use a check of this kind for a claim of fact (<a href="#s5-manual">ARA-005</a> Section 8).</li>
     <li>Make the finish one report with one state from a closed set. The owner must not read free text to find the state. The state is a proposal. The handoff check, or the owner, makes the change of state (<a href="#s5-manual">ARA-005</a> Section 8).</li>
+    <li>A NEEDS INPUT report that will go to a person carries the packet (<a href="#s7-manual">ARA-007</a> Section 3). The owner sends the pointers on. It does not write the packet again in its own words.</li>
   </ol>
   <h3>Approvals</h3>
   <ol>

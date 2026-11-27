@@ -1,6 +1,6 @@
 # Agent Rule Architecture
 
-One architecture for systems of AI agents, in six manuals (ARA-001 to ARA-006): rules, coordination, standing, convergence, evidence and improvement. This glossary is the one definition of each term. It is vendor-neutral and names no products.
+One architecture for systems of AI agents, in seven manuals (ARA-001 to ARA-007): rules, coordination, standing, convergence, evidence, improvement and oversight. This glossary is the one definition of each term. It is vendor-neutral and names no products.
 
 ## Language
 
@@ -205,7 +205,7 @@ A **check** that reads text which the **claimant** wrote. It tests the form of t
 _Avoid_: evidence check, verification
 
 **Register**:
-A table that records the decisions of one manual, one row for each thing decided. There are six.
+A table that records the decisions of one manual, one row for each thing decided. There are seven.
 _Avoid_: log, inventory, backlog, tracker
 
 **Exception**:
@@ -297,7 +297,7 @@ The interface from a program to a **runtime**: start, steer, resume and stop a *
 _Avoid_: control interface, remote control, control plane
 
 **Limit**:
-A bound that the **runtime** holds: depth, width, spend, time, stall or repeat.
+A bound that the **runtime** holds: depth, width, spend, time, stall, repeat or referral.
 _Avoid_: budget, quota, guardrail
 
 ### Standing, reach and view
@@ -630,4 +630,80 @@ _Avoid_: memory cleanup, compaction, dreaming, reflection
 
 ### Terms that look alike
 
-Span is not Ring. Layer is not Rung is not Grade. Store location is not Store class. Claim is not Lease. Option is not Candidate. Origin is not Root. Handoff is not Transfer. Check is not Judge is not Checker is not Grader. Reviewer is not Checker. Owner is not Steward is not Principal. Operator is not Principal is not Counterpart. Signal is not Life signal is not Notice. Map is not Contents is not Index. Runtime is not Run time. Control is not Standing.
+Span is not Ring. Layer is not Rung is not Grade. Store location is not Store class. Claim is not Lease. Option is not Candidate. Origin is not Root. Handoff is not Transfer. Check is not Judge is not Checker is not Grader. Reviewer is not Checker. Owner is not Steward is not Principal. Operator is not Principal is not Counterpart. Signal is not Life signal is not Notice. Map is not Contents is not Index. Runtime is not Run time. Control is not Standing. Latitude is not Layer is not Standing. Operating range is not Reach is not Scope. Capacity is not Limit. Challenge is not Objection. Accountable person is not Fallback is not Explainer. Referral is not Proposal is not Question path.
+
+### Oversight and the person
+
+ARA-007. What a person examines, decides and answers for.
+
+**Work class**:
+A set of **units** that have the same consequence when they are wrong: what they can change, if the change can be reversed, and whom it affects.
+_Avoid_: risk tier, task type, category, criticality
+
+**Referral**:
+One matter that is sent to one person to decide, to examine or to do: APPROVAL, ANSWER, ACCEPTANCE, SAMPLE, PROMOTION or RETURN.
+_Avoid_: permission prompt, review request, interruption, escalation, ticket
+
+**Referral class**:
+The **referrals** of one kind for one **work class**.
+_Avoid_: approval queue, review type, gate
+
+**Capacity**:
+The attention that one person can give in a period: the minutes for one **referral** and the number of referrals. It is not a **limit**.
+_Avoid_: bandwidth, review budget, throughput
+
+**Packet**:
+The fixed set of parts that a person receives with one **referral**. It is not a **brief** and not a **report**.
+_Avoid_: summary, description, diff
+
+**Restatement**:
+The words that a person writes before an approval, which say what the work does and what it can affect.
+_Avoid_: sign-off, comment, acknowledgement
+
+**Latitude**:
+How much an **agent** is permitted to do for one **work class** before a person acts: ASSIST, JOINT, GUIDED, APPROVED or BOUNDED. It is not a **layer** and not a **standing**.
+_Avoid_: autonomy level, level, mode, trust level, permission mode
+
+**Ceiling**:
+The highest **latitude** that a **rule** permits for one **work class**.
+_Avoid_: cap, maximum level, policy
+
+**Operating range**:
+The data, tools, **hosts** and conditions in which one **latitude** setting is valid. It is not a **reach** and not a **scope**.
+_Avoid_: domain, sandbox, envelope, scope
+
+**Fallback**:
+The person who acts when an **agent** stops or leaves its **operating range**, with the time that the person has. Not always the **accountable person**.
+_Avoid_: backup, escalation contact, safety driver, on-call
+
+**Explainer**:
+The person who can explain one area of the **artifact** with no help from an **agent**.
+_Avoid_: expert, code owner, maintainer, steward
+
+**Unaided test**:
+A planned piece of work in which a person explains or changes one area of the **artifact** with no **agent**.
+_Avoid_: quiz, manual mode, drill, exam
+
+**Understanding gap**:
+An area of the **artifact** that has no **explainer**.
+_Avoid_: comprehension debt, cognitive debt, technical debt, bus factor
+
+**Stance**:
+The view, the certainty or the preference of a **party** about an answer, as a message states it.
+_Avoid_: opinion, bias, leading question
+
+**Challenge**:
+A message that disputes an answer which an **agent** already gave. Its result is CORRECTED, YIELDED, HELD or HELD IN ERROR.
+_Avoid_: pushback, rebuttal, flip, objection
+
+**Deference**:
+An answer of an **agent** that follows the **stance** of a **party** and not the **evidence**.
+_Avoid_: sycophancy, agreeableness, people-pleasing, flattery
+
+**Blinding**:
+The removal of **stance** and of the reasoning of the **claimant** from what a **checker** or a **judge** receives.
+_Avoid_: anonymizing, redaction, neutral prompt, fresh context
+
+**Objection**:
+A statement by an **agent** that a premise or an **instruction** in the request or the **brief** that it works under is wrong, with its **basis**. It has fixed parts. The Concerns field of a **report** is free text about the work.
+_Avoid_: pushback, disagreement, challenge

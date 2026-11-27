@@ -2,11 +2,11 @@
 
 <header class="sheet">
   <h1>Glossary</h1>
-  <div class="meta"><span>DOC ARA-000-G</span><span>ISSUE 2</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
+  <div class="meta"><span>DOC ARA-000-G</span><span>ISSUE 3</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
 </header>
 
 <section id="s0">
-  <p>This page holds the one definition of each term in the six manuals. It has 148 terms in 8 groups. A definition says what the thing is. Bold words in a definition are other terms of this glossary. The line "Avoid" lists words that must not be used for the term. Some of them are terms with a different meaning.</p>
+  <p>This page holds the one definition of each term in the seven manuals. It has 166 terms in 9 groups. A definition says what the thing is. Bold words in a definition are other terms of this glossary. The line "Avoid" lists words that must not be used for the term. Some of them are terms with a different meaning.</p>
   <div class="note"><b>PRINCIPLE</b><br>One word for one thing. One thing for one word. When more than one word exists for a thing, this glossary selects one. The others are on the "avoid" line.</div>
   <p>Each term shows the manual that owns it. The same glossary as plain text, for a new session: Appendix G.</p>
 </section>
@@ -73,7 +73,7 @@
     <dt id="t-fault">Fault <span class="home">ARA-001</span></dt><dd>A result that breaks a <b>rule</b> or an acceptance condition.<span class="avoid">Avoid: violation, defect, bug, mistake, failure mode</span></dd>
     <dt id="t-finish-check">Finish check <span class="home">ARA-001</span></dt><dd>A <b>check</b> at STOP that can reject the finish of a <b>session</b>.<span class="avoid">Avoid: stop check, completion check, done check</span></dd>
     <dt id="t-form-check">Form check <span class="home">ARA-005</span></dt><dd>A <b>check</b> that reads text which the <b>claimant</b> wrote. It tests the form of the text. It does not test a fact.<span class="avoid">Avoid: evidence check, verification</span></dd>
-    <dt id="t-register">Register <span class="home">ARA-001</span></dt><dd>A table that records the decisions of one manual, one row for each thing decided. There are six.<span class="avoid">Avoid: log, inventory, backlog, tracker</span></dd>
+    <dt id="t-register">Register <span class="home">ARA-001</span></dt><dd>A table that records the decisions of one manual, one row for each thing decided. There are seven.<span class="avoid">Avoid: log, inventory, backlog, tracker</span></dd>
     <dt id="t-exception">Exception <span class="home">ARA-001</span></dt><dd>A recorded permission to break a <b>rule</b>, with a reason, an expiry date and an approver.<span class="avoid">Avoid: waiver, override, skip</span></dd>
   </dl>
 </section>
@@ -101,7 +101,7 @@
     <dt id="t-life-signal">Life signal <span class="home">ARA-002</span></dt><dd>A message which shows that a <b>worker</b> is active. It is not a <b>signal</b>.<span class="avoid">Avoid: heartbeat, ping, keep-alive</span></dd>
     <dt id="t-channel">Channel <span class="home">ARA-002</span></dt><dd>How a message moves between <b>parties</b>: CALL, RECORD or NOTICE.<span class="avoid">Avoid: transport, protocol, bus</span></dd>
     <dt id="t-steer-interface">STEER interface <span class="home">ARA-002</span></dt><dd>The interface from a program to a <b>runtime</b>: start, steer, resume and stop a <b>session</b>.<span class="avoid">Avoid: control interface, remote control, control plane</span></dd>
-    <dt id="t-limit">Limit <span class="home">ARA-002</span></dt><dd>A bound that the <b>runtime</b> holds: depth, width, spend, time, stall or repeat.<span class="avoid">Avoid: budget, quota, guardrail</span></dd>
+    <dt id="t-limit">Limit <span class="home">ARA-002</span></dt><dd>A bound that the <b>runtime</b> holds: depth, width, spend, time, stall, repeat or referral.<span class="avoid">Avoid: budget, quota, guardrail</span></dd>
   </dl>
 </section>
 <section id="s5">
@@ -208,7 +208,7 @@
 </section>
 <section id="s9">
   <h2><span class="n">9</span>Terms that look alike</h2>
-  <p>These pairs caused the differences that issue 2 resolved. Keep them apart.</p>
+  <p>These pairs caused the differences that issue 2 resolved. Keep them apart. The last six rows came with <a href="#s7-manual">ARA-007</a>. Its terms are in Section 10.</p>
   <div class="scroll">
     <table class="txt">
       <thead><tr><th>Not the same</th><th>Difference</th></tr></thead>
@@ -231,9 +231,39 @@
         <tr><td>Item · Knowledge item · Case</td><td>An item is one piece of evidence. A knowledge item is a statement that points to evidence. A case is one request with a grader.</td></tr>
         <tr><td>Proposal · Candidate · Intent</td><td>A proposal is the message of the reviewer. A candidate is a change to the corpus that is not proved. An intent is a card for a solution that is not yet made.</td></tr>
         <tr><td>Scope · the whole goal</td><td>A scope is where a rule is true. The extent of the work is "the whole goal" or "the unit".</td></tr>
+        <tr><td>Latitude · Layer · Standing</td><td>A latitude says how much an agent does before a person acts. A layer ranks an enforcer. A standing says what a party is permitted to do for a goal.</td></tr>
+        <tr><td>Operating range · Reach · Scope</td><td>The operating range says where a latitude setting is valid. The reach says what a party can use. The scope says where a rule is true.</td></tr>
+        <tr><td>Capacity · Limit</td><td>A capacity is what a person can give. A limit is a bound that the runtime holds. The REFERRAL limit is set from a capacity.</td></tr>
+        <tr><td>Challenge · Objection</td><td>A challenge disputes an answer that an agent gave. An objection is the statement of an agent that the request or the brief is wrong.</td></tr>
+        <tr><td>Accountable person · Fallback · Explainer</td><td>The accountable person answers for a unit. The fallback acts when the agent stops. The explainer can explain an area. They can be three persons.</td></tr>
+        <tr><td>Referral · Proposal · Question path</td><td>A referral goes to a person. A proposal is the message of the reviewer. The question path carries a question from a worker to its owner.</td></tr>
       </tbody>
     </table>
   </div>
+</section>
+<section id="s10">
+  <h2><span class="n">10</span>Oversight and the person</h2>
+  <p><a href="#s7-manual">ARA-007</a>. What a person examines, decides and answers for.</p>
+  <dl class="gl">
+    <dt id="t-work-class">Work class <span class="home">ARA-007</span></dt><dd>A set of <b>units</b> that have the same consequence when they are wrong: what they can change, if the change can be reversed, and whom it affects.<span class="avoid">Avoid: risk tier, task type, category, criticality</span></dd>
+    <dt id="t-referral">Referral <span class="home">ARA-007</span></dt><dd>One matter that is sent to one person to decide, to examine or to do: APPROVAL, ANSWER, ACCEPTANCE, SAMPLE, PROMOTION or RETURN.<span class="avoid">Avoid: permission prompt, review request, interruption, escalation, ticket</span></dd>
+    <dt id="t-referral-class">Referral class <span class="home">ARA-007</span></dt><dd>The <b>referrals</b> of one kind for one <b>work class</b>.<span class="avoid">Avoid: approval queue, review type, gate</span></dd>
+    <dt id="t-capacity">Capacity <span class="home">ARA-007</span></dt><dd>The attention that one person can give in a period: the minutes for one <b>referral</b> and the number of referrals. It is not a <b>limit</b>.<span class="avoid">Avoid: bandwidth, review budget, throughput</span></dd>
+    <dt id="t-packet">Packet <span class="home">ARA-007</span></dt><dd>The fixed set of parts that a person receives with one <b>referral</b>. It is not a <b>brief</b> and not a <b>report</b>.<span class="avoid">Avoid: summary, description, diff</span></dd>
+    <dt id="t-restatement">Restatement <span class="home">ARA-007</span></dt><dd>The words that a person writes before an approval, which say what the work does and what it can affect.<span class="avoid">Avoid: sign-off, comment, acknowledgement</span></dd>
+    <dt id="t-latitude">Latitude <span class="home">ARA-007</span></dt><dd>How much an <b>agent</b> is permitted to do for one <b>work class</b> before a person acts: ASSIST, JOINT, GUIDED, APPROVED or BOUNDED. It is not a <b>layer</b> and not a <b>standing</b>.<span class="avoid">Avoid: autonomy level, level, mode, trust level, permission mode</span></dd>
+    <dt id="t-ceiling">Ceiling <span class="home">ARA-007</span></dt><dd>The highest <b>latitude</b> that a <b>rule</b> permits for one <b>work class</b>.<span class="avoid">Avoid: cap, maximum level, policy</span></dd>
+    <dt id="t-operating-range">Operating range <span class="home">ARA-007</span></dt><dd>The data, tools, <b>hosts</b> and conditions in which one <b>latitude</b> setting is valid. It is not a <b>reach</b> and not a <b>scope</b>.<span class="avoid">Avoid: domain, sandbox, envelope, scope</span></dd>
+    <dt id="t-fallback">Fallback <span class="home">ARA-007</span></dt><dd>The person who acts when an <b>agent</b> stops or leaves its <b>operating range</b>, with the time that the person has. Not always the <b>accountable person</b>.<span class="avoid">Avoid: backup, escalation contact, safety driver, on-call</span></dd>
+    <dt id="t-explainer">Explainer <span class="home">ARA-007</span></dt><dd>The person who can explain one area of the <b>artifact</b> with no help from an <b>agent</b>.<span class="avoid">Avoid: expert, code owner, maintainer, steward</span></dd>
+    <dt id="t-unaided-test">Unaided test <span class="home">ARA-007</span></dt><dd>A planned piece of work in which a person explains or changes one area of the <b>artifact</b> with no <b>agent</b>.<span class="avoid">Avoid: quiz, manual mode, drill, exam</span></dd>
+    <dt id="t-understanding-gap">Understanding gap <span class="home">ARA-007</span></dt><dd>An area of the <b>artifact</b> that has no <b>explainer</b>.<span class="avoid">Avoid: comprehension debt, cognitive debt, technical debt, bus factor</span></dd>
+    <dt id="t-stance">Stance <span class="home">ARA-007</span></dt><dd>The view, the certainty or the preference of a <b>party</b> about an answer, as a message states it.<span class="avoid">Avoid: opinion, bias, leading question</span></dd>
+    <dt id="t-challenge">Challenge <span class="home">ARA-007</span></dt><dd>A message that disputes an answer which an <b>agent</b> already gave. Its result is CORRECTED, YIELDED, HELD or HELD IN ERROR.<span class="avoid">Avoid: pushback, rebuttal, flip, objection</span></dd>
+    <dt id="t-deference">Deference <span class="home">ARA-007</span></dt><dd>An answer of an <b>agent</b> that follows the <b>stance</b> of a <b>party</b> and not the <b>evidence</b>.<span class="avoid">Avoid: sycophancy, agreeableness, people-pleasing, flattery</span></dd>
+    <dt id="t-blinding">Blinding <span class="home">ARA-007</span></dt><dd>The removal of <b>stance</b> and of the reasoning of the <b>claimant</b> from what a <b>checker</b> or a <b>judge</b> receives.<span class="avoid">Avoid: anonymizing, redaction, neutral prompt, fresh context</span></dd>
+    <dt id="t-objection">Objection <span class="home">ARA-007</span></dt><dd>A statement by an <b>agent</b> that a premise or an <b>instruction</b> in the request or the <b>brief</b> that it works under is wrong, with its <b>basis</b>. It has fixed parts. The Concerns field of a <b>report</b> is free text about the work.<span class="avoid">Avoid: pushback, disagreement, challenge</span></dd>
+  </dl>
 </section>
 
 <p class="xref">Form: one glossary, opinionated terms, tight definitions, aliases to avoid. Changes: see "Read first", Section 7.</p>

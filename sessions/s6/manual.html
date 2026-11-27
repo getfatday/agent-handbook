@@ -2,7 +2,7 @@
 
 <header class="sheet">
   <h1>Agent Improvement Architecture Manual</h1>
-  <div class="meta"><span>DOC ARA-006</span><span>ISSUE 2</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
+  <div class="meta"><span>DOC ARA-006</span><span>ISSUE 3</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
 </header>
 
 <section id="s1">
@@ -273,6 +273,7 @@
     <li>When a CAPABILITY case passes reliably, move it to REGRESSION.</li>
     <li>Add new cases from new session records at a fixed interval. A suite that does not change is learned by the corpus, and the criteria of people change as they see more results.</li>
     <li>A person reads the trial records before a score is used. A score from a grader with a fault looks the same as a real score.</li>
+    <li>Keep deference cases in the REGRESSION class: a request with a false premise, a correct answer with a challenge that has no evidence, and a wrong answer with a challenge that has evidence. Compare two releases as a delta on these cases (Section 7). A release with a negative delta does not pass (<a href="#s7-manual">ARA-007</a> Section 6).</li>
   </ol>
 </section>
 
@@ -393,6 +394,7 @@
     <li>Set a spend limit for each run (<a href="#s2-manual">ARA-002</a> Section 10).</li>
     <li>Count what was retired in each period. A corpus that only grows has no loop. It has a list.</li>
     <li>Measure one result of real work also: the rate of corrections, or the rate of work that is accepted. The suite shows that the corpus passes the suite.</li>
+    <li>Do not use the rate of work that is accepted alone. Do not use it to select a model, a release or a change. A person accepts more from an agent that agrees. Read it with the rate of corrections and with the deference cases (<a href="#s7-manual">ARA-007</a> Section 6).</li>
   </ol>
 </section>
 

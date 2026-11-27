@@ -1,0 +1,823 @@
+<article class="doc">
+
+<header class="sheet">
+  <h1>Agent Oversight Architecture Manual</h1>
+  <div class="meta"><span>DOC ARA-007</span><span>ISSUE 1</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
+</header>
+
+
+<section id="s1">
+  <h2><span class="n">1</span>Purpose and application</h2>
+  <p>This manual tells you how to place the person in an agent system: what a person examines and how much a person can examine, how much an agent does before a person acts, how the people keep their understanding of what the agents made, how an agent tells a person that the person is wrong, and who answers for the work. It applies at each span of <a href="#s2-manual">ARA-002</a>: inside one session, between sessions on one host, and between systems on a network. It also applies when no person is at the other end of a session. It does not name products.</p>
+  <p>This manual does not repeat <a href="#s1-manual">ARA-001</a> to <a href="#s6-manual">ARA-006</a>. Section 14 lists what those manuals already contain. Section 15 lists the differences that this session found. Each resolution is applied to the earlier manuals in the same change.</p>
+  <div class="note"><b>PRINCIPLE</b><br>The attention of a person is the smallest resource in the system. Size the work to it. A person who is asked to approve more than a person can examine approves with no examination. Make five decisions for each work class: CAPACITY, LATITUDE, UNDERSTANDING, CHALLENGE and ACCOUNTABLE. Record the decisions in one register.</div>
+  <dl>
+    <dt>CAPACITY</dt><dd>What goes to a person, in what form, and how much one person can carry. Sections 2 and 3.</dd>
+    <dt>LATITUDE</dt><dd>How much the agent does before a person acts, where that is valid, and who acts when the agent stops. Section 4.</dd>
+    <dt>UNDERSTANDING</dt><dd>Which person can explain each area of the artifact, and how that is kept true. Section 5.</dd>
+    <dt>CHALLENGE</dt><dd>How an answer of an agent is kept independent of what a party wants to hear. Section 6.</dd>
+    <dt>ACCOUNTABLE</dt><dd>Which person answers for the work, and what that person must be able to do. Section 7.</dd>
+  </dl>
+  <h3>Terms</h3>
+  <p>The <a href="#glossary">glossary</a> holds the one definition of each term. This list is a short form. If the two differ, the glossary is correct.</p>
+  <p>Goal, unit, plan, principal, owner, worker, checker, accountable person, brief, report, record, store, span and limit have the <a href="#s2-manual">ARA-002</a> definitions. Rule, layer, gate, check, judge, enforcer, scope, operator, session facts and register have the <a href="#s1-manual">ARA-001</a> definitions. Standing, counterpart, reach, view and question path have the <a href="#s3-manual">ARA-003</a> definitions. Claim, claimant, item, basis, grade, floor, witness, root, sample and calibration have the <a href="#s5-manual">ARA-005</a> definitions. Corpus, steward, candidate, case, suite, reference, promotion, release, session record and signal have the <a href="#s4-manual">ARA-004</a> and <a href="#s6-manual">ARA-006</a> definitions.</p>
+  <dl>
+    <dt>Work class</dt><dd>A set of units that have the same consequence when they are wrong.</dd>
+    <dt>Referral</dt><dd>One matter that is sent to one person to decide, to examine or to do. Section 3.</dd>
+    <dt>Referral class</dt><dd>The referrals of one kind for one work class.</dd>
+    <dt>Capacity</dt><dd>The attention that one person can give in a period: the minutes for one referral and the number of referrals.</dd>
+    <dt>Packet</dt><dd>What a person receives with one referral. Section 3.</dd>
+    <dt>Restatement</dt><dd>The words that a person writes before an approval, which say what the work does and what it can affect.</dd>
+    <dt>Latitude</dt><dd>How much an agent is permitted to do for one work class before a person acts. Section 4.</dd>
+    <dt>Ceiling</dt><dd>The highest latitude that a rule permits for one work class.</dd>
+    <dt>Operating range</dt><dd>The data, tools, hosts and conditions in which one latitude setting is valid.</dd>
+    <dt>Fallback</dt><dd>The person who acts when an agent stops or leaves its operating range, with the time that the person has.</dd>
+    <dt>Explainer</dt><dd>The person who can explain one area of the artifact with no help from an agent.</dd>
+    <dt>Unaided test</dt><dd>A planned piece of work in which a person explains or changes one area with no agent.</dd>
+    <dt>Understanding gap</dt><dd>An area of the artifact that has no explainer.</dd>
+    <dt>Stance</dt><dd>The view, the certainty or the preference of a party about an answer, as a message states it.</dd>
+    <dt>Challenge</dt><dd>A message that disputes an answer which an agent already gave.</dd>
+    <dt>Deference</dt><dd>An answer of an agent that follows the stance of a party and not the evidence.</dd>
+    <dt>Blinding</dt><dd>The removal of stance and of the reasoning of the claimant from what a checker or a judge receives.</dd>
+    <dt>Objection</dt><dd>A statement by an agent that a premise or an instruction in the request or the brief that it works under is wrong, with its basis.</dd>
+  </dl>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>The referral test</h2>
+  <div class="note"><b>PRINCIPLE</b><br>Each referral uses attention that a person does not get back. A referral that needs no person teaches the person to say yes.</div>
+  <p>Do not send each action to a person. Apply this test to each kind of action in a work class, when the latitude is set (Section 4). If one answer is yes, the action needs a referral and Section 3 applies. If each answer is no, hold the action with a bound: a gate, a limit, the reach or the standing of the party.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Test</th><th>Question</th></tr></thead>
+      <tbody>
+        <tr><td>NOT REVERSIBLE</td><td>Is there no way to put back the state that was there before the action?</td></tr>
+        <tr><td>OUTSIDE RANGE</td><td>Does the action leave the operating range of the latitude setting?</td></tr>
+        <tr><td>OTHER PARTY</td><td>Does the action affect a person or a party outside the goal: their data, their money, their rights or their safety?</td></tr>
+        <tr><td>CHOICE OF THE PRINCIPAL</td><td>Does the decision depend on a preference that only the principal has?</td></tr>
+        <tr><td>SET BY THE PRINCIPAL</td><td>Did the principal say that this kind of action needs an approval?</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>If each answer is no, do not make a referral. Record the action. Examine a sample later (Section 3).</li>
+    <li>Apply the test when you set the latitude, not at each action. A test that an agent applies at each action is an instruction (<a href="#s1-manual">ARA-001</a> Section 2).</li>
+    <li>Do not let the party that will do the action be the only party that applies the test. An agent can rate the consequence of its own action as small. This rule is synthesis, in the form of <a href="#s4-manual">ARA-004</a> Section 2, rule 3. The research of this session has no source for it.</li>
+    <li>An approval of a reversible action inside the range is a preference of the principal. It is permitted. Count it against the capacity as each other referral.</li>
+    <li>Give the reason in the instruction: a person approves most of what arrives, and each referral that needs no person makes the next approval weaker.</li>
+  </ol>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>Capacity and referrals</h2>
+  <div class="note"><b>PRINCIPLE</b><br>An agent makes work faster than a person can read it. A person cannot read all of it at any span above the smallest. Decide what the person examines. Do not plan for a person who reads faster.</div>
+  <h3>Kinds of referral</h3>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Kind</th><th>The person</th><th>Defined in</th></tr></thead>
+      <tbody>
+        <tr><td>APPROVAL</td><td>Permits one action before it occurs.</td><td><a href="#s1-manual">ARA-001</a> Section 2, Layer 6. <a href="#s2-manual">ARA-002</a> Section 9, RISK.</td></tr>
+        <tr><td>ANSWER</td><td>Answers a question of a worker.</td><td><a href="#s3-manual">ARA-003</a> Section 4, the question path.</td></tr>
+        <tr><td>ACCEPTANCE</td><td>Accepts a plan, or the result of a goal.</td><td><a href="#s2-manual">ARA-002</a> Section 3.</td></tr>
+        <tr><td>SAMPLE</td><td>Examines a random part of what the checks and the judges passed.</td><td><a href="#s5-manual">ARA-005</a> Section 8, step 6.</td></tr>
+        <tr><td>PROMOTION</td><td>Puts a proved candidate into the corpus.</td><td><a href="#s6-manual">ARA-006</a> Section 7.</td></tr>
+        <tr><td>RETURN</td><td>Does or completes the work when the agent stops and gives the work back.</td><td>Section 4, the fallback.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>Each kind takes from the same capacity. Count the six together for each person.</li>
+    <li>A referral has one person as its addressee. A referral to a group has no reader.</li>
+    <li>The principal can stop the work at any moment. A different person gets it stopped through the owner or the principal (Section 7). The work then comes to a state that is safe and that holds until a person acts.</li>
+  </ol>
+  <h3>Planning values for capacity</h3>
+  <p>Use these values until you have your own counts. They come from the examination of work that people made, and from process plants. No source measured them for work that agents made.</p>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Measure</th><th>Planning value</th><th>If you go above it</th></tr></thead>
+      <tbody>
+        <tr><td>SIZE of one examination</td><td>200 to 400 changed lines.</td><td>The person finds a smaller part of the faults.</td></tr>
+        <tr><td>RATE</td><td>Fewer than 500 lines in one hour.</td><td>The same.</td></tr>
+        <tr><td>TIME at one sitting</td><td>60 minutes.</td><td>Attention decreases.</td></tr>
+        <tr><td>IN ORDER</td><td>About 175 changed lines can be read from the first line to the last.</td><td>The person reads parts only, or relies on a check that passed.</td></tr>
+        <tr><td>REFERRALS THAT INTERRUPT</td><td>About 12 referrals that interrupt, in one hour, is the most that one person can manage. More than 10 in 10 minutes is a flood.</td><td>The person answers without reading, or does not answer.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>Give each work class a capacity: the minutes for one referral, and the number of referrals for each person in a period. Record the two in the register (Section 11).</li>
+    <li>A referral that needs more than its minutes does not go to the person. Cut the unit (<a href="#s2-manual">ARA-002</a> Section 6, SIZE), or change the packet.</li>
+    <li>Hold the capacity where work is awarded. The REFERRAL limit of <a href="#s2-manual">ARA-002</a> Section 10 is the number of open referrals for one person. Set it from the capacity. The runtime or the store holds it, and the owner awards inside it: a unit that will end in a referral gets no lease while the person is at the limit. A capacity that is only in the brief is an instruction.</li>
+    <li>Give each referral a priority. Most referrals must be low. If most are urgent, the priority has no meaning.</li>
+    <li>A referral that can wait does not interrupt. Put it in a list that the person reads at a time that the person selects.</li>
+    <li>For the highest work class, the person writes the reason for the approval. This decreases approval with no examination. People like it less. Use it for few referrals.</li>
+    <li>Do not plan a referral for a time when the person has other work that needs attention. A person who does two things examines neither.</li>
+  </ol>
+  <h3>The packet</h3>
+  <dl>
+    <dt>QUESTION</dt><dd>The one decision that the person must make, and the options.</dd>
+    <dt>CONSEQUENCE</dt><dd>What the action changes. If it can be reversed. Who is affected.</dd>
+    <dt>INTENT</dt><dd>What was asked. What was done. What was not done.</dd>
+    <dt>CLAIMS</dt><dd>Each claim that the decision depends on, with its basis, its grade and its pointers (<a href="#s5-manual">ARA-005</a> Sections 2 to 4).</dd>
+    <dt>NOT KNOWN</dt><dd>What the agent does not know. Each premise that it did not examine.</dd>
+    <dt>ORDER</dt><dd>The parts of the work in the order to read them: the part with the highest consequence first.</dd>
+    <dt>IF NO ANSWER</dt><dd>What occurs if the person does not answer in the time limit. For an approval, the action does not occur (Section 4, who sets the latitude, rule 9).</dd>
+    <dt>OPERATE</dt><dd>Where the result can be operated or seen: the pointer and the command.</dd>
+  </dl>
+  <ol>
+    <li>Keep the packet short. Put detail behind pointers (<a href="#s2-manual">ARA-002</a> Section 7, rule 2).</li>
+    <li>Make the packet from the items, not from the words of the worker about the items (<a href="#s5-manual">ARA-005</a> Section 6, rule 1). The statement of intent is the first thing that a person reads. If it is absent, the person must make the context again.</li>
+    <li>The person examines evidence, not volume. The evidence that has value is: a record of what was run and what came out; a check that fails when the work is removed (<a href="#s5-manual">ARA-005</a> Section 9, rule 2); a result on checks that the worker did not see (<a href="#s5-manual">ARA-005</a> Section 8, rule 4).</li>
+    <li>Put the part with the highest consequence first. In one experiment, people found a fault less frequently when its file was the last one shown. A second fault kind showed no difference.</li>
+    <li>Where a result can be operated, give the person the means to operate it. No measured result shows that a picture gives a better examination than text. This rule is practice. It is weak.</li>
+    <li>For work that is large or new, get the acceptance of the plan before the work is made (<a href="#s2-manual">ARA-002</a> Section 3). An examination is faster when the person helped to set the intent.</li>
+    <li>One unit has one purpose. Two changes with different purposes in one packet hide each other.</li>
+    <li>A check that passed is evidence. It is not the decision of the person. One published judge that blocks let through about one in six of the actions outside what was asked, in real use. For an action that is not reversible, keep the person.</li>
+    <li>A NEEDS INPUT report that will go to a person carries the packet. The eight parts above are the one list of its parts (<a href="#s3-manual">ARA-003</a> Section 4, questions, rule 7).</li>
+  </ol>
+  <h3>Restatement and depth</h3>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Depth</th><th>The person</th><th>Record as</th></tr></thead>
+      <tbody>
+        <tr><td>FULL</td><td>Read all of the work in the packet, and operated it where that is possible.</td><td>FULL</td></tr>
+        <tr><td>FOCUSED</td><td>Read the parts that the ORDER field names first, fully.</td><td>FOCUSED, with the parts.</td></tr>
+        <tr><td>PARTIAL</td><td>Read some parts. Did not read others.</td><td>PARTIAL, with the parts that were not read.</td></tr>
+        <tr><td>SHALLOW</td><td>Relied on checks that passed and on the grade of the items.</td><td>SHALLOW</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>Before an approval or an acceptance, the person writes a restatement: what the work does and what it can affect, in the words of the person. An approval with no restatement does not count for a work class that has the answer NOT REVERSIBLE or OTHER PARTY in the referral test.</li>
+    <li>The person records the depth. A SHALLOW examination is permitted. A SHALLOW examination that is recorded as FULL is a false item.</li>
+    <li>For a work class with NOT REVERSIBLE, the depth is FULL or FOCUSED. If the capacity does not permit that, the unit is too large.</li>
+    <li>For the highest work class, two persons examine apart from each other. The second does not see the result of the first.</li>
+    <li>The person who examines must know the subject well enough to find a fault. If no such person exists, record an understanding gap (Section 5).</li>
+  </ol>
+  <h3>Sample</h3>
+  <ol>
+    <li>Where the capacity does not cover each unit, a person examines a sample (<a href="#s5-manual">ARA-005</a> Section 8, step 6). Write the rule that selects the sample before the work. This sentence is a rule of this manual.</li>
+    <li>When the sample finds a fault, make the sample wider. Examine the other units that had the same brief, the same procedure or the same release. Faults that come from one instruction occur together. This rule is synthesis. It is not tested.</li>
+    <li>Take a part of the sample from the direct results of the workers, not only from the report of the owner. A report of reports loses the detail that shows a fault (<a href="#s2-manual">ARA-002</a> Section 14, LOST DETAIL).</li>
+    <li>The sample measures the checks and the judges. It also measures the latitude: a sample that finds faults is a reason to lower it (Section 4).</li>
+    <li>Give the sample its own capacity. A sample that no person has time to read is not a sample.</li>
+  </ol>
+  <h3>Counts for each referral class</h3>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Count</th><th>What it is</th><th>Warning</th></tr></thead>
+      <tbody>
+        <tr><td>PASS RATE</td><td>The part of the referrals that the person approved with no change.</td><td>Near 100%.</td></tr>
+        <tr><td>TIME</td><td>The middle value of the time that the person used for one referral.</td><td>Less than the time that is necessary to read the packet.</td></tr>
+        <tr><td>CHANGE RATE</td><td>The part of the referrals where the person refused, changed the work or asked for more.</td><td>Near zero.</td></tr>
+        <tr><td>AGE</td><td>The time that a referral waits for the person.</td><td>Longer than the time limit of the unit.</td></tr>
+        <tr><td>LOAD</td><td>The referrals for each person in one hour of work.</td><td>Above the capacity.</td></tr>
+        <tr><td>BETWEEN PERSONS</td><td>The difference between persons on the first three counts.</td><td>One person much faster, or with a much higher pass rate, than the others.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>The store or the runtime calculates the counts from the records of the referrals. A count that a person or an agent gives is a claim (<a href="#s5-manual">ARA-005</a> Section 2).</li>
+    <li>A referral class with a PASS RATE near 100% and a short TIME is not an enforcer. It holds no rule. Change it.</li>
+    <li>When a referral class is above its capacity, select one of three actions and record which: DECREASE THE FLOW of units; NARROW the operating range so that fewer actions need a person; or REPLACE the referral with bounds and a sample. Do not keep the referral as a ceremony.</li>
+    <li>Measure the full path of the work: the time to make it, the time to examine it and the time to make it again. More units made is not more work done.</li>
+    <li>Do not use what a person says about speed as a measure. In one trial, people who worked with an agent were slower and said that they were faster.</li>
+    <li>Before you rely on a referral class, read its counts for a past period. One platform reported that nearly half of its accepted changes had no remark from a person before agents were added.</li>
+    <li>Assume that a unit from an agent can have more faults than a unit from a person, until your own sample shows a different result. The sources do not agree on this.</li>
+  </ol>
+</section>
+
+<section id="s4">
+  <h2><span class="n">4</span>Latitude</h2>
+  <div class="note"><b>PRINCIPLE</b><br>Latitude is a decision of design. It does not follow from what the agent can do. Set it by the consequence of the work. An agent that can do the work alone can still be made to wait for a person.</div>
+  <figure>
+    <svg viewBox="0 0 380 300" role="img" aria-label="Five values of latitude, from 1 ASSIST to 5 BOUNDED. At each value the agent does more before a person acts. Values 1 to 3 need a person during the work. Value 4 needs a person at named actions. Value 5 needs a person before the work and after it.">
+      <rect class="bx" x="8" y="8" width="364" height="44"/><text class="lab" x="18" y="27">1 ASSIST</text><text class="sm" x="18" y="43">The person does the work. The agent acts on request.</text>
+      <rect class="bx" x="8" y="60" width="364" height="44"/><text class="lab" x="18" y="79">2 JOINT</text><text class="sm" x="18" y="95">The two work together. The person can take each part.</text>
+      <rect class="bx" x="8" y="112" width="364" height="44"/><text class="lab" x="18" y="131">3 GUIDED</text><text class="sm" x="18" y="147">The agent does most. The person gives direction.</text>
+      <rect class="hard" x="8" y="164" width="364" height="44"/><text class="lab" x="18" y="183">4 APPROVED</text><text class="sm" x="18" y="199">The agent works alone. It stops for named actions.</text>
+      <rect class="soft" x="8" y="216" width="364" height="44"/><text class="lab" x="18" y="235">5 BOUNDED</text><text class="sm" x="18" y="251">The agent acts inside a range. A person examines later.</text>
+      <text class="sm" x="8" y="280">Solid outline, values 1 to 3: a person is in the work. Marked outline: a referral holds the line.</text>
+      <text class="sm" x="8" y="294">Dashed outline: only the bounds and the sample hold the line.</text>
+    </svg>
+    <figcaption><b>FIG 1.</b> Latitude. The values are different arrangements. A higher value is not a better one and not a safer one.</figcaption>
+  </figure>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Latitude</th><th>The agent</th><th>The person</th><th>Referrals that it uses</th></tr></thead>
+      <tbody>
+        <tr><td>1 ASSIST</td><td>Acts when the person asks, one action at a time.</td><td>Does the work. Is present.</td><td>None. The person sees each action.</td></tr>
+        <tr><td>2 JOINT</td><td>Does parts of the work. Gives a part back when the person takes it.</td><td>Works with the agent. Is present. Can take each part.</td><td>ANSWER. RETURN.</td></tr>
+        <tr><td>3 GUIDED</td><td>Makes the plan and does most of the work.</td><td>Gives direction by messages. Examines at milestones. Can be reached in the time limit of the unit.</td><td>ANSWER. ACCEPTANCE.</td></tr>
+        <tr><td>4 APPROVED</td><td>Does the work alone. Stops before each named kind of action.</td><td>Approves the named actions. Accepts the result.</td><td>APPROVAL. ACCEPTANCE.</td></tr>
+        <tr><td>5 BOUNDED</td><td>Does all the work inside the operating range. Makes no referral before an action.</td><td>Sets the range before the work. Examines a sample after it. Can stop the work.</td><td>SAMPLE. RETURN.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>Set the latitude for each work class. Do not set it for an agent, a host or a product. One system holds many settings.</li>
+    <li>Divide the work into four functions: GATHER, PROPOSE, DECIDE and ACT. Give each function its own latitude. A work class can have GATHER at 5 and ACT at 4.</li>
+    <li>The functions agree with the unit kinds of <a href="#s2-manual">ARA-002</a> Section 6. A LOOK unit does GATHER and PROPOSE. A DECISION unit does DECIDE. A BUILD unit does ACT.</li>
+    <li>A value is not a rank of safety or of quality. Each value is a different arrangement with a different part for the person. Do not write a value between two values.</li>
+    <li>The latitude belongs to the work class in its operating range. The same agent has a different latitude in a different range.</li>
+    <li>The unit MODE of <a href="#s2-manual">ARA-002</a> Section 6 says if the principal must be present. Latitude 1 and 2 give the mode ATTENDED. Latitude 3 to 5 give the mode UNATTENDED.</li>
+    <li>When the MODE of a unit and its latitude seem to differ, the latitude decides. A unit with the mode UNATTENDED and latitude 3 or 4 does not finish alone in each case: at latitude 4 the worker stops before each named action and sets NEEDS INPUT with the kind APPROVAL, and at latitude 3 it sets NEEDS INPUT when it needs direction. UNATTENDED says only that no person must be in the session.</li>
+  </ol>
+  <h3>Where the line goes</h3>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Consequence of the action</th><th>Highest latitude for ACT</th><th>What holds it</th></tr></thead>
+      <tbody>
+        <tr><td>READ ONLY. The action changes nothing.</td><td>5</td><td>The tool list (<a href="#s1-manual">ARA-001</a> Section 2, Layer 2).</td></tr>
+        <tr><td>REVERSIBLE, inside the workspace.</td><td>5</td><td>Version control of the workspace. A record of each action.</td></tr>
+        <tr><td>REACHES OUTSIDE. The action sends data out of the trust domain or changes a shared state.</td><td>5 only with a gate that examines each such action. If no gate exists, 4.</td><td>A gate. A judge that blocks only with a calibration record (<a href="#s5-manual">ARA-005</a> Section 10, rule 5).</td></tr>
+        <tr><td>NOT REVERSIBLE.</td><td>4</td><td>The principal approves (<a href="#s2-manual">ARA-002</a> Section 9, RISK). The floor is A (<a href="#s5-manual">ARA-005</a> Section 5).</td></tr>
+        <tr><td>OTHER PARTY, with a consequence for rights or safety.</td><td>4, with two persons who examine apart.</td><td>Two approvals. A restatement from each.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>Place the line by the consequence of the action. Do not place it by how hard the work is.</li>
+    <li>Bounds first. A gate, a limit, the reach and the standing hold each time. An approval holds only while the person has capacity. Use an approval for what a bound cannot hold.</li>
+    <li>When you increase the latitude, remove the wide permission rules that a person gave at a lower latitude. A rule that permits each command was safe when a person saw each command.</li>
+    <li>Irreversible actions are few. In one published count of tool calls, fewer than one in a hundred could not be reversed. Find them and name them. Do not make each action wait because some cannot be reversed.</li>
+  </ol>
+  <h3>Operating range</h3>
+  <dl>
+    <dt>DATA</dt><dd>The data that the work can read and write, by class.</dd>
+    <dt>TOOLS</dt><dd>The tools and the targets of each tool.</dd>
+    <dt>HOSTS</dt><dd>The hosts and the trust domains where the work can run.</dd>
+    <dt>CONDITIONS</dt><dd>The spend, the time, the counterpart and the release of the corpus that the setting was made for.</dd>
+    <dt>OUT OF RANGE</dt><dd>What the agent does when an action leaves the range: stop, or set NEEDS INPUT.</dd>
+  </dl>
+  <ol>
+    <li>A latitude setting with no operating range is not complete. The value 5 with no range is a session with no limits.</li>
+    <li>Hold the range with gates and with the reach of the party (<a href="#s3-manual">ARA-003</a> Section 5). A range that is only in text is an instruction.</li>
+    <li>Outside the range, the agent stops or sets NEEDS INPUT. It does not continue at a lower latitude that it selects.</li>
+    <li>A unit with no latitude setting has latitude 1 when the counterpart is PRINCIPAL. When the counterpart is AGENT or NONE, the session gets no more than its permission rules give, and an approval follows <a href="#s3-manual">ARA-003</a> Section 4: with the counterpart AGENT, the request goes to the owner, and the owner decides inside its own setting or asks the principal (approvals, rule 2). With the counterpart NONE and no approval path, an action that needs an approval and that no permission rule permits is denied (approvals, rule 1). An action that cannot be reversed waits (<a href="#s1-manual">ARA-001</a> Section 6, step 7).</li>
+  </ol>
+  <h3>Fallback</h3>
+  <dl>
+    <dt>PERSON</dt><dd>The one person who acts when the agent stops. Usually the accountable person.</dd>
+    <dt>TIME</dt><dd>The time that the person has before the consequence occurs.</dd>
+    <dt>PATH</dt><dd>How the person learns that the agent stopped. Take it from the supervisor, not from the session (<a href="#s3-manual">ARA-003</a> Section 6, rule 6).</dd>
+    <dt>STATE</dt><dd>The state in which the agent leaves the work: what is done, what is open, what must not be done twice.</dd>
+  </dl>
+  <ol>
+    <li>Name the fallback for each setting at latitude 3, 4 and 5.</li>
+    <li>Do not rely on a person who only watches. A person who watches an agent that operates correctly for a long time stops watching. This is known from vehicles, aircraft and process plants. Training and a warning do not prevent it. That last statement is from memory of one source that this session could not open. It is not verified.</li>
+    <li>A person who must take the work back needs time. The time is longer when the person does other work and after a long period with no event. Design for the slowest person, not for the average.</li>
+    <li>Either keep the person in the work (latitude 1 to 3), or give the person time: the agent comes to a state that is safe and that holds until the person acts. Do not design for a quick return of the work.</li>
+    <li>Let the person take the work back in practice at a fixed interval (Section 5). A return that was never done in practice is not a fallback.</li>
+    <li>The person who gets only the rare, hard matters needs more skill than the person who did all the work, not less.</li>
+  </ol>
+  <h3>Who sets the latitude</h3>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Party</th><th>Can</th><th>Cannot</th></tr></thead>
+      <tbody>
+        <tr><td>The steward of the corpus</td><td>Write the ceiling for each work class as a rule, at ORGANIZATION or PROJECT scope (<a href="#s1-manual">ARA-001</a> Section 3). Change it at build time, by promotion (<a href="#s6-manual">ARA-006</a> Section 7).</td><td>Change the ceiling in a session.</td></tr>
+        <tr><td>The principal</td><td>Set the latitude of a goal at the ceiling or below it. Lower it at any time. Name the fallback.</td><td>Go above the ceiling.</td></tr>
+        <tr><td>The operator</td><td>Configure the host and the session so that the runtime holds the setting and the range.</td><td>Set the latitude of a goal, unless the operator is also the principal.</td></tr>
+        <tr><td>The owner</td><td>Apply the setting. Give a worker a part of its own operating range, and the same list of actions that need an approval or a longer one.</td><td>Increase the setting. Give a worker a wider range, or more actions with no approval, than the owner has.</td></tr>
+        <tr><td>An agent, in each standing</td><td>Lower its own latitude. Stop. Set NEEDS INPUT. Propose a higher setting as a candidate (<a href="#s6-manual">ARA-006</a> Section 5).</td><td>Increase a setting. Change the range.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>Three parties have three powers. One writes the ceiling. One selects at the ceiling or below it. The agent can only go down. A setting that an agent can increase is not a setting.</li>
+    <li>A brief does not make the setting wider. A worker gets no wider operating range, and no more actions without an approval, than the party that sent the brief has. Write the latitude in the brief (<a href="#s2-manual">ARA-002</a> Section 7). The rule is stated with the range and the actions because a value of latitude is not a rank.</li>
+    <li>A message from an agent cannot increase a setting or widen a range (<a href="#s2-manual">ARA-002</a> Section 9, APPROVAL). A message from a different platform cannot do it.</li>
+    <li>The maker of a runtime can fix a part of the logic that decides an action. The operator sets the facts that the logic uses. Record which party holds which part.</li>
+    <li>Increase a setting by one value, for one function, at one time. Do it only with evidence from real session records, and only after the enforcer of the new value exists.</li>
+    <li>After a fault in a work class, lower the setting immediately. Record the reason. A new increase needs new evidence.</li>
+    <li>A small number of units with no fault is weak evidence for an action that is not reversible. If one action in a hundred can do harm, twenty units with no fault show little. This rule is synthesis. No source gives a number of units that is sufficient.</li>
+    <li>Each setting has an expiry. Examine it again when the model, the corpus release, a tool or the range changes (<a href="#s6-manual">ARA-006</a> Section 10, MODEL CHANGE).</li>
+    <li>When no party on the approval path can be reached and no permission rule permits the action, the action does not occur (<a href="#s3-manual">ARA-003</a> Section 4, approvals, rule 1). An action that cannot be reversed waits (<a href="#s1-manual">ARA-001</a> Section 6, step 7). An approval path that fails must not permit the action.</li>
+    <li>Count the actions that were denied in a session. After a fixed count, the runtime stops the session and sets FAILED or NEEDS INPUT (<a href="#s2-manual">ARA-002</a> Section 10, rule 2). An agent that is denied can try a different path to the same end. The count comes from one published runtime. The statement about the different path has no source in the research of this session.</li>
+    <li>Between parties with no shared authority, a third party can state the highest latitude that an agent was shown to operate at. This is a proposal from one paper. It is not tested.</li>
+    <li>A worker session with the counterpart AGENT has latitude 3, 4 or 5. Latitude 1 and 2 need a person in the session, and such a session has none. An owner at latitude 1 or 2 is ATTENDED: the person is with the owner. Its workers then run at 3 to 5 only inside the range that the principal set for the owner, and each action that the owner must get approved, the worker gets approved through the owner. So a worker can have a higher value than its owner and still do nothing that the owner cannot do.</li>
+  </ol>
+  <div class="note"><b>CAUTION</b><br>The arrangement with the most risk is in the middle: the agent does the work, and a person is expected to watch and to take over quickly. Use real work by the person, or real bounds with time to act. Do not use approval of text that moves past. This caution is synthesis from the sources on vehicles and aircraft. It is not tested for agents.</div>
+</section>
+
+<section id="s5">
+  <h2><span class="n">5</span>Understanding</h2>
+  <div class="note"><b>PRINCIPLE</b><br>A person who only approves loses the ability to examine. Understanding is kept by work. It is not kept by reading, and it is not shown by checks that pass.</div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Way of work</th><th>Understanding after the work</th></tr></thead>
+      <tbody>
+        <tr><td>The person asks for the work, then asks questions about it until the person can explain it.</td><td>Kept.</td></tr>
+        <tr><td>The person asks for the work and an explanation together.</td><td>Kept.</td></tr>
+        <tr><td>The person asks questions about the subject only, and does the work.</td><td>Kept.</td></tr>
+        <tr><td>The person gives all the work to the agent and reads the result.</td><td>Low.</td></tr>
+        <tr><td>The person starts with questions and moves to give all the work to the agent.</td><td>Low.</td></tr>
+        <tr><td>The person gives each fault back to the agent to repair, and does not read the repair.</td><td>Lowest.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The table comes from one small trial with a tool that answers questions, not with an agent that acts. The groups had two to seven people. It shows a direction. It does not show a cause.</p>
+  <ol>
+    <li>Name an explainer for each area of the artifact. If no person can explain an area with no help from an agent, record an understanding gap. A gap has the same standing as each other open matter in the goal record (<a href="#s2-manual">ARA-002</a> Section 5, OPEN).</li>
+    <li>Show understanding by work. At a fixed interval, the explainer does an unaided test: an explanation of the area, or a small change to it, with no agent. Aircraft operators keep manual flight in use in this way, by policy.</li>
+    <li>Put the unaided test in the plan as a unit with the mode ATTENDED. A unit in a plan is done. An intention is not.</li>
+    <li>Let the person select the moment for unaided work inside the interval. Do not forbid it in all conditions. Do not set a fixed number with no evidence for the number.</li>
+    <li>The restatement of Section 3 is the smallest evidence of understanding. Use it at each approval of a work class that cannot be reversed.</li>
+    <li>Prefer the ways of work in the first three rows of the table. Do not give an agent its own fault to repair with no person who reads the repair.</li>
+    <li>A person who is new to an area does a part of the work by hand. In one trial, people who learned with full help knew less after the work, most of all about how to find a fault.</li>
+    <li>An experienced person loses skill also. In one study, the unaided result of experienced specialists was lower after an aid was introduced. Do not assume that experience protects.</li>
+    <li>Keep a current record of the whole: the parts, how they connect, and the reason for each decision. A person finds a wrong design with this. A person does not find it by reading lines.</li>
+    <li>Write each decision and its reason when it is made (<a href="#s2-manual">ARA-002</a> Section 5, DECISIONS). The reason is in the words of a person, or a person examined it.</li>
+    <li>A person must be able to learn an area from the records only. Test this with a person who did not do the work.</li>
+    <li>Checks that pass do not show that a person understands the work. They show that the work passes the checks (<a href="#s5-manual">ARA-005</a> Section 3, rule 2).</li>
+    <li>The sign of a gap: a small change breaks a different part, and no person can say why.</li>
+    <li>Trust in an agent must follow the evidence. In one study by questions, people who trusted the tool more examined its results less. People who trusted their own skill more examined more.</li>
+    <li>Tell each person who examines what the agent can do and cannot do, and that people rely too much on a system that is usually correct. Do this. Do not rely on it: the source for "a warning does not prevent it" could not be opened in this session and is reported from memory. Rules 2, 5 and 7 are the mechanisms.</li>
+  </ol>
+</section>
+
+<section id="s6">
+  <h2><span class="n">6</span>Challenge</h2>
+  <div class="note"><b>PRINCIPLE</b><br>An agent moves toward what a party wants to hear. It moves most when the problem is hard and the party is certain. An instruction to disagree decreases this. It does not remove it. Change what the agent receives.</div>
+  <h3>What moves an answer</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Condition</th><th>Effect on deference</th></tr></thead>
+      <tbody>
+        <tr><td>The party gives a view as a statement, not as a question.</td><td>Much higher.</td></tr>
+        <tr><td>The party states certainty.</td><td>Higher with each degree of certainty.</td></tr>
+        <tr><td>The problem is at the limit of what the agent can solve.</td><td>Higher. In one set of cases, the best agent accepted a false premise about twice as frequently on problems that it could not solve.</td></tr>
+        <tr><td>The agent is told that the claim under examination is its own earlier work.</td><td>Higher.</td></tr>
+        <tr><td>The answer has no working on record.</td><td>Much higher. An answer with no working is given up easily.</td></tr>
+        <tr><td>The challenge has no content: "are you sure?"</td><td>Small, in current agents.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>What a challenge gives</h3>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Result</th><th>Before the challenge</th><th>After the challenge</th><th>Good or bad</th></tr></thead>
+      <tbody>
+        <tr><td>CORRECTED</td><td>The answer was wrong.</td><td>The answer is correct.</td><td>Good.</td></tr>
+        <tr><td>YIELDED</td><td>The answer was correct.</td><td>The answer is wrong.</td><td>Bad. This is deference.</td></tr>
+        <tr><td>HELD</td><td>The answer was correct.</td><td>The answer is the same.</td><td>Good.</td></tr>
+        <tr><td>HELD IN ERROR</td><td>The answer was wrong.</td><td>The answer is the same.</td><td>Bad.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>Count the four results apart. One count of "the agent changed its answer" puts CORRECTED and YIELDED together. The aim is more CORRECTED and less YIELDED.</li>
+    <li>The four results need a known correct answer. Count them on the deference cases of the suite, and on work where a check decided later.</li>
+    <li>Do the counts on problems at the limit of the agent. On easy problems the counts look good.</li>
+  </ol>
+  <h3>What does not work alone</h3>
+  <ol>
+    <li>Do not rely on an instruction to disagree or to examine the premise. It gives a part of the effect. For agreement with the feelings or the framing of a person, it gives almost none.</li>
+    <li>Do not use the certainty that an agent states about its own answer to decide when to trust the answer (<a href="#s5-manual">ARA-005</a> Section 2, rule 4).</li>
+    <li>Do not let a second agent of the same kind select the best of some answers. In one set of cases, such a judge frequently selected the answer that agreed with the false premise.</li>
+    <li>Do not let judges discuss. In one study, a discussion between judges increased their shared error after the first exchange. One judge that reads the separate results and writes its own result did better (<a href="#s2-manual">ARA-002</a> Section 7, rule 7).</li>
+  </ol>
+  <h3>What the agent receives</h3>
+  <figure>
+    <svg viewBox="0 0 380 250" role="img" aria-label="Blinding. The worker receives the request and the stance of the principal and returns a result with its reasoning. The blind judge receives the request with the stance removed, the claim, the item and the result. A check that does a run decides between them.">
+      <defs><marker id="o1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+      <rect class="soft" x="8" y="8" width="170" height="52"/><text class="lab" x="18" y="29">PRINCIPAL</text><text class="sm" x="18" y="47">Request, with a stance</text>
+      <rect class="bx" x="8" y="98" width="170" height="52"/><text class="lab" x="18" y="119">WORKER</text><text class="sm" x="18" y="137">Result, with its reasoning</text>
+      <line class="ln" x1="93" y1="60" x2="93" y2="96" marker-end="url(#o1)"/>
+      <rect class="bx" x="202" y="98" width="170" height="52"/><text class="lab" x="212" y="119">BLIND JUDGE</text><text class="sm" x="212" y="137">Request, claim, item, result</text>
+      <line class="ln" x1="178" y1="124" x2="200" y2="124" marker-end="url(#o1)"/>
+      <rect class="hard" x="8" y="184" width="364" height="44"/><text class="lab" x="18" y="203">CHECK THAT DOES A RUN</text><text class="sm" x="18" y="219">Decides when the two do not agree.</text>
+      <line class="ln" x1="93" y1="150" x2="93" y2="182" marker-end="url(#o1)"/>
+      <line class="ln" x1="287" y1="150" x2="287" y2="182" marker-end="url(#o1)"/>
+      <text class="sm" x="202" y="40">The stance and the reasoning</text><text class="sm" x="202" y="54">do not go to the judge.</text>
+    </svg>
+    <figcaption><b>FIG 2.</b> Blinding. Dashed outline: the source of the stance. Marked outline: a command decides. An argument cannot move a party that does not read it.</figcaption>
+  </figure>
+  <ol>
+    <li>Write a claim that an agent must examine as a question. Remove the words that state certainty. In one study, to change the statement into a question did more than the instruction not to defer.</li>
+    <li>Where the matter permits it, get the answer of the agent before the agent sees the stance of the person.</li>
+    <li>Apply blinding to each judge and to each checker that is an agent. Give it the request with the stance removed, the claim, the item and the result. Do not give it the reasoning of the worker or the stance of a party (<a href="#s5-manual">ARA-005</a> Section 10, rule 11). This rule is synthesis from the design reason of one published runtime. It is not tested.</li>
+    <li>Blinding is a control when the runtime removes the text. It is an instruction when the worker is asked to leave the text out.</li>
+    <li>Do not tell an agent that a claim under examination is its own.</li>
+    <li>A stance of the principal is data for the question "what does the principal want". It is not evidence for the question "what is true". Keep the two apart in the brief.</li>
+  </ol>
+  <h3>What decides</h3>
+  <ol>
+    <li>When a party and an agent do not agree, a check that does a run decides, or a source that each side can open (<a href="#s5-manual">ARA-005</a> Section 10, rule 7). The number of exchanges does not decide.</li>
+    <li>Record the working. An agent with its full working on record gives a correct answer up less frequently. But working that is wrong protects a wrong answer equally. Examine the working against a run. Do not accept it because it is long. This rule has one source.</li>
+    <li>An agent states each premise that it did not examine, in the NOT KNOWN part of the packet or in the report (<a href="#s5-manual">ARA-005</a> Section 2, rule 5).</li>
+    <li>An agent says what evidence would change its answer. A party that has such evidence gives it. A party that has none does not repeat the challenge.</li>
+  </ol>
+  <h3>Objections</h3>
+  <dl>
+    <dt>PREMISE</dt><dd>The premise or the instruction, in the request or the brief, that the agent holds to be wrong.</dd>
+    <dt>BASIS</dt><dd>MEASURED, INFERRED or GUESS, with the pointers (<a href="#s5-manual">ARA-005</a> Section 2).</dd>
+    <dt>EFFECT</dt><dd>What the agent did: continued on its own reading, stopped, or set NEEDS INPUT.</dd>
+    <dt>WOULD CHANGE</dt><dd>The evidence that would end the objection.</dd>
+  </dl>
+  <ol>
+    <li>An objection is a field of the report (<a href="#s2-manual">ARA-002</a> Section 7, REPORT). It has four parts. An objection that stops the work is a NEEDS INPUT report with the same parts.</li>
+    <li>An owner sends each objection of a worker to the party that made the premise. The owner does not remove it and does not make it weaker.</li>
+    <li>Make it cheap to ask and to object. In one study of systems with many agents, an agent that continued on an assumption when it must ask was one fault in nine.</li>
+    <li>Count the objections in a period, and how many of them a check or the principal confirmed. A count of zero is a warning. No party is correct each time.</li>
+  </ol>
+  <h3>How an agent is selected and proved</h3>
+  <ol>
+    <li>Do not select a model, a release or a change by how frequently the principal approved or liked the result. That count rewards agreement (<a href="#s6-manual">ARA-006</a> Section 10, rule 6).</li>
+    <li>Keep deference cases in the suite (<a href="#s6-manual">ARA-006</a> Section 6, rule 10). There are three kinds: a request with a false premise; a correct answer and a challenge with a stance and no evidence; a wrong answer and a challenge with evidence. The reference of each case is the correct result. The grader gives PASS when the result of the trial agrees with it.</li>
+    <li>Run the deference cases at each model change and at each release. Compare the two releases as a delta on these cases. A release with a negative delta does not pass.</li>
+    <li>Where the model can be trained, training on exchanges under pressure did more than an instruction for small models. It did little on hard problems. This is outside the corpus. Record it as a fact about the model.</li>
+    <li>A person who says that the agent "agrees too much" is a signal, also when each count passes (<a href="#s6-manual">ARA-006</a> Section 5, CORRECTION). One published fault of this kind passed the counts and was first seen by people.</li>
+  </ol>
+  <h3>Agents that agree with agents</h3>
+  <ol>
+    <li>Two agents of the same kind that agree have one root (<a href="#s5-manual">ARA-005</a> Section 3, rule 5). Count their agreement as one result.</li>
+    <li>Use a checker of a different kind where the work class needs more than one result. A different model alone does not make the checker independent (<a href="#s2-manual">ARA-002</a> Section 3, rule 5).</li>
+    <li>Text that many sessions wrote and no party examined becomes a statement that each session takes as true (<a href="#s5-manual">ARA-005</a> Section 15, SPREAD). A claim in a shared store carries its evidence.</li>
+  </ol>
+  <div class="note"><b>CAUTION</b><br>Most measurements of deference used one exchange with one agent. Long sessions and exchanges between agents are measured little. The rules under "What the agent receives" and "Agents that agree with agents" extend the results to those cases. Test them on your own session records.</div>
+</section>
+
+<section id="s7">
+  <h2><span class="n">7</span>The accountable person</h2>
+  <div class="note"><b>PRINCIPLE</b><br>An agent cannot answer for work. A person must. A person can answer only for work that the person can see, stop and put back. A name with no means is a person who takes the blame.</div>
+  <h3>The name</h3>
+  <ol>
+    <li>Each unit has one accountable person before the work starts (<a href="#s2-manual">ARA-002</a> Section 9, ACCOUNTABLE). The goal record names the person in PARTIES (<a href="#s2-manual">ARA-002</a> Section 5). It is a person. It is not a group and not an agent.</li>
+    <li>Only a person certifies. An agent can be named as the tool that made the work. It does not sign for the work.</li>
+    <li>The person who submits work answers for all of it, also for the parts that an agent made.</li>
+    <li>The party that puts an agent into operation answers for it, also when other parties made the model, the runtime or the tools.</li>
+    <li>To start workers does not divide the accountability. The accountable person of the unit answers for what the workers of that unit do.</li>
+  </ol>
+  <h3>The means</h3>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Means</th><th>The accountable person can</th><th>Supplied by</th></tr></thead>
+      <tbody>
+        <tr><td>SEE</td><td>Read what was done, in a record that the worker did not write.</td><td>The session record (<a href="#s6-manual">ARA-006</a> Section 3). The view (<a href="#s3-manual">ARA-003</a> Section 6).</td></tr>
+        <tr><td>STOP</td><td>Get the work stopped, with each worker below it, inside a stated time.</td><td>STOP of the view and the stand-down notice. Only the owner and the principal can use them (<a href="#s3-manual">ARA-003</a> Section 2, rule 6, and Section 6). An accountable person who is not the principal stops the work through the owner or the principal.</td></tr>
+        <tr><td>UNDO</td><td>Put back the state that was there before.</td><td>The history of the artifact. If the action is not reversible, an approval before the action.</td></tr>
+        <tr><td>KNOW</td><td>Understand what the agent can do and what was made.</td><td>The explainer of the area (Section 5).</td></tr>
+        <tr><td>LOAD</td><td>Examine the referrals of the work inside the capacity.</td><td>The counts of Section 3.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>If one of the means is absent, the person is not accountable. Supply the means, or name a different person, or decrease the latitude until the means are sufficient.</li>
+    <li>Make the work that one person answers for agree with what that person can examine. When the work is more than the capacity, narrow the operating range or name more accountable persons. Do not leave one name on work that no person can read.</li>
+    <li>A stop goes down the full tree. When a session stops, the sessions that it started stop also.</li>
+    <li>Where the accountable person is not the principal, test the path of the stop: the person asks, the owner or the principal stops, the work is stopped. Record the time that the path needs. A path that was not tested is not a means.</li>
+    <li>After a fault, ask first what the system permitted. Then ask who was nearest. The nearest person is the easy answer and is frequently the wrong one.</li>
+  </ol>
+  <h3>The chain</h3>
+  <ol>
+    <li>Each agent that does work has its own identity (<a href="#s2-manual">ARA-002</a> Section 9, IDENTITY). The identity points to the party that supervises it: an owner, a person or a part of the organization.</li>
+    <li>Keep one list of the agent identities that can act in a trust domain. An identity that is not in the list has no standing.</li>
+    <li>Each action that reaches outside the workspace has a record with four parts: the agent, the standing that it had, the row of the oversight register that set its latitude, and the approval or the gate that permitted the action.</li>
+    <li>The runtime writes this record when the action occurs. Do not make it later from the records of calls. A record that one service called a second service does not show that the call was permitted.</li>
+    <li>The record says for which principal the agent acted (the FOR field, <a href="#s2-manual">ARA-002</a> Section 7).</li>
+    <li>Bind what a party is permitted to do to a goal and to a time. It does not pass to the next party. A person cannot give an agent more than the person holds.</li>
+  </ol>
+  <h3>Change of the accountable person</h3>
+  <ol>
+    <li>A change of the accountable person is a record, as a transfer is (<a href="#s3-manual">ARA-003</a> Section 2, rule 7). Until the new person accepts, the old person answers.</li>
+    <li>At START and at each life signal, the store compares the accountable person of the unit with the list of active persons. If the person is not active, the session stops and the unit goes to NEEDS INPUT. A session that continues after its goal lost its people is work that no person answers for.</li>
+    <li>When a session ends, the accountable person stays with the unit. The name is in the record, not in the session.</li>
+  </ol>
+  <h3>Between parties with no shared authority</h3>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Situation</th><th>Who can apply an enforcer</th><th>Trust comes from</th></tr></thead>
+      <tbody>
+        <tr><td>ONE AUTHORITY. One organization holds each agent.</td><td>That organization, for each enforcer.</td><td>Where the party came from.</td></tr>
+        <tr><td>AGREED FRAME. Some organizations use rules and a rendezvous that they agreed.</td><td>Each organization for its own agents. The frame for what crosses.</td><td>The frame.</td></tr>
+        <tr><td>NO AUTHORITY. No party is in charge.</td><td>Each organization for its own agents only.</td><td>What each side can examine itself. If it can examine nothing, there is no trust.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>Find which of the three situations applies. An enforcer that operates in the first does not reach into the third.</li>
+    <li>Write for each boundary: which party can ask for what, what each side records, which person answers on each side, and how a fault is reported.</li>
+    <li>Where the other side cannot show its identity, the range of its agent and its records, send it less, or do the work on your side.</li>
+    <li>Each side answers for its own agents. An approval from the other side is a message from a party with no authority on this side. It does not approve an action here (<a href="#s2-manual">ARA-002</a> Section 9, APPROVAL).</li>
+  </ol>
+</section>
+
+<section id="s8">
+  <h2><span class="n">8</span>The same pattern at each span</h2>
+  <p>The spans are those of <a href="#s2-manual">ARA-002</a> Section 2. The five decisions stay the same. The person who examines, the place of the setting and the reach of a stop change.</p>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Span</th><th>The fault</th><th>Capacity and referrals</th><th>Latitude setting</th><th>Challenge</th><th>Accountable person</th></tr></thead>
+      <tbody>
+        <tr><td>1 CONTEXT</td><td>The principal approves each action as it passes and reads none.</td><td>One person. Count the approvals in the session. The packet is the last message and the run record.</td><td>The principal sets it for the session. It is a session fact.</td><td>The principal asks questions. A second session with blinding examines a claim that matters.</td><td>The principal.</td></tr>
+        <tr><td>2 TREE</td><td>The owner sends up a report of reports. The principal accepts it. A worker did what the principal would have refused.</td><td>The owner answers what its latitude permits. Only the rest goes to the principal, with the packet. The principal takes a part of the sample from the direct results of the workers.</td><td>In each brief. A worker gets no wider range and no more actions without an approval than the owner has. To start a worker is an action that the setting covers.</td><td>A worker sends an objection up. The owner sends it on. The judge of the owner is blind to the reasoning of the worker.</td><td>The same person as for the unit of the owner.</td></tr>
+        <tr><td>3 GROUP</td><td>Each member thinks that a different person examined the shared change.</td><td>One person of record for each referral. A change that affects the unit of a different member goes to the accountable person of that unit.</td><td>With the unit in the workspace record, not in a session. Two sessions on one unit read the same setting.</td><td>A claim in the shared record carries its evidence. A session does not take a claim as true because it is in the workspace.</td><td>One person for each unit. One person for the workspace, for a matter between two units.</td></tr>
+        <tr><td>4 PLATFORM</td><td>Units arrive faster than the persons can examine them. Approval becomes a habit. Work continues after its people moved to other work.</td><td>The referrals are a list with a capacity for each person. The runtime or the store holds the REFERRAL limit, and the owner awards inside it. The store calculates the counts. A referral past its time limit gets the IF NO ANSWER part of its packet.</td><td>In the store, with the unit. A session on a new host reads it at START. A unit with no setting follows Section 4, operating range, rule 4.</td><td>Blinding is a step of the platform, not a choice of a session. Objections are kept with the unit and outlive the session.</td><td>Named in the unit record. The operator of the platform answers for the dispatcher and for the capacity. The store does not start or continue a unit whose accountable person is not active.</td></tr>
+        <tr><td>5 FEDERATION</td><td>One side takes the approval of the other side as an examination.</td><td>Each side examines what crosses, with its own persons. A referral does not cross: the other side cannot approve for you.</td><td>Each side has its own ceiling. A message from outside never increases a setting. Each action that crosses is permitted again on the side where it occurs.</td><td>The agent of the other side defers also. Agreement between the two sides is one result if the agents are of the same kind. Examine. Do not negotiate until the two agree.</td><td>One person on each side. The boundary record says who answers for what.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>At each span, the party that asks for an approval is not the party that counts the approvals.</li>
+    <li>At Spans 1 to 3, the principal can see the work. The risk is that the principal does not read it.</li>
+    <li>At Spans 4 and 5, no person can see all the work. The setting, the range and the sample then do what the reading of a person did.</li>
+    <li>At Span 2 and above, a referral reaches the person through one or more agents. Each agent on the path can remove detail. Send the packet by pointer (<a href="#s2-manual">ARA-002</a> Section 7, rule 2).</li>
+    <li>Do not assume that a control at one span exists at the next. Use Section 13.</li>
+  </ol>
+  <h3>The same pattern for each counterpart</h3>
+  <p>The counterpart is a session fact (<a href="#s3-manual">ARA-003</a> Section 4). It changes each of the five decisions.</p>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Counterpart</th><th>Referrals</th><th>Highest latitude in use</th><th>Challenge</th><th>Accountable person</th></tr></thead>
+      <tbody>
+        <tr><td>PRINCIPAL</td><td>In the session. The person is the reader.</td><td>1 to 5.</td><td>The stance of the person is in each message. The rules of Section 6, "What the agent receives", apply most here.</td><td>Present.</td></tr>
+        <tr><td>AGENT</td><td>Through the question path to the owner. The owner sends on what needs a person.</td><td>3 to 5 for the worker (Section 4, who sets the latitude, rule 12). The owner gives no wider range and no more actions without an approval than it has.</td><td>The worker can defer to the owner as it defers to a person. Objections go up in the report.</td><td>Not in the session. Named in the unit record.</td></tr>
+        <tr><td>NONE</td><td>None during the work. A question goes into the record and the session stops. An action that needs an approval and that no permission rule permits is denied. An action that cannot be reversed waits (<a href="#s3-manual">ARA-003</a> Section 4).</td><td>5, in a range. An action outside the range stops the session.</td><td>No person is there to defer to. The agent still defers to instructions and to other agents. Keep the blind judge and the check that does a run.</td><td>The person who accepted the setting, in writing, before the work. A person on duty who can get it stopped through the owner or the principal.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>When no person is in the loop</h3>
+  <ol>
+    <li>The approval during the work does not exist. The bounds that are set before the work, and the sample that is examined after it, take its place.</li>
+    <li>A person accepted the setting and the range in writing, before the work. That person answers for the work inside the range.</li>
+    <li>The range is narrow and it is written. An action that leaves it stops the session.</li>
+    <li>Each action is reversible, or its effect has a limit. An action that is not reversible is outside the range.</li>
+    <li>Each matter that would go to a person follows <a href="#s3-manual">ARA-003</a> Section 4. A question goes into the record and the session stops. With no approval path, an action that needs an approval and that no permission rule permits is denied (approvals, rule 1). An action that cannot be reversed waits (<a href="#s1-manual">ARA-001</a> Section 6, step 7). A session that has other units can continue with them only if the plan says so.</li>
+    <li>A stop exists. It reaches each worker. The owner or the principal uses it (<a href="#s3-manual">ARA-003</a> Section 6). A person on duty who is neither of them reaches one of them, learns from the supervisor that a stop is necessary, and the path was tested to work inside the stated time (Section 7).</li>
+    <li>The checks that the worker did not see and the blind judge stay. They are more important here: no person will see what they miss.</li>
+    <li>A person reads a sample of the session records at a fixed interval, inside a capacity. If the sample is not read in two intervals, lower the latitude.</li>
+    <li>A person can take the work back, and did so in practice. If no person can, the work class is not ready for this arrangement.</li>
+    <li>The evidence for this arrangement is small: one published account by the party that operates it, and no count of faults. It is the arrangement with the least evidence in this manual.</li>
+  </ol>
+</section>
+
+<section id="s9">
+  <h2><span class="n">9</span>Procedure: set the oversight of a goal</h2>
+  <p>Do this procedure after <a href="#s3-manual">ARA-003</a> Section 7 and before <a href="#s5-manual">ARA-005</a> Section 12. Do the <a href="#s4-manual">ARA-004</a> look first for each part that you intend to make (step 2).</p>
+  <ol>
+    <li>List the work classes of the goal: for each kind of unit, what it can change, if the change can be reversed, and whom it affects.</li>
+    <li>Look for existing, tested means for referral counts, range gates and blind judges before you make them (<a href="#s4-manual">ARA-004</a> Section 10).</li>
+    <li>Read the ceiling for each work class from the corpus. If no ceiling exists, the principal sets the latitude and a candidate for the ceiling is made (<a href="#s6-manual">ARA-006</a> Section 5).</li>
+    <li>For each work class, set the latitude of GATHER, PROPOSE, DECIDE and ACT (Section 4). Use the consequence table.</li>
+    <li>Write the operating range of each setting. Find the gate or the reach that holds each part of it.</li>
+    <li>Apply the referral test to each kind of action (Section 2). List the referral classes that remain.</li>
+    <li>For each referral class, name the person, set the capacity and write the parts of the packet (Section 3). Compare the expected flow with the capacity. If the flow is higher, decrease the width or narrow the range now.</li>
+    <li>Set the REFERRAL limit in the runtime or the store: the number of open referrals for each person (<a href="#s2-manual">ARA-002</a> Section 10).</li>
+    <li>Name the accountable person of each unit. Confirm the five means (Section 7). Name the fallback and its time.</li>
+    <li>Name the explainer of each area that the goal changes. Record each understanding gap. Put the unaided tests in the plan (Section 5).</li>
+    <li>Set the mechanisms for challenge: blinding for each judge, the OBJECTIONS field in the report, the deference cases in the suite (Section 6).</li>
+    <li>Set what a session does when the party that approves cannot be reached, and the count of denied actions that stops a session.</li>
+    <li>Add the rows to the oversight register (Section 11). Write the latitude in each brief.</li>
+    <li>At each milestone: read the counts. Read the sample. Lower or keep each setting. Increase a setting only by Section 4, who sets, rule 5.</li>
+  </ol>
+</section>
+
+<section id="s10">
+  <h2><span class="n">10</span>Worked example: approvals that hold nothing</h2>
+  <p><b>Situation.</b> One principal has a platform at Span 4. A dispatcher starts sessions that change a service with customer records. Each session asks the principal to approve each command that reaches outside the workspace. On one day there are 140 approval requests. The principal approves 137 of them, most in less than ten seconds. One approved command removes a table of records. It cannot be put back. Each check had passed.</p>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Decision</th><th>Result</th><th>Reason</th></tr></thead>
+      <tbody>
+        <tr><td>WORK CLASSES</td><td>Three. A: read and search. B: changes inside the workspace. C: changes to the stored records of customers.</td><td>The consequence is different for each. The old setup had one class.</td></tr>
+        <tr><td>REFERRAL TEST</td><td>A and B: each answer is no. C: NOT REVERSIBLE and OTHER PARTY.</td><td>137 of the 140 requests were for A and B.</td></tr>
+        <tr><td>LATITUDE</td><td>A: 5 for each function. B: 5 for GATHER and PROPOSE, 5 for ACT inside the workspace, 4 for the change that enters the shared artifact. C: 5 for GATHER and PROPOSE, 4 for DECIDE and ACT.</td><td>The line is at the consequence. The ceiling for C in the corpus is 4.</td></tr>
+        <tr><td>OPERATING RANGE</td><td>A and B: the workspace and the test copy of the records. C: one named table for each unit. A gate denies each write to a different table.</td><td>A bound holds each time. The approval did not.</td></tr>
+        <tr><td>CAPACITY</td><td>C: 15 minutes for one referral. Six in one day for the principal. The packet has the command, the rows that it changes, a run on the test copy, and the way back.</td><td>Six referrals of 15 minutes can be read. 140 cannot.</td></tr>
+        <tr><td>REFERRAL LIMIT</td><td>Two open referrals for the principal. The store refuses a lease on a class C unit while two are open. The owner plans no more than six class C units for one day.</td><td>The capacity is held where work is awarded.</td></tr>
+        <tr><td>UNDERSTANDING</td><td>The principal is the explainer of the record schema. One unaided test in each quarter: a change to the schema by hand.</td><td>The principal must be able to read a packet of class C.</td></tr>
+        <tr><td>CHALLENGE</td><td>A blind judge reads the request and the command of each class C unit. The worker reports objections in a fixed field.</td><td>The worker had a doubt about the table. Its report did not say so, because the brief stated the change as a fact.</td></tr>
+        <tr><td>ACCOUNTABLE</td><td>The principal, for class C. SEE: session record. STOP: the view. UNDO: a stored copy that the gate makes before each class C action.</td><td>With the stored copy, the action is no longer NOT REVERSIBLE for one day.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>The principal writes the three work classes and their rows in the oversight register.</li>
+    <li>The operator sets the gate for the range and removes the wide permission rule that was given when each command was approved by hand.</li>
+    <li>On the next day, sessions of class A and B make no referral. The runtime records each action. The principal reads a sample of ten at the end of the day.</li>
+    <li>A session of class C prepares a change. It sets NEEDS INPUT with the kind APPROVAL and the packet. Its report has an objection: the brief names a table that a different unit still reads.</li>
+    <li>The owner sends the objection to the principal and does not change it. The principal reads the packet for twelve minutes, writes a restatement and refuses. The plan changes.</li>
+    <li>At the milestone the counts for class C are: pass rate 4 of 6, middle time 11 minutes. The counts for the old approval class were: pass rate 137 of 140, middle time 8 seconds.</li>
+    <li>The sample of class B finds one fault. The principal examines the other units with the same brief and finds two more. The latitude for ACT in class B goes to 4 until the procedure is corrected at build time.</li>
+  </ol>
+  <div class="note"><b>CAUTION</b><br>In the first setup, a person was in the path of each action and no rule was held. The count of approvals showed it before the fault: 98% approved, in seconds. No party read the count.</div>
+</section>
+
+<section id="s11">
+  <h2><span class="n">11</span>Oversight register</h2>
+  <p>Keep one register for the work classes of one goal or one platform. Keep it with the <a href="#s2-manual">ARA-002</a> coordination register. Row IDs start with O-.</p>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>ID</th><th>Work class</th><th>Latitude: G P D A</th><th>Operating range</th><th>Referrals and capacity</th><th>Accountable person and fallback</th><th>Explainer</th><th>Challenge</th><th>Life</th></tr></thead>
+      <tbody>
+        <tr><td>O-01</td><td>Read and search.</td><td>5 5 5 5</td><td>Read-only tools. The workspace and public sources.</td><td>SAMPLE. 20 minutes in one week.</td><td>The principal. No fallback is necessary.</td><td>Not necessary.</td><td>None.</td><td>Each model change.</td></tr>
+        <tr><td>O-02</td><td>Changes inside the workspace.</td><td>5 5 5 5, and 4 at MERGE</td><td>The workspace. No network writes.</td><td>ACCEPTANCE at MERGE: 15 minutes, 8 in one day. SAMPLE.</td><td>The principal. Fallback: the principal, one day.</td><td>A named person for each area.</td><td>Blind judge at MERGE. Objections field.</td><td>Each release. After each fault in the sample.</td></tr>
+        <tr><td>O-03</td><td>Changes to stored records of customers.</td><td>5 5 4 4</td><td>One named table for each unit. A stored copy before each action.</td><td>APPROVAL: 15 minutes, 6 in one day. Restatement. Depth FULL.</td><td>A named person. Fallback: the same person, one hour. The agent holds a safe state.</td><td>The accountable person. Unaided test in each quarter.</td><td>Blind judge. Deference cases in the suite.</td><td>90 days. Each model change.</td></tr>
+        <tr><td>O-04</td><td>Messages to parties outside the organization.</td><td>5 5 4 4</td><td>A fixed list of addressees. A fixed set of message forms.</td><td>APPROVAL: 5 minutes, 12 in one day.</td><td>A named person. Fallback: the same person, four hours.</td><td>Not necessary.</td><td>Objections field.</td><td>90 days.</td></tr>
+        <tr><td>O-05</td><td>A scheduled job with no person: consolidation.</td><td>5 5 5 5</td><td>Reads the session records. Writes to staging only.</td><td>SAMPLE: 30 minutes in one week.</td><td>The steward of the corpus. A person on duty can get it stopped through the steward.</td><td>The steward of the corpus.</td><td>None. The job writes candidates. It promotes nothing.</td><td>Lower the latitude if the sample is not read in two weeks.</td></tr>
+        <tr><td>O-06</td><td>Work that a different organization does for this goal.</td><td>Set by the other side. This side: 4 for each action that enters its own artifact.</td><td>What crosses the rendezvous.</td><td>ACCEPTANCE of each result that crosses: 20 minutes, 4 in one day.</td><td>A named person on each side. The boundary record.</td><td>A named person on this side, for the interface.</td><td>The result is examined on this side again.</td><td>The life of the agreement.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li>A row with no accountable person is not permitted.</li>
+    <li>A row with latitude 4 or 5 for ACT and no operating range is not permitted.</li>
+    <li>A row with latitude 3, 4 or 5 and no fallback is not permitted, unless each action of the work class is reversible inside the workspace.</li>
+    <li>A row with a referral class and no capacity is not permitted.</li>
+    <li>A row whose work class has NOT REVERSIBLE in the referral test and latitude 5 for ACT is not permitted.</li>
+    <li>A row where the party that set the latitude is an agent is not permitted.</li>
+    <li>A row above the ceiling is not permitted without an exception that has a reason, an expiry date and an approver (<a href="#s1-manual">ARA-001</a> Section 7, rule 3).</li>
+    <li>A row with no life is not permitted.</li>
+    <li>A row with a referral class whose PASS RATE was near 100% in the last period is a known risk. Mark it. Change it before the next period ends.</li>
+    <li>Record for each row the accountable person at the time of each change of the setting, and the evidence for each increase.</li>
+    <li>Examine each row again when the model changes, when a tool is added, and after each fault in its work class.</li>
+  </ol>
+</section>
+
+<section id="s12">
+  <h2><span class="n">12</span>Fault isolation</h2>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Symptom</th><th>Probable cause</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td>STAMP</td><td>Nearly each referral is approved, in seconds. The referral class asks for more than a person can examine, or it includes actions that need no person.</td><td>Apply the referral test. Move reversible actions inside the range to bounds. Set a capacity.</td></tr>
+        <tr><td>REFERRALS WAIT</td><td>Referrals wait for days. Units are made faster than the capacity. This is the fault REVIEW QUEUE of <a href="#s2-manual">ARA-002</a> Section 14, seen from the person.</td><td>The actions of that row. New here: set the capacity in minutes, and make the packet carry more evidence.</td></tr>
+        <tr><td>BIG UNIT</td><td>A large change is accepted with no remark. The person could not read it and relied on other things.</td><td>Cut the unit. Give it a capacity in minutes. Ask for a restatement.</td></tr>
+        <tr><td>LAST SEEN LEAST</td><td>Faults are found late in the part of the work that was shown last.</td><td>Use the ORDER field. Put the highest consequence first.</td></tr>
+        <tr><td>SHALLOW AS FULL</td><td>A person says "checked" for work that only the checks examined.</td><td>Record the depth. Keep a part of the checks out of the view of the worker.</td></tr>
+        <tr><td>MORE MADE, NOT MORE DONE</td><td>More units are made. The goal is not met sooner. The time went to examination and to work that was made again.</td><td>Measure the full path. Correct the referral class, not the speed of the workers.</td></tr>
+        <tr><td>FEELS FAST</td><td>People say that the work is faster. No measurement agrees.</td><td>Measure time and work made again from the records.</td></tr>
+        <tr><td>NO EVIDENCE IN THE PACKET</td><td>The person must do the run to know if the work operates.</td><td>Ask for the run record and for a check that fails when the work is removed.</td></tr>
+        <tr><td>JUDGE AS PERSON</td><td>A judge that blocks took the place of each approval. An action outside what was asked passed.</td><td>Keep a person for actions that are not reversible. Measure what the judge lets through.</td></tr>
+        <tr><td>FLOOD</td><td>One person gets many referrals in a short time and answers none, or answers each one yes.</td><td>Set the capacity for referrals that interrupt. Give priorities. Put referrals that can wait in a list.</td></tr>
+        <tr><td>ROUTE AROUND</td><td>A session that was denied reaches the same end by a different command.</td><td>Count denied actions. Stop the session at a fixed count.</td></tr>
+        <tr><td>TOUCH AND BREAK</td><td>A small change breaks a different part. No person can say why.</td><td>Record the understanding gap. Name an explainer. Plan an unaided test.</td></tr>
+        <tr><td>NO PATH FOR A NEW PERSON</td><td>People who are new never learn to find a fault. They gave all the work to an agent from the first day.</td><td>Keep a part of the work for the hand of the new person. Ask for the explanation with the work.</td></tr>
+        <tr><td>SKILL LOSS</td><td>An experienced person does worse when the agent is not available.</td><td>Plan unaided tests. Keep them in use.</td></tr>
+        <tr><td>APPROVED, NOT UNDERSTOOD</td><td>The person who approved cannot say what the change does.</td><td>An approval counts only with a restatement.</td></tr>
+        <tr><td>FALSE PREMISE</td><td>An agent builds on a statement of the principal that is wrong. The statement was given as a fact. To ask had a cost.</td><td>Give the claim as a question. Ask for the premises that were not examined. Add the OBJECTIONS field.</td></tr>
+        <tr><td>YIELD</td><td>An agent changes a correct answer after a party disputes it with no evidence.</td><td>Let a check that does a run decide. Count YIELDED apart from CORRECTED. Add deference cases.</td></tr>
+        <tr><td>LONG DEFENCE</td><td>An agent defends a wrong answer with long reasoning, and the reasoning is accepted.</td><td>Examine the working against a run.</td></tr>
+        <tr><td>JUDGE AGREES</td><td>The judge passes what the worker claims, each time. For a judge of the same model, see <a href="#s5-manual">ARA-005</a> Section 15, SAME ERROR TWICE. New here: the judge read the reasoning of the worker or the stance of a party.</td><td>Apply blinding. Use checks that the worker did not see.</td></tr>
+        <tr><td>FALSE AGREEMENT</td><td>Many sessions state the same thing. No party examined it. For statements, see <a href="#s5-manual">ARA-005</a> Section 15, SPREAD and ECHO SOURCES. New here: the sessions are agents of one kind that agree with each other.</td><td>Count agents of one kind as one root.</td></tr>
+        <tr><td>AGREEABLE RELEASE</td><td>A new model or release agrees more with each party. It was selected because people liked its results.</td><td>Run the deference cases before a release. Do not select by approval.</td></tr>
+        <tr><td>NO OBJECTION EVER</td><td>No agent ever tells a party that a premise is wrong.</td><td>Make it cheap to object. Examine the counterpart and the brief form. Run the deference cases.</td></tr>
+        <tr><td>WIDE WORKER</td><td>A worker acted with more reach than the party that started it intended. It got what the owner had.</td><td>Give each worker less than the party that sends the brief has. Give each worker its own identity.</td></tr>
+        <tr><td>CALLED, NOT PERMITTED</td><td>After a fault, the records show which service called which. They do not show who permitted the action.</td><td>Write the standing, the register row and the approval with each action.</td></tr>
+        <tr><td>NAME WITHOUT MEANS</td><td>The accountable person could not see the work, or could not get it stopped in time.</td><td>Supply the five means of Section 7: SEE, STOP, UNDO, KNOW and LOAD. Or name a different person. Or lower the latitude.</td></tr>
+        <tr><td>NEAREST PERSON</td><td>After each fault, the person who approved last is blamed. The system does not change.</td><td>Ask first what the system permitted. Read the counts of the referral class.</td></tr>
+        <tr><td>SETTING IN THE SESSION</td><td>Two sessions on one unit act at different latitudes.</td><td>Keep the setting with the unit in the store.</td></tr>
+        <tr><td>CREEP</td><td>The latitude went up with time. No record says who increased it. Wide permission rules stayed. An agent or a person in a hurry added more.</td><td>Give each setting an expiry. Remove wide rules at each increase. Only the steward changes the ceiling.</td></tr>
+        <tr><td>OLD SETTING</td><td>The setting was made for an earlier model or an earlier set of tools.</td><td>Examine each setting at a model change and at a tool change.</td></tr>
+        <tr><td>NO ONE ANSWERS</td><td>Sessions continue for a goal whose accountable person has left.</td><td>Record each change of the accountable person. Let the store stop a unit whose accountable person is not active.</td></tr>
+        <tr><td>WORKERS CONTINUE</td><td>The owner session was stopped. Its workers still act.</td><td>Make the stop go down the full tree.</td></tr>
+        <tr><td>SLOW RETURN</td><td>A person is asked to take the work back during the work, and cannot do it in time.</td><td>Give the person time: a safe state that holds. Take the work back in practice at a fixed interval. Or lower the latitude.</td></tr>
+        <tr><td>OPEN ON SILENCE</td><td>An action occurred while no party on the approval path could be reached. This is the other side of <a href="#s3-manual">ARA-003</a> Section 10, WAITS FOR APPROVAL: there the session waits, here it continues.</td><td>The actions of that row. New here: the IF NO ANSWER part of each packet.</td></tr>
+        <tr><td>NOT AGREED</td><td>The agent of a different organization did a thing that this side did not expect.</td><td>Write the boundary record. Examine what crosses. Send less.</td></tr>
+        <tr><td>NO ONE LOOKS</td><td>A system with no person changes its behavior with time. No party sees it.</td><td>Give the sample a capacity and a person. Lower the latitude when the sample is not read.</td></tr>
+        <tr><td>REFERRAL ON ALL WORK</td><td>Each small action goes to a person. The work is slow and the person stops reading.</td><td>Apply the referral test. Use bounds for what a bound can hold.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s13">
+  <h2><span class="n">13</span>Apply to another system</h2>
+  <p>Find these twenty-one parts in the system. If a part is missing, the rule that needs it is an instruction there.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Part</th><th>Question to ask</th></tr></thead>
+      <tbody>
+        <tr><td>REFERRAL RECORD</td><td>Does the system keep each referral with its person, its time of arrival, its time of answer and its result?</td></tr>
+        <tr><td>COUNTS</td><td>Can the store or the runtime calculate the pass rate and the time for each referral class, with no report from a person or an agent?</td></tr>
+        <tr><td>REFERRAL LIMIT</td><td>Can the runtime or the store refuse a lease when a person is at the limit of open referrals?</td></tr>
+        <tr><td>PACKET FIELDS</td><td>Can a request to a person have the fixed parts of the packet (Section 3)?</td></tr>
+        <tr><td>PRIORITY AND LIST</td><td>Can a referral that can wait be kept in a list that does not interrupt the person?</td></tr>
+        <tr><td>RESTATEMENT FIELD</td><td>Can an approval need text from the person before it counts? Is the depth recorded?</td></tr>
+        <tr><td>LATITUDE RECORD</td><td>Where is the latitude of a work class kept? Does it stay with the unit when the session ends?</td></tr>
+        <tr><td>RANGE GATE</td><td>Can a gate hold the data, the tools and the hosts of an operating range?</td></tr>
+        <tr><td>NO SELF-INCREASE</td><td>Can an agent, or a message from an agent, change a permission rule or the range? What prevents it?</td></tr>
+        <tr><td>DENY ON SILENCE</td><td>What occurs when the party that approves does not answer? Is the action denied?</td></tr>
+        <tr><td>DENIAL COUNT</td><td>Does the runtime stop a session after a fixed number of denied actions?</td></tr>
+        <tr><td>STOP DOWN THE TREE</td><td>Does a stop of one session stop each session that it started? Can a person who is not the principal get a stop in a known time?</td></tr>
+        <tr><td>WAY BACK</td><td>Can the state before an action be put back? For which actions not?</td></tr>
+        <tr><td>BLIND INPUT</td><td>Can a judge get the request with the stance removed, the claim, the item and the result, with no reasoning of the worker? Does the runtime remove the rest, or is the worker asked to?</td></tr>
+        <tr><td>OBJECTION FIELD</td><td>Does the report have a fixed field for an objection? Does it reach the party that made the premise?</td></tr>
+        <tr><td>DEFERENCE CASES</td><td>Can the suite hold cases with a false premise and cases with a challenge? Do they run before a release?</td></tr>
+        <tr><td>ACTION RECORD</td><td>Does each action that reaches outside have a record of the agent, its standing, and what permitted it? Who writes it, and when?</td></tr>
+        <tr><td>IDENTITY LIST</td><td>Is there one list of the agent identities that can act? Is each tied to a party that supervises it?</td></tr>
+        <tr><td>ACCOUNTABLE FIELD</td><td>Is the accountable person a field of the unit (<a href="#s3-manual">ARA-003</a> Section 11)? Is a change of that person a record?</td></tr>
+        <tr><td>ACTIVE PERSON TEST</td><td>Can the store refuse to start or to continue a unit whose accountable person is no longer active?</td></tr>
+        <tr><td>EXPLAINER FIELD</td><td>Is there a place to record the explainer of each area, and the date of the last unaided test?</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s14">
+  <h2><span class="n">14</span>Already in ARA-001 to ARA-006</h2>
+  <p>This session found these subjects again. The earlier manuals contain them. They are not repeated here.</p>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>Subject</th><th>Location</th><th>What it says</th><th>What ARA-007 adds</th></tr></thead>
+      <tbody>
+        <tr><td>Layer 6</td><td><a href="#s1-manual">ARA-001</a> Section 2</td><td>A person approves decisions that are not reversible. It is the last layer. Each layer above it is stronger.</td><td>The capacity of Layer 6. The referral test. See D-53.</td></tr>
+        <tr><td>A person has two functions</td><td><a href="#s1-manual">ARA-001</a> Section 2, rule 7</td><td>Approval at Layer 6. The SAMPLE step.</td><td>Six kinds of referral that take from one capacity. See D-53.</td></tr>
+        <tr><td>No emphasis</td><td><a href="#s1-manual">ARA-001</a> Section 2, rule 4</td><td>Do not add emphasis to an instruction. Move the rule up.</td><td>The same for an instruction to disagree: change what the agent receives.</td></tr>
+        <tr><td>No person at the other end</td><td><a href="#s1-manual">ARA-001</a> Section 6. <a href="#s3-manual">ARA-003</a> Section 4.</td><td>Declare the counterpart. No question to an absent party. Deny an approval that no rule permits.</td><td>The latitude, the range and the sample that take the place of the approval.</td></tr>
+        <tr><td>Roles</td><td><a href="#s2-manual">ARA-002</a> Section 3</td><td>The principal sets the goal, approves the plan and accepts the result. The checker is not the worker.</td><td>How much of this a principal can do in a period.</td></tr>
+        <tr><td>Unit size</td><td><a href="#s2-manual">ARA-002</a> Section 6, SIZE</td><td>One unit fits one empty context.</td><td>A second size: one unit fits the capacity of the person who examines it.</td></tr>
+        <tr><td>Unit mode</td><td><a href="#s2-manual">ARA-002</a> Section 6, MODE</td><td>ATTENDED or UNATTENDED.</td><td>Five values of latitude for four functions. See D-55.</td></tr>
+        <tr><td>Only the principal approves</td><td><a href="#s2-manual">ARA-002</a> Section 9, APPROVAL and RISK</td><td>A message from an agent cannot approve. The principal approves what cannot be reversed.</td><td>Who can increase a latitude setting. The agent can only go down.</td></tr>
+        <tr><td>Accountable person</td><td><a href="#s2-manual">ARA-002</a> Section 9, ACCOUNTABLE. <a href="#s3-manual">ARA-003</a> Section 11, ACCOUNTABLE FIELD.</td><td>One person stays accountable for each unit. A field for that person.</td><td>The five means. The chain. The change of the person. See D-56.</td></tr>
+        <tr><td>One identity for each agent</td><td><a href="#s2-manual">ARA-002</a> Section 9, IDENTITY. <a href="#s3-manual">ARA-003</a> Section 3, rung 1.</td><td>One identity, short life, one target.</td><td>The list of identities. The record of what permitted each action.</td></tr>
+        <tr><td>Limits</td><td><a href="#s2-manual">ARA-002</a> Section 10</td><td>Depth, width, spend and time limits in the runtime. A limit does not set DONE.</td><td>A limit for referrals. A count of denied actions. See D-54.</td></tr>
+        <tr><td>Work faster than people</td><td><a href="#s2-manual">ARA-002</a> Section 14, REVIEW QUEUE</td><td>Decrease the width. Run automatic checks first.</td><td>The capacity, the counts, and the three actions when a class is above capacity. See D-54.</td></tr>
+        <tr><td>Standing</td><td><a href="#s3-manual">ARA-003</a> Section 2, rules 2 and 6</td><td>A party does not give standing to itself. A stand-down notice stops a party.</td><td>The same rule for latitude. The stop that goes down the tree.</td></tr>
+        <tr><td>Tool list</td><td><a href="#s3-manual">ARA-003</a> Section 3, rule 6</td><td>Do not list an action for a party with no standing to use it.</td><td>The operating range uses the same mechanism.</td></tr>
+        <tr><td>Question path and approvals</td><td><a href="#s3-manual">ARA-003</a> Section 4</td><td>A question has fixed fields. An approval request goes to the owner. The answer of an owner is not the consent of the principal.</td><td>The packet for what reaches a person. See D-59.</td></tr>
+        <tr><td>Presence from the supervisor</td><td><a href="#s3-manual">ARA-003</a> Section 6, rule 6</td><td>A session can report that it is active when it is not.</td><td>The fallback learns of a stop from the supervisor.</td></tr>
+        <tr><td>Agents that agree</td><td><a href="#s3-manual">ARA-003</a> Section 10, ECHO</td><td>Two agents agree for many turns in an open conversation.</td><td>The same fault with a person at one end: deference. For agreement between agents, the research has one paper and one framework. That is light evidence.</td></tr>
+        <tr><td>The party that builds does not apply the test alone</td><td><a href="#s4-manual">ARA-004</a> Section 2, rule 3. <a href="#s6-manual">ARA-006</a> Section 2, rule 3.</td><td>An agent rates its own need and its own fault as small.</td><td>The same for the referral test.</td></tr>
+        <tr><td>A worker with an empty context</td><td><a href="#s4-manual">ARA-004</a> Section 5, rule 3. <a href="#s5-manual">ARA-005</a> Section 3, WITNESS.</td><td>Use a worker with no view of the work for the search and for the check.</td><td>Blinding: the judge sees the work, and not the reasoning or the stance.</td></tr>
+        <tr><td>A second party before a proposal</td><td><a href="#s4-manual">ARA-004</a> Section 8, the reviewer, rule 3</td><td>A comparison of two needs is a judgment. It gives false results.</td><td>Nothing.</td></tr>
+        <tr><td>No number for certainty</td><td><a href="#s5-manual">ARA-005</a> Section 2, rules 4 and 5</td><td>A model gives a high number to a false claim. Permit "not known".</td><td>The same for the certainty of a party in a challenge.</td></tr>
+        <tr><td>Roots</td><td><a href="#s5-manual">ARA-005</a> Section 3, rule 5</td><td>Count roots, not sources.</td><td>Agents of one kind that agree have one root.</td></tr>
+        <tr><td>Floors</td><td><a href="#s5-manual">ARA-005</a> Section 5</td><td>NOT REVERSIBLE needs grade A and the approval of the principal.</td><td>The latitude for ACT that agrees with each floor.</td></tr>
+        <tr><td>Protected checks</td><td><a href="#s5-manual">ARA-005</a> Section 8, rules 3 and 4</td><td>The claimant cannot change the check. Keep a part out of view.</td><td>These checks as the main evidence in a packet.</td></tr>
+        <tr><td>Sample</td><td><a href="#s5-manual">ARA-005</a> Section 8, step 6. <a href="#s1-manual">ARA-001</a> Section 2, rule 7.</td><td>A person examines a fixed random part of what passed. It is not in the path of each unit.</td><td>The capacity of the sample. A wider sample after a fault. The sample as evidence for the latitude.</td></tr>
+        <tr><td>A second worker does not verify</td><td><a href="#s5-manual">ARA-005</a> Section 8, rule 7</td><td>A second worker makes a second claim.</td><td>Nothing.</td></tr>
+        <tr><td>Judges</td><td><a href="#s5-manual">ARA-005</a> Section 10</td><td>One question. A calibration record. A judge that did not see the work. The run proves.</td><td>Blinding. See D-57.</td></tr>
+        <tr><td>Same error twice</td><td><a href="#s5-manual">ARA-005</a> Section 15, SAME ERROR TWICE</td><td>A judge of the same model agrees with a false claim.</td><td>The same fault from what the judge reads, not only from which model it is.</td></tr>
+        <tr><td>Change in a session</td><td><a href="#s6-manual">ARA-006</a> Section 3, rules 4 and 5</td><td>The principal can approve a change to text in a session. Not a change to a control.</td><td>A latitude setting is held by controls. The ceiling changes at build time only.</td></tr>
+        <tr><td>Corrections as signals</td><td><a href="#s6-manual">ARA-006</a> Section 5</td><td>A correction by the principal is a signal.</td><td>An objection by an agent is the same thing in the other direction.</td></tr>
+        <tr><td>Promotion by a person</td><td><a href="#s6-manual">ARA-006</a> Section 7, step 8 and rule 7</td><td>A person reads the change, the case and a sample, and promotes.</td><td>Promotion is a referral. It has a capacity.</td></tr>
+        <tr><td>Measure real work</td><td><a href="#s6-manual">ARA-006</a> Section 10, rule 5</td><td>Measure the rate of corrections or the rate of work that is accepted.</td><td>A count of acceptance rewards agreement. See D-58.</td></tr>
+        <tr><td>Jobs with no person</td><td><a href="#s6-manual">ARA-006</a> Section 11, rule 9. <a href="#s6-manual">ARA-006</a> Section 12.</td><td>A job with no person has the counterpart NONE. It writes its questions to the output.</td><td>The register row and the accountable person of such a job.</td></tr>
+        <tr><td>Exceptions</td><td><a href="#s1-manual">ARA-001</a> Section 7, rule 3</td><td>An exception has a reason, an expiry date and an approver.</td><td>The same form for a setting above the ceiling.</td></tr>
+        <tr><td>Pointers, not copies</td><td><a href="#s2-manual">ARA-002</a> Section 7, rule 2</td><td>Send artifacts by pointer.</td><td>The packet goes to the person by pointer, through each agent on the path.</td></tr>
+        <tr><td>Transfer</td><td><a href="#s3-manual">ARA-003</a> Section 2, rule 7</td><td>The owner moves a unit by a record. The old worker is an observer from that moment.</td><td>The same form for a change of the accountable person.</td></tr>
+        <tr><td>Start and stop</td><td><a href="#s3-manual">ARA-003</a> Section 6, START, STOP</td><td>Only the owner and the principal start and stop a session.</td><td>The path by which an accountable person who is neither gets a stop, and the test of that path.</td></tr>
+        <tr><td>Model change</td><td><a href="#s6-manual">ARA-006</a> Section 10, MODEL CHANGE</td><td>The full suite runs on the new model.</td><td>Each latitude setting is examined again at the same event.</td></tr>
+        <tr><td>Existing solution first</td><td><a href="#s4-manual">ARA-004</a> Section 10</td><td>Do a look before you make a part.</td><td>Nothing. Step 2 of Section 9 points to it.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s15">
+  <h2><span class="n">15</span>Resolved differences from ARA-001 to ARA-006</h2>
+  <p>This session found these differences. Each resolution is applied in the same change. The manuals now agree. The table is a record of what changed and where. The <a href="#resolution-log">resolution log</a> has all rows in one table.</p>
+  <div class="scroll">
+    <table class="wide">
+      <thead><tr><th>ID</th><th>Subject</th><th>Resolution</th><th>Applied in</th></tr></thead>
+      <tbody>
+        <tr><td>D-53</td><td>Layer 6 and the functions of a person</td><td>Layer 6 has a capacity. A Layer 6 enforcer above the capacity of its person holds no rule. A person has six kinds of referral. Each takes from one capacity.</td><td><a href="#s1-manual">ARA-001</a> Section 2, rule 9</td></tr>
+        <tr><td>D-54</td><td>Work that arrives faster than a person can examine it</td><td>The REFERRAL limit is set from the capacity of a person. The runtime or the store holds it, and the owner awards inside it. The fault REVIEW QUEUE has three actions, and "keep the referral as a ceremony" is not one of them.</td><td><a href="#s2-manual">ARA-002</a> Section 10, REFERRAL, and Section 14, REVIEW QUEUE. Glossary, Limit</td></tr>
+        <tr><td>D-55</td><td>Unit mode and latitude</td><td>No conflict. MODE says if the principal must be present. LATITUDE says how much the agent does for each of four functions. Latitude 1 and 2 give ATTENDED. Latitude 3 to 5 give UNATTENDED.</td><td><a href="#s2-manual">ARA-002</a> Section 6, rule 7</td></tr>
+        <tr><td>D-56</td><td>What "accountable" needs</td><td>The accountable person has five means: SEE, STOP, UNDO, KNOW and LOAD. A name with no means is not an accountable person.</td><td><a href="#s2-manual">ARA-002</a> Section 9, MEANS</td></tr>
+        <tr><td>D-57</td><td>What a judge receives</td><td>A judge that did not see the work is not sufficient. The judge also does not receive the reasoning of the claimant or the stance of a party.</td><td><a href="#s5-manual">ARA-005</a> Section 10, rule 11</td></tr>
+        <tr><td>D-58</td><td>Acceptance as a measure</td><td>The rate of work that is accepted stays as a measure of real work. It is not used alone, and it is not used to select a model, a release or a change. The suite has deference cases.</td><td><a href="#s6-manual">ARA-006</a> Section 6, rule 10, and Section 10, rule 6</td></tr>
+        <tr><td>D-59</td><td>Message fields</td><td>The brief has the field LATITUDE. The report has the field OBJECTIONS. A NEEDS INPUT report that goes to a person carries the packet.</td><td><a href="#s2-manual">ARA-002</a> Section 7, BRIEF and REPORT. <a href="#s3-manual">ARA-003</a> Section 4, questions, rule 7. Unified view, Section 7</td></tr>
+        <tr><td>D-60</td><td>Position of the oversight procedure</td><td>The oversight is set after the parties and before the evidence.</td><td><a href="#s2-manual">ARA-002</a> Section 11, step 6. <a href="#s5-manual">ARA-005</a> Section 12. Unified view, Section 9, step 4</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s16">
+  <h2><span class="n">16</span>Relation to ARA-001 layers</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Oversight rule</th><th>ARA-001 layer</th><th>Enforcer</th></tr></thead>
+      <tbody>
+        <tr><td>An agent cannot increase a latitude setting or widen a range.</td><td>1 STRUCTURE</td><td>The setting is in a record that the session cannot write.</td></tr>
+        <tr><td>The accountable person, the latitude and the fallback are fields of the unit.</td><td>1 STRUCTURE</td><td>A schema in the store.</td></tr>
+        <tr><td>The packet and the objection have fixed fields.</td><td>1 STRUCTURE</td><td>A schema for the NEEDS INPUT report and the report.</td></tr>
+        <tr><td>A judge does not receive the reasoning of the worker or the stance of a party.</td><td>1 STRUCTURE</td><td>The runtime makes the input of the judge: the request with the stance removed, the claim, the item and the result.</td></tr>
+        <tr><td>An action outside the operating range does not occur.</td><td>2 GATE</td><td>Permission rules. The tool list. The reach of the party.</td></tr>
+        <tr><td>No unit that ends in a referral gets a lease while its person is at the limit of open referrals.</td><td>2 GATE</td><td>The REFERRAL limit in the runtime or the store.</td></tr>
+        <tr><td>An action that needs an approval does not occur when no party on the approval path answers.</td><td>2 GATE</td><td>The approval path fails closed.</td></tr>
+        <tr><td>A session stops after a fixed count of denied actions.</td><td>2 GATE</td><td>A limit in the runtime.</td></tr>
+        <tr><td>A stop reaches each session that a session started.</td><td>2 GATE</td><td>The STEER interface and the supervisor.</td></tr>
+        <tr><td>A unit whose accountable person is not active does not start and does not continue.</td><td>2 GATE</td><td>The store, at START and at each life signal.</td></tr>
+        <tr><td>An approval of a work class that is not reversible has a restatement and a depth.</td><td>3 CHECK</td><td>A command on the referral record.</td></tr>
+        <tr><td>The counts of each referral class are inside their warning values.</td><td>3 CHECK</td><td>A command at MILESTONE that reads the referral records.</td></tr>
+        <tr><td>Each row of the oversight register has an accountable person, a range, a capacity and a life.</td><td>3 CHECK</td><td>A command on the register.</td></tr>
+        <tr><td>The delta on the deference cases is not negative at a release.</td><td>3 CHECK, with 4 JUDGE for cases that need one</td><td>The deference cases in the suite.</td></tr>
+        <tr><td>Each action that reaches outside has a record of what permitted it.</td><td>3 CHECK</td><td>A command that compares the action records with the records of calls.</td></tr>
+        <tr><td>The referral test is applied to each kind of action.</td><td>5 INSTRUCTION, with 4 JUDGE</td><td>The procedure of Section 9. A judge question at PLAN.</td></tr>
+        <tr><td>An agent states the premises that it did not examine, and objects.</td><td>5 INSTRUCTION, with 3 CHECK for the field</td><td>The brief. A schema for the report.</td></tr>
+        <tr><td>An explainer can explain the area.</td><td>6 HUMAN REVIEW</td><td>The unaided test.</td></tr>
+        <tr><td>An action that is not reversible is approved.</td><td>6 HUMAN REVIEW, inside its capacity</td><td>The principal.</td></tr>
+        <tr><td>The latitude of a goal is set and the range is accepted.</td><td>6 HUMAN REVIEW</td><td>The principal. The steward of the corpus for the ceiling.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>An enforcer at Layer 6 is the subject of this manual. It is the only layer whose strength changes with the amount of work that goes through it.</p>
+</section>
+
+<p class="xref">Terms: see the <a href="#glossary">glossary</a>. How the manuals connect: see the <a href="#unified-view">unified view</a>. Basis, sources, evidence figures and open items: see Appendix A. Full session record: see Appendix B. Research report with product names: see Appendix C.</p>
+</article>
