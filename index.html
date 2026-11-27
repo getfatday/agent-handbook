@@ -124,7 +124,7 @@ pre.raw{margin:0;background:var(--panel);border:1px solid var(--line);padding:14
       <div class="t">Agent Rule Architecture</div>
     </div>
     <nav id="nav"></nav>
-    <div class="rail-foot">Issue 5: issue 2, the seventh pass, the eighth pass and the ninth pass. Start with "Read first". The glossary holds the one definition of each term. Each manual builds on the ones above it. Raw transcripts are plain text for loading into a new session. They keep the words of their session.</div>
+    <div class="rail-foot">Issue 6: issue 2, the seventh pass, the eighth pass, the ninth pass and the tenth pass. Start with "Read first". The glossary holds the one definition of each term. Each manual builds on the ones above it. Raw transcripts are plain text for loading into a new session. They keep the words of their session.</div>
   </aside>
   <div class="view">
     <div class="topbar"><button class="btn" id="menuBtn" type="button" aria-controls="rail" aria-expanded="false">Menu</button><span class="cur" id="cur"></span></div>
@@ -134,7 +134,7 @@ pre.raw{margin:0;background:var(--panel);border:1px solid var(--line);padding:14
 <script>
 /* To add a session: put its files under sessions/sN/ and add one entry here. */
 var LIBRARY = [
-  { n: 0, head: "Start here", title: "One view of the nine manuals", date: "2026-11-27", items: [
+  { n: 0, head: "Start here", title: "One view of the ten manuals", date: "2026-11-27", items: [
     { id: "read-first", code: "R", label: "Read first · How to read and use", src: "front/read.html", kind: "html" },
     { id: "glossary", code: "G", label: "Glossary · Terms and definitions", src: "front/glossary.html", kind: "html" },
     { id: "unified-view", code: "U", label: "Unified view · The architecture on one page", src: "front/unified.html", kind: "html" },
@@ -195,7 +195,13 @@ var LIBRARY = [
     { id: "s9-transcript", code: "B", label: "Appendix B · Session transcript", src: "sessions/s9/transcript.md", kind: "raw" },
     { id: "s9-report", code: "C", label: "Appendix C · Research report (names products)", src: "sessions/s9/report.md", kind: "raw" }
   ]},
-  { n: 10, title: "Tenth pass", date: "", pending: true, items: [] }
+  { n: 10, title: "Tenth pass: tools and interfaces for agents", date: "2026-11-27", items: [
+    { id: "s10-manual", code: "M", label: "ARA-010 Manual", src: "sessions/s10/manual.html", kind: "html" },
+    { id: "s10-sources", code: "A", label: "Appendix A · Sources and open items", src: "sessions/s10/sources.html", kind: "html" },
+    { id: "s10-transcript", code: "B", label: "Appendix B · Session transcript", src: "sessions/s10/transcript.md", kind: "raw" },
+    { id: "s10-report", code: "C", label: "Appendix C · Research report (names products)", src: "sessions/s10/report.md", kind: "raw" }
+  ]},
+  { n: 11, title: "Eleventh pass", date: "", pending: true, items: [] }
 ];
 var cache = {};
 var nav = document.getElementById("nav"), doc = document.getElementById("doc");

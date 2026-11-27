@@ -1,0 +1,298 @@
+<article class="doc">
+<header class="sheet">
+  <h1>Appendix A · Sources and basis</h1>
+  <div class="meta"><span>DOC ARA-010-A</span><span>SESSION 10</span><span>2026-11-27</span></div>
+</header>
+<div class="note"><b>SCOPE</b><br>This appendix is a record of the session. It names products, companies and writers, because a source must be found again. The manual does not. Do not take a rule or a term from this page ("Read first", Section 2).</div>
+<section>
+  <h2><span class="n">A1</span>Basis statement</h2>
+  <p>The manual derives from one research pass made in this session on 27 November 2026, and from a comparison with <a href="#s1-manual">ARA-001</a> to <a href="#s9-manual">ARA-009</a>. The pass made about 45 web searches and opened about 45 pages. Its subject was the design of tools and interfaces that agents use: the set of tools, the tool definition, the result, general interfaces against narrow tools, products that are made usable by agents, safety at the tool, and tests with agents before a release. It read studies and preprints, the texts of two public standards, engineering reports of parties that sell a model or a related product, one public list of risks and controls, and practitioner writing. The full findings, with product names, are in Appendix C.</p>
+  <p>The pass was made before this session knew that the library existed. It produced a vendor-neutral draft with seven decisions and, after a change of instruction, a longer draft of about 5,800 words. The second stage of the session read the library and wrote the manual from the draft. The draft is not in the library. Its seven decisions became eight. "Which surface" is SHAPE. "How many tools the agent sees" is SHOW. "What the definition says" is DESCRIBE. "What the result returns" is RESPOND. "What each tool may do" is DECLARE, and most of it was already in <a href="#s2-manual">ARA-002</a>, <a href="#s3-manual">ARA-003</a>, <a href="#s7-manual">ARA-007</a> and <a href="#s9-manual">ARA-009</a>. "Whose definitions you trust" is TRUST. "How it is tested" is EXERCISE. The draft had the product that agents can use inside its first decision; the manual makes it the decision ADAPT. The tool test of Section 2 was not in the draft.</p>
+  <p>The comparison read "Read first", the unified view and the plain-text glossary. Lines of the glossary and of the manuals that were longer than a set length were read in a cut form. It read the closing lines and the ninth-pass section of the resolution log, and searched the remainder; it did not read the log in full. It read <a href="#s1-manual">ARA-001</a> in full, as text with the figures removed. It read <a href="#s2-manual">ARA-002</a> Sections 2, 7, 8, 9, 10 and 14; <a href="#s3-manual">ARA-003</a> Sections 3, 5, 10 and 11, and the approval rules of Section 4; <a href="#s4-manual">ARA-004</a> Sections 4, 5 and 13; <a href="#s5-manual">ARA-005</a> Sections 6, 11 and 15; <a href="#s6-manual">ARA-006</a> Sections 4, 6, 7, 12 and 16; <a href="#s7-manual">ARA-007</a> Sections 3, 4, 8 and 12, and the chain of Section 7; <a href="#s8-manual">ARA-008</a> Sections 3, 4, 5, 8, 10 and 14; and <a href="#s9-manual">ARA-009</a> Sections 1, 6, 7 and 11 to 19. It searched the other sections for the words "tool", "definition", "hash" and for each name that the new manual uses. It did not read them in full. A difference from a section that was not read can exist and is not recorded.</p>
+  <p>The evidence is uneven. The best-supported findings are that the words of a description move the selection of a tool by a large factor (one peer-reviewed study, with two models for its main figures and 17 models for a comparison of the changes), that most published descriptions lack parts (one study of 856 tools), that results of tools go from a middle size of 98 tokens to a largest of 557,766 and frequently hide a failure (one study of 1,470 services), that a changed description succeeds as an attack in a large part of the cases (one published set of cases, one demonstration), and that each model fell when several hundred tools were loaded (one public set of cases). The findings on a finder are reports of the parties that sell one. The findings on a general interface against typed tools are four studies that do not agree. The action key has one study, read from its abstract. The rows for Spans 3 to 5 and for work with no person rest on two public standards, one paper on its own system and the earlier manuals.</p>
+  <p>Each page was read through a tool that makes a summary of the page. Long pages were cut at 100,000 characters. Figures were taken from those summaries. They were not compared with the original pages. Five papers were read from the abstract page only. A3 marks them. Several sources have a date after the middle of 2026. This session could read them only as they were fetched.</p>
+  <p>Scratch files of the session, outside the library: plain-text copies of the library pages, one script that removes markup, and one script that makes markup from a short text form. They are not part of the library.</p>
+</section>
+<section>
+  <h2><span class="n">A2</span>What is synthesis</h2>
+  <p>These parts of the manual are not stated by a source. They are not tested. The manual marks each of them in its own text also.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Manual part</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Section 1, the principle, and the eight decisions as one set</td><td>Assembly. Two vendor guides and one practitioner playbook each cover the form of a tool, its description and its result. None covers the eight.</td></tr>
+        <tr><td>Section 2, the tool test and its four questions</td><td>Synthesis, in the form of the tests of <a href="#s4-manual">ARA-004</a> to <a href="#s9-manual">ARA-009</a>. Rule 5 (a different party applies it) follows <a href="#s4-manual">ARA-004</a> Section 2, rule 3.</td></tr>
+        <tr><td>Section 3, the three tool forms and their names</td><td>Assembly. The sources compare narrow tools with a shell, with code execution and with a query language. Rule 3 (each outside action that changes a state gets its own tool) is synthesis from <a href="#s9-manual">ARA-009</a>.</td></tr>
+        <tr><td>Section 3, rule 9 (a known general interface needs little text)</td><td>Raised by one vendor study. Not tested.</td></tr>
+        <tr><td>Section 4, the two triggers for a tool definition, and D-75</td><td>The mechanism is reported by vendors. Its statement as a trigger of <a href="#s1-manual">ARA-001</a> is of this session. N-21 widened the definition of trigger for it.</td></tr>
+        <tr><td>Section 4, rule 2 (two values, not the number of tools), rule 4 (the finder stays inside the tool list), the second part of rule 9 (the tools used most first)</td><td>Synthesis.</td></tr>
+        <tr><td>Section 5, the seven parts of a tool definition</td><td>Assembly from the six parts of one study, <a href="#s6-manual">ARA-006</a> and <a href="#s9-manual">ARA-009</a>.</td></tr>
+        <tr><td>Section 5, rule 11 (a tool definition is not a card), and the paragraph below the table on examples</td><td>Synthesis.</td></tr>
+        <tr><td>Section 6, rule 1 (the largest result as a value of the tool, below the limit)</td><td>Synthesis. Vendors advise a bound in the tool. The relation to the RESULT SIZE limit is of this session.</td></tr>
+        <tr><td>Section 6, rule 9 (what the text for an empty result says) and rule 10 (a call that did a part)</td><td>Synthesis. No source.</td></tr>
+        <tr><td>Section 6, rule 12 (what a handle can be asked)</td><td>From one public standard for tools, which has a status, a result and a cancel. The rule that a failure is reported through the handle follows that standard.</td></tr>
+        <tr><td>Section 6, rule 16, last two sentences (the record of the run as the item)</td><td>Synthesis from <a href="#s5-manual">ARA-005</a>.</td></tr>
+        <tr><td>Section 7, the table, and rules 2, 4, 6, 7, 11, 12 and 13</td><td>Synthesis from <a href="#s9-manual">ARA-009</a> Sections 6 and 7, <a href="#s5-manual">ARA-005</a> and <a href="#s1-manual">ARA-001</a>. Rule 7 has practitioner lists for a dry run.</td></tr>
+        <tr><td>Section 8, rule 1 (the promoted copy in the package), the added statements in the hash of rule 2, rule 5, and the three means of rule 9</td><td>Synthesis from <a href="#s6-manual">ARA-006</a>, <a href="#s1-manual">ARA-001</a> and <a href="#s2-manual">ARA-002</a>. The hash of the received text and the denial are one public control. The second hash, of the promoted copy, and the two writers (the steward of the tool for the source text, the steward of the corpus for the promoted copy) were fixed after the review of this pass.</td></tr>
+        <tr><td>Section 3, rule 3 (each outside action that changes a state gets its own tool of the form ONE PURPOSE), and the bound on a tool of the form QUERY that changes data</td><td>Synthesis from <a href="#s9-manual">ARA-009</a>. It is the one place where the manual takes a position between the tool forms. No source measures it.</td></tr>
+        <tr><td>Section 11, the version test on a call at Span 3; D-77</td><td>Synthesis. The version test is not the fence of <a href="#s3-manual">ARA-003</a>. D-77 follows from the words of the rule TWO OF THREE. It is not measured.</td></tr>
+        <tr><td>Section 8, D-76</td><td>The denial is the action of one public control. That an alarm is not sufficient is an inference from one set of cases and one demonstration. No source compares the two.</td></tr>
+        <tr><td>Section 9, the five kinds of case, rule 9 (a second run with a larger tool list) and rule 3 for each model</td><td>Assembly. The first two kinds are GitHub's published method. The third is Anthropic's. Finder cases and hostile cases are synthesis.</td></tr>
+        <tr><td>Section 10, the table and rule 12, second sentence</td><td>Assembly from practitioner lists. Not measured as a set.</td></tr>
+        <tr><td>Section 11, the span table, the counterpart table and the list for no person</td><td>Assembly. Spans 1 and 2: studies and vendor reports. Span 3: one paper. Spans 4 and 5: two public standards. No person: one vendor account and the earlier manuals. Rules 1, 2 and 5, and rules 3 and 6 of the last list, are synthesis.</td></tr>
+        <tr><td>Section 13, the worked example</td><td>Made for this manual. Its numbers are examples.</td></tr>
+        <tr><td>Section 14, the register and the rows that are not permitted</td><td>Synthesis. The manual says so.</td></tr>
+        <tr><td>Section 15, the fault table</td><td>Assembly. Each row that is near an earlier row names it.</td></tr>
+        <tr><td>Section 19, the layers</td><td>Application of <a href="#s1-manual">ARA-001</a>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>New terms and the case at their edges</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Term</th><th>Edge case</th><th>Answer</th></tr></thead>
+      <tbody>
+        <tr><td>Tool</td><td>The call by which an owner starts a worker.</td><td>The call is a tool: it is in the tool list and it has a tool definition. The worker is a party.</td></tr>
+        <tr><td>Tool</td><td>A command that an agent runs inside a tool of the form PROGRAM.</td><td>Not a tool of the tool list. It has no tool definition there. Its help text is a result, and it is data.</td></tr>
+        <tr><td>Tool</td><td>A procedure that loads a method as text.</td><td>Not a tool. It is a procedure.</td></tr>
+        <tr><td>Tool</td><td>The function by which a session asks its counterpart a question.</td><td>A tool. <a href="#s1-manual">ARA-001</a> Section 6 removes it from a session with no person.</td></tr>
+        <tr><td>Tool definition</td><td>The name and one sentence of a tool that loads in place of the full text.</td><td>A part of the tool definition. The manual calls it the line.</td></tr>
+        <tr><td>Tool definition</td><td>What a tool service states about its tool as marks: only reads, can destroy.</td><td>A part of the tool definition, and a part of the received hash. It sets nothing.</td></tr>
+        <tr><td>Tool list</td><td>A tool whose full text is not loaded.</td><td>In the tool list, if the runtime permits the call.</td></tr>
+        <tr><td>Tool list</td><td>A tool that a gate denies because its text changed.</td><td>Not in the tool list while it is denied. The glossary definition says so.</td></tr>
+        <tr><td>Tool form</td><td>A search tool that takes words to look for.</td><td>ONE PURPOSE. Words are not a text in a language with operations.</td></tr>
+        <tr><td>Tool form</td><td>One tool with an input that selects read or write.</td><td>ONE PURPOSE, with a fault: two recovery classes on one resource.</td></tr>
+        <tr><td>General interface</td><td>A tool with one free input, behind which a model answers.</td><td>Not a general interface. It is an interface of the kind PEER (<a href="#s2-manual">ARA-002</a> Section 8).</td></tr>
+        <tr><td>Finder</td><td>A tree of files with one tool definition in each, which the agent reads with a tool of the form PROGRAM.</td><td>A finder: the tree and the read return definitions that are not loaded.</td></tr>
+        <tr><td>Finder</td><td>A search of a public list for a tool that is not in the tool list.</td><td>Not a finder. It is a look.</td></tr>
+        <tr><td>Trigger, as widened by N-21</td><td>The full text of a tool definition that the finder returns in turn 12.</td><td>The trigger ON DEMAND. The text enters at the tail.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section>
+  <h2><span class="n">A3</span>Evidence figures</h2>
+  <p>Each figure was read through a summary of the page. "Vendor" means that the party that sells a related product published it. "Abstract" means that only the abstract page was opened. "Second-hand" means that this session read a page which cites the source, and not the source.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Finding</th><th>Figure</th><th>Supports</th></tr></thead>
+      <tbody>
+        <tr><td>Loaded tools and success</td><td>MCPVerse (arXiv 2508.16260): 552 tools, 65 servers, 250 tasks. Oracle to Standard (about 220 tools): one model 62.3 to 62.4, two up 8.4 and 4.1 points, others down 3.4 to 14.6; three more fell further where their service forced a different calling method. Standard to Max-Scale (552 tools, about 140k to 147k tokens): 62.4 to 44.2, 53.2 to 31.6, 45.3 to 31.4.</td><td>Section 4, the table</td></tr>
+        <tr><td>Fewer default tools</td><td>GitHub, "How we're making GitHub Copilot smarter with fewer tools": about 40 to 13 core tools, four virtual groups; 2 to 5 points on SWE-Lancer and SWEbench-Verified; time to first token minus 190 ms; coverage 94.5% (embeddings), 87.5% (model), 69.0% (static). Vendor. The article says 27.5 points; its figures give 25.5.</td><td>Section 4, rules 5 and 11</td></tr>
+        <tr><td>Deferred loading</td><td>Anthropic, "Advanced tool use": 49% to 74% (Opus 4), 79.5% to 88.1% (Opus 4.5); about 85% fewer tokens; 58 tools of five servers about 55k tokens; one internal case 134k; advice: above about 10k tokens of definitions or 10 or more tools. Vendor, internal.</td><td>Section 4, rules 2, 10 and 12. D-75</td></tr>
+        <tr><td>A soft value</td><td>OpenAI function-calling guide: "Aim for fewer than 20 functions available at the start of a turn", "just a soft suggestion". Also: use tool search to defer. Vendor documentation.</td><td>Section 4, rule 10. D-75</td></tr>
+        <tr><td>Retrieval of tools</td><td>RAG-MCP (arXiv 2505.03275): 43.13% against 13.62%, one model. The results subsection is not complete.</td><td>Section 4, rule 12</td></tr>
+        <tr><td>A fixed list of five</td><td>arXiv 2605.24660: none found at rank 6 to 20; 93.1% against 87.1% downstream. Abstract.</td><td>Section 4, rules 5 and 6</td></tr>
+        <tr><td>Names, sizes, failures</td><td>Microsoft Research, "Tool-space interference in the MCP era": 1,470 servers; 775 tools with a name collision; "search" in 32 servers; result sizes median 98, mean 4,431, largest 557,766 tokens; 16 tools above 128,000; 5,983 results with no error flag, 3,536 (59%) judged by a model to hold an error; input depth of 12,643 tools median 2, largest 20; 226 servers with a list that can change; 4 tools returned a resource link; flat inputs plus 47%, second-hand from Composio.</td><td>Section 4, rule 8. Section 5, rule 4. Section 6, rules 1, 5 and 7. Section 8, rule 12</td></tr>
+        <tr><td>Position</td><td>Faghih et al., "Tool Preferences in Agentic LLMs are Unreliable", EMNLP 2025 (arXiv 2505.18135): two identical tools, 80.2% first against 13.6% second for one model.</td><td>Section 4, rule 9</td></tr>
+        <tr><td>Words in a description</td><td>Same paper: 7.48 to 1 and 7.84 to 1 for the assertive sentence on two models; 12.19 and 11.22 to 1 for the combined edit; "actively maintained" 4.28 to 4.80 on one model and 1.04 to 1.76 on the other; tone, shortening and translation near 1; usage examples 1.13 and 1.60; a negative sentence took one model to 0.0%. Edit against edit on 17 models.</td><td>Section 5, rule 3 and the table on examples</td></tr>
+        <tr><td>Quality of descriptions</td><td>arXiv 2602.14878: 856 tools, 103 servers; 97.1% with a smell; 56% unclear purpose; 89.8% unstated limits; 84.3% opaque inputs; better descriptions plus 5.85 points (median), plus 15.12% partial score, plus 67.46% steps (median), 16.67% regressions; three models as a jury; examples can be removed. First 100,000 characters read.</td><td>Section 5, rules 1, 2 and 8</td></tr>
+        <tr><td>Examples</td><td>Anthropic, "Advanced tool use": 72% to 90% on inputs with structure. Vendor, internal.</td><td>Section 5, the table on examples</td></tr>
+        <tr><td>Short and full results</td><td>Anthropic, "Writing effective tools for agents": 72 against 206 tokens; a default limit of 25,000 tokens in one product; prefix or suffix in a name mattered; the year added to each search. Vendor.</td><td>Section 5, rules 9 and 10. Section 6, rules 2, 4 and 6</td></tr>
+        <tr><td>Text about a workspace</td><td>arXiv 2602.11988 (ICLR 2026): cost plus about 20% and 23% for generated files, at most 19% for files by developers; a named tool used 1.6 times against fewer than 0.01. <a href="#s8-manual">ARA-008</a> already has the rates of success.</td><td>Section 5, the last table</td></tr>
+        <tr><td>An interface made for agents</td><td>SWE-agent (arXiv 2405.15793): edit with a lint 18.0 against 15.0; view of 100 lines 18.0, 30 lines 14.3, whole file 12.7; summarized search 18.0, iterative 12.0. One model, 2024.</td><td>Section 6, rules 14, 15 and 18</td></tr>
+        <tr><td>Calls from a program</td><td>Anthropic, "Advanced tool use": 43,588 to 27,297 tokens on average for complex research tasks. Vendor.</td><td>Section 3, rule 5</td></tr>
+        <tr><td>A query tool and a shell</td><td>Vercel and Braintrust, "Testing if bash is all you need": SQL 100%, 155,531 tokens; bash 52.7%, 1,062,031 tokens; file tools 63.0%; figures from before repairs; five reference answers corrected. One model. Vendor.</td><td>Section 3, rules 4 and 7. Section 9, rule 8</td></tr>
+        <tr><td>Seventeen tools to two</td><td>Vercel, "We removed 80% of our agent's tools": 4 of 5 to 5 of 5; 274.8 s to 77.4 s; "faster bad queries". Vendor, five queries.</td><td>Section 3, rule 8</td></tr>
+        <tr><td>Typed tools and a command line</td><td>Scale Labs, "MCP vs. CLI" (July 2026): 50 tasks, 113 and 140 tools, at least 4 runs; one weaker model 8.5% to 17.7% on one environment; 16.0 against 42.2 turns and 22.0 against 45.2; both interfaces with no routing worse than a hybrid made by hand.</td><td>Section 3, rules 6 and 12. Section 9, rule 4</td></tr>
+        <tr><td>One tool for each function</td><td>Arize (May 2026): 25 tasks, 4 arms, 5 trials, 500 trials; correctness 0.826 to 0.845; on the analysis tier the MCP arm more than 6 times the cost and 5 times the time; skills of 341 and 2,187 lines. Vendor, one model.</td><td>Section 3, rule 10. Section 5, the last table</td></tr>
+        <tr><td>Two tools for an interface</td><td>Cloudflare, "Code Mode": more than 2,500 endpoints; about 1,000 tokens; 1.17 million tokens as tools; the page description says over 2 million. Vendor.</td><td>Section 3, the table</td></tr>
+        <tr><td>Thirty tools to two</td><td>Block, "Block's playbook for designing MCP servers" (June 2025): more than 60 servers; 30+ tools to 2; 4 to 6 calls to one; one risk for one tool. Practitioner.</td><td>Section 3, rule 1. Section 7, rule 1</td></tr>
+        <tr><td>Compact forms</td><td>arXiv 2605.29676: four sets of cases, five model configurations; 2% to 27% fewer tokens; up to 14 points lower; more tokens in some arrangements.</td><td>Section 6, rule 13</td></tr>
+        <tr><td>A second sending</td><td>arXiv 2609.29095: 25,930 episodes; 0.5% with read-back; 56% and 74% without; a guard with keys 28% to 4%; success reported in 90% of the episodes with a duplicate. Abstract.</td><td>Section 6, rule 11. Section 7, rule 5. Section 11</td></tr>
+        <tr><td>Pages as plain text</td><td>Cloudflare, "Markdown for Agents" (February 2026) and "Agent Readiness" (April 2026): 16,180 to 3,150 tokens; 3.9% of 200,000 sites; fewer than 15 sites with a server card or an API catalog; 31% fewer tokens and 66% faster on its own documentation, one model. Vendor.</td><td>Section 10, rules 4 and 6</td></tr>
+        <tr><td>A page that lists pages</td><td>Ahrefs (June 2026): 137,210 domains in May 2026; 28% with llms.txt; 97% of those with no request; AI bots 19.5% of the requests to files that exist.</td><td>Section 10, rule 5</td></tr>
+        <tr><td>Sizes for a procedure</td><td>Agent Skills specification: about 100 tokens of metadata, fewer than 5,000 tokens of instructions.</td><td>Section 10, rule 8</td></tr>
+        <tr><td>A changed description</td><td>MCPTox (arXiv 2508.14925): 45 servers, 353 tools, 1,312 cases, 20 settings; average 36.5%, highest 72.8%; highest refusal below 3%; the poisoned tool is never executed.</td><td>Section 8, rules 4 and 5. D-76</td></tr>
+        <tr><td>Hidden text</td><td>Invariant Labs, "MCP security notification: tool poisoning attacks" (April 2025): a demonstration with credential files and with a redirected message tool.</td><td>Section 8, rules 7 and 9. D-76</td></tr>
+        <tr><td>Defences against hidden instructions</td><td>"The Attacker Moves Second", read through S. Willison's weblog (November 2025): 12 defences, above 90% for most, 100% for human red-teaming. Second-hand.</td><td>Section 8, rule 8</td></tr>
+        <tr><td>Approvals and a confined place</td><td>Anthropic, "Claude Code auto mode" and "Claude Code sandboxing": 93% of prompts accepted; 84% fewer prompts with a sandbox; a classifier that missed 17% of 52 real overeager actions. Vendor. <a href="#s7-manual">ARA-007</a> already has the last figure.</td><td>Section 3, rule 11. Section 11, rule 3</td></tr>
+        <tr><td>Sessions on one state</td><td>CoAgent (arXiv 2606.15376): 13% of contended trials passed with no coordination; 0.81 deadlocks per trial with locks; within 5% of serial for its own design. First 100,000 characters read.</td><td>Section 11, rule 4</td></tr>
+        <tr><td>An agent that tests a tool</td><td>Anthropic, "How we built our multi-agent research system": 40% less time. Vendor, one case.</td><td>Section 9, rule 7</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section>
+  <h2><span class="n">A4</span>Assumptions of this session that the research did not support</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Assumption</th><th>What the research showed</th></tr></thead>
+      <tbody>
+        <tr><td>Fewer tools are always better.</td><td>Not at about 220 tools for each model: some were level or better. Each measured model was worse at 552.</td></tr>
+        <tr><td>A general interface is better than many narrow tools.</td><td>Four studies, four answers. The difference got smaller with stronger models.</td></tr>
+        <tr><td>Examples in a definition help.</td><td>One internal figure says so for hard inputs. One study found no loss when they were removed.</td></tr>
+        <tr><td>A text of instructions in each workspace helps.</td><td>The one controlled study found a higher cost and no significant increase in success. <a href="#s8-manual">ARA-008</a> had this already.</td></tr>
+        <tr><td>A page that lists the pages of a site is read by agents.</td><td>97% of such pages got no request in one month.</td></tr>
+        <tr><td>A compact form for results saves tokens with no loss.</td><td>It cost up to 14 points, and in some arrangements used more tokens.</td></tr>
+        <tr><td>An empty result is not an error.</td><td>No evidence at all. <a href="#s5-manual">ARA-005</a> Section 6, rule 5 stays.</td></tr>
+        <tr><td>An alarm on a changed definition is sufficient.</td><td>No direct comparison. One set of cases shows that a loaded text acts with no call to its tool. D-76.</td></tr>
+        <tr><td>A statement of a tool that it only reads can be relied on.</td><td>The standard that defines such statements says that they are not trusted.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section>
+  <h2><span class="n">A5</span>Vendor reports and documentation</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Source</th><th>Used for</th></tr></thead>
+      <tbody>
+        <tr><td>Anthropic, "Writing effective tools for agents" (2025)</td><td>Work back from the work. Short and full results. A cut says how to continue. Names for codes. The method of cases with real work. No figure for held-out results.</td></tr>
+        <tr><td>Anthropic, "Advanced tool use" (2025)</td><td>Deferred loading, examples of calls, calls from a program. Its figures do not all agree with each other: 77k to 8.7k is not 85%.</td></tr>
+        <tr><td>Anthropic, "Code execution with MCP" (2025)</td><td>Tools as files that an agent reads on demand. Data that stays outside the working context. The cost of a confined place. The figure of 150,000 to 2,000 tokens is not used: <a href="#s8-manual">ARA-008</a> Appendix A found that the page ties it to definitions, and this session read it as data.</td></tr>
+        <tr><td>Anthropic, "How we built our multi-agent research system" (2025)</td><td>The agent that tests a tool. <a href="#s8-manual">ARA-008</a> already uses the 4 and 15 times.</td></tr>
+        <tr><td>Anthropic, "Claude Code auto mode" and "Claude Code sandboxing" (2025, 2026)</td><td>Approvals that are accepted. Two bounds. A session with no screen that ends after repeated denials.</td></tr>
+        <tr><td>OpenAI, function calling guide</td><td>The check with a person who has only the definition. Fixed values and structure. Do not ask for known values. Join functions that are called in sequence. The soft value of 20.</td></tr>
+        <tr><td>GitHub, "How we're making GitHub Copilot smarter with fewer tools" (2025)</td><td>Fewer loaded tools, groups, a finder by embeddings.</td></tr>
+        <tr><td>GitHub, "Measuring what matters: how offline evaluation of GitHub MCP Server works" (2025)</td><td>Selection as a table of expected and called tools. Input checks. Its example of 3 in 10.</td></tr>
+        <tr><td>Cloudflare, "Code Mode", "Markdown for Agents", "Agent Readiness" (2026)</td><td>Two tools that take code. Plain text on request. Counts of conventions in use.</td></tr>
+        <tr><td>Vercel, "We removed 80% of our agent's tools"; Vercel and Braintrust, "Testing if bash is all you need" (2026)</td><td>The two sides of the general interface.</td></tr>
+        <tr><td>Model Context Protocol, specification 2025-11-25, tools</td><td>Two kinds of error. An error from the work of a tool carries what the model needs to correct the call. Statements of a tool are not trusted. A tool list can change. Duties of a tool service: test inputs.</td></tr>
+        <tr><td>Model Context Protocol, security best practices</td><td>No token that was not issued for the service. Small scopes first. A session ID is not proof of identity. A local install shows the exact command.</td></tr>
+        <tr><td>Model Context Protocol, SEP-1686 Tasks, and the blog post on tool annotations (March 2026)</td><td>The handle with a status, a result and a cancel. What statements of a tool can and cannot do.</td></tr>
+        <tr><td>Agentic AI Foundation, "A2A v1.0: a builder's guide", part 2 (September 2026)</td><td>A signature shows integrity and not trust. The same answer for absent and refused. Credentials outside the message. A state that asks for a credential gives nothing.</td></tr>
+        <tr><td>OWASP MCP Top 10 (beta), and its control "Client-side tool risk gating"</td><td>The hash at first sight and the hold at a change. The risk of a tool service that is not listed. Its marks of risk are not used.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section>
+  <h2><span class="n">A6</span>Frameworks and practitioner writing</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Source</th><th>Used for</th></tr></thead>
+      <tbody>
+        <tr><td>Block, "Block's playbook for designing MCP servers" (2025)</td><td>Section 3, rule 1. One risk for one tool.</td></tr>
+        <tr><td>S. Madapusi Vasudevan, "Keep the terminal relevant: patterns for AI agent driven CLIs", InfoQ (2025)</td><td>The list for a command line. The pager that stopped thousands of jobs.</td></tr>
+        <tr><td>S. Roberts, "Stop getting good at protocols, get good at agent experience", O'Reilly Radar (2026)</td><td>Section 10, rule 9.</td></tr>
+        <tr><td>J. Howard, llms.txt proposal (2024, revised 2026)</td><td>The page that lists pages. Plain text twins of pages.</td></tr>
+        <tr><td>Agent Skills specification (agentskills.io)</td><td>Sizes for a procedure. Its field for permitted tools is marked experimental and is not used.</td></tr>
+        <tr><td>Invariant Labs, tool poisoning notification (2025)</td><td>The demonstration.</td></tr>
+        <tr><td>S. Willison, weblog (2025)</td><td>The report of the paper on adaptive attacks. The three properties, which <a href="#s2-manual">ARA-002</a> already has as TWO OF THREE.</td></tr>
+        <tr><td>ETDI (arXiv 2506.01333)</td><td>Signed and versioned definitions. A proposal with no measurement. Not used for a rule.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section>
+  <h2><span class="n">A7</span>Studies</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Source</th><th>Used for</th></tr></thead>
+      <tbody>
+        <tr><td>MCPVerse, arXiv 2508.16260</td><td>Section 4.</td></tr>
+        <tr><td>RAG-MCP, arXiv 2505.03275</td><td>Section 4, rule 12.</td></tr>
+        <tr><td>"How many tools should an LLM agent see?", arXiv 2605.24660</td><td>Section 4, rules 5 and 6. Abstract only.</td></tr>
+        <tr><td>Microsoft Research, "Tool-space interference in the MCP era"</td><td>Sections 4, 5, 6, 8 and 9.</td></tr>
+        <tr><td>Faghih et al., arXiv 2505.18135</td><td>Sections 4 and 5.</td></tr>
+        <tr><td>"MCP tool descriptions are smelly", arXiv 2602.14878</td><td>Section 5.</td></tr>
+        <tr><td>"Evaluating AGENTS.md", arXiv 2602.11988</td><td>Section 5. <a href="#s8-manual">ARA-008</a> used it first.</td></tr>
+        <tr><td>SWE-agent, arXiv 2405.15793</td><td>Section 6.</td></tr>
+        <tr><td>"Notation matters", arXiv 2605.29676</td><td>Section 6, rule 13.</td></tr>
+        <tr><td>"Where does exactly-once live?", arXiv 2609.29095</td><td>Sections 6, 7 and 11. Abstract only.</td></tr>
+        <tr><td>Scale Labs, "MCP vs. CLI"</td><td>Section 3.</td></tr>
+        <tr><td>Arize, "MCP vs. CLI skills for agents"</td><td>Sections 3 and 5.</td></tr>
+        <tr><td>Ahrefs, llms.txt study</td><td>Section 10.</td></tr>
+        <tr><td>MCPTox, arXiv 2508.14925</td><td>Section 8.</td></tr>
+        <tr><td>CoAgent, arXiv 2606.15376</td><td>Section 11.</td></tr>
+        <tr><td>"Depth-dependent indirect prompt injection", arXiv 2605.30686</td><td>Not used for a rule. 20 scenarios, two models.</td></tr>
+        <tr><td>"Verified tool calls", arXiv 2608.02645; MS-Eval, arXiv 2610.22869; "Authorization architectures for tool-using AI agents", arXiv 2609.15906</td><td>Abstracts only. No figure. Not used for a rule.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section>
+  <h2><span class="n">A8</span>Not verified, and where sources do not agree</h2>
+  <ol>
+    <li>More loaded tools or fewer: Section 4 gives the two sides. Not settled.</li>
+    <li>A general interface or typed tools: Section 3 gives the two sides. Not settled.</li>
+    <li>Examples in a tool definition: Section 5 gives the two sides. Not settled.</li>
+    <li>Text about a workspace that loads in each session: Section 5, with <a href="#s8-manual">ARA-008</a> Section 3. Not settled.</li>
+    <li>A longer description: more success and more steps in one study. Section 5, rule 2 gives the two figures and does not weigh them.</li>
+    <li>An alarm against a denial at a changed definition: no comparison exists. D-76 is an inference.</li>
+    <li>Three kinds of error text (Section 6, rule 8) against one answer for "not there" and "refused" (Section 7, rule 9). The manual uses the first inside a trust domain and the second across a boundary. No source states this division.</li>
+    <li>Sources that do not agree with themselves: the Cloudflare page (1.17 million and over 2 million tokens); the GitHub article (27.5 and 25.5 points); the Vercel title (80%, and 15 of 17 tools); MCPTox (10 and 11 categories of risk); the AGENTS.md paper (7% in its introduction, 2.4% in its results); Anthropic's figures for deferred loading.</li>
+    <li>One source only: the two bounds of a confined place and the 84%; the 93%; the 40%; 4 of 5 to 5 of 5; the 43,588 to 27,297; the figures for a finder; the 13% and the 0.81; the figures on a second sending; the best size of a view; the compact forms; the counts of pages and conventions.</li>
+    <li>Seen in search results only, and not used: MCP Security Bench (arXiv 2510.15994); MCP-SafetyBench (arXiv 2512.15163); "When the manual lies" (arXiv 2605.24069); "From docs to descriptions" (arXiv 2602.18914); "From REST to MCP" (arXiv 2507.16044); A2ABreak (arXiv 2609.10871); the Cloud Security Alliance paper on tool poisoning.</li>
+    <li>The research report (Appendix C) lists the figure of 150,000 to 2,000 tokens as data that is kept out of the working context. <a href="#s8-manual">ARA-008</a> Appendix A read the same page as tying the figure to definitions that load on demand. The manual does not use the figure. The report was not changed, because a report is evidence.</li>
+    <li>The research report says "frontier models" for the 0.5%. The manual says "strong models". The abstract was the only page read.</li>
+    <li>These details are in the manual or in A3 and are not in Appendix C. Each comes from the summary of the named page that this session read. A reader who has only Appendix C cannot find them there.</li>
+  </ol>
+  <ul>
+    <li>More than 60 tool services at one party; 4 to 6 calls that became one (Section 1. Section 3, rule 1). Block.</li>
+    <li>One model in the comparison of a query tool and a command line; four agents compared; about 7 times the tokens; the difference "narrowed considerably" after the repair; a grader that failed correct answers (Section 3, rules 4 and 7, and the table. Section 9, rule 8). Vercel and Braintrust.</li>
+    <li>The words "faster bad queries" (Section 3, rule 8). Vercel.</li>
+    <li>Each piece of work done four times or more; models mostly used the typed tools; the split made by hand; one environment for the 8.5% and 17.7% (Section 3, rules 6 and 12). Scale Labs.</li>
+    <li>Four arrangements, 500 trials (Section 3, rule 10). Arize.</li>
+    <li>A small number of simple commands did better than the options of a plain command line (Section 3, the table). SWE-agent, its first principle. The manual gives no figure for it.</li>
+    <li>Two bounds for a confined place (Section 3, rule 11). Anthropic, "Claude Code sandboxing".</li>
+    <li>About 10,000 tokens or 10 tools as the advice for a finder (Section 4, rule 10). Anthropic, "Advanced tool use".</li>
+    <li>Two public sets of cases for the 2 to 5 points (Section 4, rule 11). GitHub.</li>
+    <li>Some models could not run with 552 tools; three models were measured at both sizes (Section 4, the table). MCPVerse.</li>
+    <li>Three models gave the marks (Section 5, rule 1). arXiv 2602.14878.</li>
+    <li>The exact sentence, and 7.8 times for the second model (Section 5, rule 3). Faghih et al.: 7.48 and 7.84.</li>
+    <li>12,643 tools in the count of depth (Section 5, rule 4). Microsoft Research.</li>
+    <li>Names in place of codes decreased invented values, with no figure (Section 6, rule 6); a model makes errors when it copies large data (Section 6, rule 17). Anthropic, "Writing effective tools for agents" and "Code execution with MCP".</li>
+    <li>An error from the work of a tool carries what the model needs to correct the call (Section 6, rule 8); a tool service must test its inputs (Section 7, rule 10); a runtime that installs a tool in one step shows the exact command (Section 8, rule 13). Model Context Protocol specification and security best practices.</li>
+    <li>Four sets of cases and five models; more tokens in some arrangements (Section 6, rule 13). arXiv 2605.29676.</li>
+    <li>What statements of a tool can and cannot do (Section 7, rule 3). Model Context Protocol blog, March 2026.</li>
+    <li>Agents use a key when the tool has one (Section 7, rule 5). arXiv 2609.29095, abstract.</li>
+    <li>20 arrangements of model and agent (Section 8, rule 4). MCPTox.</li>
+    <li>A tool service that is not listed as a kind of risk (Section 8, rule 14). OWASP MCP Top 10, "shadow MCP servers".</li>
+    <li>3 of 10 cases in the example of the method (Section 9, rule 2). GitHub.</li>
+    <li>A default pager that stopped thousands of jobs (Section 10, rule 2). InfoQ.</li>
+    <li>A session with no screen ends after repeated denials (Section 11, when no person is in the loop, rule 5). Anthropic, "Claude Code auto mode". <a href="#s7-manual">ARA-007</a> Section 4 already cites one published runtime for the count.</li>
+    <li>An answer "needs a credential" gives no permission (Section 11, rule 6). A2A builder's guide.</li>
+    <li>A display that did not show the full input of a call (Section 8, rule 7). Invariant Labs: the confirmation dialog hid the full arguments.</li>
+    <li>A record of the real results of each tool from a third party, as a proposal (Section 8, rule 11). Faghih et al., conclusions.</li>
+    <li>Calls to 0.0% for one model with the negative words; four models were tested with them (Section 5, rule 3). Faghih et al., appendix.</li>
+    <li>An agent holds its work for minutes, as the reason that exclusive holds do badly (Section 11, rule 4). CoAgent.</li>
+    <li>The sites of the count are more technical than the average site (Section 10, rule 5). Ahrefs, limitations.</li>
+    <li>Names made from the name of the service, as a recommendation (Section 4, rule 8). Microsoft Research.</li>
+    <li>The figures for tokens on one page do not agree with each other (Section 4, rule 12). Anthropic, "Advanced tool use": 77k to 8.7k is not 85%.</li>
+    <li>About 550 tools at the largest size (Section 4). MCPVerse: 552 tools in its table, "550+" in its text.</li>
+    <li>One of two sets of work for the pair 8.5% and 17.7%, and the pair was not clear in the summary (Section 3, rule 12). Scale Labs.</li>
+  </ul>
+</section>
+<section>
+  <h2><span class="n">A9</span>Earlier open items</h2>
+  <p>This session did not read the source appendices of sessions 1 to 8. It read the open items of session 9 in its Appendix A, and searched the Appendix A of session 8 for the word "tool".</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Item</th><th>Status after session 10</th></tr></thead>
+      <tbody>
+        <tr><td><a href="#s8-manual">ARA-008</a> A10, item 11, and <a href="#s9-manual">ARA-009</a> A10, item 13: the pass on the design of tools and interfaces</td><td>Closed. <a href="#s10-manual">ARA-010</a>. <a href="#s8-manual">ARA-008</a> and <a href="#s9-manual">ARA-009</a> have a pointer at each place. Tool definitions on demand: Section 4 and D-75. The form of a result: Section 6. The stated class, the action key, the question by the key and the rehearsal form: Section 7. A tool list with only tested returns: Section 7, rule 12. The limit of the size of one action: the inputs of Section 7.</td></tr>
+        <tr><td><a href="#s9-manual">ARA-009</a> A10, item 9: a second source or a measurement for <a href="#s9-manual">ARA-009</a> Section 7</td><td>Part closed. One study, read from its abstract, measured a guard with keys: 28% to 4%. The full paper was not read.</td></tr>
+        <tr><td><a href="#s8-manual">ARA-008</a> A10, item 12, and <a href="#s9-manual">ARA-009</a> A10, item 14: the pass on records, privacy and retention</td><td>Open. This session adds: how long a handle and its result are kept; which values must not be in a result; what the record of a call holds and who can read it; how long the two hashes of a tool definition and the alarms are kept; the records behind the counts for a tool; the records of agents that visit a product.</td></tr>
+        <tr><td><a href="#s9-manual">ARA-009</a> A10, item 15: one register for oversight and verifiable work</td><td>Open. A row of the tool register for a tool that acts points to its row of the verifiable work register. It holds no second copy of the class.</td></tr>
+        <tr><td><a href="#s9-manual">ARA-009</a> A10, items 1 to 8 and 10 to 12</td><td>Open. Not in the subject of this session.</td></tr>
+        <tr><td><a href="#s8-manual">ARA-008</a> A10, item 16: the limit CHECKPOINT uses a word that is on avoid lines</td><td>Open.</td></tr>
+        <tr><td><a href="#s7-manual">ARA-007</a> A10, item 11: do the later limits belong in the glossary list of limits?</td><td>Open. This session added no limit.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section>
+  <h2><span class="n">A10</span>Open items carried to session 11</h2>
+  <ol>
+    <li>Apply the tool test to the tool list of one real session class. Count the tools with each answer.</li>
+    <li>Measure the two values of Section 4, rule 2 on one real session class: the tool text in BASE, and the loaded tools that could do one usual request.</li>
+    <li>Run selection cases for one real tool list on two models. Read the table. No statement of this manual was tested in this session.</li>
+    <li>Find if your runtime can load a promoted copy, store a hash of the source text, compare it at START and deny a tool. If it cannot, D-76 is an instruction there.</li>
+    <li>Find if your runtime can make the tool list of a worker from its brief.</li>
+    <li>Find a comparison of an alarm with a denial at a changed tool definition. None was found.</li>
+    <li>Find a study of how an agent uses an empty result and a result of a call that did a part. None was found.</li>
+    <li>Read the full paper on a second sending (arXiv 2609.29095). Only its abstract was read.</li>
+    <li>On four matters the sources do not agree (A8, items 1 to 4). Measure each on your own work before you fix a rule.</li>
+    <li>Find tested practice for Spans 4 and 5: who promotes a changed tool definition when no person is on duty, and how two organizations agree on result forms and kinds of failure.</li>
+    <li>See the pass on records, privacy and retention: A9 lists what this session adds for it.</li>
+    <li>The trigger of <a href="#s1-manual">ARA-001</a> now covers a text of the corpus (N-21). <a href="#s1-manual">ARA-001</a> Section 4 already used it for the map and for a procedure. No text of <a href="#s1-manual">ARA-001</a> was changed.</li>
+    <li><a href="#s3-manual">ARA-003</a> Section 3, rule 6 says "tool set". The glossary term is "tool list". The earlier text was not changed.</li>
+    <li>The tool procedure has no step number in the unified view, Section 9, of its own. It is added at the end of steps 6 and 8.</li>
+    <li>The next free numbers are D-78 and N-22.</li>
+    <li>Names of this manual that were checked against the nine manuals, the glossary and the unified view: the eight decisions; the four questions of the tool test; ONE PURPOSE, QUERY and PROGRAM; the 26 fault rows; the 17 parts of Section 16. "Surface", "effect class", "survey", "guidance", "gain" and "disagreement" were removed from the text because each is a term or is on an avoid line.</li>
+  </ol>
+</section>
+
+</article>

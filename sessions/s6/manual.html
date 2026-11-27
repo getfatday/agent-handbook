@@ -2,7 +2,7 @@
 
 <header class="sheet">
   <h1>Agent Improvement Architecture Manual</h1>
-  <div class="meta"><span>DOC ARA-006</span><span>ISSUE 3</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
+  <div class="meta"><span>DOC ARA-006</span><span>ISSUE 4</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
 </header>
 
 <section id="s1">
@@ -122,7 +122,7 @@
         <tr><td>CONTROLS</td><td>Gates and checks: permissions, interception commands, lints, tests, pipeline steps.</td><td>At events. The runtime starts them.</td><td>A test of the control as code. It blocks a recorded past fault.</td></tr>
         <tr><td>MAP</td><td>The small text that loads in each session: where things are, which commands to use, pointers to the other parts.</td><td>Always.</td><td>The size limit. A check that each pointer opens. The EFFECT test.</td></tr>
         <tr><td>PROCEDURES</td><td>Methods that load on demand, each with a short description of when to use it.</td><td>When the description matches the work.</td><td>Selection cases: requests that must and must not load it. Behavior cases with and without it.</td></tr>
-        <tr><td>TOOL TEXT</td><td>The name, description and result form of each tool.</td><td>With the tool list.</td><td>Cases for selection of the tool. A fixed version of each definition (<a href="#s2-manual">ARA-002</a> Section 9).</td></tr>
+        <tr><td>TOOL TEXT</td><td>The name, description and result form of each tool.</td><td>With the tool list. In full, the one load rule is: with the tool list, by the trigger of each tool definition. With the trigger ALWAYS, the full text loads with the tool list, in each session of the session class. With the trigger ON DEMAND, the tool is in the tool list from START, its name and one sentence can load with the tool list, and its full text loads when the finder returns it, at the tail of the working context (<a href="#s10-manual">ARA-010</a> Section 4).</td><td>Cases for selection of the tool. A fixed version of each definition (<a href="#s2-manual">ARA-002</a> Section 9). Cases for the finder, where a tool definition loads on demand (<a href="#s10-manual">ARA-010</a> Section 9).</td></tr>
         <tr><td>JUDGE TEXT</td><td>The question and the criteria of each judge.</td><td>When a judge runs.</td><td>A calibration record (<a href="#s5-manual">ARA-005</a> Section 10).</td></tr>
         <tr><td>SUITE</td><td>Cases, graders and references.</td><td>At build time only.</td><td>Section 7, steps 2 to 4. Section 9.</td></tr>
       </tbody>

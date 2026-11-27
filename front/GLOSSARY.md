@@ -1,6 +1,6 @@
 # Agent Rule Architecture
 
-One architecture for systems of AI agents, in nine manuals (ARA-001 to ARA-009): rules, coordination, standing, convergence, evidence, improvement, oversight, the working context and verifiable work. This glossary is the one definition of each term. It is vendor-neutral and names no products.
+One architecture for systems of AI agents, in ten manuals (ARA-001 to ARA-010): rules, coordination, standing, convergence, evidence, improvement, oversight, the working context, verifiable work, and tools and interfaces. This glossary is the one definition of each term. It is vendor-neutral and names no products.
 
 ## Language
 
@@ -185,7 +185,7 @@ Where a **rule** is true: ORGANIZATION, HOST, USER, PROJECT, PATH or SESSION.
 _Avoid_: level, the extent of a goal or a unit
 
 **Trigger**:
-When a **rule** loads or runs: ALWAYS, ON PATH, ON EVENT or ON DEMAND.
+When a **rule**, or a text of the **corpus**, loads or runs: ALWAYS, ON PATH, ON EVENT or ON DEMAND.
 _Avoid_: activation, hook
 
 **Event**:
@@ -205,7 +205,7 @@ A **check** that reads text which the **claimant** wrote. It tests the form of t
 _Avoid_: evidence check, verification
 
 **Register**:
-A table that records the decisions of one manual, one row for each thing decided. There are nine.
+A table that records the decisions of one manual, one row for each thing decided. There are ten.
 _Avoid_: log, inventory, backlog, tracker
 
 **Exception**:
@@ -630,7 +630,7 @@ _Avoid_: memory cleanup, compaction, dreaming, reflection
 
 ### Terms that look alike
 
-Span is not Ring. Layer is not Rung is not Grade. Store location is not Store class. Claim is not Lease. Option is not Candidate. Origin is not Root. Handoff is not Transfer. Check is not Judge is not Checker is not Grader. Reviewer is not Checker. Owner is not Steward is not Principal. Operator is not Principal is not Counterpart. Signal is not Life signal is not Notice. Map is not Contents is not Index. Runtime is not Run time. Control is not Standing. Latitude is not Layer is not Standing. Operating range is not Reach is not Scope. Capacity is not Limit. Challenge is not Objection. Accountable person is not Fallback is not Explainer. Referral is not Proposal is not Question path. Working context is not Memory is not the store location CONTEXT. Reduction is not Consolidation. Restart is not Transfer is not a resume is not a new unit. Carry-over is not Report is not Handoff is not Contents is not Log. Round is not Trial is not a turn. Tight loop is not the coordination loop is not Build time. Loop measure is not Grader is not Delta. Compensation is not a revert. Recovery class is not Latitude is not Floor. False pass is not Fault. Reliability target is not Floor is not Ceiling is not Limit. Run spread is not the spread across trials is not the fault SPREAD.
+Span is not Ring. Layer is not Rung is not Grade. Store location is not Store class. Claim is not Lease. Option is not Candidate. Origin is not Root. Handoff is not Transfer. Check is not Judge is not Checker is not Grader. Reviewer is not Checker. Owner is not Steward is not Principal. Operator is not Principal is not Counterpart. Signal is not Life signal is not Notice. Map is not Contents is not Index. Runtime is not Run time. Control is not Standing. Latitude is not Layer is not Standing. Operating range is not Reach is not Scope. Capacity is not Limit. Challenge is not Objection. Accountable person is not Fallback is not Explainer. Referral is not Proposal is not Question path. Working context is not Memory is not the store location CONTEXT. Reduction is not Consolidation. Restart is not Transfer is not a resume is not a new unit. Carry-over is not Report is not Handoff is not Contents is not Log. Round is not Trial is not a turn. Tight loop is not the coordination loop is not Build time. Loop measure is not Grader is not Delta. Compensation is not a revert. Recovery class is not Latitude is not Floor. False pass is not Fault. Reliability target is not Floor is not Ceiling is not Limit. Run spread is not the spread across trials is not the fault SPREAD. Tool is not Solution is not Procedure. Tool definition is not Card. Tool list is not Catalog is not Registry. Finder is not Look is not Index. General interface is not STEER interface. Tool form is not the interface kind is not the proof step FORM.
 
 ### Oversight and the person
 
@@ -783,3 +783,31 @@ _Avoid_: side effect, effect, external call
 **Action key**:
 A key that identifies one **outside action**. Each sending of the same action carries the same key.
 _Avoid_: idempotency key, request ID, token
+
+### Tools and interfaces
+
+ARA-010. Through which tools an agent acts, what each tool says and returns, and whose tool text is taken.
+
+**Tool**:
+A function or a data source that an **agent** can call through its **runtime**, by a name, with inputs and a result. A tool that other work depends on is a **solution**.
+_Avoid_: function call, connector, integration
+
+**Tool definition**:
+The text of one **tool** that an **agent** reads: its name, its description, its inputs and the form of its result. After its **promotion**, it is text of the **part** TOOL TEXT.
+_Avoid_: tool schema, tool spec, manifest
+
+**Tool list**:
+The **tools** that the **runtime** permits one **session** to call. A tool can be in the list while its **tool definition** is not in the **working context**. A tool that a **gate** denies is not in the list while it is denied.
+_Avoid_: toolbox, toolkit, allowlist; tool set, in new text
+
+**Tool form**:
+What the input of a **tool** is: ONE PURPOSE, QUERY or PROGRAM. It is not the interface kind of ARA-002.
+_Avoid_: tool type, tool kind, interface style
+
+**General interface**:
+A **tool** of the **tool form** QUERY or PROGRAM: its input is a text in a query language, a command language or a programming language, and one such tool gives many actions. It is not a **STEER interface**.
+_Avoid_: universal tool, code mode, raw interface
+
+**Finder**:
+The mechanism that returns, for a request of an **agent**, **tool definitions** that are in the **tool list** and not yet in the **working context**. It is not a **look** and not an **index**.
+_Avoid_: tool search, retriever, router, registry

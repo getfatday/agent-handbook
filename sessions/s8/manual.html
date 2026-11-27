@@ -2,7 +2,7 @@
 
 <header class="sheet">
   <h1>Agent Working Context Architecture Manual</h1>
-  <div class="meta"><span>DOC ARA-008</span><span>ISSUE 2</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
+  <div class="meta"><span>DOC ARA-008</span><span>ISSUE 3</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
 </header>
 
 
@@ -116,7 +116,7 @@
     <li>Do not load a description of material that the agent can inspect. In one controlled study, a loaded overview of the workspace did not decrease the number of steps that the agent used to get to the correct place. This is the question CANNOT FIND.</li>
     <li>Do not put a text that a model wrote into BASE with no effect test. In the same study, texts that a model wrote changed the rate of success by -0.5% and -2%. Texts that people wrote changed it by +2.4%, which was not significant. On one of the two sets of work, the texts of the model were significantly worse than the texts of the people. The study has one programming language and one kind of work.</li>
     <li>Give the whole request in the first turn. When the request changes much during a session, do a restart with the whole new request (Section 7). Section 2 gives the basis.</li>
-    <li>The tool text can be a large part of BASE. When and how a tool definition loads is the subject of a later pass. See the pass on the design of tools and interfaces.</li>
+    <li>The tool text can be a large part of BASE. When and how a tool definition loads is the subject of a later pass. See the pass on the design of tools and interfaces. That pass is <a href="#s10-manual">ARA-010</a>. Its Section 4 gives each tool definition the trigger ALWAYS or ON DEMAND. See D-75.</li>
     <li>In BASE, put the most important instructions first. New here. Synthesis. <a href="#s1-manual">ARA-001</a> Section 4, rule 3 has this rule for the lines of one procedure, for a different reason. The reason here is in Section 2: among many instructions that load together, the early ones get more weight.</li>
     <li>Compare all the texts of BASE for opposite instructions: a line of memory can give the opposite instruction to a line of the map. New here. Synthesis. The CONFLICT check of <a href="#s1-manual">ARA-001</a> Section 8 does this for rules only.</li>
     <li>Measure the size of BASE for each session class, as a part of the FILL limit (Section 6), and record it in the register. New here. Synthesis. The size check of <a href="#s1-manual">ARA-001</a> Section 8, BUDGET, and of <a href="#s6-manual">ARA-006</a> Section 10 measures the map only. This manual sets no limit for BASE.</li>
@@ -132,14 +132,14 @@
     <li>The runtime holds the RESULT SIZE limit: the largest size of one result that enters a working context (<a href="#s2-manual">ARA-002</a> Section 10). A size that is only in the brief is an instruction. One published runtime has a default of 25,000 tokens for one tool result. That is the value of one product. It is not a planning value.</li>
     <li>A result above the limit does not enter in full. The runtime writes it to a store. The working context gets a pointer, the full size and the first part.</li>
     <li>A result that was cut says that it was cut, and says how to get the remainder. <a href="#s5-manual">ARA-005</a> Section 6, rule 5 already has this rule for the tool. New here: when the runtime makes the cut, the runtime writes the mark.</li>
-    <li>Data that is processed outside the working context, and a result that goes from one tool to a second tool with no pass through the working context, are matters of tool design. See the pass on the design of tools and interfaces.</li>
+    <li>Data that is processed outside the working context, and a result that goes from one tool to a second tool with no pass through the working context, are matters of tool design. See the pass on the design of tools and interfaces. That pass is <a href="#s10-manual">ARA-010</a>: see its Section 6, rules 16 and 17.</li>
     <li>A tool result and a document that a session reads are data, as a message from an agent is (<a href="#s2-manual">ARA-002</a> Section 9). The agent does not take an instruction from them. The caution of <a href="#s2-manual">ARA-002</a> Section 9 applies: a filter does not reliably stop an instruction that is hidden in data. Limit what the session can do. This rule is synthesis: it applies the <a href="#s2-manual">ARA-002</a> principle to text that is not a message.</li>
     <li>Each result has its source and its date. The mechanism that reads the source writes them (<a href="#s5-manual">ARA-005</a> Section 6). A result with no source is a claim with grade E.</li>
     <li>A report from a worker enters the working context of the owner as a result. The RESULT SIZE limit applies to it. The brief gives the output format and the largest size of the report. Large material stays in the store, and the report holds pointers (<a href="#s2-manual">ARA-002</a> Section 7, rule 2). One party that sells a model reports workers that read tens of thousands of tokens and return 1,000 to 2,000.</li>
     <li>Which values must not enter a working context is the subject of a later pass. See the pass on records, privacy and retention.</li>
     <li>Keep recent failed results in the working context. An agent that cannot see a failure does the same action again. Section 6, rule 3 says what to do with old ones.</li>
   </ol>
-  <p>The form of a tool result is also the subject of the pass on the design of tools and interfaces: filters, pages, brief and full results, names in place of codes, and the text of an error.</p>
+  <p>The form of a tool result is also the subject of the pass on the design of tools and interfaces: filters, pages, brief and full results, names in place of codes, and the text of an error. That pass is <a href="#s10-manual">ARA-010</a>: see its Section 6.</p>
 </section>
 
 <section id="s5">
@@ -459,7 +459,7 @@
     <table class="wide">
       <thead><tr><th>Symptom</th><th>Probable cause</th><th>Action</th></tr></thead>
       <tbody>
-        <tr><td>FULL BEFORE WORK</td><td>A large part of the working context is used before the request is read. BASE holds tool text and descriptions that the work does not use.</td><td>Apply the admission test. Measure BASE. This is near GROWS ONLY (<a href="#s6-manual">ARA-006</a> Section 16), seen from one session. For the tool text, see the pass on the design of tools and interfaces.</td></tr>
+        <tr><td>FULL BEFORE WORK</td><td>A large part of the working context is used before the request is read. BASE holds tool text and descriptions that the work does not use.</td><td>Apply the admission test. Measure BASE. This is near GROWS ONLY (<a href="#s6-manual">ARA-006</a> Section 16), seen from one session. For the tool text, see the pass on the design of tools and interfaces. That pass is <a href="#s10-manual">ARA-010</a>: see its Section 4, and its row WORSE WITH MORE TOOLS.</td></tr>
         <tr><td>OBEYED, NO GAIN</td><td>The agent follows a loaded text. The work is not better and it costs more. No effect test was done on the text.</td><td>Do the effect test with three measures (Section 9, rule 5). Remove the text. The action of GROWS ONLY (<a href="#s6-manual">ARA-006</a> Section 16) is the same: run with and without each part.</td></tr>
         <tr><td>LONG AND WORSE</td><td>Late in a long session the agent stops following an instruction that is still in the working context. This is the second cause of LATE DRIFT (<a href="#s1-manual">ARA-001</a> Section 9).</td><td>The actions of that row. New here: CLEAR, state the plan again, or do a restart.</td></tr>
         <tr><td>ONE BIG RESULT</td><td>Decisions get worse after one large result. The result is most of the working context.</td><td>Set the RESULT SIZE limit. Put the result in a store. Give the reading to a worker.</td></tr>
@@ -580,7 +580,7 @@
     </table>
   </div>
   <p>Three matters are not differences. Where a source of this session differed from an earlier manual and had no measurement, this manual follows the earlier manual. The return fields of a worker are the fields of the <a href="#s2-manual">ARA-002</a> report. A text of a corpus part has the steward, the proof and the life of <a href="#s6-manual">ARA-006</a>, and no second record. At the STALL limit, the action stays that of <a href="#s2-manual">ARA-002</a> Section 10: plan again or stop.</p>
-  <p>One matter is left open. <a href="#s6-manual">ARA-006</a> Section 4 gives the tool text one load rule: with the tool list. If a tool definition can load later than that is a question for the pass on the design of tools and interfaces. This manual gives no rule for it.</p>
+  <p>One matter is left open. <a href="#s6-manual">ARA-006</a> Section 4 gives the tool text one load rule: with the tool list. If a tool definition can load later than that is a question for the pass on the design of tools and interfaces. This manual gives no rule for it. That pass is <a href="#s10-manual">ARA-010</a>. It closed the matter with D-75: a tool definition can load on demand, at the tail of the working context, and Section 5, rule 3 of this manual already says where such a definition enters.</p>
 </section>
 
 <section id="s18">
