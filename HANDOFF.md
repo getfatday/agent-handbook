@@ -54,9 +54,10 @@ These recur on every pass. They are rules with no enforcer, and each should beco
 - Writer, reviewer and grader are the same model, and the coordinator grades its own direction (ARA-005).
 - Until this repository, the working copy lived in one session.
 
+The library under `library/` is complete: every file its index lists is present, and the sixteen files recovered from the published page on 2026-11-28 were checked against the page's checksums.
+
 ## Open items
 
-- **Files to recover.** `library/index.html` lists these, and they exist only in the published page, not here yet: sources and transcript for s1 to s5; the research summary for s2 to s6 (and the second summary for s5).
 - **Run something real.** Take one action class through ARA-012 Section 10 in shadow mode and publish the record. This is the largest gap.
 - **A one-page "first grant" path** in ARA-012: what a first grant can skip.
 - **Trust-register schema and validator**, so ARA-012 stops being prose about mechanisms.

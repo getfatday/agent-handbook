@@ -1,0 +1,104 @@
+<article class="doc">
+<header class="sheet">
+  <h1>Appendix A · Sources and basis</h1>
+  <div class="meta"><span>DOC ARA-002-A</span><span>SESSION 2</span><span>2026-11-27</span></div>
+</header>
+<div class="note"><b>ISSUE 2</b><br>This appendix is a record of the session. Issue 2 changed only the renamed terms that refer to the manual. The words that describe a source are not changed. The lists of open items are not changed. The <a href="#resolution-log">resolution log</a> gives the status of each one.</div>
+<section>
+  <h2><span class="n">A1</span>Basis statement</h2>
+  <p>The manual derives from two research passes made in this session. The first pass examined how agents communicate across orchestration models and platforms. The second pass examined how work is planned, divided and held to a goal. Nine research threads read vendor documentation, protocol specifications, vendor engineering reports, community methods and published studies on 26 November 2026. The full findings, with product names and about 175 links, are in Appendix C.</p>
+  <p>The evidence is mostly experience reports from single vendors. No controlled comparison of plan stores, unit sizes, channels or approval gates was found.</p>
+</section>
+<section>
+  <h2><span class="n">A2</span>What is synthesis</h2>
+  <p>These parts of the manual are not stated by a source. They are derived from the mechanics of the systems read. They are not tested.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Manual part</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Section 2: five spans</td><td>Synthesis. Sources describe four orchestration models; the span scale and the five reasons to go out are an arrangement of them.</td></tr>
+      <tr><td>Section 3: one loop at each span</td><td>Synthesis of a pattern that each vendor shows separately.</td></tr>
+      <tr><td>Section 4: five parts of a goal</td><td>Assembled from several sources. No single source lists all five.</td></tr>
+      <tr><td>Section 5, rule 5: lease expiry</td><td>Synthesis. No source read describes a lease that expires. A failure report (a worker stopped while it held a lock) is the reason for the rule.</td></tr>
+      <tr><td>Section 7: the envelope</td><td>Synthesis. The fields recur across two protocol specifications and three products, but no source defines this envelope.</td></tr>
+      <tr><td>Section 8: rendezvous rule; four interface kinds</td><td>Synthesis. The rule is inferred from the systems that operate across network boundaries.</td></tr>
+      <tr><td>Sections 12, 13, 15, 16</td><td>Synthesis. The register, the checklist and the layer mapping are new in this manual.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section>
+  <h2><span class="n">A3</span>Vendor guidance and engineering reports</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Source</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://www.anthropic.com/engineering/building-effective-agents">Building effective agents</a></td><td>Start with the simplest design.</td></tr>
+      <tr><td><a href="https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them">Building multi-agent systems</a></td><td>Three reasons to add agents; cost multiple; divide by context, not by role.</td></tr>
+      <tr><td><a href="https://www.anthropic.com/engineering/multi-agent-research-system">Multi-agent research system</a></td><td>Contents of a brief; artifacts by pointer; cost.</td></tr>
+      <tr><td><a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">Effective harnesses for long-running agents</a></td><td>Fixed state fields; progress log; early completion fault.</td></tr>
+      <tr><td><a href="https://www.anthropic.com/engineering/harness-design-long-running-apps">Harness design for long-running apps</a></td><td>Independent checker; scaffolding goes stale with new models.</td></tr>
+      <tr><td><a href="https://www.anthropic.com/engineering/components-of-agent-memory">Components of agent memory</a></td><td>One writer for each record; small index.</td></tr>
+      <tr><td><a href="https://anthropic.com/engineering/building-c-compiler">Building a C compiler</a></td><td>Peers with lock files; an external test as the checker.</td></tr>
+      <tr><td><a href="https://www.anthropic.com/news/project-vend-2">Project Vend, phase two</a></td><td>Same-model supervisor shares blind spots; open conversation drifts.</td></tr>
+      <tr><td><a href="https://code.claude.com/docs/en/agent-sdk/subagents">Subagents</a> · <a href="https://code.claude.com/docs/en/agent-teams.md">agent teams</a> · <a href="https://code.claude.com/docs/en/workflows.md">workflows</a> · <a href="https://code.claude.com/docs/en/goal.md">goal</a> · <a href="https://code.claude.com/docs/en/claude-projects.md">projects</a></td><td>Tree, group, script, completion condition and coordinator mechanics.</td></tr>
+      <tr><td><a href="https://code.claude.com/docs/en/cross-session-messaging.md">Cross-session messaging</a></td><td>Origin label; no approval by message; rate limit for each sender.</td></tr>
+      <tr><td><a href="https://platform.claude.com/docs/en/managed-agents/define-outcomes">Define outcomes</a></td><td>Rubric and a grader in its own context.</td></tr>
+      <tr><td><a href="https://cursor.com/blog/scaling-agents">Scaling agents</a> · <a href="https://cursor.com/blog/self-driving-codebases">Self-driving codebases</a></td><td>Flat queue and shared-lock failures; root planner, sub-planners, isolated workers; central gate as a bottleneck.</td></tr>
+      <tr><td><a href="https://factory.com/news/missions">Missions</a></td><td>Mostly serial execution; validators at milestones; few management levels.</td></tr>
+      <tr><td><a href="https://openai.com/index/harness-engineering/">Harness engineering</a> · <a href="https://developers.openai.com/cookbook/articles/codex_exec_plans">ExecPlans</a> · <a href="https://developers.openai.com/cookbook/examples/codex/using_goals_in_codex.md">Using goals</a></td><td>Plan that restarts from the file only; goal against a list of tasks; human review as the limit.</td></tr>
+      <tr><td><a href="https://cognition.com/blog/multi-agents-working">Multi-agent follow-up, April 2026</a></td><td>Single-threaded writes.</td></tr>
+      <tr><td><a href="https://docs.paperclip.ing/reference/api/issues/">Issue API reference</a> · <a href="https://docs.paperclip.ing/reference/adapters/http.md">HTTP adapter</a></td><td>Atomic lease; accepted is not done; callback with own key; start events.</td></tr>
+      <tr><td><a href="https://linear.app/developers/agent-interaction.md">Agent interaction</a> · <a href="https://linear.app/developers/agents.md">Agents</a></td><td>Fast acknowledgement; typed states; a person stays accountable.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section>
+  <h2><span class="n">A4</span>Protocol specifications</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Source</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://blog.modelcontextprotocol.io/posts/2026-07-28/">MCP revision 2026-07-28</a> · <a href="https://modelcontextprotocol.io/seps/2663-tasks-extension">Tasks extension</a> · <a href="https://modelcontextprotocol.io/specification/latest/basic/authorization">Authorization</a></td><td>TOOL interface; durable task handle and poll; tokens bound to one target.</td></tr>
+      <tr><td><a href="https://a2a-protocol.org/latest/specification/">A2A specification</a> · <a href="https://a2aproject.github.io/A2A/topics/streaming-and-async">streaming and async</a></td><td>PEER interface; closed state set; message key; push needs an inbound endpoint.</td></tr>
+      <tr><td><a href="https://agentclientprotocol.com/overview/introduction">Agent Client Protocol</a></td><td>STEER interface.</td></tr>
+      <tr><td><a href="https://datatracker.ietf.org/doc/html/draft-klrc-aiagent-auth-03">IETF agent authentication draft</a></td><td>No static keys; the model does not hold credentials.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section>
+  <h2><span class="n">A5</span>Community methods</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Source</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://github.com/mattpocock/skills/blob/main/skills/engineering/wayfinder/SKILL.md">Wayfinder skill</a> · <a href="https://github.com/mattpocock/skills/blob/main/skills/engineering/to-tickets/SKILL.md">to-tickets skill</a></td><td>Map record; decision units; one unit for each session; attended and unattended units; thin complete slices; blocking links.</td></tr>
+      <tr><td><a href="https://raw.githubusercontent.com/steveyegge/beads/main/README.md">Beads</a></td><td>Ready query; atomic lease; store in place of plan files.</td></tr>
+      <tr><td><a href="https://ghuntley.com/ralph/">Ralph loop</a></td><td>Outer loop with an empty context for each pass; its limits.</td></tr>
+      <tr><td><a href="https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html">Spec-driven development: three tools</a></td><td>Heavy plan fault.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section>
+  <h2><span class="n">A6</span>Studies</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Source</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/">Scaling agent systems</a></td><td>Gain on parallel work, loss on sequential work; error growth with no central owner.</td></tr>
+      <tr><td><a href="https://arxiv.org/html/2503.13657v3">Why do multi-agent systems fail?</a></td><td>Stop condition and repeat faults; gain from a goal-level check.</td></tr>
+      <tr><td><a href="https://arxiv.org/html/2411.04468v1">Magentic-One</a></td><td>Owner with task and progress ledgers; stall counter.</td></tr>
+      <tr><td><a href="https://arxiv.org/abs/2601.07577">Task graph with local replanning</a></td><td>Section 6, rule 4. Not tested on software work.</td></tr>
+      <tr><td><a href="https://arxiv.org/abs/2503.12188">Control-flow hijacking in multi-agent systems</a> · <a href="https://appomni.com/ao-labs/ai-agent-to-agent-discovery-prompt-injection/">agent discovery injection</a></td><td>Section 9 principle.</td></tr>
+      <tr><td><a href="https://simonwillison.net/2025/Nov/2/new-prompt-injection-papers/">Prompt injection papers (summary)</a></td><td>TWO OF THREE; filters fail under adaptive attack.</td></tr>
+      <tr><td><a href="https://getdx.com/blog/the-gap-between-code-velocity-and-trust-is-growing/">Code velocity and trust</a></td><td>Review queue fault. Sample size not stated.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section>
+  <h2><span class="n">A7</span>Open items carried to session 3</h2>
+  <ol>
+    <li>Test the Section 7 envelope on one real store: one goal record, three units, two agents on different runtimes.</li>
+    <li>Test the Section 15 checklist on three systems that this session did not read in detail.</li>
+    <li>Find a tested lease or expiry mechanism for leases. Section 5, rule 5 has no source.</li>
+    <li>Decide where the owner and the goal-level check run when the store supplies only the queue.</li>
+    <li>Compare one PEER protocol and one TOOL protocol as the carrier for the envelope. This session found one small study only.</li>
+    <li>Merge the vocabularies of <a href="#s1-manual">ARA-001</a> and <a href="#s2-manual">ARA-002</a> into one term list: host and span, operator and principal, judge and checker.</li>
+    <li><a href="#s1-manual">ARA-001</a> Appendix A, items 1 to 5, stay open. This session did not work on them.</li>
+  </ol>
+</section>
+</article>

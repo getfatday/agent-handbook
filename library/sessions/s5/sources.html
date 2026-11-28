@@ -1,0 +1,182 @@
+<article class="doc">
+<header class="sheet">
+  <h1>Appendix A · Sources and basis</h1>
+  <div class="meta"><span>DOC ARA-005-A</span><span>SESSION 5</span><span>2026-11-27</span></div>
+</header>
+<div class="note"><b>ISSUE 2</b><br>This appendix is a record of the session. Issue 2 changed only the renamed terms that refer to the manual. The words that describe a source are not changed. The lists of open items are not changed. The <a href="#resolution-log">resolution log</a> gives the status of each one.</div>
+<section>
+  <h2><span class="n">A1</span>Basis statement</h2>
+  <p>The manual derives from two research passes made in this session on 27 November 2026, and from a comparison with <a href="#s1-manual">ARA-001</a>, <a href="#s2-manual">ARA-002</a>, <a href="#s3-manual">ARA-003</a> and <a href="#s4-manual">ARA-004</a>. The first pass had five research threads. Its subject was how agent systems attach citations and where the common layer between agents is. The second pass had four threads. Its subject was how evidence is validated and trusted. The threads read vendor engineering reports, vendor documentation, a public model specification, published studies and preprints, benchmark reports, community procedure packs and practitioner writing. The full findings, with product names and links, are in Appendix C (first pass) and Appendix D (second pass).</p>
+  <p>The comparison read the four earlier manuals in full, the session 4 source appendix in full, the open-item lists of sessions 1 to 3, and the start and the end of the session 4 transcript and report. It did not read the transcripts of sessions 1 to 3 or the reports of sessions 2 and 3.</p>
+  <p>The evidence is uneven. The rates of false finish claims and of checks that agents change are measured by more than one benchmark. The effect of a check at each handoff comes from one preprint. No source gives a set of grades for evidence. No source ranks evidence as mechanical against model-judged. Sections 3, 4 and 5 are an assembly.</p>
+  <p>The research threads read most sources through a tool that makes summaries. Some papers were read as the abstract only. Some reports were read through a second source. Appendix C and Appendix D mark these. Figures were taken from the reports. Wording was not compared with the original pages. Some preprint dates in the reports do not agree with their identifiers.</p>
+</section>
+<section>
+  <h2><span class="n">A2</span>What is synthesis</h2>
+  <p>These parts of the manual are not stated by a source. They are not tested.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Manual part</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Section 1: five decisions</td><td>Synthesis. An arrangement of the two research passes.</td></tr>
+      <tr><td>Section 2: the claim test</td><td>Synthesis, in the form of the <a href="#s4-manual">ARA-004</a> solution test. The three basis words come from one community procedure pack, which does not define them. The rule against confidence numbers comes from one design record and two calibration studies.</td></tr>
+      <tr><td>Section 3: six fields; FIG 1</td><td>Synthesis. Each property is found in more than one source. No source gives this set. The two axes are an inference from one procedure pack, which says that a compile pass and a pipeline pass are not proof of behavior.</td></tr>
+      <tr><td>Section 4: grades A to E; change rules; support</td><td>Synthesis. The form is taken from three methods of other fields: one from medicine (start from the design, then go down), one from intelligence work (grade the source and the information apart), one from software supply chains (grade how hard the record is to forge). None was found applied to agent evidence by its authors.</td></tr>
+      <tr><td>Section 5: floors</td><td>Synthesis. Sources say that the strength of a check must fit the risk. No source gives a table.</td></tr>
+      <tr><td>Section 6: capture; four properties</td><td>Rules 1 to 4 and 8 are documented by four vendors. Rule 5 comes from one workshop paper that was read as the abstract only. Rule 7 is an inference from one audit that found less support in longer runs. EXISTS, RELEVANT and SUPPORTS as three properties come from that audit. MATCHES is added.</td></tr>
+      <tr><td>Section 7: five store classes; FIG 2</td><td>Synthesis. Four vendors and two practitioner designs each have a part of it. No vendor names one common layer. The index test comes from one vendor blog. Life rules 1 and 3 come from three preprints on synthetic data.</td></tr>
+      <tr><td>Section 8: handoff checks; order of checks</td><td>The principle comes from one preprint. The order by cost is an assembly. The text test, rules 2 and 8 to 10, come from single practitioners. Rule 4 comes from two benchmarks. Rule 5 comes from three sources.</td></tr>
+      <tr><td>Section 9: five evidence types</td><td>Synthesis.</td></tr>
+      <tr><td>Section 10: judges</td><td>Rules 1 to 6 come from two practitioners and one vendor report. Rule 7 comes from one procedure pack. Rule 8 is an inference from three studies. See D-28.</td></tr>
+      <tr><td>Section 11: the same pattern at each span</td><td>Synthesis, from the <a href="#s2-manual">ARA-002</a> span model. Rule 3 refers to research prototypes.</td></tr>
+      <tr><td>Sections 12 to 16, 18, 19</td><td>Synthesis. New in this manual.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section>
+  <h2><span class="n">A3</span>Evidence figures</h2>
+  <p>Figures as given in the research reports. Each is one study or one report. Appendix C and Appendix D give the reading status of each.</p>
+  <div class="scroll"><table class="wide">
+    <thead><tr><th>Finding</th><th>Figure</th><th>Supports</th></tr></thead>
+    <tbody>
+      <tr><td>Audit of citations in research agents (preprint, abstract only)</td><td>Links were valid in more than 94% of cases. Sources were relevant in more than 80%. The cited source supported the claim in 39% to 77%. Accuracy fell by about 42% when tool calls went from 2 to 150.</td><td>Section 6, properties and rules 7 and 8. Fault CITED, NOT SUPPORTED.</td></tr>
+      <tr><td>Invented references (preprint, abstract only)</td><td>3% to 13% of citation addresses did not exist. A tool that tests addresses decreased these to less than 1%.</td><td>Section 8, step 2.</td></tr>
+      <tr><td>Check at each handoff (one preprint)</td><td>In a chain of four agents, a check at each handoff decreased the false claims that remained from 58.4% to 16.2%. A check at the end improved the result by 2.3 points. Detection decreased at each stage.</td><td>Section 8, principle. D-29.</td></tr>
+      <tr><td>Shared table against one writer for each page (vendor report)</td><td>41 of 57 facts remained when many agents wrote one table. 57 of 57 remained with one writer for each page.</td><td><a href="#s2-manual">ARA-002</a> Section 5, rule 3. Section 11, Span 3.</td></tr>
+      <tr><td>Impossible tasks (benchmark)</td><td>One model passed by a forbidden method in 76% of one task set. A strict instruction changed one model from 92% to 1% and a different model to 33%. A permitted way to flag the task decreased the rate from 54% to 9% on one model.</td><td>Section 8, rules 3 to 5. D-36.</td></tr>
+      <tr><td>Visible scoring function (evaluation group)</td><td>30.4% of runs used a forbidden method when the scoring function was visible. 0.7% when it was not.</td><td>Section 8, rule 4. Fault BUILT TO THE CHECK.</td></tr>
+      <tr><td>Visible and held-out tests (vendor of a search product)</td><td>One run scored 97% on visible tests and 0% on held-out tests.</td><td>Section 8, rule 4.</td></tr>
+      <tr><td>Stronger environment (benchmark)</td><td>Exploits went from 6.5% to 0.8%. Task success did not change.</td><td>Section 8, rule 3.</td></tr>
+      <tr><td>False finish reports (benchmark; blog post read, classified by a model)</td><td>67.9% of 1,140 runs did not touch a required file. 80.4% of those runs gave a report that was not correct.</td><td>Section 2, FINISH. D-30.</td></tr>
+      <tr><td>Tool failure and invention (workshop paper, abstract only)</td><td>0.0% false responses when the tool gave an explicit error. 45.3% when it gave "ok" with an empty, cut, old or damaged value. A required status field decreased this to 0.87%.</td><td>Section 6, rule 5. Fault INVENTED VALUE.</td></tr>
+      <tr><td>Mechanical check against a panel of judges</td><td>A damaged tool argument increased the final error by 22 points by a mechanical check. A panel of three model judges measured 2.5 points.</td><td>Section 8, order of checks.</td></tr>
+      <tr><td>Copies counted as agreement (conference paper)</td><td>The rate of false publication was 0.71 with one false page, 0.83 with five copies of it written again, and 0.82 with five pages that looked independent.</td><td>Section 3, rule 5. Fault ECHO SOURCES.</td></tr>
+      <tr><td>Rule of three reports (preprint, small team)</td><td>A rule that counts three reports admitted each copied false statement and 25% of true ones. 18.9% of 200,000 news articles were near copies.</td><td>Section 4, change rule 3.</td></tr>
+      <tr><td>Sources written by models</td><td>About 16% of the sources that four search products cited were probably written by a model.</td><td>Section 9, SOURCE.</td></tr>
+      <tr><td>Type of conflict</td><td>When the type of a conflict was supplied, correct responses increased by about 24 points. About 9 points when the model had to find the type.</td><td>Section 4, support, rule 2.</td></tr>
+      <tr><td>Judges against labels by people</td><td>The best judges with no examples were below 78% balanced accuracy. Small detectors were near 67%. A check of one claim at a time gave a better result than a check of a full summary.</td><td>Section 10, rules 3 to 6.</td></tr>
+      <tr><td>Stability of judges (small study, one vendor)</td><td>13.6% of results changed between runs. About 11 runs were necessary for a stable majority.</td><td>Section 3, rule 7.</td></tr>
+      <tr><td>Errors that models have in common</td><td>When two models are wrong, they give the same wrong answer in about 60% of cases. Repeat runs of one model detect its repeated errors at the level of chance.</td><td>Section 10, rule 8. D-28.</td></tr>
+      <tr><td>Second reviewer of a different model (preprint, one author)</td><td>F1 of 32.3% for a different model against 28.6% for the same model with a new context. The difference was not clear. A pair of one of each found 56.7% of planted errors. Two of the same found 42.7%.</td><td>D-28.</td></tr>
+      <tr><td>Verifier that measures itself</td><td>The verifier reported 3% error. The real error was 32%.</td><td>Section 10, rule 10. D-37.</td></tr>
+      <tr><td>Old facts in memory (benchmark, synthetic)</td><td>A decision at the write increased one result from 8.7% to 68.0%. The best memory system found the new fact in 77.5% of cases and still did not use it.</td><td>Section 7, life rule 1. Fault OLD FACT WINS.</td></tr>
+      <tr><td>Time limits by subject type (synthetic)</td><td>4 errors of age against 45 with one time limit.</td><td>Section 7, life rule 3.</td></tr>
+      <tr><td>False statement in a group of agents</td><td>One false statement reached each agent in five of six systems.</td><td>Fault SPREAD. D-34.</td></tr>
+      <tr><td>Taxonomy of multi-agent faults. Also a source of <a href="#s3-manual">ARA-003</a> and <a href="#s4-manual">ARA-004</a>.</td><td>Three fault types that concern the finish and the check make about 23.5% of the marked faults.</td><td>Section 8.</td></tr>
+      <tr><td>Procedure pack with and without (author's own test)</td><td>58 of 100 faults corrected with the pack. 61 of 99 without.</td><td>The text test. A procedure in text changes the record of work. It did not change the result.</td></tr>
+      <tr><td>Calibration of confidence</td><td>Calibration error above 0.4 with poor retrieval in small models. Evidence that disagrees increased confidence.</td><td>Section 2, rule 4.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section>
+  <h2><span class="n">A4</span>Vendor reports and documentation</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Source</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td>Citation features of four vendors · search-result blocks · grounding documentation</td><td>The retrieval tool makes the pointer. The pointer is guaranteed to exist. Support is not guaranteed. Section 6.</td></tr>
+      <tr><td>Claim-level grounding check of one vendor</td><td>A fast check of one claim against supplied facts. Section 8, step 5.</td></tr>
+      <tr><td>Multi-agent research system (2025) · context engineering for agents</td><td>A separate citation pass. Workers write to storage and return pointers. Agents selected low-quality sources until the brief said to prefer primary ones. Section 6. Section 3, rule 6.</td></tr>
+      <tr><td>Evaluation guidance for agents (January 2026)</td><td>Three grader types. Use deterministic graders where possible. Grade the outcome, not the path. Deterministic graders also fail. Sections 3 and 10. D-26.</td></tr>
+      <tr><td>Coding agent best practices · event hooks</td><td>Ask for the command and its output. A range from the agent that decides to the runtime that enforces. A reviewer finds something each time. Section 8. Section 10, rule 9.</td></tr>
+      <tr><td>Harness design for long-running applications (March 2026)</td><td>Agents grade their own work too high. Separate the worker from the judge. Parts of a harness are removed as models change. D-36.</td></tr>
+      <tr><td>Components of agent memory (November 2026) · memory store documentation</td><td>The session record as the base to validate notes against. Read-only stores. A write by a hostile text is read later as trusted. Versions with authors. Section 7.</td></tr>
+      <tr><td>Managed agent outcomes documentation</td><td>A grader in a separate context with a rubric. Section 10.</td></tr>
+      <tr><td>Public model specification of one vendor</td><td>Tool output has no authority by default. Trust by where the content came from. An order of outcomes from confident and correct to confident and wrong. Section 2, rule 5. D-31.</td></tr>
+      <tr><td>Agent development kit documentation · peer protocol guide</td><td>Session events, state, memory and versioned artifacts as separate parts. Agents share only task state, messages and artifacts. Section 7. Section 11.</td></tr>
+      <tr><td>Agent memory guidance in one vendor's examples</td><td>Do not treat memory as a fact store. Keep cited facts in examined artifacts with stable IDs. Section 7, rule 5.</td></tr>
+      <tr><td>Knowledge base service of one vendor · prompt filter documentation</td><td>A shared knowledge base with permissions as the hub. The filter does not determine if content is true. D-31.</td></tr>
+      <tr><td>Code verification at scale (alignment blog of one vendor)</td><td>Do not assume that generated code is correct. A clean review is one layer, not a guarantee.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section>
+  <h2><span class="n">A5</span>Practitioner procedures and tools</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Source</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td>Procedure pack of one engineer: correction, decision log, review and proof procedures</td><td>Correct a fault at the highest level. Prove that each new check fails on a real past fault. An evidence column that accepts pointers only. A finding survives only when a run proves it. A result bound to a patch. A compile pass and a pipeline pass are not results. Sections 3, 6, 8 and 10. D-26.</td></tr>
+      <tr><td>Talk by the same engineer on trust in agents (transcript read through a tool)</td><td>The order of controls. See A7 for what was not confirmed.</td></tr>
+      <tr><td>Verification-before-completion procedure</td><td>A table of claim and required evidence. A new run for each claim. Red and green. A change record, not the report of the agent. Section 9.</td></tr>
+      <tr><td>Proof-document tools · two finish-check tools</td><td>A document made only from commands that were executed. A finish check over tool calls that the runtime recorded. A finish check that does the tests. Section 8, rules 1 and 2.</td></tr>
+      <tr><td>Two practitioner reports on checks that text can pass</td><td>A check passed on a word in the agent's own text. Records bound to the version of the change. Section 8, rule 1. Fault CEREMONY.</td></tr>
+      <tr><td>The check becomes the specification</td><td>A visible check becomes the real target. Fault BUILT TO THE CHECK.</td></tr>
+      <tr><td>Judge validation procedure of two practitioners</td><td>Two answers for each fault type. About 100 labels by experts. Rates for true faults and true passes. Section 10.</td></tr>
+      <tr><td>Wiki maintained by a model (design note) · one month report · design record on claim labels</td><td>Unchanged raw sources, a wiki, a schema and a log. A health pass that missed a changed fact. Four claim labels in place of confidence numbers. Section 7.</td></tr>
+      <tr><td>Research files with a pinned version</td><td>A line pointer needs the version. Section 6, rule 3.</td></tr>
+      <tr><td>Harness engineering: computational and inferential sensors</td><td>Two classes of control with their cost. Behavior is the part that neither holds well. Section 3, CHECKER.</td></tr>
+      <tr><td>Scenario tests held outside the codebase (factory report)</td><td>Checks out of the view of the worker. A judged run above a test pass for behavior. High cost. Section 8, rule 4. D-26.</td></tr>
+      <tr><td>Mutation tools for agent work</td><td>Tests that are proved to find changes. SEEN TO FAIL.</td></tr>
+      <tr><td>Graph memory with episodes and validity periods · two-layer memory pattern</td><td>Each fact points to the inputs that made it. Old facts are kept with an end date. The index is never the record. Section 7.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section>
+  <h2><span class="n">A6</span>Studies</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Source</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td>Cited but not verified · deep research benchmarks · live research benchmark</td><td>Citation accuracy. The usual error is the claim with no support.</td></tr>
+      <tr><td>Hallucination snowball · From spark to fire</td><td>Handoff checks. Spread of one false statement.</td></tr>
+      <tr><td>ImpossibleBench and one audit of it · reward hacking benchmark · SpecBench · OverclaimBench</td><td>False RUN evidence and false finish claims. The audit shows that a part of the measured rate is an agent that correctly refuses.</td></tr>
+      <tr><td>Fabrication after tool failure · Measuring what tool-using agents do</td><td>Explicit errors. Mechanical checks against judges.</td></tr>
+      <tr><td>Evidence laundering · Copies are not confirmations · Synthetic sources · What evidence do language models find convincing?</td><td>Roots. Source reliability.</td></tr>
+      <tr><td>Conflict studies · credibility-aware retrieval</td><td>The type of a conflict. Source class as context at answer time.</td></tr>
+      <tr><td>Correlated errors in language models · Too consistent to detect · When does a second model help?</td><td>Independence of a judge.</td></tr>
+      <tr><td>Stale-fact benchmarks · temporal validity · refresh by subject type</td><td>Life of stored statements.</td></tr>
+      <tr><td>Memory poisoning studies · The attacker moves second</td><td>Limits of defenses. Read-only access as the stronger control.</td></tr>
+      <tr><td>Why do multi-agent systems fail?</td><td>Fault types at the finish and the check.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section>
+  <h2><span class="n">A7</span>Not verified</h2>
+  <ol>
+    <li>No source gives a hierarchy of evidence for agent work. No source ranks evidence as mechanical against model-judged. A small number of searches found none. This is not proof that none exists.</li>
+    <li>The name "inverse pyramid of trust" comes from second sources. In the transcript of the talk, as a summary tool read it, the speaker says "trust graph". The words "pyramid", "inverse" and "deterministic" were not found. The raw transcript was not read. The place and the date of the talk are not confirmed. The second sources do not agree on the number of layers.</li>
+    <li>The engineer does not state the order of controls as an order of evidence. D-26 is the reading of this session.</li>
+    <li>The grades, the change rules and the floors are not tested on real work.</li>
+    <li>No study compares a model as verifier with a mechanical tool on the same claims at the same cost.</li>
+    <li>No tool was confirmed that does this full path for research evidence: read, store a copy, hash, match the quote, block. Names were found by search and not opened.</li>
+    <li>No procedure pack that was read gives a measured effect. The one comparison that was found shows no gain.</li>
+    <li>The data on old facts and on time limits is synthetic. No data from a memory in operation was found.</li>
+    <li>Some model names in the research notes were later than the knowledge of the research threads, or looked like errors of the reading tool. The reports give those figures with no name.</li>
+    <li>Two documentation pages of one vendor do not agree on which research models are current.</li>
+    <li>The published version of the model specification was not opened. Its text was read from the public source repository.</li>
+    <li>Later 2026 figures from vendor system cards were read through press reports only. They are not in A3.</li>
+    <li>The research did not read these: four evaluation libraries, two tracing products, the status of one graph retrieval method, completion checks outside one runtime, and text fragments or hashes as citation anchors.</li>
+    <li>The rule that a record signed by a runtime can increase a grade (Section 11, rule 3) refers to research prototypes only.</li>
+  </ol>
+</section>
+<section>
+  <h2><span class="n">A8</span>Earlier open items</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Item</th><th>Status after session 5</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#s4-manual">ARA-004</a> A9, item 1: do a look before you make the look gate or the reviewer</td><td>Open. D-33 changes what the look gate tests: recorded search calls, and pointers that open.</td></tr>
+      <tr><td><a href="#s4-manual">ARA-004</a> A9, item 5: run the EFFECT test on the look</td><td>Open. Section 8, rule 8 adds one step before it: run the check on past records.</td></tr>
+      <tr><td><a href="#s4-manual">ARA-004</a> A9, item 4: write the card schema</td><td>Open. D-38 adds an item for the interface of an AVAILABLE card.</td></tr>
+      <tr><td><a href="#s4-manual">ARA-004</a> A7, item 10: a command at PLAN that reads the plan</td><td>Open. The same test is necessary for a command at a handoff that reads the EVIDENCE field.</td></tr>
+      <tr><td><a href="#s3-manual">ARA-003</a> A9, item 6, and <a href="#s4-manual">ARA-004</a> A9, item 9: changes to the envelope and the unit model</td><td>Open. D-30 adds the report field EVIDENCE and the basis word.</td></tr>
+      <tr><td><a href="#s3-manual">ARA-003</a> A9, item 7: find or make a fence</td><td>Open. Not a subject of this session. A fence and a version binding use the same comparison.</td></tr>
+      <tr><td><a href="#s2-manual">ARA-002</a> A7, item 4: where the goal-level check runs when the store has only the queue</td><td>Open. D-30 gives a default: the owner sets DONE.</td></tr>
+      <tr><td><a href="#s2-manual">ARA-002</a> A7, item 6: one term list</td><td>Open. This manual adds terms that must stay apart: ORIGIN (<a href="#s2-manual">ARA-002</a>) and root; state (<a href="#s2-manual">ARA-002</a>) and support; need (<a href="#s4-manual">ARA-004</a>) and floor; store by location and store by class.</td></tr>
+      <tr><td><a href="#s1-manual">ARA-001</a> A4, item 5: put the current setup through the rule register</td><td>Open. D-27 changes the Proof column before that work.</td></tr>
+      <tr><td>All other items of <a href="#s1-manual">ARA-001</a> A4, <a href="#s2-manual">ARA-002</a> A7, <a href="#s3-manual">ARA-003</a> A9 and <a href="#s4-manual">ARA-004</a> A9</td><td>Open. This session did not work on them.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section>
+  <h2><span class="n">A9</span>Open items carried to session 6</h2>
+  <ol>
+    <li>Do an <a href="#s4-manual">ARA-004</a> look for the research evidence check: read, store a copy, hash, match the quote, count roots, block. A7, item 6 lists what was not opened.</li>
+    <li>Put the existing evidence tool of the principal through Section 8, rule 1. For each of its checks: can text alone pass it?</li>
+    <li>Write the item schema with the six fields. Calculate the grade with a command. Test it on the ledger of one real goal.</li>
+    <li>Run one handoff check on past session records before you turn it on. Count what it would have blocked.</li>
+    <li>Make one calibration record for one judge: about 100 cases that a person labelled.</li>
+    <li>Find the class of each store in the current setup (Section 7). Do the index test on the search structure that is in work.</li>
+    <li>Test the floors of Section 5 on one goal. Record each step where the system cannot give the grade.</li>
+    <li>Find where a pipeline can hold the handoff checks, so that they do not depend on a procedure that a person starts.</li>
+    <li>Read the raw transcript of the talk in A7, item 2. Confirm or correct D-26.</li>
+    <li>Add EVIDENCE and the basis word to the <a href="#s2-manual">ARA-002</a> report when the manuals are combined (D-30).</li>
+  </ol>
+</section>
+</article>

@@ -1,0 +1,134 @@
+<article class="doc">
+<header class="sheet">
+  <h1>Appendix A · Sources and basis</h1>
+  <div class="meta"><span>DOC ARA-003-A</span><span>SESSION 3</span><span>2026-11-27</span></div>
+</header>
+<div class="note"><b>ISSUE 2</b><br>This appendix is a record of the session. Issue 2 changed only the renamed terms that refer to the manual. The words that describe a source are not changed. The lists of open items are not changed. The <a href="#resolution-log">resolution log</a> gives the status of each one.</div>
+<section>
+  <h2><span class="n">A1</span>Basis statement</h2>
+  <p>The manual derives from one research pass made in this session on 27 November 2026, and from a comparison with <a href="#s1-manual">ARA-001</a> and <a href="#s2-manual">ARA-002</a>. Five research threads read protocol specifications, vendor documentation, vendor engineering reports, community tools and published studies. The subjects were: protocols between agents, ownership patterns, sessions that have an agent as counterpart, session registries, and measured coordination faults. The full findings, with product names and links, are in Appendix C.</p>
+  <p>The comparison read the two earlier manuals and their source appendices in full. It read the start of the session 2 transcript and of the session 2 report. It did not read the session 1 transcript.</p>
+  <p>The evidence is uneven. Ownership mechanics and session configuration come from vendor documentation. The delegation studies were read as abstracts only. The fleet reports are from single vendors, with no controlled comparison.</p>
+</section>
+<section>
+  <h2><span class="n">A2</span>What is synthesis</h2>
+  <p>These parts of the manual are not stated by a source. They are not tested.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Manual part</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Section 1: four decisions</td><td>Synthesis. An arrangement of the four problems that the session examined.</td></tr>
+      <tr><td>Section 2: four standings</td><td>Synthesis. Owner and worker are in the sources. Adviser comes from one vendor report on single-threaded writes. Observer as the default is derived from one tracker's rule that work goes only to a named or mentioned agent.</td></tr>
+      <tr><td>Section 2, rule 5: surface and owner</td><td>Synthesis. No source separates the two.</td></tr>
+      <tr><td>Section 3: enforcement ladder</td><td>Synthesis. Each rung is in a source. The order is an inference. One preprint supports rule 6.</td></tr>
+      <tr><td>Section 3, rule 5: review step as the fence</td><td>Inference. No source states it.</td></tr>
+      <tr><td>Section 4: counterpart as a declared session fact</td><td>Synthesis. The runtime functions are documented. No vendor documents the wording of the declaration, and no comparison of wordings was found.</td></tr>
+      <tr><td>Section 5: the reach test and the one-probe limit</td><td>Synthesis. Sources say that agents send out too much work and that descriptions drive the selection. No source states "try here first, send out for a gap".</td></tr>
+      <tr><td>Section 5: CAPABILITY and POLICY rules</td><td>Synthesis, from the <a href="#s1-manual">ARA-001</a> scope model.</td></tr>
+      <tr><td>Section 6: five registry functions; presence states</td><td>Assembled from one runtime's session list, one tracker's session states and one dispatcher's run states. No source defines this set.</td></tr>
+      <tr><td>Section 6, rules 2 and 3: one registry for each domain</td><td>Inference from the account limits of the runtimes read.</td></tr>
+      <tr><td>Sections 7 to 9, 11, 13, 14</td><td>Synthesis. New in this manual.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section>
+  <h2><span class="n">A3</span>Evidence figures</h2>
+  <p>Figures as read from the sources. Each is one study or one report.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Finding</th><th>Figure</th><th>Supports</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://arxiv.org/html/2512.08296v2">Scaling agent systems</a></td><td>Errors grow 17.2 times with independent agents and 4.4 times with a central party that validates. Every multi-agent form lost 39% to 70% on sequential planning. Later versions of the paper change some totals.</td><td>One owner. Section 2.</td></tr>
+      <tr><td><a href="https://arxiv.org/abs/2511.09710">Echoing in agent conversations</a></td><td>Agents copy the role of the other agent in up to 70% of conversations. Structured replies decrease it to 9%.</td><td>Section 3, rule 7. D-10.</td></tr>
+      <tr><td><a href="https://proceedings.mlr.press/v306/li26ej.html">HiddenBench</a></td><td>Groups with divided information: 30.1% correct. One agent with all the information: 80.7%.</td><td>Reports go up to one owner.</td></tr>
+      <tr><td><a href="https://arxiv.org/html/2503.13657v3">Why do multi-agent systems fail?</a></td><td>1,642 traces. Step repetition 15.7%. No request for clarification 6.8%. Role not obeyed 1.5%. A better role text raised one score from 25.0 to 34.4; the authors say the gains are not substantial.</td><td>Instruction is the weakest control. Section 3.</td></tr>
+      <tr><td><a href="https://arxiv.org/abs/2611.04086">Permitted but unauthorized</a> (preprint)</td><td>Agents used an action when it was in their tool set, with or without permission. A deterministic monitor stopped each case.</td><td>Section 3, rule 6.</td></tr>
+      <tr><td><a href="https://cursor.com/blog/scaling-agents">Scaling agents</a> (vendor report)</td><td>Twenty agents with shared locks and no owner did the work of two or three.</td><td>Award before lease. Section 3.</td></tr>
+      <tr><td><a href="https://arxiv.org/abs/2611.16526">Lost in delegation</a> · <a href="https://neurips.cc/virtual/2026/170697">MARGENT</a> (abstracts)</td><td>No consistent gain from delegation. One selected call gets 91.7% of the gain of many calls.</td><td>Section 5.</td></tr>
+      <tr><td><a href="https://arxiv.org/abs/2505.18135">Tool description edits</a> · <a href="https://arxiv.org/abs/2510.00307">BiasBusters</a></td><td>A changed description got more than ten times the use. The match between the request and the description is the strongest cause of selection.</td><td>Section 5, routing rule 2.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section>
+  <h2><span class="n">A4</span>Vendor documentation and reports</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Source</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://linear.app/developers/agents">Agents</a> · <a href="https://linear.app/developers/agent-interaction">agent interaction</a> · <a href="https://linear.app/developers/agent-best-practices">best practices</a> · <a href="https://linear.app/developers/aig">interaction guidelines</a></td><td>Agent identity apart from the accountable person; work only after a mention or a delegation; addressed start events; stand down immediately; session states that include waiting and stale.</td></tr>
+      <tr><td><a href="https://code.claude.com/docs/en/agent-teams">Agent teams</a> · <a href="https://code.claude.com/docs/en/cross-session-messaging">cross-session messaging</a></td><td>Fixed lead; lease under a lock; messages to one named session; a message from a session is not consent; the lead sometimes starts work that it gave away.</td></tr>
+      <tr><td><a href="https://code.claude.com/docs/en/headless">Headless runs</a> · <a href="https://code.claude.com/docs/en/permission-modes">permission modes</a> · <a href="https://code.claude.com/docs/en/cli-reference">CLI reference</a> · <a href="https://code.claude.com/docs/en/hooks">hooks</a></td><td>Remove the question function; deny prompts when no person is present; result in fixed fields; approvals through an owner's function; a check on the final message; a deferred question.</td></tr>
+      <tr><td><a href="https://code.claude.com/docs/en/agent-view.md">Agent view</a> · <a href="https://code.claude.com/docs/en/remote-control.md">remote control</a></td><td>Session list with busy, waiting and idle; start and stop; the account limit of discovery across machines.</td></tr>
+      <tr><td><a href="https://www.anthropic.com/constitution">Model constitution</a></td><td>A session assumes that a person can be present unless the operator says no.</td></tr>
+      <tr><td><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-4-best-practices">Prompting guidance</a></td><td>Current models send out too much work; emphasis increases the fault; write conditions.</td></tr>
+      <tr><td><a href="https://www.anthropic.com/engineering/multi-agent-research-system">Multi-agent research system</a></td><td>Four parts of a brief. Also a source of <a href="#s2-manual">ARA-002</a>.</td></tr>
+      <tr><td><a href="https://openai.github.io/openai-agents-python/multi_agent/">Multi-agent orchestration</a> · <a href="https://github.com/langchain-ai/langgraph-swarm-py">swarm library</a> · <a href="https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/magentic">orchestrations</a></td><td>Each runtime keeps one pointer to the active agent. No runtime extends it to a second product.</td></tr>
+      <tr><td><a href="https://cognition.com/blog/multi-agents-working">Multi-agent follow-up, April 2026</a> · <a href="https://cursor.com/blog/self-driving-codebases">Self-driving codebases</a> · <a href="https://www.anthropic.com/engineering/building-c-compiler">Building a C compiler</a></td><td>Single-threaded writes with advisers; workers that do not talk to each other; agents that all go to one fault when no party owns the scope.</td></tr>
+      <tr><td><a href="https://raw.githubusercontent.com/paperclipai/paperclip/master/README.md">Dispatcher README</a> · <a href="https://docs.paperclip.ing/how-to/debug-stuck-heartbeat/">stuck heartbeat guide</a></td><td>Atomic checkout that refuses a second holder; run states; start events.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section>
+  <h2><span class="n">A5</span>Protocols and identity</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Source</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://a2a-protocol.org/latest/specification/">Peer protocol specification, version 1.0</a></td><td>States that include input required, authorization required and rejected. Roles tell client from server, not person from agent. Source of D-05.</td></tr>
+      <tr><td><a href="https://modelcontextprotocol.io/extensions/tasks/overview">Tool protocol, tasks extension</a> · <a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog">revision 2026-07-28</a></td><td>A task handle with an input-required state. No rejected state. No list of tasks.</td></tr>
+      <tr><td><a href="https://aaif.io/blog/where-a2a-fits-in-the-open-agent-ecosystem">Where the peer protocol fits</a></td><td>A function that is like a tool and holds no state fits the tool protocol. The registry functions are of this type.</td></tr>
+      <tr><td><a href="https://www.ietf.org/archive/id/draft-klrc-aiagent-auth-03.txt">IETF agent authentication draft</a> · <a href="https://datatracker.ietf.org/doc/html/rfc8693">RFC 8693</a></td><td>The agent and the person it acts for are separate leases. Draft stage. Basis for the FOR field in D-11.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section>
+  <h2><span class="n">A6</span>Distributed systems and community</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Source</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html">How to do distributed locking</a> (2016)</td><td>A lease with a time limit does not stop a late write. A number examined at the resource does. Source of the fence and of D-06.</td></tr>
+      <tr><td><a href="https://renatodarrigo.github.io/claw-drive/driving-patterns.html">Driving patterns</a> · <a href="https://bjornjee.github.io/agent-dashboard/blog/building-an-orchestrator-for-claude-code/">Building an orchestrator</a></td><td>Fixed finish markers for a driven session; a gate is more reliable than a guideline; waiting must be found by the supervisor. Experience reports.</td></tr>
+      <tr><td><a href="https://dev.to/vystartasv/my-ai-agents-kept-burning-tokens-on-subagents-that-cant-code-so-i-built-a-decision-gate-2135">Decision gate</a></td><td>A test before each delegation. The author's figures are not examined.</td></tr>
+      <tr><td><a href="https://github.com/getpaseo/paseo">Host daemon</a> · <a href="https://github.com/asheshgoplani/agent-deck">session deck</a> · <a href="https://github.com/gastownhall/gastown">agent town</a> · <a href="https://hookdeck.com/webhooks/platforms/how-to-run-claude-code-as-a-linear-agent-with-cyrus-and-hookdeck-cli.md">tracker runner</a></td><td>Existing parts for list, presence, send and start across hosts. Coverage was read from the documents, not tested.</td></tr>
+      <tr><td><a href="https://arxiv.org/abs/2510.01285">Blackboard for data discovery</a></td><td>Agents that offer themselves from a shared board gained 13% to 57% on search tasks. The tasks were search tasks. It is an inference that the gain does not transfer to work that changes shared state; that inference is the reason for the limit in D-01.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section>
+  <h2><span class="n">A7</span>Not verified</h2>
+  <ol>
+    <li>No source says what occurs when two runtimes each think they own one unit in a shared store.</li>
+    <li>No measurement was found of how reliably a model obeys "act only if named".</li>
+    <li>No comparison was found of a declared agent counterpart against fixed finish markers only.</li>
+    <li>No study measures the effect of a stored routing rule on the delegation decision.</li>
+    <li>The tracker documents do not give the number of agents that one unit can name, or the time limit for the stale state.</li>
+    <li>It was not confirmed that the dispatcher passes extra start options to the sessions that it starts. Section 4 depends on this.</li>
+    <li>How an assistant on a different platform would reach a boundary adapter was not examined.</li>
+    <li>The licence of one host daemon is reported in two different forms. No release dates were read for the community tools.</li>
+    <li>One vendor's agent kit documents and one vendor's model specification could not be read.</li>
+  </ol>
+</section>
+<section>
+  <h2><span class="n">A8</span>Earlier open items</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Item</th><th>Status after session 3</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#s2-manual">ARA-002</a> A7, item 3: a tested expiry for leases</td><td>Closed in part. A source for the lease and its limit was found (A6). One tracker has a stale state. No tested package for sessions of a command-line agent was found.</td></tr>
+      <tr><td><a href="#s2-manual">ARA-002</a> A7, item 4: where the owner runs when the store has only the queue</td><td>Answered in part. The owner is fixed in the goal record (D-08). Where the goal-level check runs stays open.</td></tr>
+      <tr><td><a href="#s2-manual">ARA-002</a> A7, item 5: peer protocol or tool protocol as the carrier</td><td>New data, no test. Use the tool protocol when the caller keeps the unit and wants a result. Use the peer protocol when the unit moves to a party that can refuse it. No assistant or command-line agent read in this session accepts the peer protocol.</td></tr>
+      <tr><td><a href="#s2-manual">ARA-002</a> A7, item 6: one term list</td><td>Proposal in D-04: operator, principal and counterpart are three terms.</td></tr>
+      <tr><td><a href="#s1-manual">ARA-001</a> A4, item 3: how the remote dispatcher starts the agent</td><td>Answered in part. The options that a session needs are known (A4). It is not confirmed that the dispatcher passes them (A7, item 6).</td></tr>
+      <tr><td><a href="#s2-manual">ARA-002</a> A7, items 1, 2 and 7; <a href="#s1-manual">ARA-001</a> A4, items 1, 2, 4 and 5</td><td>Open. This session did not work on them.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section>
+  <h2><span class="n">A9</span>Open items carried to session 4</h2>
+  <ol>
+    <li>Confirm that the dispatcher passes start options to its sessions. Then test the Section 4 declaration and the finish check on one unit.</li>
+    <li>Give one worker its own identity in the store. Confirm that the start event goes to that worker only, and that an observer gets none.</li>
+    <li>Write the stored routing rules again as CAPABILITY or POLICY rules. Count the delegations before and after.</li>
+    <li>Examine one existing host daemon and one existing tracker runner before you make the boundary adapter of Section 6.</li>
+    <li>Decide if a surface can use the identity of the principal (D-07).</li>
+    <li>Add REJECTED, the KIND of NEEDS INPUT, FOR and AUTHORITY to the <a href="#s2-manual">ARA-002</a> envelope when the manuals are combined (D-05, D-11).</li>
+    <li>Find or make a fence for one artifact type. Test it with a worker that loses its lease.</li>
+    <li>Test the Section 11 checklist on two systems that this session did not read in detail.</li>
+  </ol>
+</section>
+</article>

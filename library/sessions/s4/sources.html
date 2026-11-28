@@ -1,0 +1,145 @@
+<article class="doc">
+<header class="sheet">
+  <h1>Appendix A · Sources and basis</h1>
+  <div class="meta"><span>DOC ARA-004-A</span><span>SESSION 4</span><span>2026-11-27</span></div>
+</header>
+<div class="note"><b>ISSUE 2</b><br>This appendix is a record of the session. Issue 2 changed only the renamed terms that refer to the manual. The words that describe a source are not changed. The lists of open items are not changed. The <a href="#resolution-log">resolution log</a> gives the status of each one.</div>
+<section>
+  <h2><span class="n">A1</span>Basis statement</h2>
+  <p>The manual derives from one research pass made in this session on 27 November 2026, and from a comparison with <a href="#s1-manual">ARA-001</a>, <a href="#s2-manual">ARA-002</a> and <a href="#s3-manual">ARA-003</a>. Five research threads read vendor engineering reports, vendor documentation, enterprise engineering reports, published studies, community procedures and older writing on software architecture. The subjects were: how agents look for existing solutions before they build; how groups of agents avoid the same work; plans that operate for many sessions; architecture governance across programs; and the mechanisms that can hold such rules. The full findings, with product names and links, are in Appendix C.</p>
+  <p>The comparison read the three earlier manuals in full, the session 3 source appendix in full, the open-item lists of sessions 1 and 2, and the start of the session 3 transcript and report. It did not read the transcripts of sessions 1 and 2.</p>
+  <p>The evidence is uneven. The reuse fault inside one workspace is measured by one preprint. No study measures the fault at Ring 5 or Ring 3. The research found no source that names or tests a review across goals. Most of Sections 7 and 8 is an assembly of parts that sources document one at a time.</p>
+  <p>The research threads read their sources through a tool that makes summaries. Figures were compared between the notes and the report. Wording was not compared with the original pages.</p>
+</section>
+<section>
+  <h2><span class="n">A2</span>What is synthesis</h2>
+  <p>These parts of the manual are not stated by a source. They are not tested.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Manual part</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Section 1: four decisions</td><td>Synthesis. An arrangement of the two problems that the session examined.</td></tr>
+      <tr><td>Section 2: the solution test</td><td>Synthesis. Sources say that a look before each task is a fault and that a plan is not necessary for small work. No source gives the four questions.</td></tr>
+      <tr><td>Section 3: five rings</td><td>Synthesis. Rings 1 and 2 are measured by one preprint. Ring 4 is documented by three enterprise reports. Rings 3 and 5 have no measurement. Rule 6 is an inference.</td></tr>
+      <tr><td>Section 3, rules 1 and 2: repair near, look far</td><td>Inference. Vendor reports repair copies inside one workspace. No source states the limit of that method.</td></tr>
+      <tr><td>Section 4: the card and its parts</td><td>Assembled from one preprint (interface summaries increase reuse), decision records in a repository, and enterprise catalogs. No source defines this set of parts.</td></tr>
+      <tr><td>Section 4: the INTENT state</td><td>Synthesis. No source documents a catalog of work that is intended.</td></tr>
+      <tr><td>Section 5: look steps, PREFLIGHT, LOOK NOT COMPLETE</td><td>The verdict set and the preflight idea come from one community procedure by one author. It is not tested. The rule on approval for BUILD is new.</td></tr>
+      <tr><td>Section 5, rules 1 and 3</td><td>Inference. One vendor reports that a reviewer with no shared history finds more faults.</td></tr>
+      <tr><td>Section 5: seven assessment parts</td><td>Assembled from guidance written for people. KNOWN comes from one vendor report. No source gives limits that an agent can apply.</td></tr>
+      <tr><td>Section 6, rules 4 and 5: new format</td><td>Inference from one vendor article on language tools. No source gives guidance for an agent that selects between an existing notation, a grammar tool and a parser written by hand.</td></tr>
+      <tr><td>Section 7: six beats</td><td>Synthesis. Each system that was read synchronizes at events. No source lists these events or looks across goals.</td></tr>
+      <tr><td>Section 8: four overlap verdicts; LOWER and HIGHER</td><td>Synthesis. The conditions come from older writing on shared code. No source gives criteria for systems that agents made.</td></tr>
+      <tr><td>Section 8: the reviewer</td><td>Synthesis. No worked example was found. The second examination of each overlap is an inference.</td></tr>
+      <tr><td>Section 9: the same pattern at each span</td><td>Synthesis, from the <a href="#s2-manual">ARA-002</a> span model.</td></tr>
+      <tr><td>Sections 10 to 14, 16, 17</td><td>Synthesis. New in this manual.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section>
+  <h2><span class="n">A3</span>Evidence figures</h2>
+  <p>Figures as given in the research notes. Each is one study or one report.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Finding</th><th>Figure</th><th>Supports</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://arxiv.org/pdf/2609.35357">Repository reuse benchmark</a> (preprint, work in progress)</td><td>75 chains of five tasks. Reuse of repository code went from 83.6% at turn 1 to 35.4% at turn 5. Chains with a second implementation went from 13.8% to 50.8%. Agents read their own earlier code in 98.9% of cases or more. Test results did not change much. A summary of interfaces raised reuse from 30.0% to 67.8%. Full source in memory gave 29.2%.</td><td>Section 2 principle. Section 3, rule 3. Section 4, rule 1. D-22.</td></tr>
+      <tr><td><a href="https://arxiv.org/abs/2512.11589">Agent pull requests and dependencies</a></td><td>Agents added a dependency in 1.3% of 26,760 pull requests.</td><td>Ring 5. The figure suggests the fault. It does not measure it.</td></tr>
+      <tr><td><a href="https://arxiv.org/html/2601.00205v2">Dependency versions selected by agents</a></td><td>2.46% of versions that agents added had a known fault. For people: 1.64%. A corrected version was available in 86.58% of cases.</td><td>Section 6, caution.</td></tr>
+      <tr><td><a href="https://gitclear.com/the_ai_code_quality_maintainability_gap">Code quality telemetry</a> (vendor data, correlation only)</td><td>Copied blocks for each million changed lines: 40.3 in 2023, 73.0 in 2026. Moved lines: 3.8% of changes.</td><td>Rings 1 and 2.</td></tr>
+      <tr><td><a href="https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/">Scaling agent systems</a></td><td>Errors grow 17.2 times with independent agents and 4.4 times with a central party. Also a source of <a href="#s3-manual">ARA-003</a>.</td><td>Section 9, rule 2.</td></tr>
+      <tr><td><a href="https://arxiv.org/html/2503.13657v3">Why do multi-agent systems fail?</a></td><td>Step repetition is the most frequent fault: 15.7%. A step that verifies the goal gave the largest gain: 15.6%. Also a source of <a href="#s3-manual">ARA-003</a>.</td><td>Section 7, MILESTONE beat.</td></tr>
+      <tr><td><a href="https://cursor.com/blog/scaling-agents">Scaling agents</a> (vendor report)</td><td>Twenty agents with one shared lock did the work of two or three. A central integrator was removed because all work waited for it.</td><td>Section 7, rule 2. Section 8: the reviewer is outside the path.</td></tr>
+      <tr><td><a href="https://openai.com/index/harness-engineering/">Harness engineering</a> (vendor report, one new codebase)</td><td>The team used one day of each week to remove copied patterns before it automated the work.</td><td>Section 3, rule 1.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section>
+  <h2><span class="n">A4</span>Vendor reports and documentation</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Source</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://code.claude.com/docs/en/best-practices">Agent best practices</a> · <a href="https://www.humanlayer.com/blog/advanced-context-engineering">Context engineering for coding agents</a></td><td>The research step of current methods examines the workspace only. Fault BUILT FIRST.</td></tr>
+      <tr><td><a href="https://raw.githubusercontent.com/github/spec-kit/main/templates/commands/plan.md">Specification kit, plan template</a></td><td>A research file with decision, reason and alternatives. It starts only when the plan has a marked doubt. Source of the look record form.</td></tr>
+      <tr><td><a href="https://raw.githubusercontent.com/mattpocock/skills/main/skills/engineering/wayfinder/SKILL.md">Decision map procedure</a> · <a href="https://raw.githubusercontent.com/mattpocock/skills/main/skills/engineering/research/SKILL.md">research procedure</a></td><td>A map of decisions for one goal, with research units that block decisions. No look for existing solutions. No view of other maps. Source of the LOOK unit and its edge.</td></tr>
+      <tr><td><a href="https://www.anthropic.com/engineering/multi-agent-research-system">Multi-agent research system</a> · <a href="https://www.anthropic.com/engineering/building-c-compiler">Building a C compiler</a> · <a href="https://claude.com/blog/multi-agent-coordination-patterns">Coordination patterns</a></td><td>Briefs with boundaries. A worker that only merges copied code. Detail that is lost at an owner in the middle.</td></tr>
+      <tr><td><a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">Harnesses for long-running agents</a> · <a href="https://www.anthropic.com/engineering/harness-design-long-running-apps">Harness design for long-running applications</a> · <a href="https://developers.openai.com/blog/run-long-horizon-tasks-with-codex">Long-horizon tasks</a></td><td>Long plans keep state outside the context and hold their direction. No step looks to the side. Fault FROZEN PLAN. D-16 and D-22.</td></tr>
+      <tr><td><a href="https://developers.openai.com/cookbook/articles/codex_exec_plans">Execution plans</a></td><td>A plan that is kept current, with a decision log and a list of discoveries.</td></tr>
+      <tr><td><a href="https://cursor.com/blog/self-driving-codebases">Self-driving codebases</a> · <a href="https://cognition.com/blog/multi-agents-working">Multi-agent follow-up, April 2026</a></td><td>One party that holds the full scope and writes no code. A reviewer with no shared history. The open problem: how one worker's discovery gets to the others.</td></tr>
+      <tr><td><a href="https://code.claude.com/docs/en/hooks">Event hooks</a> · <a href="https://code.claude.com/docs/en/features-overview">extension overview</a> · <a href="https://code.claude.com/docs/en/agent-teams">agent teams</a> · <a href="https://code.claude.com/docs/en/routines">scheduled tasks</a></td><td>Which controls the runtime enforces and which are instructions. A check can confirm that a file exists. Section 17.</td></tr>
+      <tr><td><a href="https://linear.app/docs/triage-intelligence">Tracker duplicate detection</a> · <a href="https://linear.app/docs/project-dependencies">project dependencies</a> · <a href="https://linear.app/docs/loops">scheduled agent jobs</a></td><td>Duplicate detection for units, not for goals. Edges between projects. A job on a timer or an event that reads across projects. Section 14: GOAL EDGE, CARD EVENT, TIMER.</td></tr>
+      <tr><td><a href="https://docs.paperclip.ing/guides/board-operator/approvals">Dispatcher approvals</a> · <a href="https://docs.paperclip.ing/guides/org/delegation">delegation</a> · <a href="https://github.com/paperclipai/paperclip">README</a></td><td>Approval stages that a person holds. No stage for architecture or overlap. Routing rules are instructions.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section>
+  <h2><span class="n">A5</span>Enterprise reports and governance</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Source</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://www.uber.com/blog/designing-mcp-gateway/">Tool gateway</a> · <a href="https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2">One-shot coding agents, part 2</a> · <a href="https://engineering.atspotify.com/2026/6/code-with-claude-coding-is-no-longer-the-constraint">Coding is no longer the constraint</a></td><td>Catalogs of existing tools and services that agents can query. Ring 4. None lists work that is intended.</td></tr>
+      <tr><td><a href="https://www.thoughtworks.com/en-au/radar/techniques/enterprise-harness">Technology radar: enterprise harness</a></td><td>Shared rules and decisions across an organization are at the "assess" stage. No agreed method.</td></tr>
+      <tr><td><a href="https://martinfowler.com/articles/scaling-architecture-conversationally.html">Architecture advice process</a></td><td>Each party can decide after it asks the affected parties. A forum that advises and does not approve. Source of "the reviewer proposes".</td></tr>
+      <tr><td><a href="https://oreilly.com/radar/coding-agents-love-decision-records/">Decision records for coding agents</a> · <a href="https://www.martinfowler.com/articles/reduce-friction-ai/context-anchoring.html">Context anchoring</a></td><td>Decision records with a status. Agents obey old decisions too strictly. A small current document for work in operation. Section 4, rules 5 and 6.</td></tr>
+      <tr><td><a href="https://infoq.com/articles/agentic-fitness-functions-evolutionary-architecture">Agent fitness functions</a></td><td>A model that judges coupling gives advice only. Cases with a large effect go to a person.</td></tr>
+      <tr><td><a href="https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html">Specification tools examined</a></td><td>Plans made before the work have no method for later change. One tool made existing classes a second time.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section>
+  <h2><span class="n">A6</span>Older practice and community parts</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Source</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://sandimetz.com/blog/2016/1/20/the-wrong-abstraction">The wrong abstraction</a> (2016)</td><td>A copy costs less than a wrong shared part. The correction is to put the copy back in each consumer. Fault BENT SHARE.</td></tr>
+      <tr><td><a href="https://en.wikipedia.org/wiki/Rule_of_three_(computer_programming)">Rule of three</a> · <a href="https://patterns.innersourcecommons.org/toc">shared-source patterns</a></td><td>Extract at the third occurrence. A shared part needs an owner and aligned requirements. Section 8, EXTRACT. D-23.</td></tr>
+      <tr><td><a href="https://lucumr.pocoo.org/2025/1/24/build-it-yourself">Build it yourself</a> · <a href="https://simonwillison.net/guides/agentic-engineering-patterns/code-is-cheap">Code is cheap</a></td><td>The case for BUILD: the cost of a dependency, and the low cost of code. Each author selected BUILD after a look.</td></tr>
+      <tr><td><a href="https://builder.aws.com/content/3LuBE2BCpJkuMqlJHdcjN5DZoTY/stop-judging-a-dependency-by-its-stars-assess-project-health-before-you-adopt-it">Assess project health</a></td><td>Condition, maintainers, governance and licence. A count of marks is not evidence. Section 5.</td></tr>
+      <tr><td><a href="https://typefox.io/blog/langium-ai-the-fusion-of-dsls-and-llms/">Language tools and models</a></td><td>A declared grammar gives a model a check. Section 6, rule 5.</td></tr>
+      <tr><td><a href="https://esandorfi.github.io/ecc-explorer/catalog/skills/search-first/">Search-first procedure</a> · <a href="https://www.claudepluginhub.com/skills/bendrucker-research-plugins-research-2/prior-art">prior-art command</a> · <a href="https://unpkg.com/humanlayer@0.17.2-npm/.claude/commands/research_codebase.md">research command with a notes directory</a></td><td>Existing parts for the look: the four verdicts, the preflight, a parallel search of public registries, a search of earlier research notes. Each has one author. None is tested.</td></tr>
+      <tr><td><a href="https://github.com/Dicklesworthstone/mcp_agent_mail">Agent mail</a> · <a href="https://steve-yegge.medium.com/gas-town-from-clown-show-to-v1-0-c239d9a407ec">agent town, version 1.0</a> · <a href="https://embracingenigmas.substack.com/p/exploring-gas-town">experience report</a></td><td>The only mechanisms found between owners on different hosts. The cost of supervisor roles.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section>
+  <h2><span class="n">A7</span>Not verified</h2>
+  <ol>
+    <li>No result shows that a look before the build decreases the number of solutions that are made a second time.</li>
+    <li>No study measures the fault at Ring 5: an agent that makes a tool, a format or a language when a mature one exists.</li>
+    <li>No source names or tests a review across goals. No report was found of a review that moved a shared part into its own goal during the work.</li>
+    <li>No source gives criteria for the overlap verdicts when agents made the two systems.</li>
+    <li>No catalog of intended work, no catalog of decisions across repositories, and no public part that finds twins across goals was found.</li>
+    <li>The two documents of one dispatcher do not agree on whether it connects to the tracker.</li>
+    <li>The research did not read these: the internals of one large community procedure pack, the repositories of the agent town tools, one peer protocol, and shared-memory servers. An absence in A2 can be a limit of the search.</li>
+    <li>The release years of the decision-map procedure were inferred. Only the day and the month were read.</li>
+    <li>The edition number of one technology radar entry was not confirmed.</li>
+    <li>It was not tested that a command at PLAN can read the plan of the runtime in use and find the solutions in it.</li>
+  </ol>
+</section>
+<section>
+  <h2><span class="n">A8</span>Earlier open items</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Item</th><th>Status after session 4</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#s3-manual">ARA-003</a> A9, item 4: examine one existing host daemon and one tracker runner before you make the boundary adapter</td><td>Open. This manual gives the method for that work: a LOOK unit, Rings 3 to 5, and a look record.</td></tr>
+      <tr><td><a href="#s3-manual">ARA-003</a> A9, item 6: add REJECTED, the KIND of NEEDS INPUT, FOR and AUTHORITY to the envelope</td><td>Open. D-19 and D-21 add two more changes for the combined manual: the unit kind LOOK and the report field SOLUTIONS MADE.</td></tr>
+      <tr><td><a href="#s2-manual">ARA-002</a> A7, item 4: where the goal-level check runs when the store has only the queue</td><td>Open. Section 9, rule 2 adds a related question: where the party above the goals runs.</td></tr>
+      <tr><td><a href="#s2-manual">ARA-002</a> A7, item 6: one term list</td><td>Open. D-24 adds one more pair to keep apart: span and ring.</td></tr>
+      <tr><td><a href="#s1-manual">ARA-001</a> A4, item 5: put the current setup through the rule register</td><td>Open. D-12 changes the row R-05 before that work.</td></tr>
+      <tr><td>All other items of <a href="#s1-manual">ARA-001</a> A4, <a href="#s2-manual">ARA-002</a> A7 and <a href="#s3-manual">ARA-003</a> A9</td><td>Open. This session did not work on them.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section>
+  <h2><span class="n">A9</span>Open items carried to session 5</h2>
+  <ol>
+    <li>Before you make the look gate or the reviewer, do a look for each of them. A7, item 7 lists sources that this session did not read.</li>
+    <li>Test the solution test on one real plan. Count the units that it marks. Compare with the units that a person marks.</li>
+    <li>Add one LOOK unit to one decision map. Confirm that the edge blocks the decision.</li>
+    <li>Write the card schema. Put the cards of three solutions that exist and two that are intended in one store.</li>
+    <li>Run the EFFECT test on the look: the same goal with and without it, more than one run. Count the solutions made a second time.</li>
+    <li>Run the reviewer one time across the goals in operation, by hand. Record the false results before you put it on a timer.</li>
+    <li>Decide where the party above the goals runs when the goals are in different stores.</li>
+    <li>Decide the default for two consumers and no third: SEPARATE or JOIN. The sources give SEPARATE. The cost of twins at system level can be higher than the sources assume.</li>
+    <li>Add LOOK, SOLUTIONS MADE and the goal edge to the <a href="#s2-manual">ARA-002</a> model when the manuals are combined (D-19, D-21).</li>
+  </ol>
+</section>
+</article>
