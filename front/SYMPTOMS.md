@@ -1,12 +1,12 @@
 # Symptom index
 
-DOC ARA-000-S · ISSUE 2 · 2026-11-28 · VENDOR-NEUTRAL
+DOC ARA-000-S · ISSUE 3 · 2026-11-28 · VENDOR-NEUTRAL
 
-This page is an index. A program made it from the eleven manuals, and it can be made again (ARA-005 Section 7). It holds no rule and no term. Each row is the text of a manual, word for word. If a row and its manual differ, the manual is correct and this page is made again.
+This page is an index. A program made it from the twelve manuals, and it can be made again (ARA-005 Section 7). It holds no rule and no term. Each row is the text of a manual, word for word. If a row and its manual differ, the manual is correct and this page is made again.
 
 It loads on demand. Use it for a fault that no sign of the kernel names. Find the symptom. Then open the section of the manual: the row there gives the action.
 
-Section 1 has the 225 rows of the eleven "Fault isolation" sections. Section 2 has the 83 rules below the eleven registers. The column "Kernel" in Section 1 is not a part of the copied rows. The session that made the kernel wrote it by hand: it names the principle of the kernel that the row is nearest to, by the judgment of that session. No second party examined each cell. An empty cell means that no principle is near.
+Section 1 has the 247 rows of the twelve "Fault isolation" sections. Section 2 has the 99 rules below the twelve registers. The column "Kernel" in Section 1 is not a part of the copied rows. The session that made the kernel wrote it by hand: it names the principle of the kernel that the row is nearest to, by the judgment of that session. For the rows of ARA-012, the session that made that manual wrote it. No second party examined each cell. An empty cell means that no principle is near.
 
 ## 1. Fault rows
 
@@ -290,6 +290,33 @@ Section 1 has the 225 rows of the eleven "Fault isolation" sections. Section 2 h
 | NOTE WITH NO PERSON PRESENT | A session with the counterpart NONE wrote notes about persons. The rules for a session with a person were used. | 11 LIMIT WHAT A SESSION CAN DO |
 | RECORD METHOD ON ALL RECORDS | Each small record kind has a row, a copy list and an erasure case. The work is slow. This is near HEAVY PLAN (ARA-002 Section 14). | 1 TEST FIRST |
 
+### ARA-012 Section 13, Fault isolation. 22 rows.
+
+| Symptom | Probable cause | Kernel |
+|---|---|---|
+| EACH OUTSIDE ACTION WAITS | Each outside action waits for a person, and the persons permit in seconds. One rule on actions that cannot be reversed holds all classes. STAMP and REFERRAL ON ALL WORK (ARA-007 Section 12) are near: there the cause is the load on the person. | 20 EARN, BOUND AND CLOSE |
+| NO WORK AT NIGHT | Work stops when no person is present. The approval is the only ground. | 20 EARN, BOUND AND CLOSE |
+| APPROVERS WITH ONE VIEW | Two or three persons permitted the same wrong action. They are not independent, or the packet did not show the amount. |  |
+| LOSS WITH NO UPPER VALUE | One fault made a loss far above what was expected. No bound outside the session. No bound on the rate. | 11 LIMIT WHAT A SESSION CAN DO |
+| FAULT RAN FOR HOURS | Messages reported the fault and no party acted. They were not made as alarms, had no named reader, or their path was not tested. |  |
+| RETURN FAILED | The return failed or was much slower than planned. The plan was never tested, or it needs the system that failed. | 20 EARN, BOUND AND CLOSE |
+| PUT BACK, AND NOT CLOSED | The state was put back and a loss stayed. A different party had acted on it, or data was written after the copy, or a reversal period had ended. | 20 EARN, BOUND AND CLOSE |
+| NOT VALID TOO LATE | A credential was made not valid and was used before that. The plan was slower than the harm. | 20 EARN, BOUND AND CLOSE |
+| CORRECTION DID NOT HOLD | A correction was sent and the wrong view stayed. It came late, was not clear, or came from a different sender. |  |
+| BOUND MOVES | A bound is reached again and again, and it is made wider each time, or the way to calculate the risk is changed. | 20 EARN, BOUND AND CLOSE |
+| ALLOWANCE USED, WORK CONTINUES | The loss allowance is used and the session still acts. No consequence was written, or a person must start it. | 20 EARN, BOUND AND CLOSE |
+| CLEAN RECORD, LARGE FAULT | A grant was raised on a long record with no fault, and then a large fault occurred. A record cannot show a rare fault. CREEP (ARA-007 Section 12) is near: there no record says who increased the setting. | 17 THE CONSEQUENCE SETS THE LINE |
+| GRANT NEVER RISES | No grant is raised, and persons go around the system. No party wrote what record raises a grant. | 20 EARN, BOUND AND CLOSE |
+| WORKERS ABOVE THE OWNER | The workers of one owner did more together than the owner was permitted. The bounds were copied to each worker. | 11 LIMIT WHAT A SESSION CAN DO |
+| GRANT OF A DIFFERENT CLASS | An action class acts under the record of a different class, or of an earlier release. | 20 EARN, BOUND AND CLOSE |
+| JUDGE AGREES WITH ALL | The judge passes nearly each action. It is the same model as the worker, or it gets the reasoning of the worker. | 4 THE WORKER CANNOT REACH THE CHECK |
+| ACTIONS WITH NO OBSERVATION | Some actions are not in the record of the judge or of the check. A path is not examined, or the examination runs only at the end. |  |
+| SHADOW GOOD, REAL USE BAD | The proposed actions agreed with the running process, and the real actions do not. The cases with the most risk were left out. |  |
+| STOP CANNOT BE USED | The stop did not work. It needed the system that failed, or no person was named. |  |
+| OTHER SIDE AS AUTHORITY | An agent acted on the message of a different organization as on an approval. NOT AGREED (ARA-007 Section 12) is near. | 10 DATA IS NOT INSTRUCTION |
+| THIRD PARTY PAID | A loss fell on a party that did not agree, and the row said that the loss was accepted. | 20 EARN, BOUND AND CLOSE |
+| GRANT METHOD ON ALL ACTIONS | Each action in the workspace has a row, a loss allowance and a closing plan. The work is slow. HEAVY PLAN (ARA-002 Section 14) is near. | 1 TEST FIRST |
+
 ## 2. Rules below the registers
 
 ### ARA-001 Section 7, Rule register. 6 rules.
@@ -353,7 +380,7 @@ Section 1 has the 225 rows of the eleven "Fault isolation" sections. Section 2 h
 | 4 | A row with no life is not permitted. |
 | 5 | Record for each row the release that it entered and the release that removed it. |
 
-### ARA-007 Section 11, Oversight register. 11 rules.
+### ARA-007 Section 11, Oversight register. 12 rules.
 
 | Rule | Text |
 |---|---|
@@ -368,6 +395,7 @@ Section 1 has the 225 rows of the eleven "Fault isolation" sections. Section 2 h
 | 9 | A row with a referral class whose PASS RATE was near 100% in the last period is a known risk. Mark it. Change it before the next period ends. |
 | 10 | Record for each row the accountable person at the time of each change of the setting, and the evidence for each increase. |
 | 11 | Examine each row again when the model changes, when a tool is added, and after each fault in its work class. |
+| 12 | Rule 5 does not apply to an action class that has a grant in the state FRACTION or FULL in the trust register (ARA-012 Section 12). The row then carries the ID of that row. See D-85. |
 
 ### ARA-008 Section 13, Working context register. 7 rules.
 
@@ -381,7 +409,7 @@ Section 1 has the 225 rows of the eleven "Fault isolation" sections. Section 2 h
 | 6 | A FILL value that no test gave is marked NOT MEASURED. |
 | 7 | Examine each row again when the model changes, when a tool is added, and when the count BASE SIZE increases. |
 
-### ARA-009 Section 14, Verifiable work register. 12 rules.
+### ARA-009 Section 14, Verifiable work register. 13 rules.
 
 | Rule | Text |
 |---|---|
@@ -397,8 +425,9 @@ Section 1 has the 225 rows of the eleven "Fault isolation" sections. Section 2 h
 | 10 | A row with no life is not permitted. |
 | 11 | A row with no ID of a row of the oversight register is not permitted. |
 | 12 | Examine each row again when the model changes, when a tool is added, and when the check or the command of the measure run changes. |
+| 13 | The row V-05 is an example for one action class: a message that a person writes or that holds free text. A message of a fixed form is a different action class (ARA-012 Section 2, rule 5). It can have its own row here, with the same recovery class NOT REVERSIBLE, and with a pointer to its row in the trust register in the place of the approval. See D-84. |
 
-### ARA-010 Section 14, Tool register. 11 rules.
+### ARA-010 Section 14, Tool register. 12 rules.
 
 | Rule | Text |
 |---|---|
@@ -413,6 +442,7 @@ Section 1 has the 225 rows of the eleven "Fault isolation" sections. Section 2 h
 | 9 | A row whose class is NOT REVERSIBLE in the tool list of a session class with the counterpart NONE is not permitted. A row with the stated class NOT REVERSIBLE and with no rehearsal form, or with no input that bounds the size, is not permitted (ARA-009 Section 6, rule 9). For a class with the mark NOT TESTED, ARA-009 Section 14 has the rule. It is not repeated here. |
 | 10 | A row with no life is not permitted. |
 | 11 | Examine each row again when the model changes, when the tool definition changes, when the steward changes, and when the tool gets a new resource. |
+| 12 | The first sentence of rule 9 does not apply to a row whose action class has a grant in the state FRACTION or FULL in the trust register (ARA-012 Section 12). The row then carries the ID of that row. The row T-05 is an example for a tool that sends a message with free text: a tool that sends a message of a fixed form is a different tool, with its own row. See D-84. |
 
 ### ARA-011 Section 12, Records register. 11 rules.
 
@@ -429,5 +459,23 @@ Section 1 has the 225 rows of the eleven "Fault isolation" sections. Section 2 h
 | 9 | A row of the store class MEMORY that can hold a note about a described person, with no view for the principal or with no path for an erasure, is not permitted (Section 7, rule 7). |
 | 10 | A row in which a session, a worker, an owner or an improver can erase is not permitted (Section 8, rule 1). |
 | 11 | Examine each row again at the events that its last column names. |
+
+### ARA-012 Section 12, Trust register. 13 rules.
+
+| Rule | Text |
+|---|---|
+| 1 | A row with the grant state FRACTION or FULL in which one of the ten conditions of Section 10 has no item is not permitted. |
+| 2 | A row with the grant state FRACTION or FULL whose action class can leave one of the four things with no mitigation is not permitted (Section 4, rule 5). |
+| 3 | A row with the grant state FRACTION or FULL and the value NO for BOUNDED is not permitted. |
+| 4 | A row with a loss allowance that covers a loss of a PARTY THAT DID NOT AGREE is not permitted (Section 7, rule 8). |
+| 5 | A row with a loss allowance and no named person, no period or no WHEN USED is not permitted. |
+| 6 | A row with a closing plan that has the value NOT TESTED, and a grant state above BY APPROVAL, is not permitted (Section 8, rule 2). |
+| 7 | A row in which the time to detect, with the time of the first action of the plan, is longer than the time to harm, and in which the loss allowance does not accept the harm of that time, is not permitted above BY APPROVAL (Section 3, rule 5). |
+| 8 | A row with a rate and no number of observations is not permitted (Section 6, rule 3). |
+| 9 | A row in which the party that raised the grant state is an agent, or is the worker, is not permitted (Section 6, rule 8). |
+| 10 | A row with a fault count above zero in which one of the three things of Section 7, rule 7 is not true is not permitted. |
+| 11 | A row with a judge as a ground, and with no calibration record or with a rate of misses that made cases gave and that is written as the rate on real work, is not permitted (Section 6, rule 12). |
+| 12 | A row with no ID of a row of the oversight register is not permitted. |
+| 13 | Examine each row again at the events that its last column names, and at each change of the model, the release, a tool, the form or the operating range (Section 6, rule 1). |
 
 How this page is made: Appendix K, A7. The kernel: Section 4 has the signs.

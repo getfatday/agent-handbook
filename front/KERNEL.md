@@ -1,10 +1,10 @@
 # Kernel: start here
 
-DOC ARA-000-K · ISSUE 3 · 2026-11-28 · VENDOR-NEUTRAL
+DOC ARA-000-K · ISSUE 4 · 2026-11-28 · VENDOR-NEUTRAL
 
 ## 0. Opening
 
-This library is one architecture for systems of AI agents, in eleven manuals: ARA-001 to ARA-011. Nothing in it has yet been tested on a real system.
+This library is one architecture for systems of AI agents, in twelve manuals: ARA-001 to ARA-012. Nothing in it has yet been tested on a real system.
 
 ### The one loop
 
@@ -24,20 +24,20 @@ If this page and a manual differ, the manual is correct.
 
 ## 1. What this page is
 
-This page adds no rule and no glossary term. Each principle, each step and each sign names the manual sections that hold its rules. Reading level, sign, the level names, the seven headings of Section 2 and the two words for sources are labels of this page, not terms.
+This page adds no rule and no glossary term. Each principle, each step and each sign names the manual sections that hold its rules. Reading level, sign, the level names, the eight headings of Section 2 and the two words for sources are labels of this page, not terms.
 
 - 0 OPENING: Section 0, 179 words.
-- 1 KERNEL: Sections 1 to 7, 4,447 words with marks. The limit is 4,450. Levels 0 and 1 load in each session, or the glossary and the unified view in their place ("Read first", Section 6).
+- 1 KERNEL: Sections 1 to 7, 4,946 words with marks. The limit is 4,950. Levels 0 and 1 load in each session, or the glossary and the unified view in their place ("Read first", Section 6).
 - 2 DETAIL: the manuals, the glossary, the unified view, the resolution log. On demand. They have the authority: a difference is a fault of this page, to record ("Read first", Sections 2 and 7).
 - 3 SOURCES: each Appendix A, the transcripts, the research reports. No authority.
 
 STATE OF THE TESTS: The load of this page has not passed the EFFECT test of ARA-001 Section 8.
 
-Each principle has one word for its sources. ASSEMBLED: an Appendix A calls its method an assembly: the parts have sources, the combination has none. SYNTHESIS: a session reasoned it. None is tested. None rests on independent studies that agree. For principles 3, 7, 8, 11, 15, 16 and 18 the word is a default: the appendices of ARA-001 to ARA-005 were not available. Appendix K, A4 has the source lines.
+Each principle has one word for its sources. ASSEMBLED: an Appendix A calls its method an assembly: the parts have sources, the combination has none. SYNTHESIS: a session reasoned it. None is tested. None rests on independent studies that agree. For principles 3, 7, 8, 11, 15, 16 and 18 the word is a default: the appendices of ARA-001 to ARA-005 were not available. Appendix K, A4 has the source lines. Principle 20 is from the twelfth pass. The example values of ARA-012 are not tested.
 
-## 2. Nineteen principles
+## 2. Twenty principles
 
-A principle is a pattern of the manuals, not a rule. Appendix K, A2 maps the fifty-six decisions to the nineteen: four apply none. A person answers ASK from records.
+A principle is a pattern of the manuals, not a rule. Appendix K, A2 maps the fifty-six decisions of ARA-001 to ARA-011 to the first nineteen: four apply none. The six decisions of ARA-012 apply principle 20. A person answers ASK from records.
 
 THE WORK.
 
@@ -151,7 +151,7 @@ ASK: Does the enforcer of each row of the rule register exist (ARA-001 Section 8
 
 The cost to reverse a step sets how high its floor is (ARA-005 Section 5). Set the latitude by the consequence of the work, not by how hard the work is. An approval path that fails must not permit the action: with no answer, the action does not occur (ARA-007 Sections 3 and 4). Set a reliability target from what a false pass costs. It permits no number of false passes: what the lowest rate leaves room for is a unit that did not reach DONE. Do not set 100%. With no fault in n independent trials, the rate of faults is below about 3 in n, for n above 30 (ARA-009 Section 8). The rate of a sequence of units is the product of the rates of its units (ARA-009 Section 9).
 
-ASK: Is each kind of action that cannot be reversed named, and does it wait for the approval of the principal (ARA-002 Section 9)?
+ASK: Is each kind of action that cannot be reversed named, and does it wait for the approval of the principal, or act inside a grant (ARA-002 Section 9. Principle 20)?
 
 HOW THE SYSTEM CHANGES.
 
@@ -167,6 +167,14 @@ Test behavior with the rule and without the rule. Keep the rule only if the pair
 
 ASK: Is there a trial record, with and without, for each text that loads in every session (ARA-008 Section 9)?
 
+WHAT AN AGENT DOES ALONE.
+
+### 20 EARN, BOUND AND CLOSE (SYNTHESIS)
+
+An action that occurs with no person before it has a grant for its action class, not for the agent (ARA-012 Sections 2 and 6). A grant rests on ten grounds, in order: remove, replace, bound, block, rehearse, contain, repair, judge, instruction, approval. With no person, it rests on the first seven (ARA-012 Section 5). Three cases wait for a person: a residue with no mitigation, a largest loss with no bound, and a loss on a party that did not agree, unless the form is shown to leave none (ARA-012 Sections 4, 7 and 10). The closing plan is tested and is faster than the harm (ARA-012 Sections 3 and 8). A named person accepts the loss before the work, and only a loss of the principal (ARA-012 Section 7). A person raises a grant by one step, on a record. A mechanism lowers it at once (ARA-012 Section 6).
+
+ASK: For each action class that acts alone: does the row have an item for each of the ten conditions, and can the session change a bound, the stop or its own grant (ARA-012 Sections 10 and 12)? The second answer must be no.
+
 ## 3. One person, one session
 
 Span 1: the agent does all the work, and the principal is present. Eleven steps.
@@ -177,7 +185,7 @@ Span 1: the agent does all the work, and the principal is present. Eleven steps.
 2. Declare the counterpart (ARA-003 Section 4). With the counterpart PRINCIPAL and no latitude setting, the latitude is ASSIST: the person does the work, the agent acts on request. For more, first set the latitude, its operating range and its fallback (ARA-007 Section 4).
 3. Give the whole request in the first turn (ARA-008 Section 3).
 4. Apply the solution test to the outcome, and not the agent alone (ARA-004 Section 2). If one answer is yes, look before the design starts. At Span 1 the catalog is a summary of interfaces at the top of the record (ARA-004 Section 9). Outside the workspace: ARA-004 Section 5.
-5. Find and name the actions that cannot be reversed (ARA-007 Section 4), for principle 17.
+5. Find and name the actions that cannot be reversed (ARA-007 Section 4), for principle 17. For an action that is to occur with no approval, apply the grant test (ARA-012 Section 2).
 
 ### During the work
 
@@ -201,7 +209,7 @@ Open: which of the other registers one person with one session keeps (Appendix K
 
 ## 4. Open a manual when
 
-Twenty-eight signs.
+Thirty signs.
 
 1. More than one agent does the work, an owner must see or stop other sessions, or a second platform, account or principal takes part. [ARA-002 Section 2, then Sections 3, 6, 7, 8 and 9. ARA-008 Section 8. ARA-003 Section 6]
 2. The work is longer than one session. [ARA-002 Section 5. ARA-008 Section 7]
@@ -220,7 +228,7 @@ Twenty-eight signs.
 15. A wrong start is corrected again and again in one session. [ARA-008 Section 7]
 16. A tool result of any size enters whole, or a limit is only in a brief. [ARA-008 Section 4. ARA-002 Section 10]
 17. The cost or the time of one unit grows. [ARA-008 Section 9. ARA-009 Section 10]
-18. An action reaches outside the workspace, cannot be reversed, or affects a party outside the goal. [ARA-007 Sections 2, 3 and 4. ARA-009 Sections 6 and 7]
+18. An action reaches outside the workspace, cannot be reversed, or affects a party outside the goal. [ARA-007 Sections 2, 3 and 4. ARA-009 Sections 6 and 7. ARA-012 Sections 2 to 4]
 19. The agent is to do more than act on request. [ARA-007 Section 4]
 20. A person approves almost all that arrives, or no person can explain a part of what was made, or can see or stop the work. [ARA-007 Sections 3, 5 and 7]
 21. The agent follows what a party says and not the evidence, or a model is selected by how frequently people approved. [ARA-007 Section 6]
@@ -231,6 +239,8 @@ Twenty-eight signs.
 26. A person asks for an erasure or a correction, or an agent writes into a memory about a person. [ARA-011 Sections 7 and 8]
 27. The text that sessions run under, or the model version, will change. [ARA-006 Sections 3, 6, 7, 8 and 10]
 28. A fault that no sign names. [The symptom index]
+29. An action is to occur with no person before it, or each outside action waits for a person who approves in seconds. [ARA-012 Section 2, then Sections 5 and 10]
+30. A loss falls on a party outside the goal, a bound is made wider after it was reached, or a closing plan was not tested. [ARA-012 Sections 6 to 8]
 
 ## 5. No person at the other end
 
@@ -238,17 +248,17 @@ With the counterpart AGENT or NONE, remove the interactive question function. Wi
 
 - A session that has all three of the list in principle 11 does not run (ARA-002 Section 9).
 - The witness is the pipeline, or a party that is not the worker (ARA-005 Section 11).
-- No approval exists during the work. The bounds that are set before the work, and the sample that is examined after it, take its place. An action that is not reversible is outside the range (ARA-007 Section 8).
+- No approval exists during the work. The bounds that are set before the work, and the sample that is examined after it, take its place. An action that is not reversible is outside the range, unless its action class has a grant (ARA-007 Section 8).
 - Only counts can show a fault of the working context. The runtime holds the FILL, RESULT SIZE, STALL and TIME limits (ARA-008 Section 10).
 - Only work that passed the round test runs in rounds. A mechanism applies the keep rule (ARA-009 Section 11).
-- The tool list, the confined place and the gates are what holds. A tool whose class is NOT REVERSIBLE is not in the tool list (ARA-010 Section 11).
+- The tool list, the confined place and the gates are what holds. A tool whose class is NOT REVERSIBLE is in the tool list only for an action class with a grant in the state FRACTION or FULL (ARA-010 Section 11).
 - Four things are denied, and not asked for: a new note about a described person, a new reader of a record kind, a new place in the copy list outside the trust domain, and a copy of content to telemetry (ARA-011 Section 9).
 - At each span, the session that saw the fault is not the party that proves the change (ARA-006 Section 12).
-- D-84, open: if such a session can send a message of a fixed form to an outside party. Until the keeper of the library decides, the stricter reading applies: the message is NOT REVERSIBLE (ARA-009 Section 14, row V-05. ARA-010 Section 14, row T-05).
+- D-84, resolved: a grant in the state FRACTION or FULL takes the place of the approval for its action class, when each of the ten conditions holds. A message of a fixed form to an outside party can be such an action class. Where a condition is absent, the action waits for a person as a record (ARA-012 Sections 9 to 11).
 
 ## 6. Terms
 
-Twenty-five terms in glossary words. Each other glossary word has its glossary sense here.
+Thirty terms in glossary words. Each other glossary word has its glossary sense here.
 
 - Principal: The person who has authority for a goal.
 - Counterpart: The party at the other end of a session: PRINCIPAL, AGENT or NONE.
@@ -275,6 +285,11 @@ Twenty-five terms in glossary words. Each other glossary word has its glossary s
 - Tool definition: The text of one tool that an agent reads.
 - Trust domain: A set of parties under one identity system and one authority.
 - Keeper: The person who answers for one record kind.
+- Action class: A set of actions of one kind, on one kind of resource, with one form of content, in one operating range.
+- Grant: The record that says how far one action class can occur with no person before each action: NONE, SHADOW, BY APPROVAL, FRACTION or FULL.
+- Ground: One thing that a decision to permit an action of an action class can rest on.
+- Residue: What stays after an action that was wrong, when all that can be put back was put back.
+- Closing plan: The written and tested actions that end or decrease each residue of one action class after an action that was wrong.
 
 ## 7. What this page leaves out
 
@@ -289,6 +304,7 @@ Twenty-five terms in glossary words. Each other glossary word has its glossary s
 - ARA-009: the tight loop, recovery classes, the action key, PRICE.
 - ARA-010: SHAPE, SHOW, DESCRIBE, RESPOND, DECLARE, TRUST, EXERCISE. Its Section 1 names four open matters: more loaded tools or fewer, a general interface or tools of one purpose, examples in a tool definition, text about a workspace that loads in each session. The rules in principles 10 and 11 are not open.
 - ARA-011: record lines and record content, exclusion, readers, memory about a person, the steps of an erasure.
+- ARA-012: the dimensions, the kinds of residue, the loss allowance, the parts of a closing plan, the ten conditions one by one.
 - Each procedure, worked example, register and fault table. The scales, closed sets and events (unified view, Sections 4 to 6).
 
 Basis, the table of the fifty-six decisions and open items: Appendix K.
