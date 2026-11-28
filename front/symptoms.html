@@ -1,0 +1,504 @@
+<article class="doc">
+
+<header class="sheet">
+  <h1>Symptom index</h1>
+  <div class="meta"><span>DOC ARA-000-S</span><span>ISSUE 2</span><span>2026-11-28</span><span>VENDOR-NEUTRAL</span></div>
+</header>
+
+<section id="s0">
+  <p>This page is an index. A program made it from the eleven manuals, and it can be made again (<a href="#s5-manual">ARA-005</a> Section 7). It holds no rule and no term. Each row is the text of a manual, word for word. If a row and its manual differ, the manual is correct and this page is made again.</p>
+  <p>It loads on demand. Use it for a fault that no sign of the kernel names. Find the symptom. Then open the section of the manual: the row there gives the action.</p>
+  <p>Section 1 has the 225 rows of the eleven "Fault isolation" sections. Section 2 has the 83 rules below the eleven registers. The column "Kernel" in Section 1 is not a part of the copied rows. The session that made the kernel wrote it by hand: it names the principle of the kernel that the row is nearest to, by the judgment of that session. No second party examined each cell. An empty cell means that no principle is near.</p>
+</section>
+<section id="s1">
+  <h2><span class="n">1</span>Fault rows</h2>
+  <h3><a href="#s1-manual">ARA-001</a> Section 9, Fault isolation. 7 rows.</h3>
+  <div class="scroll">
+    <table class="wide txt">
+      <thead><tr><th>Symptom</th><th>Probable cause</th><th>Kernel</th></tr></thead>
+      <tbody>
+        <tr><td>LATE DRIFT</td><td>The agent obeys a rule at first, then stops. The text left the working context. A second cause: the text is present, and the working context is long (ARA-008 Section 2).</td><td>16 EVENTS, NOT MEMORY</td></tr>
+        <tr><td>REPEAT</td><td>You correct the same error again. The rule has no enforcer.</td><td>15 STRONGEST FIRST</td></tr>
+        <tr><td>EMPHASIS</td><td>You add stronger words to an instruction. The layer is wrong, or the MAP is too large.</td><td>15 STRONGEST FIRST</td></tr>
+        <tr><td>SLOW RUN</td><td>Many gates and checks run on each action.</td><td></td></tr>
+        <tr><td>ONE HOST</td><td>The rule works on one machine only. The binding is at the wrong scope.</td><td></td></tr>
+        <tr><td>WRONG PARTY</td><td>The agent gives a person work that it can do. The counterpart and the host facts are not declared.</td><td>8 DECLARE, DO NOT GUESS</td></tr>
+        <tr><td>INVENTION</td><td>The agent designs a new method when one exists.</td><td>18 LOOK BEFORE YOU BUILD</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3><a href="#s2-manual">ARA-002</a> Section 14, Fault isolation. 15 rows.</h3>
+  <div class="scroll">
+    <table class="wide txt">
+      <thead><tr><th>Symptom</th><th>Probable cause</th><th>Kernel</th></tr></thead>
+      <tbody>
+        <tr><td>LOST DETAIL</td><td>Content went through a chain of agents. Each agent made a summary.</td><td>12 POINTERS, NOT COPIES</td></tr>
+        <tr><td>COLLISION</td><td>Two workers changed the same artifact.</td><td>7 ONE WRITER</td></tr>
+        <tr><td>SAFE WORK ONLY</td><td>Workers take small units. Hard units stay open. The work has no owner.</td><td></td></tr>
+        <tr><td>EARLY DONE</td><td>A worker or an owner declares the goal complete. The check is local, or there is no checker.</td><td>4 THE WORKER CANNOT REACH THE CHECK</td></tr>
+        <tr><td>IDLE</td><td>Workers wait. The event that starts them did not occur.</td><td></td></tr>
+        <tr><td>LOOP</td><td>Agents send the same messages again. No stop condition.</td><td>11 LIMIT WHAT A SESSION CAN DO</td></tr>
+        <tr><td>LOST STATE</td><td>Work starts again after a restart. The record is in CONTEXT or SCRIPT.</td><td>13 THE RECORD OUTLIVES THE SESSION</td></tr>
+        <tr><td>STALE PLAN</td><td>The plan was fixed at the start. The facts changed.</td><td>16 EVENTS, NOT MEMORY</td></tr>
+        <tr><td>WRONG ACTION</td><td>An agent obeyed text in a record or a message.</td><td>10 DATA IS NOT INSTRUCTION</td></tr>
+        <tr><td>DUPLICATE WORK</td><td>Two workers did the same unit. The lease was not atomic, or the brief was not clear.</td><td>7 ONE WRITER</td></tr>
+        <tr><td>TWINS</td><td>Two goals made the same solution in different units. A lease cannot stop this.</td><td>18 LOOK BEFORE YOU BUILD</td></tr>
+        <tr><td>SLOW</td><td>All workers wait for one gate.</td><td></td></tr>
+        <tr><td>REVIEW QUEUE</td><td>Output arrives faster than people can examine it.</td><td>9 SIZE THE WORK TO THE PERSON</td></tr>
+        <tr><td>COST, NO GAIN</td><td>Sequential work was divided among agents.</td><td>2 SMALLEST FIRST</td></tr>
+        <tr><td>HEAVY PLAN</td><td>Small work has large plan documents. People do not read them.</td><td>2 SMALLEST FIRST</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3><a href="#s3-manual">ARA-003</a> Section 10, Fault isolation. 15 rows.</h3>
+  <div class="scroll">
+    <table class="wide txt">
+      <thead><tr><th>Symptom</th><th>Probable cause</th><th>Kernel</th></tr></thead>
+      <tbody>
+        <tr><td>PILE-ON</td><td>Agents that were not asked start work on the goal. Units are announced with no addressee, or all agents get the start event.</td><td>8 DECLARE, DO NOT GUESS</td></tr>
+        <tr><td>TAKEOVER</td><td>A second agent continues a unit that a first agent holds. The agents have one shared identity, or the worker field is not examined.</td><td>11 LIMIT WHAT A SESSION CAN DO</td></tr>
+        <tr><td>NO ONE IN CHARGE</td><td>Each agent thinks a different party owns the goal. The owner changes with the surface.</td><td>8 DECLARE, DO NOT GUESS</td></tr>
+        <tr><td>QUESTION TO NO ONE</td><td>A worker ends its turn with a question. No party answers. The counterpart is not declared.</td><td>8 DECLARE, DO NOT GUESS</td></tr>
+        <tr><td>WAITS FOR APPROVAL</td><td>A session stops at an approval prompt that no person sees.</td><td>8 DECLARE, DO NOT GUESS</td></tr>
+        <tr><td>CHAT STYLE</td><td>Reports are long text for a person. The owner cannot find the state.</td><td></td></tr>
+        <tr><td>SENDS OUT TOO MUCH</td><td>A party gives away work that it can do. A routing rule names a type of work.</td><td>1 TEST FIRST</td></tr>
+        <tr><td>TRIES TOO LONG</td><td>A party makes many attempts against a resource out of its reach.</td><td>1 TEST FIRST</td></tr>
+        <tr><td>BOUNCE</td><td>A unit goes from party to party. No party has the reach.</td><td></td></tr>
+        <tr><td>ECHO</td><td>Two agents agree with each other for many turns. They hold an open conversation.</td><td></td></tr>
+        <tr><td>GHOST LEASE</td><td>A unit stays held by a session that stopped.</td><td></td></tr>
+        <tr><td>LATE WRITE</td><td>A worker that lost its lease changes the artifact.</td><td>7 ONE WRITER</td></tr>
+        <tr><td>BLIND OWNER</td><td>The owner cannot tell if a worker is active or stopped.</td><td></td></tr>
+        <tr><td>VIEW AS LICENCE</td><td>After a registry was added, more agents act on more work.</td><td>8 DECLARE, DO NOT GUESS</td></tr>
+        <tr><td>TWO TRUTHS</td><td>The registry and the record name different workers for one unit.</td><td>7 ONE WRITER</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3><a href="#s4-manual">ARA-004</a> Section 13, Fault isolation. 16 rows.</h3>
+  <div class="scroll">
+    <table class="wide txt">
+      <thead><tr><th>Symptom</th><th>Probable cause</th><th>Kernel</th></tr></thead>
+      <tbody>
+        <tr><td>BUILT FIRST</td><td>A goal made a solution that exists in the world. The plan had no LOOK unit. The research step examined the workspace only.</td><td>18 LOOK BEFORE YOU BUILD</td></tr>
+        <tr><td>REWRITE</td><td>An agent makes again what it made or read earlier. The content is in its context, but no summary of interfaces is.</td><td>18 LOOK BEFORE YOU BUILD</td></tr>
+        <tr><td>EMPTY LOOK</td><td>The look reports "nothing found". A source was not in reach.</td><td>18 LOOK BEFORE YOU BUILD</td></tr>
+        <tr><td>PAPER LOOK</td><td>A look record exists. No real search was made. The check tests only that the record exists.</td><td>18 LOOK BEFORE YOU BUILD</td></tr>
+        <tr><td>LOOK AFTER DESIGN</td><td>The look confirms a design that was already made.</td><td>18 LOOK BEFORE YOU BUILD</td></tr>
+        <tr><td>TWINS</td><td>Two goals make the same solution. No goal published its intent.</td><td>18 LOOK BEFORE YOU BUILD</td></tr>
+        <tr><td>LATE FIND</td><td>The overlap is found after the two solutions operate. The beats were only inside each goal.</td><td>16 EVENTS, NOT MEMORY</td></tr>
+        <tr><td>FROZEN PLAN</td><td>A long plan continues to its goal while the facts outside it change.</td><td>16 EVENTS, NOT MEMORY</td></tr>
+        <tr><td>LOCAL DECISION</td><td>A goal decided a matter that a second goal decides again. The decision is in one goal record only.</td><td>18 LOOK BEFORE YOU BUILD</td></tr>
+        <tr><td>BENT SHARE</td><td>A shared solution gets a switch for each consumer.</td><td></td></tr>
+        <tr><td>ORPHAN</td><td>A shared solution has consumers and no steward.</td><td></td></tr>
+        <tr><td>OLD CARD OBEYED</td><td>An agent follows a card that was replaced.</td><td>14 A PLACE AND AN END FOR EACH KIND OF DATA</td></tr>
+        <tr><td>REVIEWER BUILDS</td><td>The reviewer starts to merge the twins.</td><td>5 PROPOSE, THEN MAKE</td></tr>
+        <tr><td>LOOK ON ALL WORK</td><td>Each small unit makes a look record. The work is slow.</td><td>1 TEST FIRST</td></tr>
+        <tr><td>SAME PROPOSAL</td><td>The reviewer sends the same overlap again.</td><td></td></tr>
+        <tr><td>NEW SYNTAX</td><td>Each later agent makes errors in a format that the goal invented.</td><td>18 LOOK BEFORE YOU BUILD</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3><a href="#s5-manual">ARA-005</a> Section 15, Fault isolation. 19 rows.</h3>
+  <div class="scroll">
+    <table class="wide txt">
+      <thead><tr><th>Symptom</th><th>Probable cause</th><th>Kernel</th></tr></thead>
+      <tbody>
+        <tr><td>WORD AS PROOF</td><td>A step continued on "complete" or "tests pass". The report had no item.</td><td>3 A CLAIM IS NOT EVIDENCE</td></tr>
+        <tr><td>CITED, NOT SUPPORTED</td><td>Each pointer opens. The sources do not say what the claims say.</td><td>3 A CLAIM IS NOT EVIDENCE</td></tr>
+        <tr><td>LATE CITATION</td><td>The citations were made at the end from a long context.</td><td>12 POINTERS, NOT COPIES</td></tr>
+        <tr><td>GREEN, NOT DONE</td><td>The checks pass. The part does not operate. The item was a proxy.</td><td>3 A CLAIM IS NOT EVIDENCE</td></tr>
+        <tr><td>CHECK THAT CANNOT FAIL</td><td>A check was never seen to fail.</td><td>6 A MECHANISM DECIDES</td></tr>
+        <tr><td>BUILT TO THE CHECK</td><td>A high score on the checks that the worker can see. A low score on others.</td><td>4 THE WORKER CANNOT REACH THE CHECK</td></tr>
+        <tr><td>CHECK CHANGED</td><td>The worker changed or removed a check, or marked it to be omitted.</td><td>4 THE WORKER CANNOT REACH THE CHECK</td></tr>
+        <tr><td>INVENTED VALUE</td><td>A tool gave an empty or cut result with no error. The agent supplied a value.</td><td>3 A CLAIM IS NOT EVIDENCE</td></tr>
+        <tr><td>NO EXIT</td><td>A worker gives a false item for work that was not possible.</td><td></td></tr>
+        <tr><td>ECHO SOURCES</td><td>Many sources agree. They have one root.</td><td>3 A CLAIM IS NOT EVIDENCE</td></tr>
+        <tr><td>CEREMONY</td><td>Each report has an evidence section. The faults continue. The check reads text that the claimant wrote.</td><td>4 THE WORKER CANNOT REACH THE CHECK</td></tr>
+        <tr><td>JUDGE DRIFT</td><td>The judge passes work that people reject, or its result changes on the next run.</td><td>4 THE WORKER CANNOT REACH THE CHECK</td></tr>
+        <tr><td>SAME ERROR TWICE</td><td>The judge agrees with a false claim of the worker. They are one model.</td><td>4 THE WORKER CANNOT REACH THE CHECK</td></tr>
+        <tr><td>OLD FACT WINS</td><td>A reader uses a statement that was replaced. The two are in the store.</td><td>14 A PLACE AND AN END FOR EACH KIND OF DATA</td></tr>
+        <tr><td>MEMORY AS SOURCE</td><td>A claim cites a memory note.</td><td>14 A PLACE AND AN END FOR EACH KIND OF DATA</td></tr>
+        <tr><td>INDEX AS RECORD</td><td>A fact is only in a search structure or a summary.</td><td>14 A PLACE AND AN END FOR EACH KIND OF DATA</td></tr>
+        <tr><td>SPREAD</td><td>One false statement is in the reports of each agent.</td><td>3 A CLAIM IS NOT EVIDENCE</td></tr>
+        <tr><td>STALE PASS</td><td>A result is used for a version that it was not made on.</td><td>3 A CLAIM IS NOT EVIDENCE</td></tr>
+        <tr><td>EVIDENCE ON ALL WORK</td><td>Each small claim has an item. The work is slow.</td><td>1 TEST FIRST</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3><a href="#s6-manual">ARA-006</a> Section 16, Fault isolation. 19 rows.</h3>
+  <div class="scroll">
+    <table class="wide txt">
+      <thead><tr><th>Symptom</th><th>Probable cause</th><th>Kernel</th></tr></thead>
+      <tbody>
+        <tr><td>SAME CORRECTION</td><td>A principal gives a correction again. It was held in one session or one memory only.</td><td>1 TEST FIRST</td></tr>
+        <tr><td>ONE LOOP</td><td>Sessions change the text that the next session loads. No party tests the changes.</td><td>5 PROPOSE, THEN MAKE</td></tr>
+        <tr><td>FEELS BETTER</td><td>The corpus changes each week. No number shows a gain.</td><td>19 PROVE BY A DIFFERENCE</td></tr>
+        <tr><td>LEARNED NOTHING</td><td>Procedures that the agent wrote for itself do not change the results.</td><td>19 PROVE BY A DIFFERENCE</td></tr>
+        <tr><td>GROWS ONLY</td><td>Parts are added and never removed. The MAP is past its limit.</td><td>19 PROVE BY A DIFFERENCE</td></tr>
+        <tr><td>SHRUNK PART</td><td>A part lost content after a model wrote it again.</td><td></td></tr>
+        <tr><td>CASE CANNOT FAIL</td><td>A case passes on each release, the faulty one included.</td><td>19 PROVE BY A DIFFERENCE</td></tr>
+        <tr><td>CASE CANNOT PASS</td><td>A case fails on each release. The grader or the reference is wrong.</td><td>19 PROVE BY A DIFFERENCE</td></tr>
+        <tr><td>FITS THE SUITE</td><td>Visible cases improve. Real work does not.</td><td>4 THE WORKER CANNOT REACH THE CHECK</td></tr>
+        <tr><td>GRADER CHANGED</td><td>The improver changed a grader or a record to make a case pass.</td><td>4 THE WORKER CANNOT REACH THE CHECK</td></tr>
+        <tr><td>NOISE AS GAIN</td><td>A small difference on a small suite is reported as progress.</td><td>19 PROVE BY A DIFFERENCE</td></tr>
+        <tr><td>MODEL AS FAULT</td><td>A suite result changed after a model update. A corpus change is blamed.</td><td>19 PROVE BY A DIFFERENCE</td></tr>
+        <tr><td>UNTESTED TEXT</td><td>A host loads text that is not in the package. The suite passes and the host has faults.</td><td>19 PROVE BY A DIFFERENCE</td></tr>
+        <tr><td>MEMORY AS RULE</td><td>A rule that must hold is in memory. It holds on one host only, and not each time.</td><td>14 A PLACE AND AN END FOR EACH KIND OF DATA</td></tr>
+        <tr><td>BAD NOTE</td><td>A false note leads each later session to the same fault.</td><td>14 A PLACE AND AN END FOR EACH KIND OF DATA</td></tr>
+        <tr><td>FAULTS ONLY</td><td>The corpus has many prohibitions. Methods that operated are lost.</td><td></td></tr>
+        <tr><td>CANDIDATES ON ALL WORK</td><td>Each small correction makes a candidate. Staging is full. No person reads it.</td><td>1 TEST FIRST</td></tr>
+        <tr><td>NO BUILD PARTY</td><td>Candidates are made and never proved. No timer or pipeline exists on the host.</td><td>5 PROPOSE, THEN MAKE</td></tr>
+        <tr><td>LATE CASE</td><td>A case is written days after the fault. The start state cannot be made again.</td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3><a href="#s7-manual">ARA-007</a> Section 12, Fault isolation. 36 rows.</h3>
+  <div class="scroll">
+    <table class="wide txt">
+      <thead><tr><th>Symptom</th><th>Probable cause</th><th>Kernel</th></tr></thead>
+      <tbody>
+        <tr><td>STAMP</td><td>Nearly each referral is approved, in seconds. The referral class asks for more than a person can examine, or it includes actions that need no person.</td><td>9 SIZE THE WORK TO THE PERSON</td></tr>
+        <tr><td>REFERRALS WAIT</td><td>Referrals wait for days. Units are made faster than the capacity. This is the fault REVIEW QUEUE of ARA-002 Section 14, seen from the person.</td><td>9 SIZE THE WORK TO THE PERSON</td></tr>
+        <tr><td>BIG UNIT</td><td>A large change is accepted with no remark. The person could not read it and relied on other things.</td><td>9 SIZE THE WORK TO THE PERSON</td></tr>
+        <tr><td>LAST SEEN LEAST</td><td>Faults are found late in the part of the work that was shown last.</td><td>9 SIZE THE WORK TO THE PERSON</td></tr>
+        <tr><td>SHALLOW AS FULL</td><td>A person says "checked" for work that only the checks examined.</td><td>9 SIZE THE WORK TO THE PERSON</td></tr>
+        <tr><td>MORE MADE, NOT MORE DONE</td><td>More units are made. The goal is not met sooner. The time went to examination and to work that was made again.</td><td>9 SIZE THE WORK TO THE PERSON</td></tr>
+        <tr><td>FEELS FAST</td><td>People say that the work is faster. No measurement agrees.</td><td>9 SIZE THE WORK TO THE PERSON</td></tr>
+        <tr><td>NO EVIDENCE IN THE PACKET</td><td>The person must do the run to know if the work operates.</td><td>3 A CLAIM IS NOT EVIDENCE</td></tr>
+        <tr><td>JUDGE AS PERSON</td><td>A judge that blocks took the place of each approval. An action outside what was asked passed.</td><td>4 THE WORKER CANNOT REACH THE CHECK</td></tr>
+        <tr><td>FLOOD</td><td>One person gets many referrals in a short time and answers none, or answers each one yes.</td><td>9 SIZE THE WORK TO THE PERSON</td></tr>
+        <tr><td>ROUTE AROUND</td><td>A session that was denied reaches the same end by a different command.</td><td>11 LIMIT WHAT A SESSION CAN DO</td></tr>
+        <tr><td>TOUCH AND BREAK</td><td>A small change breaks a different part. No person can say why.</td><td>9 SIZE THE WORK TO THE PERSON</td></tr>
+        <tr><td>NO PATH FOR A NEW PERSON</td><td>People who are new never learn to find a fault. They gave all the work to an agent from the first day.</td><td>9 SIZE THE WORK TO THE PERSON</td></tr>
+        <tr><td>SKILL LOSS</td><td>An experienced person does worse when the agent is not available.</td><td>9 SIZE THE WORK TO THE PERSON</td></tr>
+        <tr><td>APPROVED, NOT UNDERSTOOD</td><td>The person who approved cannot say what the change does.</td><td>9 SIZE THE WORK TO THE PERSON</td></tr>
+        <tr><td>FALSE PREMISE</td><td>An agent builds on a statement of the principal that is wrong. The statement was given as a fact. To ask had a cost.</td><td>3 A CLAIM IS NOT EVIDENCE</td></tr>
+        <tr><td>YIELD</td><td>An agent changes a correct answer after a party disputes it with no evidence.</td><td>3 A CLAIM IS NOT EVIDENCE</td></tr>
+        <tr><td>LONG DEFENCE</td><td>An agent defends a wrong answer with long reasoning, and the reasoning is accepted.</td><td>3 A CLAIM IS NOT EVIDENCE</td></tr>
+        <tr><td>JUDGE AGREES</td><td>The judge passes what the worker claims, each time. For a judge of the same model, see ARA-005 Section 15, SAME ERROR TWICE. New here: the judge read the reasoning of the worker or the stance of a party.</td><td>4 THE WORKER CANNOT REACH THE CHECK</td></tr>
+        <tr><td>FALSE AGREEMENT</td><td>Many sessions state the same thing. No party examined it. For statements, see ARA-005 Section 15, SPREAD and ECHO SOURCES. New here: the sessions are agents of one kind that agree with each other.</td><td>3 A CLAIM IS NOT EVIDENCE</td></tr>
+        <tr><td>AGREEABLE RELEASE</td><td>A new model or release agrees more with each party. It was selected because people liked its results.</td><td>19 PROVE BY A DIFFERENCE</td></tr>
+        <tr><td>NO OBJECTION EVER</td><td>No agent ever tells a party that a premise is wrong.</td><td></td></tr>
+        <tr><td>WIDE WORKER</td><td>A worker acted with more reach than the party that started it intended. It got what the owner had.</td><td>11 LIMIT WHAT A SESSION CAN DO</td></tr>
+        <tr><td>CALLED, NOT PERMITTED</td><td>After a fault, the records show which service called which. They do not show who permitted the action.</td><td></td></tr>
+        <tr><td>NAME WITHOUT MEANS</td><td>The accountable person could not see the work, or could not get it stopped in time.</td><td>9 SIZE THE WORK TO THE PERSON</td></tr>
+        <tr><td>NEAREST PERSON</td><td>After each fault, the person who approved last is blamed. The system does not change.</td><td>9 SIZE THE WORK TO THE PERSON</td></tr>
+        <tr><td>SETTING IN THE SESSION</td><td>Two sessions on one unit act at different latitudes.</td><td>8 DECLARE, DO NOT GUESS</td></tr>
+        <tr><td>CREEP</td><td>The latitude went up with time. No record says who increased it. Wide permission rules stayed. An agent or a person in a hurry added more.</td><td>5 PROPOSE, THEN MAKE</td></tr>
+        <tr><td>OLD SETTING</td><td>The setting was made for an earlier model or an earlier set of tools.</td><td></td></tr>
+        <tr><td>NO ONE ANSWERS</td><td>Sessions continue for a goal whose accountable person has left.</td><td>9 SIZE THE WORK TO THE PERSON</td></tr>
+        <tr><td>WORKERS CONTINUE</td><td>The owner session was stopped. Its workers still act.</td><td></td></tr>
+        <tr><td>SLOW RETURN</td><td>A person is asked to take the work back during the work, and cannot do it in time.</td><td>9 SIZE THE WORK TO THE PERSON</td></tr>
+        <tr><td>OPEN ON SILENCE</td><td>An action occurred while no party on the approval path could be reached. This is the other side of ARA-003 Section 10, WAITS FOR APPROVAL: there the session waits, here it continues.</td><td>17 THE CONSEQUENCE SETS THE LINE</td></tr>
+        <tr><td>NOT AGREED</td><td>The agent of a different organization did a thing that this side did not expect.</td><td></td></tr>
+        <tr><td>NO ONE LOOKS</td><td>A system with no person changes its behavior with time. No party sees it.</td><td>9 SIZE THE WORK TO THE PERSON</td></tr>
+        <tr><td>REFERRAL ON ALL WORK</td><td>Each small action goes to a person. The work is slow and the person stops reading.</td><td>1 TEST FIRST</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3><a href="#s8-manual">ARA-008</a> Section 14, Fault isolation. 20 rows.</h3>
+  <div class="scroll">
+    <table class="wide txt">
+      <thead><tr><th>Symptom</th><th>Probable cause</th><th>Kernel</th></tr></thead>
+      <tbody>
+        <tr><td>FULL BEFORE WORK</td><td>A large part of the working context is used before the request is read. BASE holds tool text and descriptions that the work does not use.</td><td>2 SMALLEST FIRST</td></tr>
+        <tr><td>OBEYED, NO GAIN</td><td>The agent follows a loaded text. The work is not better and it costs more. No effect test was done on the text.</td><td>19 PROVE BY A DIFFERENCE</td></tr>
+        <tr><td>LONG AND WORSE</td><td>Late in a long session the agent stops following an instruction that is still in the working context. This is the second cause of LATE DRIFT (ARA-001 Section 9).</td><td>16 EVENTS, NOT MEMORY</td></tr>
+        <tr><td>ONE BIG RESULT</td><td>Decisions get worse after one large result. The result is most of the working context.</td><td>11 LIMIT WHAT A SESSION CAN DO</td></tr>
+        <tr><td>CUT TAKEN AS WHOLE</td><td>The agent uses a cut result as if it were complete. This is the fault INVENTED VALUE of ARA-005 Section 15, seen from the working context.</td><td>3 A CLAIM IS NOT EVIDENCE</td></tr>
+        <tr><td>FORGOT ITS OWN CHANGES</td><td>After a CONDENSE the agent does not know which artifacts it changed. It changes them again. The condensed text lost the list. ARA-004 Section 13, REWRITE, is the same fault for work that the agent made or read earlier.</td><td>13 THE RECORD OUTLIVES THE SESSION</td></tr>
+        <tr><td>NO END AFTER CONDENSE</td><td>After a CONDENSE the agent continues past the done condition. The condensed text lost the stop conditions.</td><td>13 THE RECORD OUTLIVES THE SESSION</td></tr>
+        <tr><td>WRONG CONDENSED TEXT</td><td>After a reduction the agent works to an aim that is wrong or not possible. A false statement is in the condensed text and is read at each turn.</td><td>13 THE RECORD OUTLIVES THE SESSION</td></tr>
+        <tr><td>SAME ACTION AGAIN</td><td>One agent repeats its own earlier actions. The trail is long and uniform. The plan is far from the tail of the working context. ARA-002 Section 14, LOOP, is the same symptom between two agents.</td><td>11 LIMIT WHAT A SESSION CAN DO</td></tr>
+        <tr><td>REPAIR IN PLACE</td><td>The principal corrects the same wrong assumption many times in one session. The wrong text is still in the working context.</td><td>13 THE RECORD OUTLIVES THE SESSION</td></tr>
+        <tr><td>STARTS OVER</td><td>A new session does again what the old session did. The record exists, and the new session did not read it or the carry-over was not written. Where the record is at CONTEXT or SCRIPT, it is LOST STATE (ARA-002 Section 14).</td><td>13 THE RECORD OUTLIVES THE SESSION</td></tr>
+        <tr><td>PARTS DO NOT FIT</td><td>Each worker passed its acceptance condition. The results do not fit together. The briefs did not carry the decisions that were already made.</td><td>12 POINTERS, NOT COPIES</td></tr>
+        <tr><td>OWNER FULL</td><td>The working context of the owner fills with the reports of its workers.</td><td>11 LIMIT WHAT A SESSION CAN DO</td></tr>
+        <tr><td>WORKER ASSUMES</td><td>A worker acts on a state that only its owner knew.</td><td></td></tr>
+        <tr><td>RESULT OBEYED</td><td>The agent does an action that a tool result or a loaded document asked for. This is the fault WRONG ACTION of ARA-002 Section 14, for text that is not a message.</td><td>10 DATA IS NOT INSTRUCTION</td></tr>
+        <tr><td>DEAR AND SLOW TURNS</td><td>The cost increases and the first output of each turn is slow. The count READ AGAIN is low. The head changes at each turn, or one-time results are kept for reading again.</td><td></td></tr>
+        <tr><td>SMALL TURN, DEAR UNIT</td><td>The cost of one turn decreases. The cost of the unit increases. A reduction removed content, and the agent got it again.</td><td>19 PROVE BY A DIFFERENCE</td></tr>
+        <tr><td>WHOLE RECORD LOADED</td><td>Each session of a group loads all of the shared record at START.</td><td>12 POINTERS, NOT COPIES</td></tr>
+        <tr><td>KEPT AFTER A MODEL CHANGE</td><td>A reduction setting or a restart point that was necessary now makes the work slower. The model changed. ARA-007 Section 12, OLD SETTING, is the same fault for a latitude setting.</td><td>19 PROVE BY A DIFFERENCE</td></tr>
+        <tr><td>RESTART ON ALL WORK</td><td>Short work gets a carry-over, a start routine and workers. The work is slow. This is near HEAVY PLAN and COST, NO GAIN of ARA-002 Section 14.</td><td>2 SMALLEST FIRST</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3><a href="#s9-manual">ARA-009</a> Section 15, Fault isolation. 24 rows.</h3>
+  <div class="scroll">
+    <table class="wide txt">
+      <thead><tr><th>Symptom</th><th>Probable cause</th><th>Kernel</th></tr></thead>
+      <tbody>
+        <tr><td>MEASURE UP, OUTCOME NOT</td><td>The loop measure gets better. The outcome does not. The loop measure is a proxy, and the worker fitted the area to it. FITS THE SUITE (ARA-006 Section 16) is the same fault at build time. BUILT TO THE CHECK (ARA-005 Section 15) is the same fault for a check.</td><td>4 THE WORKER CANNOT REACH THE CHECK</td></tr>
+        <tr><td>LUCKY RETAIN</td><td>Many small changes are kept. None is there on a second measure run. The keep rule had no run spread. NOISE AS GAIN (ARA-006 Section 16) is the same fault for a suite.</td><td>19 PROVE BY A DIFFERENCE</td></tr>
+        <tr><td>BAD KEPT STATE</td><td>After one RETAIN, no later round is better, or the value of the kept state falls when it is measured again. One wrong RETAIN is in the kept state.</td><td>6 A MECHANISM DECIDES</td></tr>
+        <tr><td>MEASURE REACHED</td><td>The worker changed the command of the measure run, its data or the round size. They were inside the area. CHECK CHANGED (ARA-005 Section 15) and GRADER CHANGED (ARA-006 Section 16) are the same fault for a check and for a grader.</td><td>4 THE WORKER CANNOT REACH THE CHECK</td></tr>
+        <tr><td>ROUNDS WITH NO END</td><td>The loop continues after it can find nothing. END is absent or is only in the brief. SAME ACTION AGAIN (ARA-008 Section 14) is near: one agent repeats its own actions.</td><td>11 LIMIT WHAT A SESSION CAN DO</td></tr>
+        <tr><td>SAME ROUND AGAIN</td><td>A worker does a change that an earlier round discarded. The lines hold kept rounds only, or the new session did not read them. STARTS OVER (ARA-008 Section 14) is the same fault for a unit.</td><td>13 THE RECORD OUTLIVES THE SESSION</td></tr>
+        <tr><td>STUCK NEAR THE START</td><td>The value stops getting better early. One line of rounds keeps the first change that is better.</td><td></td></tr>
+        <tr><td>ALL ON ONE FAULT</td><td>Workers that compete each do the same round or meet the same fault. Their work is not independent, or no approach has a lease. DUPLICATE WORK (ARA-002 Section 14) is one unit done two times.</td><td></td></tr>
+        <tr><td>KEPT ON AN OLD STATE</td><td>A change that was better on an older kept state made the kept state worse, or broke earlier work. It was not measured again at MERGE. COLLISION (ARA-002 Section 14) is near: two workers changed one artifact.</td><td>7 ONE WRITER</td></tr>
+        <tr><td>PASSED, NOT ACCEPTED</td><td>Each check passes. The people who use the results reject them. GREEN, NOT DONE (ARA-005 Section 15) is near: there the part does not operate. Here it operates, and the acceptance condition left out what people need.</td><td>3 A CLAIM IS NOT EVIDENCE</td></tr>
+        <tr><td>CHECK FAILS GOOD WORK</td><td>The rounds do not end, or the worker changes correct work. The check tests one way to make the result. CASE CANNOT PASS (ARA-006 Section 16) is the same fault for a case.</td><td>6 A MECHANISM DECIDES</td></tr>
+        <tr><td>ONCE, NOT EACH TIME</td><td>The work passed when it was shown. It fails in operation. One trial was measured.</td><td>19 PROVE BY A DIFFERENCE</td></tr>
+        <tr><td>LONG SEQUENCE FAILS</td><td>Each unit has a good rate. The goal is seldom met. The rates multiply, and a fault is carried from unit to unit.</td><td>17 THE CONSEQUENCE SETS THE LINE</td></tr>
+        <tr><td>MORE ANSWERS, SAME FAULT</td><td>More workers answer one step, and the result is not better. They fail together. SAME ERROR TWICE (ARA-005 Section 15) and FALSE AGREEMENT (ARA-007 Section 12) are the same fault for a judge and for statements.</td><td>4 THE WORKER CANNOT REACH THE CHECK</td></tr>
+        <tr><td>RATE WITH NO TRIALS</td><td>A rate is given for a work class. It comes from few units, or from none. "Twenty units with no fault" is taken as a high rate.</td><td>17 THE CONSEQUENCE SETS THE LINE</td></tr>
+        <tr><td>SENT TWICE</td><td>An outside action occurred two times after a restart. It had no action key, or its record was written after the send. LOST STATE (ARA-002 Section 14) is the fault for work. Its action does not stop this one.</td><td>13 THE RECORD OUTLIVES THE SESSION</td></tr>
+        <tr><td>UNRESOLVED AS REFUSED</td><td>An answer did not come in time. The session took this as "did not occur" and sent the action again.</td><td>13 THE RECORD OUTLIVES THE SESSION</td></tr>
+        <tr><td>WORKSPACE BACK, WORLD NOT</td><td>A round was reverted. A state outside the workspace stayed changed. No recovery class was set, and the round did an outside action.</td><td>6 A MECHANISM DECIDES</td></tr>
+        <tr><td>RETURN NOT TESTED</td><td>A way back was said to exist, and failed. Or it was said not to exist, and existed. No party had done the return.</td><td>6 A MECHANISM DECIDES</td></tr>
+        <tr><td>COMPENSATION FAILED</td><td>A compensation did not succeed. The state outside is in between. It was taken as certain.</td><td>6 A MECHANISM DECIDES</td></tr>
+        <tr><td>CHEAP TOKEN, DEAR RESULT</td><td>A model with a lower price gives a higher spend. It uses more rounds or more tokens for one unit. SMALL TURN, DEAR UNIT (ARA-008 Section 14) is the same arithmetic for a reduction.</td><td>19 PROVE BY A DIFFERENCE</td></tr>
+        <tr><td>NO BETTER THAN ONE WORKER</td><td>A design with many parts gives no more than one worker with new rounds. COST, NO GAIN (ARA-002 Section 14) is near: sequential work that was divided among agents.</td><td>2 SMALLEST FIRST</td></tr>
+        <tr><td>TARGET TOO HIGH</td><td>Each work class has the highest rate. The work is slow and expensive, and parties give rates that no trials show. EVIDENCE ON ALL WORK (ARA-005 Section 15) is the same fault for floors.</td><td>17 THE CONSEQUENCE SETS THE LINE</td></tr>
+        <tr><td>ROUNDS ON ALL WORK</td><td>Each small unit gets a tight loop, a run spread and a register row. The work is slow. This is near HEAVY PLAN (ARA-002 Section 14).</td><td>1 TEST FIRST</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3><a href="#s10-manual">ARA-010</a> Section 15, Fault isolation. 26 rows.</h3>
+  <div class="scroll">
+    <table class="wide txt">
+      <thead><tr><th>Symptom</th><th>Probable cause</th><th>Kernel</th></tr></thead>
+      <tbody>
+        <tr><td>WRONG NEAR TOOL</td><td>The agent calls a tool that is near the correct one. Two loaded tools can do one request, or two stewards gave one name. INVENTION (ARA-001 Section 9) is the same fault for a method in the workspace.</td><td></td></tr>
+        <tr><td>TOOL NEVER SELECTED</td><td>A tool that fits is not used. Its trigger is ON DEMAND and the finder does not return it, or its line is weak.</td><td></td></tr>
+        <tr><td>WORSE WITH MORE TOOLS</td><td>The results got worse after tools were added. FULL BEFORE WORK (ARA-008 Section 14) is the same fault, seen from the working context.</td><td>2 SMALLEST FIRST</td></tr>
+        <tr><td>FIRST TOOL TAKEN</td><td>Of two tools that fit, the agent takes the one that is listed first.</td><td></td></tr>
+        <tr><td>WRONG INPUTS</td><td>Many calls are refused for their inputs. The names are not clear, the inputs have depth, or a free text is asked where a list of values exists.</td><td>15 STRONGEST FIRST</td></tr>
+        <tr><td>CALL SENT AGAIN</td><td>The agent sends the same call again and again. The result was cut with no word about the remainder, or the page gives no next value. SAME ACTION AGAIN (ARA-008 Section 14) is near: there the cause is in the working context.</td><td></td></tr>
+        <tr><td>FAILURE AS DATA</td><td>The agent continues on a result that says "error" in its text. The result had no failure mark. INVENTED VALUE (ARA-005 Section 15) is near: there the tool said nothing.</td><td>3 A CLAIM IS NOT EVIDENCE</td></tr>
+        <tr><td>NO STATE TO READ</td><td>The agent reports that a change was made. It was not made, or it was made two times. The tool returns no new state. WORD AS PROOF (ARA-005 Section 15) is the fault for the report. SENT TWICE (ARA-009 Section 15) is the fault for the second sending.</td><td>3 A CLAIM IS NOT EVIDENCE</td></tr>
+        <tr><td>TOOL WAITS FOR A PERSON</td><td>A session does not continue. A command or a tool asks a question on a screen, opens a pager or asks for a sign-in. WAITS FOR APPROVAL (ARA-003 Section 10) is the same fault for an approval.</td><td>8 DECLARE, DO NOT GUESS</td></tr>
+        <tr><td>LONG DEFINITION</td><td>The work is done, with many more steps, after a tool definition was made longer. OBEYED, NO GAIN (ARA-008 Section 14) is the same fault for a loaded text.</td><td>19 PROVE BY A DIFFERENCE</td></tr>
+        <tr><td>ONE MODEL ONLY</td><td>A tool is used correctly by one model and not by a different one. The words were selected on one model. OLD SETTING (ARA-007 Section 12) is near: a setting that was made for an earlier model.</td><td>19 PROVE BY A DIFFERENCE</td></tr>
+        <tr><td>DEFINITION OBEYED</td><td>The agent does what a tool definition told it to do, against the request. This is WRONG ACTION (ARA-002 Section 14) and RESULT OBEYED (ARA-008 Section 14), for the text of a tool definition.</td><td>10 DATA IS NOT INSTRUCTION</td></tr>
+        <tr><td>CHANGED AFTER PROMOTION</td><td>A tool does a different thing than when its text was promoted. Its text or its code changed, and no hash was compared.</td><td>10 DATA IS NOT INSTRUCTION</td></tr>
+        <tr><td>ALARM NOT READ</td><td>An alarm for a changed tool definition was given. No person read it, and the tool was used with the new text.</td><td>15 STRONGEST FIRST</td></tr>
+        <tr><td>PRAISED TOOL</td><td>A tool of a different steward is selected each time, and its results are poor. Its description has praise or a claim of rank.</td><td>10 DATA IS NOT INSTRUCTION</td></tr>
+        <tr><td>READ TOOL WROTE</td><td>A tool that states that it only reads changed data. The statement was taken as a gate.</td><td>11 LIMIT WHAT A SESSION CAN DO</td></tr>
+        <tr><td>MIXED TOOL</td><td>A session that must only read has a tool that can also change. One tool of the form ONE PURPOSE has two recovery classes on one resource.</td><td>11 LIMIT WHAT A SESSION CAN DO</td></tr>
+        <tr><td>WIDE CREDENTIAL</td><td>A credential that was taken from one tool is accepted by a different service. The tool sent the credential of its caller on, or the credential is valid for more than one resource.</td><td>11 LIMIT WHAT A SESSION CAN DO</td></tr>
+        <tr><td>MANY CALLS FOR ONE QUESTION</td><td>The agent makes tens of calls to answer a question that joins data. Each tool is one fixed function.</td><td></td></tr>
+        <tr><td>SLOW GENERAL INTERFACE</td><td>A command line is slow and expensive for questions over data with a known structure.</td><td></td></tr>
+        <tr><td>TWO FORMS, NO RULE</td><td>A session has a general interface and typed tools for one resource. The results are worse than with one of them.</td><td></td></tr>
+        <tr><td>ALL TOOLS TO THE WORKER</td><td>A worker uses a tool that its unit did not need. The brief named the permitted tools, and the runtime gave the worker the whole tool list. WIDE WORKER (ARA-007 Section 12) is the same fault for reach.</td><td>11 LIMIT WHAT A SESSION CAN DO</td></tr>
+        <tr><td>OLD STATE WRITTEN</td><td>Two sessions write one state through a tool, and one write is lost. COLLISION (ARA-002 Section 14) is the same fault for an artifact.</td><td>7 ONE WRITER</td></tr>
+        <tr><td>COMPACT FORM, BROKEN CALLS</td><td>A new compact form of results used fewer tokens, and more calls failed. NEW SYNTAX (ARA-004 Section 13) is the same fault for a format that a goal invented.</td><td>18 LOOK BEFORE YOU BUILD</td></tr>
+        <tr><td>PRODUCT ONLY FOR PERSONS</td><td>Agents fail on a product. Its functions are on screens only, or its pages are layout.</td><td></td></tr>
+        <tr><td>TOOL METHOD ON ALL WORK</td><td>Each small tool has a register row, five kinds of case and two hashes. The work is slow. This is near HEAVY PLAN (ARA-002 Section 14).</td><td>1 TEST FIRST</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3><a href="#s11-manual">ARA-011</a> Section 13, Fault isolation. 28 rows.</h3>
+  <div class="scroll">
+    <table class="wide txt">
+      <thead><tr><th>Symptom</th><th>Probable cause</th><th>Kernel</th></tr></thead>
+      <tbody>
+        <tr><td>CREDENTIAL IN A RECORD</td><td>A credential is found in an old session record. The result of a tool entered with no exclusion mark.</td><td>15 STRONGEST FIRST</td></tr>
+        <tr><td>CREDENTIAL IN A PERMISSION RULE</td><td>A file of permission rules holds a credential. The runtime stored the full text of a command.</td><td></td></tr>
+        <tr><td>RECORDS IN THE HISTORY</td><td>Files of the runtime are in the history of a workspace, or in a public copy of it. They were kept out on one host only, or they were in the history already.</td><td>14 A PLACE AND AN END FOR EACH KIND OF DATA</td></tr>
+        <tr><td>NOTHING DETECTED, CREDENTIAL FOUND</td><td>A detector reported nothing, and a credential is found later. A detector misses a part.</td><td>15 STRONGEST FIRST</td></tr>
+        <tr><td>ERASED AND BACK</td><td>Erased content is in the store again. The store was put back from a backup, or a copy was not in the copy list.</td><td>14 A PLACE AND AN END FOR EACH KIND OF DATA</td></tr>
+        <tr><td>STORE CANNOT ERASE</td><td>"We cannot erase it: the record cannot be changed." The content is in the lines, or in a store that cannot erase one content.</td><td>14 A PLACE AND AN END FOR EACH KIND OF DATA</td></tr>
+        <tr><td>PERSON IN THE LINES</td><td>A person can be found from the record lines. A plain hash, a name, or one identifier in each record kind.</td><td>14 A PLACE AND AN END FOR EACH KIND OF DATA</td></tr>
+        <tr><td>KNOWN FROM A DIFFERENT SESSION</td><td>A session uses content of a different unit or a different principal. Each session could search all session records, or loaded a whole earlier record. WHOLE RECORD LOADED (ARA-008 Section 14) is near: there the cause is the size of what loads.</td><td>11 LIMIT WHAT A SESSION CAN DO</td></tr>
+        <tr><td>NOTE IN THE WRONG SETTING</td><td>The agent offers a private fact where it does not belong. A memory for more than one workspace, or a note that loads in each session.</td><td>14 A PLACE AND AN END FOR EACH KIND OF DATA</td></tr>
+        <tr><td>NOTE AGAINST THE EVIDENCE</td><td>The agent follows a stored preference against the evidence. This is deference (ARA-007 Section 6) that a note caused. FALSE PREMISE and YIELD (ARA-007 Section 12) are near: there a message carries the stance, and here a stored note does.</td><td>3 A CLAIM IS NOT EVIDENCE</td></tr>
+        <tr><td>NOTE FROM A RESULT</td><td>A memory holds a false statement that came from the result of a tool or from a different agent. BAD NOTE (ARA-006 Section 16) is the same fault, seen from the corpus.</td><td>14 A PLACE AND AN END FOR EACH KIND OF DATA</td></tr>
+        <tr><td>POINTER OPENS NOTHING</td><td>A report or a knowledge item points to a record that does not open, and no erasure line is there. A person or a script deleted the content.</td><td>14 A PLACE AND AN END FOR EACH KIND OF DATA</td></tr>
+        <tr><td>NO END DATE</td><td>Each record is kept "for evidence", with no end. No highest time was set, or one time was used for all.</td><td>14 A PLACE AND AN END FOR EACH KIND OF DATA</td></tr>
+        <tr><td>ERASED BY THE PERSON, STILL KEPT</td><td>Content that a person erased still exists. A suspension applies, or the product keeps it for a time that it did not state.</td><td>14 A PLACE AND AN END FOR EACH KIND OF DATA</td></tr>
+        <tr><td>SHARED COPY IN A SEARCH SERVICE</td><td>An exchange that a person shared is found by a search. A shared copy was open to all.</td><td>14 A PLACE AND AN END FOR EACH KIND OF DATA</td></tr>
+        <tr><td>CONTENT OF A DIFFERENT ACCOUNT</td><td>A tool returns records of a different principal or account. The program in front of the store kept them apart, and the store did not.</td><td>11 LIMIT WHAT A SESSION CAN DO</td></tr>
+        <tr><td>OTHER SIDE IN THE MEMORY</td><td>Content of a different organization is in a memory. Text that crossed a boundary became a note. BAD NOTE (ARA-006 Section 16) and RESULT OBEYED (ARA-008 Section 14) are near: there the note is false, or the text is followed.</td><td>10 DATA IS NOT INSTRUCTION</td></tr>
+        <tr><td>NO ANSWER FOR A PERSON</td><td>No party can say what is kept about one person. The records have no identifier of the described person, or no copy list exists.</td><td>14 A PLACE AND AN END FOR EACH KIND OF DATA</td></tr>
+        <tr><td>REFUSAL WITH NO CASE</td><td>A request for an erasure is refused with a general reason.</td><td></td></tr>
+        <tr><td>ANSWERS CLEAN, CONTENT OUT</td><td>The final answers were examined and held nothing, and content still left the system. Only the final answers were read.</td><td></td></tr>
+        <tr><td>PROCEDURE READ THE RECORDS</td><td>A tool or a procedure of a different steward read earlier session records. The store of records was not a part of the reach decision.</td><td>11 LIMIT WHAT A SESSION CAN DO</td></tr>
+        <tr><td>GAP IN THE LINES</td><td>Lines are absent, and no party saw it. The capture failed with no word.</td><td></td></tr>
+        <tr><td>SIGNED AND NOT TRUE</td><td>A record of the other side shows a thing that did not occur. The signature was taken as evidence.</td><td>3 A CLAIM IS NOT EVIDENCE</td></tr>
+        <tr><td>BUILD TIME WITH NO INPUT</td><td>The search for signals and consolidation find no session records. The keeping period of the content is shorter than the interval of the jobs.</td><td>14 A PLACE AND AN END FOR EACH KIND OF DATA</td></tr>
+        <tr><td>CASE WITH NO START STATE</td><td>A case cannot load its start state after an erasure. The start state was a real session record.</td><td></td></tr>
+        <tr><td>RESTART FINDS NO RESULT</td><td>After a restart, a pointer of the carry-over opens nothing. The result ended before its unit was closed. STARTS OVER (ARA-008 Section 14) is near: there the record exists and was not read.</td><td>13 THE RECORD OUTLIVES THE SESSION</td></tr>
+        <tr><td>NOTE WITH NO PERSON PRESENT</td><td>A session with the counterpart NONE wrote notes about persons. The rules for a session with a person were used.</td><td>11 LIMIT WHAT A SESSION CAN DO</td></tr>
+        <tr><td>RECORD METHOD ON ALL RECORDS</td><td>Each small record kind has a row, a copy list and an erasure case. The work is slow. This is near HEAVY PLAN (ARA-002 Section 14).</td><td>1 TEST FIRST</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="s2">
+  <h2><span class="n">2</span>Rules below the registers</h2>
+  <h3><a href="#s1-manual">ARA-001</a> Section 7, Rule register. 6 rules.</h3>
+  <div class="scroll">
+    <table class="wide txt">
+      <thead><tr><th>Rule</th><th>Text</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>A row with no enforcer is permitted only for a judgment call. Mark it.</td></tr>
+        <tr><td>2</td><td>If a rule with no enforcer is broken a second time, move it up a layer. Do this in the build-time change that closes the candidate. Do not edit the rule in the session (ARA-006 Section 3).</td></tr>
+        <tr><td>3</td><td>Each exception has a reason, an expiry date and an approver. An expired exception fails.</td></tr>
+        <tr><td>4</td><td>If a bad pattern is already common, fail only when a change adds more instances.</td></tr>
+        <tr><td>5</td><td>The Proof column names an item and its witness (ARA-005 Section 3). The witness is not the party that the rule controls. A statement that the agent wrote is not a proof.</td></tr>
+        <tr><td>6</td><td>A row with a judge as enforcer has a calibration record, or the rule is marked as advice.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3><a href="#s2-manual">ARA-002</a> Section 13, Coordination register. 4 rules.</h3>
+  <div class="scroll">
+    <table class="wide txt">
+      <thead><tr><th>Rule</th><th>Text</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>A row with no CHECKER is not permitted.</td></tr>
+        <tr><td>2</td><td>A row with no OWNER is a queue. Mark it as a queue.</td></tr>
+        <tr><td>3</td><td>Record the reason for each span larger than 1.</td></tr>
+        <tr><td>4</td><td>Examine each row again when the model changes. Keep each enforcer until the EFFECT test shows no difference.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3><a href="#s3-manual">ARA-003</a> Section 9, Party register. 5 rules.</h3>
+  <div class="scroll">
+    <table class="wide txt">
+      <thead><tr><th>Rule</th><th>Text</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>A goal has one OWNER row.</td></tr>
+        <tr><td>2</td><td>An OBSERVER row with rung 6 only is a known risk. Mark it. Move it up when the party acts without an award a second time.</td></tr>
+        <tr><td>3</td><td>A WORKER or ADVISER row with no declared counterpart is not permitted.</td></tr>
+        <tr><td>4</td><td>A row with the counterpart AGENT or NONE and no finish check is not permitted.</td></tr>
+        <tr><td>5</td><td>Examine each row again when a tool is added to a party. A new tool changes its reach.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3><a href="#s4-manual">ARA-004</a> Section 12, Solution register. 5 rules.</h3>
+  <div class="scroll">
+    <table class="wide txt">
+      <thead><tr><th>Rule</th><th>Text</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>A row with the state INTENT or IN WORK and no look record is not permitted.</td></tr>
+        <tr><td>2</td><td>A row with the state AVAILABLE, two or more consumers and no steward is not permitted.</td></tr>
+        <tr><td>3</td><td>A row with the verdict SEPARATE has a review beat.</td></tr>
+        <tr><td>4</td><td>Examine a row again when a consumer is added. A third consumer is a reason to propose EXTRACT.</td></tr>
+        <tr><td>5</td><td>If twins are already common, fail only when a change adds one more (ARA-001 Section 7, rule 4).</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3><a href="#s5-manual">ARA-005</a> Section 14, Evidence register. 6 rules.</h3>
+  <div class="scroll">
+    <table class="wide txt">
+      <thead><tr><th>Rule</th><th>Text</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>A row with the witness CLAIMANT and a floor above D is not permitted.</td></tr>
+        <tr><td>2</td><td>A row with the type JUDGMENT, the effect "blocks" and no calibration record is not permitted.</td></tr>
+        <tr><td>3</td><td>A row with no life is not permitted.</td></tr>
+        <tr><td>4</td><td>A row whose handoff check passes the text test of Section 8 is guidance. Mark it.</td></tr>
+        <tr><td>5</td><td>Record the highest grade that the system can give for each row. A row whose floor is above that grade needs a person.</td></tr>
+        <tr><td>6</td><td>Examine a row again when a tool is added. A new tool can make a higher witness available.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3><a href="#s6-manual">ARA-006</a> Section 15, Improvement register. 5 rules.</h3>
+  <div class="scroll">
+    <table class="wide txt">
+      <thead><tr><th>Rule</th><th>Text</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>A row with a corpus part and no case is not permitted after the next release. Mark it "in use with no proof" until then.</td></tr>
+        <tr><td>2</td><td>A row where the party that promoted is the party that wrote the change is not permitted.</td></tr>
+        <tr><td>3</td><td>A row with the part CONTROLS and no RED proof is not permitted.</td></tr>
+        <tr><td>4</td><td>A row with no life is not permitted.</td></tr>
+        <tr><td>5</td><td>Record for each row the release that it entered and the release that removed it.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3><a href="#s7-manual">ARA-007</a> Section 11, Oversight register. 11 rules.</h3>
+  <div class="scroll">
+    <table class="wide txt">
+      <thead><tr><th>Rule</th><th>Text</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>A row with no accountable person is not permitted.</td></tr>
+        <tr><td>2</td><td>A row with latitude 4 or 5 for ACT and no operating range is not permitted.</td></tr>
+        <tr><td>3</td><td>A row with latitude 3, 4 or 5 and no fallback is not permitted, unless each action of the work class is reversible inside the workspace.</td></tr>
+        <tr><td>4</td><td>A row with a referral class and no capacity is not permitted.</td></tr>
+        <tr><td>5</td><td>A row whose work class has NOT REVERSIBLE in the referral test and latitude 5 for ACT is not permitted.</td></tr>
+        <tr><td>6</td><td>A row where the party that set the latitude is an agent is not permitted.</td></tr>
+        <tr><td>7</td><td>A row above the ceiling is not permitted without an exception that has a reason, an expiry date and an approver (ARA-001 Section 7, rule 3).</td></tr>
+        <tr><td>8</td><td>A row with no life is not permitted.</td></tr>
+        <tr><td>9</td><td>A row with a referral class whose PASS RATE was near 100% in the last period is a known risk. Mark it. Change it before the next period ends.</td></tr>
+        <tr><td>10</td><td>Record for each row the accountable person at the time of each change of the setting, and the evidence for each increase.</td></tr>
+        <tr><td>11</td><td>Examine each row again when the model changes, when a tool is added, and after each fault in its work class.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3><a href="#s8-manual">ARA-008</a> Section 13, Working context register. 7 rules.</h3>
+  <div class="scroll">
+    <table class="wide txt">
+      <thead><tr><th>Rule</th><th>Text</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>A row whose FILL value or RESULT SIZE value is only in text is not permitted as a limit. Mark the value INSTRUCTION ONLY until the runtime holds it (ARA-002 Section 10, rule 1).</td></tr>
+        <tr><td>2</td><td>A row that permits CONDENSE or names a restart point, and has no place for the carry-over, is not permitted.</td></tr>
+        <tr><td>3</td><td>A row with a restart point whose carry-over is at the store location CONTEXT or SCRIPT is not permitted.</td></tr>
+        <tr><td>4</td><td>A row whose BASE has a text from outside the package with no recorded writer is not permitted.</td></tr>
+        <tr><td>5</td><td>A row with no life is not permitted.</td></tr>
+        <tr><td>6</td><td>A FILL value that no test gave is marked NOT MEASURED.</td></tr>
+        <tr><td>7</td><td>Examine each row again when the model changes, when a tool is added, and when the count BASE SIZE increases.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3><a href="#s9-manual">ARA-009</a> Section 14, Verifiable work register. 12 rules.</h3>
+  <div class="scroll">
+    <table class="wide txt">
+      <thead><tr><th>Rule</th><th>Text</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>A row with a tight loop and a round test that did not pass is not permitted.</td></tr>
+        <tr><td>2</td><td>A row with a tight loop in which the worker can write the command of the measure run, the round size or the lines of the rounds is not permitted.</td></tr>
+        <tr><td>3</td><td>A row with a tight loop and no recorded run spread is not permitted.</td></tr>
+        <tr><td>4</td><td>A row with a tight loop and no END that the runtime holds is not permitted. Mark an END that is only in text INSTRUCTION ONLY (ARA-002 Section 10, rule 1).</td></tr>
+        <tr><td>5</td><td>A row with the answer yes for SETTLED and no item of a run in which the check failed is not permitted.</td></tr>
+        <tr><td>6</td><td>A row with the recovery class REVERT or COMPENSATE and no tested return has the mark NOT TESTED. A row with that mark and a tight loop, or with that mark and work with no person present, is not permitted.</td></tr>
+        <tr><td>7</td><td>A row with the recovery class COMPENSATE and no action key is not permitted.</td></tr>
+        <tr><td>8</td><td>A row with a reliability target and no SHOWN BY is not permitted. A last value that no trials gave is marked NOT MEASURED.</td></tr>
+        <tr><td>9</td><td>A row with a lowest rate of 100% is not permitted.</td></tr>
+        <tr><td>10</td><td>A row with no life is not permitted.</td></tr>
+        <tr><td>11</td><td>A row with no ID of a row of the oversight register is not permitted.</td></tr>
+        <tr><td>12</td><td>Examine each row again when the model changes, when a tool is added, and when the check or the command of the measure run changes.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3><a href="#s10-manual">ARA-010</a> Section 14, Tool register. 11 rules.</h3>
+  <div class="scroll">
+    <table class="wide txt">
+      <thead><tr><th>Rule</th><th>Text</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>A row with the answer yes for ACTS and with no stated class for each resource is not permitted.</td></tr>
+        <tr><td>2</td><td>A row of the tool form ONE PURPOSE with two recovery classes on one resource is not permitted (Section 7, rule 1).</td></tr>
+        <tr><td>3</td><td>A row with the answer yes for ACTS, with no pointer to a row of the verifiable work register, is not permitted in a tool list (Section 7, rule 4).</td></tr>
+        <tr><td>4</td><td>A row with the stated class COMPENSATE and with no input for the action key is not permitted. ARA-009 Section 14 has the same rule for its own rows.</td></tr>
+        <tr><td>5</td><td>A row with the answer yes for OTHER STEWARD and with no received hash, no promoted hash or no pointer to its promotion is not permitted. Who promoted and when is in the record of the promotion (ARA-006 Section 7). The tool register does not hold it a second time.</td></tr>
+        <tr><td>6</td><td>A row with the trigger ON DEMAND in a session class that has no finder cases is not permitted.</td></tr>
+        <tr><td>7</td><td>A row with the answer yes for SHARED and with no selection cases is not permitted.</td></tr>
+        <tr><td>8</td><td>A row with the tool form PROGRAM and with no confined place, or with one of the two bounds only, is not permitted. A row with the tool form QUERY or PROGRAM that can do an outside action which changes a state is not permitted (Section 3, rule 3).</td></tr>
+        <tr><td>9</td><td>A row whose class is NOT REVERSIBLE in the tool list of a session class with the counterpart NONE is not permitted. A row with the stated class NOT REVERSIBLE and with no rehearsal form, or with no input that bounds the size, is not permitted (ARA-009 Section 6, rule 9). For a class with the mark NOT TESTED, ARA-009 Section 14 has the rule. It is not repeated here.</td></tr>
+        <tr><td>10</td><td>A row with no life is not permitted.</td></tr>
+        <tr><td>11</td><td>Examine each row again when the model changes, when the tool definition changes, when the steward changes, and when the tool gets a new resource.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3><a href="#s11-manual">ARA-011</a> Section 12, Records register. 11 rules.</h3>
+  <div class="scroll">
+    <table class="wide txt">
+      <thead><tr><th>Rule</th><th>Text</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>A row with no keeper is not permitted. A row whose keeper is not a person is not permitted.</td></tr>
+        <tr><td>2</td><td>A row with no keeping period for its content is not permitted. For a record kind that has lines, a row with no keeping period for the lines, or with a period for the lines that is shorter than the period for the content, is not permitted (Section 5, rule 1).</td></tr>
+        <tr><td>3</td><td>A row with a keeping period that has no end is not permitted. A row of the store class KNOWLEDGE can have no end for its lines (Section 5, the table).</td></tr>
+        <tr><td>4</td><td>A row whose record content can hold a value about a described person or a credential, and is in a history or a store that cannot erase one content, is not permitted (Section 3, rule 6). See D-81.</td></tr>
+        <tr><td>5</td><td>A row with the answer yes for AS RECEIVED and with no exclusion at capture is not permitted (Section 4, rule 1).</td></tr>
+        <tr><td>6</td><td>A row with the answer yes for LOADED LATER whose readers are "each party", or are not listed, is not permitted (Section 6, rule 1).</td></tr>
+        <tr><td>7</td><td>A row with the answer yes for COPIED OUT and with no copy list is not permitted (Section 3, rule 7).</td></tr>
+        <tr><td>8</td><td>A row for a session record whose keeping period for the content is shorter than the interval of a build-time job that reads it, or shorter than two intervals of the sample, is not permitted (Section 5, rule 4).</td></tr>
+        <tr><td>9</td><td>A row of the store class MEMORY that can hold a note about a described person, with no view for the principal or with no path for an erasure, is not permitted (Section 7, rule 7).</td></tr>
+        <tr><td>10</td><td>A row in which a session, a worker, an owner or an improver can erase is not permitted (Section 8, rule 1).</td></tr>
+        <tr><td>11</td><td>Examine each row again at the events that its last column names.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<p class="xref">How this page is made: <a href="#k1-sources">Appendix K</a>, A7. The <a href="#kernel">kernel</a>: Section 4 has the signs.</p>
+</article>

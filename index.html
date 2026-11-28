@@ -124,7 +124,7 @@ pre.raw{margin:0;background:var(--panel);border:1px solid var(--line);padding:14
       <div class="t">Agent Rule Architecture</div>
     </div>
     <nav id="nav"></nav>
-    <div class="rail-foot">Issue 7: issue 2, the seventh pass, the eighth pass, the ninth pass, the tenth pass and the eleventh pass. Start with "Read first". The glossary holds the one definition of each term. Each manual builds on the ones above it. Raw transcripts are plain text for loading into a new session. They keep the words of their session.</div>
+    <div class="rail-foot">Issue 8: issue 2, the seventh pass, the eighth pass, the ninth pass, the tenth pass, the eleventh pass and the kernel pass. Start with the kernel. It is reading levels 0 and 1. The manuals and the other front pages are level 2, the detail: open them when the kernel names a section. Each Appendix A, transcript and report is level 3, the sources. Then "Read first". The glossary holds the one definition of each term. Each manual builds on the ones above it. Raw transcripts are plain text for loading into a new session. They keep the words of their session.</div>
   </aside>
   <div class="view">
     <div class="topbar"><button class="btn" id="menuBtn" type="button" aria-controls="rail" aria-expanded="false">Menu</button><span class="cur" id="cur"></span></div>
@@ -134,80 +134,88 @@ pre.raw{margin:0;background:var(--panel);border:1px solid var(--line);padding:14
 <script>
 /* To add a session: put its files under sessions/sN/ and add one entry here. */
 var LIBRARY = [
-  { n: 0, head: "Start here", title: "One view of the eleven manuals", date: "2026-11-27", items: [
+  { n: 0, head: "Start here", title: "The kernel, and one view of the eleven manuals", date: "2026-11-28", items: [
+    { id: "kernel", code: "K", label: "Kernel · Start here", src: "front/kernel.html", kind: "html" },
+    { id: "kernel-text", code: "K0", label: "Appendix K0 · Kernel as plain text", src: "front/KERNEL.md", kind: "raw" },
+    { id: "symptoms", code: "S", label: "Symptom index · Each fault row and each register rule", src: "front/symptoms.html", kind: "html" },
+    { id: "symptoms-text", code: "S0", label: "Appendix S0 · Symptom index as plain text", src: "front/SYMPTOMS.md", kind: "raw" },
     { id: "read-first", code: "R", label: "Read first · How to read and use", src: "front/read.html", kind: "html" },
     { id: "glossary", code: "G", label: "Glossary · Terms and definitions", src: "front/glossary.html", kind: "html" },
     { id: "unified-view", code: "U", label: "Unified view · The architecture on one page", src: "front/unified.html", kind: "html" },
     { id: "resolution-log", code: "L", label: "Resolution log · What issue 2 and later passes changed", src: "front/log.html", kind: "html" },
     { id: "glossary-text", code: "T", label: "Appendix G · Glossary as plain text", src: "front/GLOSSARY.md", kind: "raw" }
   ]},
-  { n: 1, title: "First pass: rule placement", date: "2026-11-26", items: [
+  { n: 0, head: "Kernel pass", title: "Appendices of the kernel", date: "2026-11-28", items: [
+    { id: "k1-sources", code: "A", label: "Appendix K · Basis, mapping and open items", src: "sessions/k1/sources.html", kind: "html" },
+    { id: "k1-transcript", code: "B", label: "Appendix KB · Session record", src: "sessions/k1/transcript.md", kind: "raw" }
+  ]},
+  { n: 1, head: "Detail · Session 1", title: "First pass: rule placement", date: "2026-11-26", items: [
     { id: "s1-manual", code: "M", label: "ARA-001 Manual", src: "sessions/s1/manual.html", kind: "html" },
     { id: "s1-sources", code: "A", label: "Appendix A · Sources and open items", src: "sessions/s1/sources.html", kind: "html" },
     { id: "s1-transcript", code: "B", label: "Appendix B · Session transcript", src: "sessions/s1/transcript.md", kind: "raw" }
   ]},
-  { n: 2, title: "Second pass: coordination and orchestration", date: "2026-11-27", items: [
+  { n: 2, head: "Detail · Session 2", title: "Second pass: coordination and orchestration", date: "2026-11-27", items: [
     { id: "s2-manual", code: "M", label: "ARA-002 Manual", src: "sessions/s2/manual.html", kind: "html" },
     { id: "s2-sources", code: "A", label: "Appendix A · Sources and open items", src: "sessions/s2/sources.html", kind: "html" },
     { id: "s2-transcript", code: "B", label: "Appendix B · Session transcript", src: "sessions/s2/transcript.md", kind: "raw" },
     { id: "s2-report", code: "C", label: "Appendix C · Research report (names products)", src: "sessions/s2/report.md", kind: "raw" }
   ]},
-  { n: 3, title: "Third pass: standing, counterpart, reach and view", date: "2026-11-27", items: [
+  { n: 3, head: "Detail · Session 3", title: "Third pass: standing, counterpart, reach and view", date: "2026-11-27", items: [
     { id: "s3-manual", code: "M", label: "ARA-003 Manual", src: "sessions/s3/manual.html", kind: "html" },
     { id: "s3-sources", code: "A", label: "Appendix A · Sources and open items", src: "sessions/s3/sources.html", kind: "html" },
     { id: "s3-transcript", code: "B", label: "Appendix B · Session transcript", src: "sessions/s3/transcript.md", kind: "raw" },
     { id: "s3-report", code: "C", label: "Appendix C · Research report (names products)", src: "sessions/s3/report.md", kind: "raw" }
   ]},
-  { n: 4, title: "Fourth pass: prior art, overlap and convergence", date: "2026-11-27", items: [
+  { n: 4, head: "Detail · Session 4", title: "Fourth pass: prior art, overlap and convergence", date: "2026-11-27", items: [
     { id: "s4-manual", code: "M", label: "ARA-004 Manual", src: "sessions/s4/manual.html", kind: "html" },
     { id: "s4-sources", code: "A", label: "Appendix A · Sources and open items", src: "sessions/s4/sources.html", kind: "html" },
     { id: "s4-transcript", code: "B", label: "Appendix B · Session transcript", src: "sessions/s4/transcript.md", kind: "raw" },
     { id: "s4-report", code: "C", label: "Appendix C · Research report (names products)", src: "sessions/s4/report.md", kind: "raw" }
   ]},
-  { n: 5, title: "Fifth pass: evidence, citation and trust", date: "2026-11-27", items: [
+  { n: 5, head: "Detail · Session 5", title: "Fifth pass: evidence, citation and trust", date: "2026-11-27", items: [
     { id: "s5-manual", code: "M", label: "ARA-005 Manual", src: "sessions/s5/manual.html", kind: "html" },
     { id: "s5-sources", code: "A", label: "Appendix A · Sources and open items", src: "sessions/s5/sources.html", kind: "html" },
     { id: "s5-transcript", code: "B", label: "Appendix B · Session transcript", src: "sessions/s5/transcript.md", kind: "raw" },
     { id: "s5-report", code: "C", label: "Appendix C · Research report 1: citations and the common layer (names products)", src: "sessions/s5/report.md", kind: "raw" },
     { id: "s5-report2", code: "D", label: "Appendix D · Research report 2: trust in evidence (names products)", src: "sessions/s5/report2.md", kind: "raw" }
   ]},
-  { n: 6, title: "Sixth pass: improvement, cases and the corpus", date: "2026-11-27", items: [
+  { n: 6, head: "Detail · Session 6", title: "Sixth pass: improvement, cases and the corpus", date: "2026-11-27", items: [
     { id: "s6-manual", code: "M", label: "ARA-006 Manual", src: "sessions/s6/manual.html", kind: "html" },
     { id: "s6-sources", code: "A", label: "Appendix A · Sources and open items", src: "sessions/s6/sources.html", kind: "html" },
     { id: "s6-transcript", code: "B", label: "Appendix B · Session transcript", src: "sessions/s6/transcript.md", kind: "raw" },
     { id: "s6-report", code: "C", label: "Appendix C · Research report (names products)", src: "sessions/s6/report.md", kind: "raw" }
   ]},
-  { n: 7, title: "Seventh pass: the person", date: "2026-11-27", items: [
+  { n: 7, head: "Detail · Session 7", title: "Seventh pass: the person", date: "2026-11-27", items: [
     { id: "s7-manual", code: "M", label: "ARA-007 Manual", src: "sessions/s7/manual.html", kind: "html" },
     { id: "s7-sources", code: "A", label: "Appendix A · Sources and open items", src: "sessions/s7/sources.html", kind: "html" },
     { id: "s7-transcript", code: "B", label: "Appendix B · Session transcript", src: "sessions/s7/transcript.md", kind: "raw" },
     { id: "s7-report", code: "C", label: "Appendix C · Research report (names products)", src: "sessions/s7/report.md", kind: "raw" }
   ]},
-  { n: 8, title: "Eighth pass: the working context", date: "2026-11-27", items: [
+  { n: 8, head: "Detail · Session 8", title: "Eighth pass: the working context", date: "2026-11-27", items: [
     { id: "s8-manual", code: "M", label: "ARA-008 Manual", src: "sessions/s8/manual.html", kind: "html" },
     { id: "s8-sources", code: "A", label: "Appendix A · Sources and open items", src: "sessions/s8/sources.html", kind: "html" },
     { id: "s8-transcript", code: "B", label: "Appendix B · Session transcript", src: "sessions/s8/transcript.md", kind: "raw" },
     { id: "s8-report", code: "C", label: "Appendix C · Research report (names products)", src: "sessions/s8/report.md", kind: "raw" }
   ]},
-  { n: 9, title: "Ninth pass: verifiable work, the loop and reliability", date: "2026-11-27", items: [
+  { n: 9, head: "Detail · Session 9", title: "Ninth pass: verifiable work, the loop and reliability", date: "2026-11-27", items: [
     { id: "s9-manual", code: "M", label: "ARA-009 Manual", src: "sessions/s9/manual.html", kind: "html" },
     { id: "s9-sources", code: "A", label: "Appendix A · Sources and open items", src: "sessions/s9/sources.html", kind: "html" },
     { id: "s9-transcript", code: "B", label: "Appendix B · Session transcript", src: "sessions/s9/transcript.md", kind: "raw" },
     { id: "s9-report", code: "C", label: "Appendix C · Research report (names products)", src: "sessions/s9/report.md", kind: "raw" }
   ]},
-  { n: 10, title: "Tenth pass: tools and interfaces for agents", date: "2026-11-27", items: [
+  { n: 10, head: "Detail · Session 10", title: "Tenth pass: tools and interfaces for agents", date: "2026-11-27", items: [
     { id: "s10-manual", code: "M", label: "ARA-010 Manual", src: "sessions/s10/manual.html", kind: "html" },
     { id: "s10-sources", code: "A", label: "Appendix A · Sources and open items", src: "sessions/s10/sources.html", kind: "html" },
     { id: "s10-transcript", code: "B", label: "Appendix B · Session transcript", src: "sessions/s10/transcript.md", kind: "raw" },
     { id: "s10-report", code: "C", label: "Appendix C · Research report (names products)", src: "sessions/s10/report.md", kind: "raw" }
   ]},
-  { n: 11, title: "Eleventh pass: records, privacy and retention", date: "2026-11-27", items: [
+  { n: 11, head: "Detail · Session 11", title: "Eleventh pass: records, privacy and retention", date: "2026-11-27", items: [
     { id: "s11-manual", code: "M", label: "ARA-011 Manual", src: "sessions/s11/manual.html", kind: "html" },
     { id: "s11-sources", code: "A", label: "Appendix A · Sources and open items", src: "sessions/s11/sources.html", kind: "html" },
     { id: "s11-transcript", code: "B", label: "Appendix B · Session transcript", src: "sessions/s11/transcript.md", kind: "raw" },
     { id: "s11-report", code: "C", label: "Appendix C · Research report (names products)", src: "sessions/s11/report.md", kind: "raw" }
   ]},
-  { n: 12, title: "Twelfth pass", date: "", pending: true, items: [] }
+  { n: 12, head: "Detail · Session 12", title: "Twelfth pass", date: "", pending: true, items: [] }
 ];
 var cache = {};
 var nav = document.getElementById("nav"), doc = document.getElementById("doc");
