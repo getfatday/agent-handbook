@@ -56,6 +56,13 @@ These recur on every pass. They are rules with no enforcer, and each should beco
 
 The library under `library/` is complete: every file its index lists is present, and the sixteen files recovered from the published page on 2026-11-28 were checked against the page's checksums.
 
+## Guards
+
+- `tools/chk.py library` runs on every pull request and on `main` (`.github/workflows/library-check.yml`). It fails on unbalanced markup, active content in a page, or a file the index lists that is missing. It was seen to fail on a deliberately broken copy on 2026-11-28. It does not check any of the recurring review faults listed above.
+- Until `main` is protected in the repository settings (pull request required, this check required), the guard is advisory: nothing stops a direct push. Only the repository owner should set that.
+- The first commits to `main` (the initial load, README, this file, `CLAUDE.md`) went in with no review and no check. They have not been independently reviewed.
+- Merging is by the owner's approval, each time.
+
 ## Open items
 
 - **Run something real.** Take one action class through ARA-012 Section 10 in shadow mode and publish the record. This is the largest gap.
