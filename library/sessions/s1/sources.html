@@ -1,0 +1,47 @@
+<article class="doc">
+<header class="sheet">
+  <h1>Appendix A · Sources and basis</h1>
+  <div class="meta"><span>DOC ARA-001-A</span><span>SESSION 1</span><span>2026-11-26</span></div>
+</header>
+<div class="note"><b>ISSUE 2</b><br>This appendix is a record of the session. Issue 2 changed only the renamed terms that refer to the manual. The words that describe a source are not changed. The lists of open items are not changed. The <a href="#resolution-log">resolution log</a> gives the status of each one.</div>
+<section>
+  <h2><span class="n">A1</span>Basis statement</h2>
+  <p>The manual derives from one vendor's published guidance on instruction files, procedures, event hooks and behavior tests, and from a community method that fixes repeated agent errors at the highest enforceable layer. The scope model (Section 3) and the system-mapping checklist (Section 10) are synthesis. They are not tested against other agent systems.</p>
+</section>
+<section>
+  <h2><span class="n">A2</span>Vendor guidance read in this session</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Source</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://code.claude.com/docs/en/memory">Memory / instruction files</a></td><td>Advisory vs enforced; size limit; path-scoped rules; what survives compaction.</td></tr>
+      <tr><td><a href="https://code.claude.com/docs/en/best-practices">Best practices</a></td><td>Deterministic vs non-deterministic table; emphasis guidance; unattended runs.</td></tr>
+      <tr><td><a href="https://code.claude.com/docs/en/hooks-guide">Hooks guide</a></td><td>Event list; gates; stop checks; prompt and agent hooks; context re-injection.</td></tr>
+      <tr><td><a href="https://code.claude.com/docs/en/skills">Skills</a></td><td>On-demand loading; compaction budget; troubleshooting drift.</td></tr>
+      <tr><td><a href="https://code.claude.com/docs/en/plugin-evals">Plugin evals</a></td><td>Behavior tests with and without the package; CI gating; pinned models.</td></tr>
+      <tr><td><a href="https://code.claude.com/docs/en/github-actions">GitHub Actions</a></td><td>Pipeline runs of the agent; advisory review.</td></tr>
+      <tr><td><a href="https://code.claude.com/docs/en/plugins/loading.md">Plugin loading</a></td><td>Scope binding; repository-shipped packages; trust; remote hosts.</td></tr>
+      <tr><td><a href="https://claude.com/blog/steering-claude-code-skills-hooks-rules-subagents-and-more">Steering Claude Code (blog)</a></td><td>Layer selection overview.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section>
+  <h2><span class="n">A3</span>Community method</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Source</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://github.com/backnotprop/pstack">pstack mirror</a> · <code>skills/correct/SKILL.md</code></td><td>Fix order (architecture, types/lint/CI, tests, docs last); rule register; prove on a past mistake; same command local and CI; ratchet; dated exceptions.</td></tr>
+      <tr><td><a href="https://github.com/DipsySu/poteto-skills">DipsySu/poteto-skills</a> at <code>0cd5341</code></td><td>Inverted pyramid statement; <code>rule_table.py</code> and <code>patlint.py</code> (exit codes read from source; not executed).</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section>
+  <h2><span class="n">A4</span>Open items carried to session 2</h2>
+  <ol>
+    <li>Run <code>rule_table.py</code> and <code>patlint.py</code> to confirm exit codes. Execution was blocked in session 1.</li>
+    <li>Confirm the license of the community scripts. The repository has no root LICENSE file.</li>
+    <li>Find how the remote orchestrator launches the agent: flags, credential method, workspace trust.</li>
+    <li>Check organization policy for restrictions on repository-shipped packages and hooks.</li>
+    <li>Run the current setup through the Section 7 register.</li>
+  </ol>
+</section>
+</article>
