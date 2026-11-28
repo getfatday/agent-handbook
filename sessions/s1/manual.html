@@ -2,7 +2,7 @@
 
 <header class="sheet">
   <h1>Agent Rule Architecture Manual</h1>
-  <div class="meta"><span>DOC ARA-001</span><span>ISSUE 4</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
+  <div class="meta"><span>DOC ARA-001</span><span>ISSUE 5</span><span>2026-11-28</span><span>VENDOR-NEUTRAL</span></div>
 </header>
 
 <section id="s1">
@@ -76,6 +76,7 @@
     <li>A person has two functions. At Layer 6, a person approves. In the SAMPLE step, a person examines a small random part of what Layers 3 and 4 passed (<a href="#s5-manual">ARA-005</a> Section 8). The SAMPLE step is not in the path of each unit.</li>
     <li>An enforcer at Layer 1, 2 or 3 is a control. A mechanism decides it. Change a control at build time only (<a href="#s6-manual">ARA-006</a> Section 3).</li>
     <li>Layer 6 has a capacity. A person who gets more approvals than a person can examine approves with no examination. The enforcer then holds no rule. Count the referrals of each person. Above the capacity, move the rule up a layer or decrease the flow of work (<a href="#s7-manual">ARA-007</a> Section 3). A person has six kinds of referral. The approval and the SAMPLE step are two of them. Each takes from the same capacity.</li>
+    <li>The table gives Layer 6 the use "decisions that are not reversible". That is the use where no grant exists. For one action class, <a href="#s12-manual">ARA-012</a> Section 5 has ten grounds, of which approval by a person is the last, and its Section 10 says when a grant takes the place of that approval. A ground is not a layer. See D-85.</li>
   </ol>
 </section>
 
@@ -242,7 +243,7 @@
     <li>At PLAN, the judge asks: does a step give a person work that this host can do?</li>
     <li>If the counterpart is AGENT or NONE, remove the interactive question function from the session.</li>
     <li>At STOP, a check examines the final message. If it ends with a question and the state is not NEEDS INPUT, the check rejects the finish.</li>
-    <li>If a step needs approval, use the approval path of the session. AGENT: through the owner. PRINCIPAL, or NONE with a declared device path: directly. For an action that cannot be reversed, wait. Do not continue.</li>
+    <li>If a step needs approval, use the approval path of the session. AGENT: through the owner. PRINCIPAL, or NONE with a declared device path: directly. For an action that cannot be reversed, wait. Do not continue. An action inside a grant in the state FRACTION or FULL needs no approval, so this step does not select it (<a href="#s12-manual">ARA-012</a> Section 5, rule 3). See D-85.</li>
     <li>Install the same package on each host. Change only the facts.</li>
   </ol>
   <div class="note"><b>CAUTION</b><br>A judge is a model. It does not guarantee the result. A judge that blocks has a calibration record (<a href="#s5-manual">ARA-005</a> Section 10). With no record, it advises. If the rule must hold each time, find a deterministic test and move the rule to Layer 3.</div>

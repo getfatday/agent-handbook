@@ -2,11 +2,11 @@
 
 <header class="sheet">
   <h1>Glossary</h1>
-  <div class="meta"><span>DOC ARA-000-G</span><span>ISSUE 7</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
+  <div class="meta"><span>DOC ARA-000-G</span><span>ISSUE 8</span><span>2026-11-28</span><span>VENDOR-NEUTRAL</span></div>
 </header>
 
 <section id="s0">
-  <p>This page holds the one definition of each term in the eleven manuals. It has 199 terms in 13 groups. A definition says what the thing is. Bold words in a definition are other terms of this glossary. The line "Avoid" lists words that must not be used for the term. Some of them are terms with a different meaning.</p>
+  <p>This page holds the one definition of each term in the twelve manuals. It has 205 terms in 14 groups. A definition says what the thing is. Bold words in a definition are other terms of this glossary. The line "Avoid" lists words that must not be used for the term. Some of them are terms with a different meaning.</p>
   <div class="note"><b>PRINCIPLE</b><br>One word for one thing. One thing for one word. When more than one word exists for a thing, this glossary selects one. The others are on the "avoid" line.</div>
   <p>Each term shows the manual that owns it. The same glossary as plain text, for a new session: Appendix G.</p>
 </section>
@@ -73,7 +73,7 @@
     <dt id="t-fault">Fault <span class="home">ARA-001</span></dt><dd>A result that breaks a <b>rule</b> or an acceptance condition.<span class="avoid">Avoid: violation, defect, bug, mistake, failure mode</span></dd>
     <dt id="t-finish-check">Finish check <span class="home">ARA-001</span></dt><dd>A <b>check</b> at STOP that can reject the finish of a <b>session</b>.<span class="avoid">Avoid: stop check, completion check, done check</span></dd>
     <dt id="t-form-check">Form check <span class="home">ARA-005</span></dt><dd>A <b>check</b> that reads text which the <b>claimant</b> wrote. It tests the form of the text. It does not test a fact.<span class="avoid">Avoid: evidence check, verification</span></dd>
-    <dt id="t-register">Register <span class="home">ARA-001</span></dt><dd>A table that records the decisions of one manual, one row for each thing decided. There are eleven.<span class="avoid">Avoid: log, inventory, backlog, tracker</span></dd>
+    <dt id="t-register">Register <span class="home">ARA-001</span></dt><dd>A table that records the decisions of one manual, one row for each thing decided. There are twelve.<span class="avoid">Avoid: log, inventory, backlog, tracker</span></dd>
     <dt id="t-exception">Exception <span class="home">ARA-001</span></dt><dd>A recorded permission to break a <b>rule</b>, with a reason, an expiry date and an approver.<span class="avoid">Avoid: waiver, override, skip</span></dd>
   </dl>
 </section>
@@ -264,6 +264,12 @@
         <tr><td>Copy list · Index · Tool list</td><td>The copy list names each place where record content exists. An index is a search structure that is calculated from a store. A tool list is the tools that one session is permitted to call.</td></tr>
         <tr><td>Record kind · Store class · the kind of a unit</td><td>A record kind is a set of records with the same content and purpose. A store class says how a store changes. The kind of a unit is LOOK, DECISION or BUILD.</td></tr>
         <tr><td>Suspension · Exception</td><td>A suspension stops the end of a keeping period for named records. An exception is a recorded permission to break a rule, with a reason, an expiry date and an approver.</td></tr>
+        <tr><td>Action class · Work class · Recovery class</td><td>An action class is a set of actions of one kind on one kind of resource. A work class is a set of units with the same consequence. A recovery class is the means by which a state is put back.</td></tr>
+        <tr><td>Ground · Layer · Rung</td><td>A ground is one thing that a decision to permit an action can rest on. A layer is the strength of the enforcer of one rule. A rung is one mechanism of the enforcement ladder.</td></tr>
+        <tr><td>Grant · Latitude · Exception · Standing</td><td>A grant says how far one action class can occur with no person before each action. A latitude says how much an agent does for a work class before a person acts. An exception is a recorded permission to break a rule. A standing is the set of actions that the record permits a party to do for one goal.</td></tr>
+        <tr><td>Residue · Fault · Recovery class</td><td>A residue is what stays after an action that was wrong. A fault is a result that breaks a rule or an acceptance condition. A recovery class is the means by which a state is put back.</td></tr>
+        <tr><td>Loss allowance · Limit · Reliability target</td><td>A loss allowance is a loss that a named person accepted for one action class in one period. A limit is a bound that the runtime holds. A reliability target is the lowest part of the units of a work class that must reach DONE with no false pass.</td></tr>
+        <tr><td>Closing plan · Compensation · Fallback</td><td>A closing plan is the written and tested actions that end or decrease each residue of an action class. A compensation is one action that puts back a state. A fallback is a person.</td></tr>
       </tbody>
     </table>
   </div>
@@ -350,6 +356,18 @@
     <dt id="t-described-person">Described person <span class="home">ARA-011</span></dt><dd>A person whom <b>record content</b> is about, or whom it can identify. Not always the <b>principal</b>.<span class="avoid">Avoid: data subject, user, individual</span></dd>
     <dt id="t-copy-list">Copy list <span class="home">ARA-011</span></dt><dd>The list of each place where the <b>record content</b> of one <b>record kind</b> exists. It is not an <b>index</b>.<span class="avoid">Avoid: data map, inventory, copy register, lineage</span></dd>
     <dt id="t-keeper">Keeper <span class="home">ARA-011</span></dt><dd>The person who answers for one <b>record kind</b>: its <b>keeping period</b>, its readers and its <b>erasures</b>. It is not a <b>steward</b>.<span class="avoid">Avoid: data owner, controller, custodian, record owner</span></dd>
+  </dl>
+</section>
+<section id="s15">
+  <h2><span class="n">15</span>Trust and risk</h2>
+  <p><a href="#s12-manual">ARA-012</a>. How far an action class can occur with no person before each action, what bounds it, what earns it and what takes it away.</p>
+  <dl class="gl">
+    <dt id="t-action-class">Action class <span class="home">ARA-012</span></dt><dd>A set of actions of one kind, on one kind of resource, with one form of content, in one <b>operating range</b>. It is not a <b>work class</b> and not a <b>recovery class</b>.<span class="avoid">Avoid: action type, action tier, risk class</span></dd>
+    <dt id="t-residue">Residue <span class="home">ARA-012</span></dt><dd>What stays after an action that was wrong, when all that can be put back was put back: STATE, DISCLOSURE, RELIANCE, SPENT, BELIEF or HARM.<span class="avoid">Avoid: side effect, damage, fallout, blast radius, irreversibility</span></dd>
+    <dt id="t-ground">Ground <span class="home">ARA-012</span></dt><dd>One thing that a decision to permit an action of an <b>action class</b> can rest on: REMOVE, REPLACE, BOUND, BLOCK, REHEARSE, CONTAIN, REPAIR, JUDGE, INSTRUCTION or APPROVAL. It is not a <b>layer</b> and not a <b>rung</b>.<span class="avoid">Avoid: safeguard, defence, trust source, layer, rung, level</span></dd>
+    <dt id="t-grant">Grant <span class="home">ARA-012</span></dt><dd>The record that says how far one <b>action class</b> can occur with no person before each action: NONE, SHADOW, BY APPROVAL, FRACTION or FULL. It holds the bounds, the <b>loss allowance</b> and the <b>closing plan</b> of the class. It is not a <b>latitude</b> and not an <b>exception</b>.<span class="avoid">Avoid: trust level, autonomy level, trust score, licence, authorization</span></dd>
+    <dt id="t-loss-allowance">Loss allowance <span class="home">ARA-012</span></dt><dd>The largest loss and the largest number of <b>faults</b> that a named person accepted in writing, before the work, for one <b>action class</b> in one period. It is not a <b>limit</b> and not a <b>reliability target</b>.<span class="avoid">Avoid: error budget, risk budget, risk appetite, budget, quota</span></dd>
+    <dt id="t-closing-plan">Closing plan <span class="home">ARA-012</span></dt><dd>The written and tested actions that end or decrease each <b>residue</b> of one <b>action class</b> after an action that was wrong. A <b>compensation</b> can be one of them.<span class="avoid">Avoid: rollback plan, runbook, incident plan, playbook</span></dd>
   </dl>
 </section>
 

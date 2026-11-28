@@ -2,7 +2,7 @@
 
 <header class="sheet">
   <h1>Agent Evidence Architecture Manual</h1>
-  <div class="meta"><span>DOC ARA-005</span><span>ISSUE 4</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
+  <div class="meta"><span>DOC ARA-005</span><span>ISSUE 5</span><span>2026-11-28</span><span>VENDOR-NEUTRAL</span></div>
 </header>
 
 <section id="s1">
@@ -193,6 +193,7 @@
     <li>If an item is below the floor, the step does not occur. The claim stays in the ledger with its grade.</li>
     <li>Do not increase each floor to A. Each item costs time. A floor that is too high makes parties give false items.</li>
     <li>If a store or a runtime cannot give grade A for a step, record the highest grade that it can give. That is a known limit, not a fault of the worker.</li>
+    <li>The approval in the row NOT REVERSIBLE is the rule where no grant exists. For an action class with a grant in the state FRACTION or FULL, the floor A stays for the items on which the grant rests: the observations, the test of the closing plan and the test of the stop. The approval of each action does not stay (<a href="#s12-manual">ARA-012</a> Sections 6 and 10). See D-85.</li>
   </ol>
 </section>
 

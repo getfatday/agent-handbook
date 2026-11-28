@@ -124,7 +124,7 @@ pre.raw{margin:0;background:var(--panel);border:1px solid var(--line);padding:14
       <div class="t">Agent Rule Architecture</div>
     </div>
     <nav id="nav"></nav>
-    <div class="rail-foot">Issue 8: issue 2, the seventh pass, the eighth pass, the ninth pass, the tenth pass, the eleventh pass and the kernel pass. Start with the kernel. It is reading levels 0 and 1. The manuals and the other front pages are level 2, the detail: open them when the kernel names a section. Each Appendix A, transcript and report is level 3, the sources. Then "Read first". The glossary holds the one definition of each term. Each manual builds on the ones above it. Raw transcripts are plain text for loading into a new session. They keep the words of their session.</div>
+    <div class="rail-foot">Issue 9: issue 2, the seventh pass, the eighth pass, the ninth pass, the tenth pass, the eleventh pass, the kernel pass and the twelfth pass. The kernel does not have the twelfth pass yet. Start with the kernel. It is reading levels 0 and 1. The manuals and the other front pages are level 2, the detail: open them when the kernel names a section. Each Appendix A, transcript and report is level 3, the sources. Then "Read first". The glossary holds the one definition of each term. Each manual builds on the ones above it. Raw transcripts are plain text for loading into a new session. They keep the words of their session.</div>
   </aside>
   <div class="view">
     <div class="topbar"><button class="btn" id="menuBtn" type="button" aria-controls="rail" aria-expanded="false">Menu</button><span class="cur" id="cur"></span></div>
@@ -134,7 +134,7 @@ pre.raw{margin:0;background:var(--panel);border:1px solid var(--line);padding:14
 <script>
 /* To add a session: put its files under sessions/sN/ and add one entry here. */
 var LIBRARY = [
-  { n: 0, head: "Start here", title: "The kernel, and one view of the eleven manuals", date: "2026-11-28", items: [
+  { n: 0, head: "Start here", title: "The kernel, and one view of the twelve manuals", date: "2026-11-28", items: [
     { id: "kernel", code: "K", label: "Kernel · Start here", src: "front/kernel.html", kind: "html" },
     { id: "kernel-text", code: "K0", label: "Appendix K0 · Kernel as plain text", src: "front/KERNEL.md", kind: "raw" },
     { id: "symptoms", code: "S", label: "Symptom index · Each fault row and each register rule", src: "front/symptoms.html", kind: "html" },
@@ -215,7 +215,14 @@ var LIBRARY = [
     { id: "s11-transcript", code: "B", label: "Appendix B · Session transcript", src: "sessions/s11/transcript.md", kind: "raw" },
     { id: "s11-report", code: "C", label: "Appendix C · Research report (names products)", src: "sessions/s11/report.md", kind: "raw" }
   ]},
-  { n: 12, head: "Detail · Session 12", title: "Twelfth pass", date: "", pending: true, items: [] }
+  { n: 12, head: "Detail · Session 12", title: "Twelfth pass: trust and risk", date: "2026-11-28", items: [
+    { id: "s12-manual", code: "M", label: "ARA-012 Manual", src: "sessions/s12/manual.html", kind: "html" },
+    { id: "s12-sources", code: "A", label: "Appendix A · Sources and open items", src: "sessions/s12/sources.html", kind: "html" },
+    { id: "s12-transcript", code: "B", label: "Appendix B · Session transcript", src: "sessions/s12/transcript.md", kind: "raw" },
+    { id: "s12-report", code: "C", label: "Appendix C · Research summary, agents (names products)", src: "sessions/s12/report.md", kind: "raw" },
+    { id: "s12-report2", code: "D", label: "Appendix D · Research summary, other fields (names products)", src: "sessions/s12/report2.md", kind: "raw" }
+  ]},
+  { n: 13, head: "Detail · Session 13", title: "Thirteenth pass", date: "", pending: true, items: [] }
 ];
 var cache = {};
 var nav = document.getElementById("nav"), doc = document.getElementById("doc");

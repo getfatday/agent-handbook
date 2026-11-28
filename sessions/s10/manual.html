@@ -2,7 +2,7 @@
 
 <header class="sheet">
   <h1>Agent Tool Interface Architecture Manual</h1>
-  <div class="meta"><span>DOC ARA-010</span><span>ISSUE 2</span><span>2026-11-27</span><span>VENDOR-NEUTRAL</span></div>
+  <div class="meta"><span>DOC ARA-010</span><span>ISSUE 3</span><span>2026-11-28</span><span>VENDOR-NEUTRAL</span></div>
 </header>
 
 
@@ -423,6 +423,7 @@
     <li>A judge that blocks is not a gate. <a href="#s7-manual">ARA-007</a> Section 3, the packet, rule 8 has the figure for one published judge. Set what a session can change so that the part which such a judge lets through can be put back. New here. Synthesis.</li>
     <li>A report of the session that an action succeeded is a claim. Read the state (Section 6, rule 11). In the study of that rule, agents reported success in 90% of the runs in which they had sent a change two times.</li>
     <li>The evidence for this arrangement is small. The rows for Spans 4 and 5 and this list rest on public standards and on the earlier manuals, not on a count of faults. <a href="#s7-manual">ARA-007</a> Section 8, <a href="#s8-manual">ARA-008</a> Section 10 and <a href="#s9-manual">ARA-009</a> Section 11 say the same of their own rules.</li>
+    <li>Rule 2 is the rule where no grant exists. A tool whose class is NOT REVERSIBLE is in the tool list of such a session only for an action class that has a grant in the state FRACTION or FULL (<a href="#s12-manual">ARA-012</a> Section 10, the ten conditions). The runtime makes the tool list with the trust register also, as Section 7, rule 12 says for the tool register. A tool for such an action class takes the stated fields only (<a href="#s12-manual">ARA-012</a> Section 14, FIXED FORM). See D-84 and D-85.</li>
   </ol>
 </section>
 
@@ -513,6 +514,7 @@
     <li>A row whose class is NOT REVERSIBLE in the tool list of a session class with the counterpart NONE is not permitted. A row with the stated class NOT REVERSIBLE and with no rehearsal form, or with no input that bounds the size, is not permitted (<a href="#s9-manual">ARA-009</a> Section 6, rule 9). For a class with the mark NOT TESTED, <a href="#s9-manual">ARA-009</a> Section 14 has the rule. It is not repeated here.</li>
     <li>A row with no life is not permitted.</li>
     <li>Examine each row again when the model changes, when the tool definition changes, when the steward changes, and when the tool gets a new resource.</li>
+    <li>The first sentence of rule 9 does not apply to a row whose action class has a grant in the state FRACTION or FULL in the trust register (<a href="#s12-manual">ARA-012</a> Section 12). The row then carries the ID of that row. The row T-05 is an example for a tool that sends a message with free text: a tool that sends a message of a fixed form is a different tool, with its own row. See D-84.</li>
   </ol>
 </section>
 
@@ -689,6 +691,7 @@
     </table>
   </div>
   <p>Most rules of this manual that protect a state are held at Layers 1 and 2, by the tool, the tool list, an identity or the runtime. The rules about the words of a tool definition are held by cases at Layer 3 and by a person at Layer 6. Where a system cannot hold a rule at its layer, the rule is an instruction there.</p>
+  <p>The row of the table on a tool whose class is NOT REVERSIBLE is read with Section 11, when no person is in the loop, rule 9: such a tool is in the tool list of a session with the counterpart NONE only for an action class that has a grant in the state FRACTION or FULL (<a href="#s12-manual">ARA-012</a> Section 10). The layer and the enforcer are the same. See D-85.</p>
 </section>
 
 

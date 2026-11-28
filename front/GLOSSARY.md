@@ -1,6 +1,6 @@
 # Agent Rule Architecture
 
-One architecture for systems of AI agents, in eleven manuals (ARA-001 to ARA-011): rules, coordination, standing, convergence, evidence, improvement, oversight, the working context, verifiable work, tools and interfaces, and records. This glossary is the one definition of each term. It is vendor-neutral and names no products.
+One architecture for systems of AI agents, in twelve manuals (ARA-001 to ARA-012): rules, coordination, standing, convergence, evidence, improvement, oversight, the working context, verifiable work, tools and interfaces, records, and trust and risk. This glossary is the one definition of each term. It is vendor-neutral and names no products.
 
 ## Language
 
@@ -205,7 +205,7 @@ A **check** that reads text which the **claimant** wrote. It tests the form of t
 _Avoid_: evidence check, verification
 
 **Register**:
-A table that records the decisions of one manual, one row for each thing decided. There are eleven.
+A table that records the decisions of one manual, one row for each thing decided. There are twelve.
 _Avoid_: log, inventory, backlog, tracker
 
 **Exception**:
@@ -630,7 +630,7 @@ _Avoid_: memory cleanup, compaction, dreaming, reflection
 
 ### Terms that look alike
 
-Span is not Ring. Layer is not Rung is not Grade. Store location is not Store class. Claim is not Lease. Option is not Candidate. Origin is not Root. Handoff is not Transfer. Check is not Judge is not Checker is not Grader. Reviewer is not Checker. Owner is not Steward is not Principal. Operator is not Principal is not Counterpart. Signal is not Life signal is not Notice. Map is not Contents is not Index. Runtime is not Run time. Control is not Standing. Item is not Knowledge item is not Case. Proposal is not Candidate is not Intent. Scope is not the whole goal. Latitude is not Layer is not Standing. Operating range is not Reach is not Scope. Capacity is not Limit. Challenge is not Objection. Accountable person is not Fallback is not Explainer. Referral is not Proposal is not Question path. Working context is not Memory is not the store location CONTEXT. Reduction is not Consolidation. Restart is not Transfer is not a resume is not a new unit. Carry-over is not Report is not Handoff is not Contents is not Log. Round is not Trial is not a turn. Tight loop is not the coordination loop is not Build time. Loop measure is not Grader is not Delta. Compensation is not a revert. Recovery class is not Latitude is not Floor. False pass is not Fault. Reliability target is not Floor is not Ceiling is not Limit. Run spread is not the spread across trials is not the fault SPREAD. Tool is not Solution is not Procedure. Tool definition is not Card. Tool list is not Catalog is not Registry. Finder is not Look is not Index. General interface is not STEER interface. Tool form is not the interface kind is not the proof step FORM. Record line is not Erasure line is not the line of a tool. Erasure is not Reduction is not a replaced knowledge item. Keeping period is not Life is not the expiry of a lease. Keeper is not Steward is not Owner is not Accountable person. Suspension is not HOLDS is not Lease. Described person is not Principal is not Counterpart. Copy list is not Index is not Tool list. Record kind is not Store class is not the kind of a unit. Suspension is not Exception.
+Span is not Ring. Layer is not Rung is not Grade. Store location is not Store class. Claim is not Lease. Option is not Candidate. Origin is not Root. Handoff is not Transfer. Check is not Judge is not Checker is not Grader. Reviewer is not Checker. Owner is not Steward is not Principal. Operator is not Principal is not Counterpart. Signal is not Life signal is not Notice. Map is not Contents is not Index. Runtime is not Run time. Control is not Standing. Item is not Knowledge item is not Case. Proposal is not Candidate is not Intent. Scope is not the whole goal. Latitude is not Layer is not Standing. Operating range is not Reach is not Scope. Capacity is not Limit. Challenge is not Objection. Accountable person is not Fallback is not Explainer. Referral is not Proposal is not Question path. Working context is not Memory is not the store location CONTEXT. Reduction is not Consolidation. Restart is not Transfer is not a resume is not a new unit. Carry-over is not Report is not Handoff is not Contents is not Log. Round is not Trial is not a turn. Tight loop is not the coordination loop is not Build time. Loop measure is not Grader is not Delta. Compensation is not a revert. Recovery class is not Latitude is not Floor. False pass is not Fault. Reliability target is not Floor is not Ceiling is not Limit. Run spread is not the spread across trials is not the fault SPREAD. Tool is not Solution is not Procedure. Tool definition is not Card. Tool list is not Catalog is not Registry. Finder is not Look is not Index. General interface is not STEER interface. Tool form is not the interface kind is not the proof step FORM. Record line is not Erasure line is not the line of a tool. Erasure is not Reduction is not a replaced knowledge item. Keeping period is not Life is not the expiry of a lease. Keeper is not Steward is not Owner is not Accountable person. Suspension is not HOLDS is not Lease. Described person is not Principal is not Counterpart. Copy list is not Index is not Tool list. Record kind is not Store class is not the kind of a unit. Suspension is not Exception. Action class is not Work class is not Recovery class. Ground is not Layer is not Rung. Grant is not Latitude is not Exception is not Standing. Residue is not Fault is not Recovery class. Loss allowance is not Limit is not Reliability target. Closing plan is not Compensation is not Fallback.
 
 ### Oversight and the person
 
@@ -855,3 +855,31 @@ _Avoid_: data map, inventory, copy register, lineage
 **Keeper**:
 The person who answers for one **record kind**: its **keeping period**, its readers and its **erasures**. It is not a **steward**.
 _Avoid_: data owner, controller, custodian, record owner
+
+### Trust and risk
+
+ARA-012. How far an action class can occur with no person before each action, what bounds it, what earns it and what takes it away.
+
+**Action class**:
+A set of actions of one kind, on one kind of resource, with one form of content, in one **operating range**. It is not a **work class** and not a **recovery class**.
+_Avoid_: action type, action tier, risk class
+
+**Residue**:
+What stays after an action that was wrong, when all that can be put back was put back: STATE, DISCLOSURE, RELIANCE, SPENT, BELIEF or HARM.
+_Avoid_: side effect, damage, fallout, blast radius, irreversibility
+
+**Ground**:
+One thing that a decision to permit an action of an **action class** can rest on: REMOVE, REPLACE, BOUND, BLOCK, REHEARSE, CONTAIN, REPAIR, JUDGE, INSTRUCTION or APPROVAL. It is not a **layer** and not a **rung**.
+_Avoid_: safeguard, defence, trust source, layer, rung, level
+
+**Grant**:
+The record that says how far one **action class** can occur with no person before each action: NONE, SHADOW, BY APPROVAL, FRACTION or FULL. It holds the bounds, the **loss allowance** and the **closing plan** of the class. It is not a **latitude** and not an **exception**.
+_Avoid_: trust level, autonomy level, trust score, licence, authorization
+
+**Loss allowance**:
+The largest loss and the largest number of **faults** that a named person accepted in writing, before the work, for one **action class** in one period. It is not a **limit** and not a **reliability target**.
+_Avoid_: error budget, risk budget, risk appetite, budget, quota
+
+**Closing plan**:
+The written and tested actions that end or decrease each **residue** of one **action class** after an action that was wrong. A **compensation** can be one of them.
+_Avoid_: rollback plan, runbook, incident plan, playbook

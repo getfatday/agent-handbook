@@ -1,0 +1,164 @@
+<article class="doc">
+<header class="sheet">
+  <h1>Appendix A · Sources and basis</h1>
+  <div class="meta"><span>DOC ARA-012-A</span><span>SESSION 12</span><span>2026-11-28</span></div>
+</header>
+<div class="note"><b>SCOPE</b><br>This appendix is a record of the session. It names products, companies, standards and writers, because a source must be found again. The manual does not. Do not take a rule or a term from this page ("Read first", Section 2).</div>
+<section>
+  <h2><span class="n">A1</span>Basis statement</h2>
+  <p>The manual derives from two research passes made on 28 November 2026 and from a comparison with <a href="#s1-manual">ARA-001</a> to <a href="#s11-manual">ARA-011</a>. Each pass was made by a session that did not know that the library existed and did not see the other. The first pass (this session, "s12a") made about 40 web searches and opened about 40 pages. Its subject was what is published about trust in agents: the public work of one practitioner, the publications of two parties that sell models, proposals for degrees of autonomy, one framework of a government, research on judges and on control, studies of reliability, and the public set of procedures that the keeper of the library uses. The second pass ("s12b") made about 45 searches and opened about 55 pages. Its subject was how trading, payments, security, the delivery of programs, aviation, medicine and process plants state a risk, bound a loss and close an action that cannot be put back. Each pass wrote a vendor-neutral draft and a summary. The two summaries are Appendix C (first pass) and Appendix D (second pass). The two drafts are not in the library.</p>
+  <p>After the first hand-back, the coordinator told this session about the library and gave it the second draft. This session then read the library and wrote the manual. During that work the coordinator sent one addition from the keeper of the library: the talk that is the origin of the inverted pyramid, read by the coordinator through extracts (A2 and A6).</p>
+  <p>The comparison read "Read first" and the plain-text glossary in full, and the kernel as text to the middle of its Section 3. It read the manual of <a href="#s11-manual">ARA-011</a> as the model for the form: Sections 1 to 3 in full, and Sections 9 to 17 with long lines cut. It read <a href="#s7-manual">ARA-007</a> Sections 1 to 4, 7 and 8 and the register of Section 11, and the names of the rows of Section 12; <a href="#s9-manual">ARA-009</a> Sections 1, 6, 7 and 8, the last list of Section 11 and the rules of Section 14; <a href="#s10-manual">ARA-010</a> Section 7, the last list of Section 11 and the rules of Section 14; <a href="#s2-manual">ARA-002</a> Sections 9 and 10; <a href="#s1-manual">ARA-001</a> Section 2 and one step of Section 6; <a href="#s3-manual">ARA-003</a> Section 4, the list "Approvals"; <a href="#s5-manual">ARA-005</a> Section 5 and the first rules of Section 10, and the names of the parts of Section 16. Long lines were cut at 900 to 1,500 characters. It searched each front page and each session for "D-84". It did not read <a href="#s4-manual">ARA-004</a>, <a href="#s6-manual">ARA-006</a> or <a href="#s8-manual">ARA-008</a>: it cites them only where a manual that it read cites them. A difference from a section that was not read can exist and is not recorded.</p>
+  <p>The evidence is uneven. The best-supported findings are the measured rates of approval by persons and of misses by judges, each in the product of the party that reports it; the rules of two regulators for trading by programs; and accounts that organizations gave of their own incidents. The order of grounds starts from one talk and one set of procedures of one writer, which rest on that writer's practice. Nothing from the second pass was measured on agents. No source measured a scheme that raises or lowers a permission of an agent, a loss allowance for an agent, or a closing plan for an agent. Those parts of the manual are assembled or synthesis, and the manual says so rule by rule.</p>
+  <p>Each page was read through a tool that returns an account of the page which a small model writes. Long pages were cut at 100,000 characters. Figures were taken from those accounts and were not compared with the original pages. One page could not be read by this session: the OpenAI Model Spec (a tool error, and then a page that only redirects). What the manual says about an order of instructions in that text is nothing: the session used only OpenAI's own post about it, and the manual does not rely on it. The slide of the talk was not seen by any session.</p>
+</section>
+<section>
+  <h2><span class="n">A2</span>Where the order of grounds comes from, and what is synthesis</h2>
+  <p><b>Origin.</b> The idea of an order with the strongest and cheapest thing widest and the person at the narrow point is from the talk "All Code Is Slop (Except Mine)" by Lauren Tan (poteto), AI Engineer CODE, 11 November 2026. Its slide, as two descriptions give it (each read through a model-written extract; that they do not depend on each other was not verified), has five tiers, widest first: (1) Code, deterministic: API design, architecture, refactoring. (2) Static checks, deterministic: lint rules, types, compilers, tests, CI. (3) Verification: formal and runtime. (4) Prose: rules, skills, agent instruction files. (5) Human review at the tip. An arrow with the label "cost" points to the tip. The question of the slide is what you would trust an agent to merge while you sleep. In speech, by the transcript extract (about 02:55 to 04:00): the pyramid says where to spend effort on the environment of the agent; the first two tiers are deterministic and make the right thing the default; verification finds bugs, checks invariants and shows if the agent understood the intent; prose is for judgment and cannot be enforced; each correction should become a check or be designed away, so that review shrinks and becomes the reading of verification artifacts. The speaker does not argue from cost in speech. On earning: about six months of this work before unattended merging at volume, and automatic merge of fixes that a release triggers only after the constraint and verification work existed; no gates or values are given. On measure: a revert rate of about 0.5%, self-reported, with no baseline, which misses faults that later changes fixed; merged changes in one month from 809 to 10,926 in five months, which is volume.</p>
+  <p>The pstack repository (cursor/plugins/pstack; mirror backnotprop/pstack, read in full by this session at its head of 27 November 2026) has the same order in its <code>correct</code> skill, in words: architecture; types, then a lint or CI check whose error names the fix; a test of behaviour; docs or agent rules last, "only for judgment calls. Nothing fails when an agent skips them." Its guide (docs/guide/09-make-it-yours.md) says "Human review isn't on the list." The words "inverted triangle", "pyramid" and "triangle of trust" are not in the repository. Its principle <code>never-block-on-the-human</code> says that irreversible actions "(force-push, delete production data, send external messages) still require confirmation".</p>
+  <div class="scroll">
+    <table class="wide txt">
+      <thead><tr><th>Ground of the manual</th><th>Tier of the talk</th><th>Basis of the ground</th></tr></thead>
+      <tbody>
+        <tr><td>1 REMOVE</td><td>Part of tier 1 (structure that makes the wrong thing not possible). The talk has no tier for an ability that a session does not have.</td><td>ASSEMBLED: tier 1, the hierarchy of controls ("eliminate"), and containment as Anthropic describes it.</td></tr>
+        <tr><td>2 REPLACE</td><td>None.</td><td>ASSEMBLED, from the second pass: "substitute" of the hierarchy of controls.</td></tr>
+        <tr><td>3 BOUND</td><td>None.</td><td>ASSEMBLED: trading rules, sandboxing, <a href="#s9-manual">ARA-009</a> Section 6, rule 9.</td></tr>
+        <tr><td>4 BLOCK</td><td>Tiers 2 and 3.</td><td>SOURCED for programs. Its use for a message or a payment is SYNTHESIS.</td></tr>
+        <tr><td>5 REHEARSE</td><td>None. Tier 3 verifies a change; it has no play-out of an outside action with no effect.</td><td>ASSEMBLED: shadow testing (one practitioner article), an emulated sandbox (one paper, abstract).</td></tr>
+        <tr><td>6 CONTAIN</td><td>None.</td><td>ASSEMBLED, from the second pass: canary, alerts, kill function, throttle.</td></tr>
+        <tr><td>7 REPAIR</td><td>None.</td><td>ASSEMBLED, from the second pass: correction and compensation. Its place above the person is SYNTHESIS of this session.</td></tr>
+        <tr><td>8 JUDGE</td><td>None.</td><td>SOURCED as a practice with measured misses, in vendor reports. Its place is SYNTHESIS.</td></tr>
+        <tr><td>9 INSTRUCTION</td><td>Tier 4.</td><td>SOURCED.</td></tr>
+        <tr><td>10 APPROVAL</td><td>Tier 5.</td><td>SOURCED.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>So the talk gives the shape and four of the ten grounds, for changes to a program. Six grounds, and everything else in the manual, are an extension: the talk has no dimension of risk, no residue, no record that earns a state, no accepted loss and no plan for the wrong action.</p>
+  <p><b>After the review.</b> An independent review of the manual gave "pass with fixes". Two rules came from it and are synthesis with no source. The first is a ruling of the coordinator of the pass: what counts as an agreement of a party to a loss, and when a grant is possible for an addressee that did not agree (the manual, Section 7, rules 8 and 12). The second is the rule on a change of release (Section 6, rule 1, D-90). The two accounts of the slide of the talk were read by the coordinator through model-written extracts; that they do not depend on each other was not verified. Each number of the worked classes is an example value that this session selected.</p>
+  <p><b>Synthesis of this session or of the second session.</b> The grant test and its five questions. The set of twelve dimensions as one set, and the three values of the loss bearer. The six names of the residue and the list of four things with no mitigation (second session). "A mitigation that is slower than the harm is not a mitigation" (second session). The order of ten grounds as one order. The four conditions under which a person counts as a ground, and the seven things that a person does in the place of each approval. The five grant states as one set, the steps between them, the five things on record before a raise, the list of events that lower a grant, and that a grant falls fast and rises slowly as a decision of design. That a record raises bounds only for faults that it could have shown (second session). The seven parts of a loss allowance. That a fault count above zero needs three things. That a person can accept only a loss that falls on the principal (second session). The eleven parts of a closing plan as one list (second session had twelve). All rows of the span table and the counterpart table. The ten conditions. Each step and each number of the worked example: the organization, the 1,460 proposed state messages, the 73 sent ones, the 400 and the 212 observations, the times and the amounts are made for the example and are not tested. The register form, the fault rows and the sixteen parts.</p>
+</section>
+<section>
+  <h2><span class="n">A3</span>Evidence figures</h2>
+  <p>"Account" means that a tool returned a model-written account of the page. P1 is the first pass, P2 the second, C the coordinator.</p>
+  <div class="scroll">
+    <table class="wide txt">
+      <thead><tr><th>Figure in the manual</th><th>Source</th><th>How read</th></tr></thead>
+      <tbody>
+        <tr><td>Persons permitted 93% of prompts. A judge blocked 0.4% of 10,000 real actions in order, and let through 17% of 52 real overeager actions.</td><td>Anthropic, "Claude Code auto mode", 25 March 2026. anthropic.com/engineering/claude-code-auto-mode</td><td>P1. Account of the full page. Vendor, own product. n=52 is small.</td></tr>
+        <tr><td>A second judge found about 90% of overeager actions; sessions stopped for a person about 200 times less.</td><td>OpenAI Alignment blog, "Auto-review of agent actions without synchronous human oversight", 30 April 2026. alignment.openai.com/auto-review</td><td>P1. Account of the full page. Vendor. Cases in part synthetic. The 200 is not in the manual.</td></tr>
+        <tr><td>A party cannot state the rate of misses of its judge on real work; tens of millions of pieces of work.</td><td>OpenAI, "How we monitor internal coding agents for misalignment", 19 March 2026.</td><td>P1. Account of the full page. Vendor.</td></tr>
+        <tr><td>An agent could put off its examination; a part of the work was not examined; no rate of evasion.</td><td>METR with Redwood Research, "Red-teaming OpenAI agent monitoring", 22 October 2026. metr.org/blog/2026-10-22-red-teaming-openai-agent-monitoring</td><td>P1. Account of the full page. Independent. Redacted report.</td></tr>
+        <tr><td>Auto-approve in about 20% of sessions under 50 sessions, more than 40% at 750. Fewer than one in a hundred tool calls not reversible (0.8%).</td><td>Anthropic, "Measuring AI agent autonomy in practice", 18 February 2026.</td><td>P1. Account of the full page. Vendor. The second figure is a judgment of a model.</td></tr>
+        <tr><td>Confirmation asked in 92% of 607 cases; about nine in ten fewer faults of the model.</td><td>OpenAI, Operator system card, 23 January 2025.</td><td>P1. Account of the full page. Vendor. A person is present.</td></tr>
+        <tr><td>Persons 0.65 against judges 0.87; 32 records; 103 minutes.</td><td>SHADE-Arena, arXiv 2506.15740v2, July 2025.</td><td>P1. First half of the paper. The measure is AUC. One study.</td></tr>
+        <tr><td>From 15% to 79% with a judge of the same model and an examination of 2%.</td><td>Greenblatt and others, "AI Control", arXiv 2312.06942.</td><td>P1. First half of the paper. One made setting; writers warn of overfitting.</td></tr>
+        <tr><td>About two in three faults from an emulated place judged real (68.8%).</td><td>Ruan and others, ToolEmu, arXiv 2309.15817.</td><td>P1. Abstract only.</td></tr>
+        <tr><td>A second agent permitted about eight times as much as it refused.</td><td>Anthropic, "Project Vend: phase two", 18 December 2025.</td><td>P1. Account of the full page. Vendor. One deployment. Also in <a href="#s9-manual">ARA-009</a>.</td></tr>
+        <tr><td>Hundreds of millions to hundreds of billions of miles.</td><td>RAND RR-1478, "Driving to Safety", 2016.</td><td>P1 and P2. Summary page only.</td></tr>
+        <tr><td>Four states, a score, a period of 50 actions; no result.</td><td>AWS Architecture Blog, "Closing the AI agent trust gap with graduated autonomy", 26 August 2026.</td><td>P1. Account of the full page. A proposal.</td></tr>
+        <tr><td>More than four million orders in 45 minutes, 212 intended; 97 messages not acted on.</td><td>SEC press release 2013-222 (Knight Capital).</td><td>P2. Full page.</td></tr>
+        <tr><td>Two minutes, about 120,000 orders; values set before, confirmed each year by the head of the firm.</td><td>SEC market access rule, Federal Register 2010-28303.</td><td>P2. Partial.</td></tr>
+        <tr><td>A function that cancels each open order; a count that turns a program off; bounds at first use.</td><td>EU RTS 6 (MiFID II).</td><td>P2. Full page.</td></tr>
+        <tr><td>About 894 million sent, about 8 million intended; seen after about 15 hours; the warning showed no amount.</td><td>US District Court SDNY, 20cv6539, opinion of February 2021 (Citibank).</td><td>P2. Partial. The appeal of 2022 is not verified and is not in the manual.</td></tr>
+        <tr><td>Five main bounds reached and made wider; more than six thousand million.</td><td>US Senate subcommittee summary of its report on the JPMorgan "whale" trades.</td><td>P2. Full page of the summary.</td></tr>
+        <tr><td>Four weeks; a stop of changes; one fifth; one named person. 5% and 20% give about 1%.</td><td>Google SRE Workbook: error budget policy; canarying releases.</td><td>P2. Full pages.</td></tr>
+        <tr><td>No relation of an outside approval body to fewer failed changes.</td><td>Octopus Deploy blog, quoting "Accelerate".</td><td>P2. Secondary.</td></tr>
+        <tr><td>Five means of copy; about 18 hours; about six hours of data.</td><td>GitLab, postmortem of 31 January 2017.</td><td>P2. Full page.</td></tr>
+        <tr><td>About four hours to start again.</td><td>AWS, message 41926 (S3, 2017).</td><td>P2. Full page.</td></tr>
+        <tr><td>Tools for the return needed the network that was down.</td><td>Meta engineering, outage details, 5 October 2021.</td><td>P2. Full page.</td></tr>
+        <tr><td>A credential used after about one minute.</td><td>Comparitech, GitHub honeypot.</td><td>P2. Full page. One experiment.</td></tr>
+        <tr><td>About nine in ten credentials still valid after five days.</td><td>Help Net Security, 15 March 2024, on a GitGuardian report.</td><td>P2. Secondary, vendor.</td></tr>
+        <tr><td>Effect, data and return as three things; set the conditions for a stop before.</td><td>NIST SP 800-61r3.</td><td>P2. Partial.</td></tr>
+        <tr><td>The order of controls and its reason.</td><td>NIOSH, hierarchy of controls.</td><td>P2. Full page.</td></tr>
+        <tr><td>One in ten for an alarm with a person; four in ten for a stop by hand. Effective, independent, can be examined.</td><td>University of Michigan, LOPA tutorial.</td><td>P2. Full page. Teaching material.</td></tr>
+        <tr><td>About half an hour of watching.</td><td>Bainbridge 1983, through the blog "the morning paper".</td><td>P2. Secondary.</td></tr>
+        <tr><td>46% to 96% of warnings passed, 23 studies.</td><td>PubMed 32706721.</td><td>P2. Abstract.</td></tr>
+        <tr><td>13 studies, no sufficient evidence for a second examination.</td><td>PubMed 31391315.</td><td>P2. Abstract.</td></tr>
+        <tr><td>62%; 15% to 20%.</td><td>Relias Media (clinician.com) on a study of wrong-site surgery.</td><td>P2. Secondary.</td></tr>
+        <tr><td>24 points, 27 studies.</td><td>The Community Guide, standing orders for vaccination.</td><td>P2. Full page.</td></tr>
+        <tr><td>About 3% of approaches.</td><td>Flight Safety Foundation, go-around report.</td><td>P2. Landing page only.</td></tr>
+        <tr><td>30 minutes; 120 days; 60 days; 10 to 30 seconds and recall only before reading.</td><td>Nasdaq clearly erroneous rule; Adyen dispute timeframes; 12 CFR 1005.11; TechRepublic.</td><td>P2. Full pages; the last secondary.</td></tr>
+        <tr><td>8 reports, 6,878 persons. 32 studies.</td><td>Chan and others 2017 (PMC5673564); Walter and Tukachinsky (Chapman digital commons).</td><td>P2. Partial; abstract.</td></tr>
+        <tr><td>Trust fell about three times as much as it rose.</td><td>arXiv 2107.07374.</td><td>P2. Full page. One experiment, persons and an aid.</td></tr>
+        <tr><td>Credit lines start low and are raised.</td><td>Federal Reserve, FEDS Note of 16 January 2026.</td><td>P2. Full page.</td></tr>
+        <tr><td>About 15% fewer crashes; the part that works is not known.</td><td>Cochrane review CD003300.</td><td>P2. Review summary.</td></tr>
+        <tr><td>Supervision in steps, by judgment.</td><td>ten Cate, entrustable professional activities (PMC3613304).</td><td>P2. Full page.</td></tr>
+        <tr><td>To wait has a value only when it brings information.</td><td>Pindyck, NBER working paper 3307.</td><td>P2. Partial.</td></tr>
+        <tr><td>Management writes the accepted risk, the board agrees.</td><td>COSO, risk appetite guidance.</td><td>P2. Full page.</td></tr>
+        <tr><td>With no fault in n, below about 3 in n.</td><td>Already in <a href="#s9-manual">ARA-009</a> Section 8, rule 9 (D-70). P2 read the same encyclopedia page.</td><td>Tertiary.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section>
+  <h2><span class="n">A4</span>Assumptions of the challenge and of the drafts that the research did not support</h2>
+  <ol>
+    <li>"The set of procedures is built on an inverted triangle of trust." The repository does not have those words. The pyramid is in a talk of its writer. The repository has the same order in words, for a fault that comes back.</li>
+    <li>"The set of procedures does not keep a person for a message." Its own principle keeps a confirmation for external messages.</li>
+    <li>"The practitioner earned trust in vehicles by counts of the times a person took over, and by running the system beside the person first." This session found no primary statement of Andrej Karpathy on either. IEEE Spectrum (August 2022) attributes "shadow mode" to presentations by two persons of that company, as a trigger to collect data.</li>
+    <li>"A scheme with rules to raise and to lower exists and was measured." Proposals only.</li>
+    <li>"A person in the loop is pure ceremony." In part. Three findings show a person who decreased a risk, under conditions (the manual, Section 5).</li>
+    <li>The first draft of this session had nine "rungs" and "levels 0 to 5"; the second had eleven "layers" and a "budget". The words are taken, and some of the parts are already in <a href="#s1-manual">ARA-001</a>, <a href="#s7-manual">ARA-007</a> and <a href="#s9-manual">ARA-009</a>.</li>
+  </ol>
+</section>
+<section>
+  <h2><span class="n">A5</span>Vendor reports and documentation</h2>
+  <ul>
+    <li>Anthropic: "Our framework for developing safe and trustworthy agents" (4 August 2025); "Trustworthy agents in practice" (9 April 2026); "How we contain Claude" (25 May 2026: risk as likelihood and extent; a sandbox removed 84% of prompts; "the deterministic boundary is what gets hit when everything probabilistic misses"); "Claude Code auto mode" (25 March 2026); "Measuring AI agent autonomy in practice" (18 February 2026); "Demystifying evals for AI agents" (9 January 2026); "Project Vend: phase two" (18 December 2025); Responsible Scaling Policy version 3.0 (24 February 2026). Each: account of the full page.</li>
+    <li>OpenAI: "A practical guide to building agents" (the quote on confidence; ratings of tools by read or write, reversibility, permissions and money); "Our approach to the Model Spec" (25 March 2026); Operator system card; Preparedness Framework update (15 April 2025); the two posts of A3. Each: account of the full page. The Model Spec itself: not read.</li>
+    <li>AWS Architecture Blog on graduated autonomy: a proposal with no result.</li>
+  </ul>
+</section>
+<section>
+  <h2><span class="n">A6</span>Talks, procedures, standards and practitioner writing</h2>
+  <ul>
+    <li>Lauren Tan, "All Code Is Slop (Except Mine)", AI Engineer CODE, 11 November 2026. Read by the coordinator, through a tool that returns a model-written extract: a machine-generated transcript (github.com/The-Focus-AI/ai-engineer-code-2026-nov, talks/2026-11-11-all-code-is-slop-except-mine/transcript.md); the event write-up with a slide frame at 2:23 (ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine); an independent reading (hexis.ltd/en/articles/all-code-is-slop). The video page (youtube.com/watch?v=O_zcc6Xl12g) and the slide image could not be opened. This session had found the talk only through one account in Spanish (webreactiva.com, 18 November 2026).</li>
+    <li>pstack: cursor/plugins/pstack, and the mirror github.com/backnotprop/pstack, cloned and read by this session: skills/correct/SKILL.md, the principles never-block-on-the-human, encode-lessons-in-structure, prove-it-works and sequence-verifiable-units, docs/guide/07-overnight.md and 09-make-it-yours.md, and the playbook autopilot-full. The clone was removed after reading.</li>
+    <li>Andrej Karpathy: talk at YC AI Startup School, 17 June 2025, through the write-up of Latent Space of the same day; interview with Dwarkesh Patel, 17 October 2025, transcript read in two parts; "2025 LLM Year in Review", his blog, 19 December 2025; No Priors interview, March 2026, and a talk at an event of Sequoia, spring 2026, each through the summary of a second party; The Decoder, 27 January 2026, on a post of January 2026 that this session did not read.</li>
+    <li>IMDA Singapore, Model AI Governance Framework for Agentic AI, version 1.5, 20 May 2026: first 100,000 characters. NIST AI Agent Standards Initiative, February 2026: search results only.</li>
+    <li>Feng, McDonald and Zhang, "Levels of Autonomy for AI Agents", arXiv 2506.12469v2: account of the full page.</li>
+    <li>HackerNoon, "How to shadow test an AI agent without letting it act twice", 24 October 2026: account of the full page.</li>
+    <li>From the second pass: the 2015 letter to shareholders of Amazon (the origin of "one-way door"; quotes only); Reason, the layered-defence model (PMC1117770); the rules and incident accounts of A3; ITIL change types through a BMC blog; Sunstein on precaution.</li>
+  </ul>
+</section>
+<section>
+  <h2><span class="n">A7</span>Studies</h2>
+  <ul>
+    <li>τ-bench, arXiv 2406.12045; Rabanser and others, "Towards a Science of AI Agent Reliability", arXiv 2602.16666: both already in <a href="#s9-manual">ARA-009</a> Section 8. This manual points there.</li>
+    <li>SHADE-Arena; "AI Control"; ToolEmu; RAND RR-1478: see A3.</li>
+    <li>From the second pass: the reviews and experiments of A3; Lee and See on trust in automation (partial); one synthesis of 20 studies with a crossover near 70% reliability of an aid (abstract; not in the manual).</li>
+  </ul>
+</section>
+<section>
+  <h2><span class="n">A8</span>Not verified, where sources do not agree, and what is not in Appendices C and D</h2>
+  <ol>
+    <li>Not in the manual because the second pass did not verify it: repair-interval categories of minimum equipment lists; embargo practice and two-person rules for mass messages; amounts of consumer liability caps; error accounts; thresholds of market-wide breakers; "process safety time"; the 2010 review of complacency and automation bias; the criteria of the paper on degrees of automation; the reversal on appeal in the Citibank case; "330 breaches" in the whale trades; that receivers kept a mistaken payment for two years.</li>
+    <li>In the manual with a mark, because the source is secondary or sells a product: the 3% of go-arounds; nine in ten credentials; the survey on approval bodies; the 62% for the stop before an operation; undo-send and recall.</li>
+    <li>From memory of this session, not read on 28 November 2026, and not in the manual: the wording of the January 2026 post of Karpathy.</li>
+    <li>Where sources do not agree: the manual, Section 15, items 5, 7, 9 and 12.</li>
+    <li>Not in Appendix C: the talk (A2, A6), because the coordinator read it after Appendix C was written. Appendix C says that the talk was not reached. That was true of this session, and the appendix is not changed ("Read first", Section 7, rule 8).</li>
+    <li>One page that the first pass read (the OpenAI post on monitoring) was reported by the reading tool to hold a block of text that looked like a record of an agent which got around a restriction. It was read as data and is not in any appendix.</li>
+  </ol>
+</section>
+<section>
+  <h2><span class="n">A9</span>Earlier open items</h2>
+  <ul>
+    <li>D-84, open after the kernel pass: resolved. The manual, Sections 11 and 17.</li>
+    <li><a href="#s7-manual">ARA-007</a> Section 4, who sets the latitude, rule 7 ("no source gives a number of units that is sufficient"): still true. The manual, Section 6, rule 7.</li>
+    <li>The other open items of the resolution log, Section 4: not touched.</li>
+  </ul>
+</section>
+<section>
+  <h2><span class="n">A10</span>Open items carried to session 13</h2>
+  <ol>
+    <li>The kernel and the symptom index are views of eleven manuals. The kernel, Section 5 has the line on D-84 from before the resolution, and principle 17 asks if each kind of action that cannot be reversed waits for the principal. A later step makes them again.</li>
+    <li>No test on a real system. The first test that the manual asks for is its own: one action class through the procedure of Section 10, with the counts of step 15.</li>
+    <li>How a grant is stated between two organizations.</li>
+    <li>The record kind and the keeping period of the counts and of the observations (<a href="#s11-manual">ARA-011</a>).</li>
+    <li>A source that measures a scheme to raise and to lower a permission of an agent.</li>
+    <li>The talk itself and its slide, read directly.</li>
+    <li>The span table of the unified view has no column for <a href="#s12-manual">ARA-012</a>: one rule below it carries the row.</li>
+    <li>If the six decisions of <a href="#s12-manual">ARA-012</a> and the five of <a href="#s7-manual">ARA-007</a> should share one register row for an action class. This pass kept two registers with pointers.</li>
+  </ol>
+</section>
+</article>

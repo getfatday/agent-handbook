@@ -2,7 +2,7 @@
 
 <header class="sheet">
   <h1>Agent Coordination Architecture Manual</h1>
-  <div class="meta"><span>DOC ARA-002</span><span>ISSUE 8</span><span>2026-11-28</span><span>VENDOR-NEUTRAL</span></div>
+  <div class="meta"><span>DOC ARA-002</span><span>ISSUE 9</span><span>2026-11-28</span><span>VENDOR-NEUTRAL</span></div>
 </header>
 
 <section id="s1">
@@ -360,7 +360,7 @@
         <tr><td>WRITERS</td><td>Limit who can write to a store or a channel that an agent reads. A plan in a store can be changed by each party with write access.</td></tr>
         <tr><td>DEFINITIONS</td><td>Fix the version of each tool definition. Give an alarm when a definition changes after approval. An alarm is not sufficient. When a party outside the trust domain wrote the tool definition, a person promotes a copy of it into the package (<a href="#s6-manual">ARA-006</a> Section 7), and two hashes are stored at that promotion: one of the text as that party gave it, and one of the promoted copy. A session loads the promoted copy. When the text that the party gives differs from the stored hash of the text that was received, a gate denies each call to the tool until a person promotes a new copy (<a href="#s10-manual">ARA-010</a> Section 8, rules 1 and 3).</td></tr>
         <tr><td>ACCOUNTABLE</td><td>One person stays accountable for each unit that is given to an agent.</td></tr>
-        <tr><td>RISK</td><td>Get approval from the principal for actions that cannot be reversed.</td></tr>
+        <tr><td>RISK</td><td>Get approval from the principal for actions that cannot be reversed. This is the rule where no grant exists. An action class with a grant in the state FRACTION or FULL occurs inside its bounds with no approval, under the ten conditions of <a href="#s12-manual">ARA-012</a> Section 10. An action class that can leave a residue with no mitigation, whose largest loss has no bound, or whose loss can fall on a party that did not agree gets no such grant; <a href="#s12-manual">ARA-012</a> Section 7, rule 12 says when such a loss is shown to be absent. See D-85.</td></tr>
         <tr><td>TWO QUESTIONS</td><td>At each boundary, ask two questions. Can this message instruct me? The ORIGIN label answers. Is this claim supported? The grade answers (<a href="#s5-manual">ARA-005</a> Section 4). Do not use one enforcer for the two.</td></tr>
         <tr><td>MEANS</td><td>The accountable person has five means: to see the work, to get it stopped, to put back the state that was there before it, to understand what was made, and to examine its referrals inside the capacity. A person who is not the principal gets the work stopped through the owner or the principal (<a href="#s3-manual">ARA-003</a> Section 6). A name with no means is not an accountable person (<a href="#s7-manual">ARA-007</a> Section 7).</td></tr>
       </tbody>
