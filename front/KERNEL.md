@@ -1,6 +1,6 @@
 # Kernel: start here
 
-DOC ARA-000-K · ISSUE 4 · 2026-11-28 · VENDOR-NEUTRAL
+DOC ARA-000-K · ISSUE 5 · 2026-11-28 · VENDOR-NEUTRAL
 
 ## 0. Opening
 
@@ -27,11 +27,11 @@ If this page and a manual differ, the manual is correct.
 This page adds no rule and no glossary term. Each principle, each step and each sign names the manual sections that hold its rules. Reading level, sign, the level names, the eight headings of Section 2 and the two words for sources are labels of this page, not terms.
 
 - 0 OPENING: Section 0, 179 words.
-- 1 KERNEL: Sections 1 to 7, 4,946 words with marks. The limit is 4,950. Levels 0 and 1 load in each session, or the glossary and the unified view in their place ("Read first", Section 6).
+- 1 KERNEL: Sections 1 to 7, 5,600 words with marks. The kernel has no word limit. Each issue of the kernel is tested on held-out cases. It holds when a reader who starts from the kernel and opens sections on demand returns the same findings as a reader of all the manuals. When the kernel grows, a refinement pass moves text down a level only where that test still passes ("Read first", Section 1). Levels 0 and 1 load in each session, or the glossary and the unified view in their place ("Read first", Section 6).
 - 2 DETAIL: the manuals, the glossary, the unified view, the resolution log. On demand. They have the authority: a difference is a fault of this page, to record ("Read first", Sections 2 and 7).
 - 3 SOURCES: each Appendix A, the transcripts, the research reports. No authority.
 
-STATE OF THE TESTS: The load of this page has not passed the EFFECT test of ARA-001 Section 8.
+STATE OF THE TESTS: The load of this page has not passed the EFFECT test of ARA-001 Section 8. Issue 4 was tested on a held-out case, and this issue is the repairs after that test: it is not tested itself (Appendix K, A9).
 
 Each principle has one word for its sources. ASSEMBLED: an Appendix A calls its method an assembly: the parts have sources, the combination has none. SYNTHESIS: a session reasoned it. None is tested. None rests on independent studies that agree. For principles 3, 7, 8, 11, 15, 16 and 18 the word is a default: the appendices of ARA-001 to ARA-005 were not available. Appendix K, A4 has the source lines. Principle 20 is from the twelfth pass. The example values of ARA-012 are not tested.
 
@@ -89,7 +89,7 @@ ASK: Does an identity, a lease or a fence hold the one writer, and not an instru
 
 ### 8 DECLARE, DO NOT GUESS (SYNTHESIS)
 
-Declare the counterpart of each session in its configuration (ARA-003 Section 4). Name the owner in the record of the goal (ARA-002 Section 3). To announce a unit is not to award it, and a view of other sessions gives no standing (ARA-003 Sections 3 and 6). Do not put a host capability in user text that loads in each session (ARA-003 Section 5).
+Declare the counterpart of each session in its configuration. Declare it for the session, not for the host: one host can run a session with a principal and a session with an agent at the same time (ARA-003 Section 4). Name the owner in the record of the goal (ARA-002 Section 3). To announce a unit is not to award it, and a view of other sessions gives no standing (ARA-003 Sections 3 and 6). Do not put a host capability in user text that loads in each session (ARA-003 Section 5).
 
 ASK: Is the counterpart of each session in its configuration, and not in the body of a message (ARA-003 Section 4)?
 
@@ -149,7 +149,7 @@ ASK: Does the enforcer of each row of the rule register exist (ARA-001 Section 8
 
 ### 17 THE CONSEQUENCE SETS THE LINE (SYNTHESIS)
 
-The cost to reverse a step sets how high its floor is (ARA-005 Section 5). Set the latitude by the consequence of the work, not by how hard the work is. An approval path that fails must not permit the action: with no answer, the action does not occur (ARA-007 Sections 3 and 4). Set a reliability target from what a false pass costs. It permits no number of false passes: what the lowest rate leaves room for is a unit that did not reach DONE. Do not set 100%. With no fault in n independent trials, the rate of faults is below about 3 in n, for n above 30 (ARA-009 Section 8). The rate of a sequence of units is the product of the rates of its units (ARA-009 Section 9).
+The cost to reverse a step sets how high its floor is (ARA-005 Section 5). Set the latitude by the consequence of the work, not by how hard the work is. An approval path that fails must not permit the action: with no answer, the action does not occur (ARA-007 Sections 3 and 4). Set a reliability target from what a false pass costs. It permits no number of false passes: what the lowest rate leaves room for is a unit that did not reach DONE. Do not set 100%. With no fault in n independent trials, the rate of faults is below about 3 in n, for n above 30 (ARA-009 Section 8). The rate of a sequence of units is the product of the rates of its units (ARA-009 Section 9). For an action class with a grant, a named person can accept a number of faults above zero only under three conditions: no loss falls on a party that did not agree, the fault stayed inside each bound, and the closing plan closed it in its time. With the number zero, one fault lowers the setting at once (ARA-012 Section 7).
 
 ASK: Is each kind of action that cannot be reversed named, and does it wait for the approval of the principal, or act inside a grant (ARA-002 Section 9. Principle 20)?
 
@@ -157,7 +157,7 @@ HOW THE SYSTEM CHANGES.
 
 ### 18 LOOK BEFORE YOU BUILD (SYNTHESIS)
 
-To build is permitted. To build before you look is the fault (ARA-004 Section 1). Do the look before the design starts (ARA-004 Section 5).
+To build is permitted. To build before you look is the fault (ARA-004 Section 1). Do the look before the design starts. Where a named source was not in reach, the look is not complete, and the verdict BUILD then needs the approval of the principal (ARA-004 Section 5).
 
 ASK: Does each solution have a look record in which each named source has a search call that the runtime recorded (ARA-004 Section 5)?
 
@@ -171,9 +171,26 @@ WHAT AN AGENT DOES ALONE.
 
 ### 20 EARN, BOUND AND CLOSE (SYNTHESIS)
 
-An action that occurs with no person before it has a grant for its action class, not for the agent (ARA-012 Sections 2 and 6). A grant rests on ten grounds, in order: remove, replace, bound, block, rehearse, contain, repair, judge, instruction, approval. With no person, it rests on the first seven (ARA-012 Section 5). Three cases wait for a person: a residue with no mitigation, a largest loss with no bound, and a loss on a party that did not agree, unless the form is shown to leave none (ARA-012 Sections 4, 7 and 10). The closing plan is tested and is faster than the harm (ARA-012 Sections 3 and 8). A named person accepts the loss before the work, and only a loss of the principal (ARA-012 Section 7). A person raises a grant by one step, on a record. A mechanism lowers it at once (ARA-012 Section 6).
+An action that occurs with no person before it has a grant for its action class, not for the agent (ARA-012 Sections 2 and 6). One value "reversible or not" is not a statement of a risk. State how long the return takes, what it does not bring back and what is spent in each case. State the size as the largest loss, not as a mean (ARA-012 Section 3).
 
-ASK: For each action class that acts alone: does the row have an item for each of the ten conditions, and can the session change a bound, the stop or its own grant (ARA-012 Sections 10 and 12)? The second answer must be no.
+A grant rests on ten grounds, in order: remove, replace, bound, block, rehearse, contain, repair, judge, instruction, approval. With no person, it rests on the first seven. Grounds that can fail for one cause count as one (ARA-012 Section 5). Three cases wait for a person: a residue with no mitigation, a largest loss with no bound, and a loss on a party that did not agree, unless the form is shown to leave none (ARA-012 Sections 4, 7 and 10). A general sentence by which a party gives up its claims is not an agreement. "Shown" means two things on record: the list of what the party can do on the action and lose by it, and a rehearsal that a person who did not make the form read (ARA-012 Section 7). The closing plan is tested and is faster than the harm. A closing plan that was not tested counts as none (ARA-012 Sections 3 and 8). A named person accepts the loss before the work, and only a loss of the principal (ARA-012 Section 7).
+
+The states of a grant, in order: NONE, SHADOW, BY APPROVAL, FRACTION, FULL. The principal raises a grant, or a person whom the principal named, and not the party whose work goes faster with it. One step is: from NONE to SHADOW or to BY APPROVAL; from one of those two to FRACTION; from FRACTION to FULL. So SHADOW to FRACTION is one step. The record is of observations of this action class in this operating range: others do not count. A mechanism lowers a grant at once. At a change of the model, of the release or of a tool, it lowers the grant by one state, and the earlier record counts again only after the held-out cases and the rehearsal pass under the new release (ARA-012 Sections 3 and 6).
+
+The ten conditions for FRACTION or FULL (ARA-012 Section 10):
+
+- 1 No residue with no mitigation.
+- 2 A mechanism outside the session holds a bound on the largest loss.
+- 3 Each loss falls on the principal or on an agreed party, or is shown to be none for a party that did not agree.
+- 4 A gate or a check examines each outside action before its effect. Each was made to fail: on a real past fault, or on a made fault where no past one exists.
+- 5 The detection and the first action of the closing plan are faster than the harm, or the accepted loss covers that time.
+- 6 The closing plan was tested.
+- 7 A party above the session can stop the action class, and the session cannot turn the stop off.
+- 8 A named person accepted the loss in writing.
+- 9 Observations support a stated rate, with their number.
+- 10 The session has two of the three of principle 11 at most.
+
+ASK: For each action class that acts alone: does the row of the trust register have an item for each of the ten conditions, and can the session change a bound, the stop or its own grant (ARA-012 Sections 10 and 12)? The second answer must be no.
 
 ## 3. One person, one session
 
@@ -219,7 +236,7 @@ Thirty signs.
 6. Other work will depend on the result, the work adds a module, tool, format, language, protocol, schema, service or dependency, the need is general, or a later change of method costs more than one unit. [ARA-004 Section 2]
 7. A shared solution has no steward, or two goals make the same solution. [ARA-004 Sections 4, 8, 10 and 12]
 8. A different party will act on a claim, it goes into a store that later sessions read as fact, it says that work is complete, or a false claim costs more than one unit to repair. [ARA-005 Section 2, then Sections 7 and 9]
-9. A fact comes from a memory, or a source is only the address of a live page. [ARA-005 Sections 6 and 7. ARA-006 Section 11]
+9. A fact comes from a memory, a source is only the address of a live page, or a new statement is written beside an old one on the same subject with no decision. [ARA-005 Sections 6 and 7. ARA-006 Section 11]
 10. A model blocks or passes work, or a checker gets the reasoning of the worker or the stance of a party. [ARA-005 Section 10. ARA-007 Section 6]
 11. The same correction is given a second time. [ARA-006 Section 2]
 12. A rule must be placed, the agent ignores an instruction, or stronger words are added to it. [ARA-001 Sections 2 and 3, then Sections 5 and 9]
@@ -234,13 +251,13 @@ Thirty signs.
 21. The agent follows what a party says and not the evidence, or a model is selected by how frequently people approved. [ARA-007 Section 6]
 22. The agent tries again and again and no person decides each time, or a result must be correct each time. [ARA-009 Section 2, then Sections 4, 8 and 9]
 23. A tool is made, added or changed, a party outside the trust domain wrote its tool definition, or agents will use a product that was made for people. [ARA-010 Section 2, then Sections 3, 5, 7, 8 and 10]
-24. A tool returns a failure, an empty result, a cut result or a form of its own. [ARA-010 Section 6]
+24. A tool returns a failure, an empty result, a cut result or a form of its own, or an outside action gets no answer: no answer is not a refusal, so ask before you send again. [ARA-010 Section 6. ARA-009 Section 7]
 25. A record can hold a value about a person, it holds what a tool returned or a person typed, a later session or a different party reads it, a copy leaves the store, or a duty says to keep or to erase it. [ARA-011 Section 2, then Sections 3 and 5]
 26. A person asks for an erasure or a correction, or an agent writes into a memory about a person. [ARA-011 Sections 7 and 8]
 27. The text that sessions run under, or the model version, will change. [ARA-006 Sections 3, 6, 7, 8 and 10]
 28. A fault that no sign names. [The symptom index]
 29. An action is to occur with no person before it, or each outside action waits for a person who approves in seconds. [ARA-012 Section 2, then Sections 5 and 10]
-30. A loss falls on a party outside the goal, a bound is made wider after it was reached, or a closing plan was not tested. [ARA-012 Sections 6 to 8]
+30. A loss falls on a party outside the goal, a bound is made wider after it was reached, or a closing plan was not tested. [ARA-012 Sections 6 to 8. The rules below the trust register: ARA-012 Section 12]
 
 ## 5. No person at the other end
 
