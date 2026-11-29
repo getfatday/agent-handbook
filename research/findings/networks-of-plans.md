@@ -480,6 +480,8 @@ Looked for and not obtained: the book behind S26 (two publisher or index pages h
 
 Also withdrawn, because they name no source read: the two BACKGROUND statements (3.6 "Pruned", the memo of equivalent groups; 3.4 "Evidence", as part 10 re-marked it) and the eight unmarked sentences listed in 10.3. Where one of those is a "who decides" cell, 11.4 gives what a source read in this pass says instead.
 
+**Source ids in parts 1 to 9 after this table.** Wherever parts 1 to 9 cite one of these ids, including the "Observed in" column of part 2 and the tables of part 6, read: S17w as P16, S30 as P13, S31 as P7, S32 as P11, S33 as P9, S34 as P12, S35 as P15, S37 as P8, S38 as P14 (with S25), S40 as P17, S42 as P6, S43 as P10, S44 as S55, each only as far as the row above says the primary source carries the claim. S26, S36, S39, S41 and S54 fall away and support nothing.
+
 **What still rests on less than a full reading of a primary source** (unchanged, stated so it is not missed): S9, S10, S12b, S15, S21, S24, S47, S51 are abstracts only; S19 is the publisher's summary page of a report not read; S52 is an extract of an excerpt; S12, S14, S22, S55, P8, P15, P17 and S6, S7, S48 were returned only in part. Each is a primary source or its publisher's own page; none is a full reading.
 
 ### 11.3 What the second reading changed or settled in parts 1 to 10
