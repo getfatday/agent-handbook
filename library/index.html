@@ -124,7 +124,7 @@ pre.raw{margin:0;background:var(--panel);border:1px solid var(--line);padding:14
       <div class="t">Agent Rule Architecture</div>
     </div>
     <nav id="nav"></nav>
-    <div class="rail-foot">Issue 10: issue 2, the seventh pass, the eighth pass, the ninth pass, the tenth pass, the eleventh pass, the kernel pass, the twelfth pass and the thirteenth pass. The kernel and the symptom index have the thirteenth pass: ARA-013 is in them. Issue 6 of the kernel is not tested on held-out cases. Start with the kernel. It is reading levels 0 and 1. The manuals and the other front pages are level 2, the detail: open them when the kernel names a section. Each Appendix A, transcript and report is level 3, the sources. Then "Read first". The glossary holds the one definition of each term. Each manual builds on the ones above it. Raw transcripts are plain text for loading into a new session. They keep the words of their session.</div>
+    <div class="rail-foot">Issue 11: issue 2, the seventh pass, the eighth pass, the ninth pass, the tenth pass, the eleventh pass, the kernel pass, the twelfth pass, the thirteenth pass and the fourteenth pass. The kernel and the symptom index have the thirteenth pass: ARA-013 is in them. They do not have the fourteenth pass: ARA-014 is not in them yet. Issue 6 of the kernel is not tested on held-out cases. Start with the kernel. It is reading levels 0 and 1. The manuals and the other front pages are level 2, the detail: open them when the kernel names a section. Each Appendix A, transcript and report is level 3, the sources. Then "Read first". The glossary holds the one definition of each term. Each manual builds on the ones above it. Raw transcripts are plain text for loading into a new session. They keep the words of their session.</div>
   </aside>
   <div class="view">
     <div class="topbar"><button class="btn" id="menuBtn" type="button" aria-controls="rail" aria-expanded="false">Menu</button><span class="cur" id="cur"></span></div>
@@ -134,7 +134,7 @@ pre.raw{margin:0;background:var(--panel);border:1px solid var(--line);padding:14
 <script>
 /* To add a session: put its files under sessions/sN/ and add one entry here. */
 var LIBRARY = [
-  { n: 0, head: "Start here", title: "The kernel, and one view of the thirteen manuals", date: "2026-11-29", items: [
+  { n: 0, head: "Start here", title: "The kernel, and one view of the fourteen manuals", date: "2026-11-29", items: [
     { id: "kernel", code: "K", label: "Kernel · Start here", src: "front/kernel.html", kind: "html" },
     { id: "kernel-text", code: "K0", label: "Appendix K0 · Kernel as plain text", src: "front/KERNEL.md", kind: "raw" },
     { id: "symptoms", code: "S", label: "Symptom index · Each fault row and each register rule", src: "front/symptoms.html", kind: "html" },
@@ -228,7 +228,13 @@ var LIBRARY = [
     { id: "s13-transcript", code: "B", label: "Appendix B · Session transcript", src: "sessions/s13/transcript.md", kind: "raw" },
     { id: "s13-report", code: "C", label: "Appendix C · Research summary (names products)", src: "sessions/s13/report.md", kind: "raw" }
   ]},
-  { n: 14, head: "Detail · Session 14", title: "Fourteenth pass", date: "", pending: true, items: [] }
+  { n: 14, head: "Detail · Session 14", title: "Fourteenth pass: questions to a person", date: "2026-11-29", items: [
+    { id: "s14-manual", code: "M", label: "ARA-014 Manual", src: "sessions/s14/manual.html", kind: "html" },
+    { id: "s14-sources", code: "A", label: "Appendix A · Sources and open items", src: "sessions/s14/sources.html", kind: "html" },
+    { id: "s14-transcript", code: "B", label: "Appendix B · Session transcript", src: "sessions/s14/transcript.md", kind: "raw" },
+    { id: "s14-report", code: "C", label: "Appendix C · Research file (names products)", src: "sessions/s14/report.md", kind: "raw" }
+  ]},
+  { n: 15, head: "Detail · Session 15", title: "Fifteenth pass", date: "", pending: true, items: [] }
 ];
 var cache = {};
 var nav = document.getElementById("nav"), doc = document.getElementById("doc");
