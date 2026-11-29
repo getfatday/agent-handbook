@@ -25,10 +25,10 @@ All rows in this table are SYNTHESIS built on the field sections in part 3; the 
 | # | Operation | What it does | What it needs | What happens without it | Observed in |
 |---|---|---|---|---|---|
 | 0 | **Publish** | Each tree exposes a summary of its plan (goals, not every step) where others can see it | A summarised plan form; a place to put it; a rule for when to re-publish (only on meaningful change) | Overlap cannot be seen until outputs collide | S12, S28, S57, S8 |
-| 1 | **Identify** | Give each node a key that is independent of its position in any one tree | A canonical form: content hash of inputs, a named goal, a position hash, an equivalence class | Sameness has to be judged pairwise, by eye, every time | S14, S29, S31, S38, S13 |
+| 1 | **Identify** | Give each node a key that is independent of its position in any one tree | A canonical form: content hash of inputs, a named goal, [removed, 12 item 1] an equivalence class | Sameness has to be judged pairwise, by eye, every time | S14, S29, S31, S38, S13 |
 | 2 | **Detect** | Find nodes in different trees with the same or overlapping key | Either key equality (exact), a similarity score with thresholds and a human-review band (fuzzy), or a trial merge that is then built and tested (speculative) | False merges, or missed overlap; a clean textual merge that is semantically broken | S33, S23, S27, S12 |
-| 3 | **Share (hoist)** | Replace N copies by one node with N parents; the tree becomes a graph and the shared node moves up a level | A cost test (is holding one shared copy cheaper than N copies?); an interface the consumers agree on; **an owner**; evidence the consumers' needs are the same and stable | Wrong abstraction; coupling; the shared part diverges anyway | S26, S42, S21, S18, S19, S47 |
-| 4 | **Merge** | Combine two diverged versions of the same thing into one | A common ancestor (three-way), or a merge law that is commutative, associative and idempotent (no ancestor needed), or an ordering over equivalence classes; a policy for conflicts (who resolves) | Conflicts cannot be told from independent changes; or replicas never converge | S27, S17w, S13, S54 |
+| 3 | **Share (hoist)** | Replace N copies by one node with N parents; the tree becomes a graph and the shared node moves up a level | A cost test (is holding one shared copy cheaper than N copies?); an interface the consumers agree on; **an owner**; evidence the consumers' needs are the same and stable | Wrong abstraction; coupling; the shared part diverges anyway | [removed, 12 item 2] S42, S21, S18, S19, S47 |
+| 4 | **Merge** | Combine two diverged versions of the same thing into one | A common ancestor (three-way), or a merge law that is commutative, associative and idempotent (no ancestor needed), or an ordering over equivalence classes; a policy for conflicts (who resolves) | Conflicts cannot be told from independent changes; or replicas never converge | S27, S17w, S13 [removed, 12 item 3] |
 | 5 | **Prune** | Remove branches that are dead, dominated or superseded | A bound or cost measure (dominated), a reachability test from live goals (dead), or a "newer supersedes older" order (superseded); a decider; often a marker left behind so the removal propagates | Stale work keeps consuming budget; or live work is cut | S13, S30, S37, S28, S9b |
 | 6 | **Re-plan (incremental)** | When a result arrives, redo only what depends on it | Recorded dependency edges; a test for "did the result actually change" so propagation can stop early | Full re-planning on every change, or stale downstream work | S14, S9b, S12, S57 |
 | 7 | **Un-share (fork, inline)** | Split a shared node back into copies when consumers diverge | Cheap copying; permission to do it; a record of the fork so a later merge is possible | Shared part accretes switches for every consumer and no one can leave | S18, S22, S16 |
@@ -36,7 +36,7 @@ All rows in this table are SYNTHESIS built on the field sections in part 3; the 
 SYNTHESIS. Three conditions cut across all rows:
 
 - **A decider.** Every field names who rules when the operation is ambiguous: a search algorithm with a cost function, a human resolving a conflict, a maintainer hierarchy, an authority weight on a received plan. None leaves it to the two parties' mutual goodwill at scale.
-- **An invariant.** Each field can say what must still be true after the operation (the 100% rule; build minimality; a canonical reduced form; convergence; "both test suites pass").
+- **An invariant.** Each field can say what must still be true after the operation ([removed, 12 item 4] build minimality; a canonical reduced form; convergence; "both test suites pass").
 - **A budget for the operation itself.** Several fields state outright that finding the best merge is NP-hard, and they choose a cheap heuristic and accept leftover inefficiency.
 
 ---
@@ -100,20 +100,20 @@ SYNTHESIS. This is the closest old match to "several directors, each with its ow
 - **Pruned.** SOURCED [S12]. A node drops redundant work once it receives the result from another node.
 - **Who decides.** SOURCED [S12]. A separate *meta-level organisation*: some nodes have authority over others' plans; a received plan's rating is weighted by the sender's authority and adopted only if it then beats the local one. Equal-authority nodes exchange and use information as they see fit.
 - **Invariant.** SOURCED [S12]. None global; plans are deliberately partial. Deviation thresholds limit re-publication; time cushions make plans robust.
-- **Evidence.** SOURCED [S12], simulation only, one domain. Four-node scenario: simulated solution time 81 with local-only planning against 46–62 with coordination; a central organisation had the lowest actual run time among coordinated variants.
+- **Evidence.** SOURCED [S12], simulation only, one domain. Four-node scenario: simulated solution time 81 with local-only planning against 46–62 with coordination [removed, 12 item 5].
 - **Limits stated.** SOURCED [S12]. "Sometimes it is better to accept minor inefficiencies in coordination" than to pay to remove them.
 - Also SOURCED [S43] (tertiary): task allocation by announce–bid–award, where any node can be manager or contractor and contractors can sub-contract, giving a hierarchy.
 
 ### 3.3 Version control and integration trees
 
-- **Structure.** SOURCED [S27, S40]. A graph of versions; two lines of work diverge from a point and may be recombined, so history is a directed acyclic graph, not a tree.
+- **Structure.** SOURCED [S27 [removed, 12 item 6]]. A graph of versions; two lines of work diverge from a point and may be recombined, so history is a directed acyclic graph, not a tree.
 - **Overlap detected.** SOURCED [S27]. By comparing both sides to the point where they diverged. Where several common ancestors exist, they are themselves merged into a virtual base. Renames are detected by a similarity threshold (identity by resemblance, not by key).
-- **Merged.** SOURCED [S27]. Fast-forward when one side is an ancestor of the other; otherwise a three-way merge. Non-overlapping changes combine automatically. SOURCED [S54] (secondary, summarising the standard survey): merge methods are classed as textual, syntactic, semantic or structural, and as state-based or operation-based; the common three-way merge is textual and state-based.
+- **Merged.** SOURCED [S27]. Fast-forward when one side is an ancestor of the other; otherwise a three-way merge. Non-overlapping changes combine automatically. [removed, 12 item 7]
 - **Pruned.** SOURCED [S27, S28]. A strategy exists that keeps one side entirely and records the other as superseded. In a large kernel project, work that misses the merge window waits for the next cycle, regressions are reverted during stabilisation, and staging code that shows no progress is removed.
 - **Who decides.** SOURCED [S27, S28]. On conflict the tool stops and a human resolves. At scale, a hierarchy of maintainers each owning a subsystem tree; the top maintainer personally selected about 1.3% of 9,500+ changes in one release, trusting the rest to the chain below.
 - **Invariant.** SYNTHESIS. Every merge records both parents, so the common ancestor of any future merge is always recoverable.
 - **Evidence.** SOURCED [S28]. Roughly 13,000 changes per release cycle and about 1,000 a day during the merge window, with an *integration preview tree* that combines all subsystem trees ahead of the window specifically so that conflicts between trees are found early. SOURCED [S46], survey analysis: three or fewer active branches, merging to the main line at least daily and no separate integration phase are associated with better delivery performance.
-- **Limits stated.** SOURCED [S23], single study of nine projects: about 17% of merges had textual conflicts; about 33% of merges reported clean then failed to build or failed tests; textual conflicts persisted 9.8 days on average (median 1.6). The proposed remedy is to perform likely merges speculatively in the background and build and test the result. SOURCED [S54]: the survey's authors called for more empirical research on conflict detection and resolution effort.
+- **Limits stated.** SOURCED [S23], single study of nine projects: about 17% of merges had textual conflicts; about 33% of merges reported clean then failed to build or failed tests; textual conflicts persisted 9.8 days on average (median 1.6). The proposed remedy is to perform likely merges speculatively in the background and build and test the result. [removed, 12 item 8]
 
 ### 3.4 Build systems
 
@@ -123,7 +123,7 @@ SYNTHESIS. This is the closest old match to "several directors, each with its ow
 - **Pruned.** SOURCED [S14]. *Early cut-off*: if a rebuilt task's output is unchanged, nothing downstream is rebuilt.
 - **Who decides.** SOURCED [S14]. Mechanical; no judgement.
 - **Invariant.** SOURCED [S14]. *Minimality*: each task runs at most once, and only if it transitively depends on something that changed.
-- **Evidence.** SYNTHESIS. Ubiquity in practice; I did not read a measured cache-hit study.
+- **Evidence.** [removed, 12 item 9] I did not read a measured cache-hit study.
 - **Limits stated.** SOURCED [S29]. Sharing is wrong whenever the hash omits something that affects the output: an untracked tool outside the workspace, or an input modified during the build. SYNTHESIS: sharing by key is only as sound as the declaration of inputs is complete.
 
 ### 3.5 Package dependency resolution
@@ -132,62 +132,62 @@ SYNTHESIS. This is the closest old match to "several directors, each with its ow
 - **Overlap detected.** By name: identity is declared, not inferred (SYNTHESIS from S16).
 - **Merged.** SOURCED [S16]. Find one version satisfying all dependants. Under four ordinary assumptions (dependencies on specific versions, all must be installed, versions differ in their own dependencies, two versions of one package cannot coexist) the problem is NP-complete, shown by reduction from 3-SAT.
 - **Pruned / escaped.** SOURCED [S16]. Three exits: resolve by minimum versions (no search), allow several versions to coexist (that is, decline to merge), or treat incompatible major versions as different packages.
-- **Who decides.** A solver, or a fixed rule.
-- **Invariant.** One version per package (or per major line).
+- **Who decides.** [removed, 12 item 10]
+- **Invariant.** [removed, 12 item 11]
 - **Evidence / limits.** ASSEMBLED [S16]. The useful lesson is that **forcing every consumer onto one shared copy is what makes the problem hard; permitting controlled duplication makes it easy.**
 
 ### 3.6 Compilers and query planners
 
-- **Structure.** Expression or plan trees.
+- **Structure.** [removed, 12 item 12]
 - **Overlap detected.** SOURCED [S42] (tertiary): data-flow analysis of which expressions are already available at a point. SOURCED [S15] (abstract only): an equality graph compactly represents an equivalence relation over many expressions. SOURCED [S21] (abstract only): common sub-expressions are found within one query or across a batch of queries.
-- **Shared.** SOURCED [S42]: compute once, hold the result, reuse, **only when** holding it costs less than recomputing; too many held values cause spills that can be slower than recomputing. SOURCED [S21]: exhaustive sharing across queries was long thought impractical (doubly exponential search); cost-based heuristics that bolt onto an existing optimiser made it practical, with "significant benefits" on a standard decision-support workload for an acceptable increase in optimisation time.
+- **Shared.** SOURCED [S42]: compute once, hold the result, reuse, **only when** holding it costs less than recomputing [removed, 12 item 13]. SOURCED [S21]: exhaustive sharing across queries was long thought impractical (doubly exponential search); cost-based heuristics that bolt onto an existing optimiser made it practical, with "significant benefits" on a standard decision-support workload for an acceptable increase in optimisation time.
 - **Merged.** SOURCED [S15]: rewrite rules are applied to *add* equivalent forms without destroying the old ones; the best form is selected at the end. SYNTHESIS: merging here is non-destructive until extraction, which is why rule order stops mattering.
-- **Pruned.** By cost at extraction. BACKGROUND (not read; the two primary sources failed to load): rule-based optimisers keep a memo of groups of equivalent expressions and prune by cost bound.
-- **Who decides.** A cost model.
-- **Invariant.** Semantics preserved by every rewrite.
-- **Limits stated.** SOURCED [S34] (tertiary): whether two programs compute the same function is undecidable in general. SYNTHESIS: every working system here restricts itself to a rule set under which equivalence is checkable, and gives up on the rest.
+- **Pruned.** [removed, 12 item 14]
+- **Who decides.** [removed, 12 item 15]
+- **Invariant.** [removed, 12 item 16]
+- **Limits stated.** [removed, 12 item 17] SYNTHESIS: every working system here restricts itself to a rule set under which equivalence is checkable, and gives up on the rest.
 
 ### 3.7 Search and planning
 
 - **Structure.** SOURCED [S32] (tertiary): hierarchical task networks decompose compound tasks into partially ordered simpler tasks under constraints; the general problem is undecidable and restricted forms range from NP-complete upward.
-- **Overlap detected.** SOURCED [S13]: actions in separately generated plans are mergeable if they fall into the same equivalence class. SOURCED [S38] (tertiary): a table keyed by a hash of the position recognises a state reached by a different order of moves.
-- **Merged.** SOURCED [S13]: plans for separate goals are combined and mergeable actions replaced by one cheaper action. Finding the optimal merge is NP-hard even with one plan per goal; it becomes polynomial when the equivalence classes can be consistently ordered across the combined plan; otherwise a near-optimal algorithm or branch-and-bound over alternative plans is used. SOURCED [S38]: reuse of stored results turns the search tree into a graph.
-- **Pruned.** SOURCED [S13]: best-first branch and bound with an admissible lower bound; in the paper's experiments about 250 nodes were expanded out of a space of roughly 250 million at the largest size. SOURCED [S30] (tertiary): sampling-based tree search does not hard-prune; it grows the tree asymmetrically toward promising branches, and this can miss trap lines.
-- **Who decides.** A bound, or a visit-count formula balancing exploitation against exploration.
+- **Overlap detected.** SOURCED [S13]: actions in separately generated plans are mergeable if they fall into the same equivalence class. [removed, 12 item 18]
+- **Merged.** SOURCED [S13]: plans for separate goals are combined and mergeable actions replaced by one cheaper action. Finding the optimal merge is NP-hard even with one plan per goal; it becomes polynomial when the equivalence classes can be consistently ordered across the combined plan; otherwise a near-optimal algorithm or branch-and-bound over alternative plans is used. [removed, 12 item 19]
+- **Pruned.** SOURCED [S13]: best-first branch and bound with an admissible lower bound; in the paper's experiments about 250 nodes were expanded out of a space of roughly 250 million at the largest size. SOURCED [S30] (tertiary): sampling-based tree search does not hard-prune; it grows the tree asymmetrically toward promising branches [removed, 12 item 20].
+- **Who decides.** [removed, 12 item 21]
 - **Invariant.** With an admissible bound, the optimum is never pruned [S13].
-- **Evidence.** SOURCED [S38] (tertiary): reported speed-ups from 0–50% in complex positions up to five times in simple ones.
+- **Evidence.** [removed, 12 item 22]
 - **Limits stated.** SOURCED [S25, S38]: **the same position can behave differently depending on the path that reached it**, so treating two nodes as one because their state matches can give wrong answers. SYNTHESIS: this is the cleanest statement anywhere of why "looks the same" is not "is the same": identity must include whatever history still matters.
 
 ### 3.8 Data structures that share and merge
 
 - **Canonical decision diagrams.** SOURCED [S31] (tertiary). Two rules (merge structurally identical sub-graphs; remove a node whose children are identical) produce a form that is unique for a given variable order, so equivalence becomes an identity check. Size depends heavily on the order chosen; finding the best order is NP-hard. SYNTHESIS: sharing is automatic once a canonical order exists, and how much sharing you get depends on a global ordering decision made before any merging.
-- **Persistent structures.** SOURCED [S40] (tertiary). Unchanged parts are shared between versions; only the path from the change to the root is copied. The strongest form allows two versions to be merged.
-- **Log-structured merge trees.** SOURCED [S37] (tertiary). Sorted runs are merged in the background; newer entries supersede older; deletions are written as markers that are discarded during merging. Merging often costs writes and saves reads; merging rarely does the reverse. SYNTHESIS: *when* to merge is a tunable cost trade, not a correctness question.
+- **Persistent structures.** SOURCED [S40] (tertiary). Unchanged parts are shared between versions; only the path from the change to the root is copied. [removed, 12 item 23]
+- **Log-structured merge trees.** SOURCED [S37] (tertiary). Sorted runs are merged in the background; [removed, 12 item 24] deletions are written as markers that are discarded during merging. [removed, 12 item 24]
 - **Replicated data types.** SOURCED [S17w] (tertiary; the primary report was blocked). If the merge function is commutative, associative and idempotent and updates only move upward in a partial order, replicas converge with no coordinator and no common ancestor. Structures that support removal keep markers for removed elements, and these can grow without bound unless extra machinery is added. SYNTHESIS: convergence is guaranteed; that the converged result is what anyone intended is not.
 
 ### 3.9 Record linkage (added field: the discipline of fuzzy "same")
 
-- SOURCED [S33] (tertiary). Deterministic linkage requires exact identifier agreement. Probabilistic linkage weights each field's agreement into a score, with two thresholds: above the upper, link; below the lower, reject; **in between, send to a human**. Tightening thresholds trades false links for missed links. Because comparing every pair is too expensive, candidates are first restricted to blocks sharing a discriminating field, at the price of missing matches where that field differs; robust systems make several blocking passes.
+- SOURCED [S33] (tertiary). [removed, 12 item 25] Probabilistic linkage weights each field's agreement into a score, with two thresholds: above the upper, link; below the lower, reject; **in between, send to a human**. Tightening thresholds trades false links for missed links. Because comparing every pair is too expensive, candidates are first restricted to blocks sharing a discriminating field, at the price of missing matches where that field differs [removed, 12 item 25].
 - SYNTHESIS. This is the best-developed model for detecting that two plan nodes written in different words are the same need: a score, two thresholds, a review band, and a cheap pre-filter.
 
 ### 3.10 Programme management and systems engineering
 
-- **Structure.** SOURCED [S35] (tertiary). A deliverable-oriented tree of scope. Two rules: children account for exactly 100% of the parent, and no two elements overlap in scope, because overlap causes duplicated work and unclear responsibility.
+- **Structure.** SOURCED [S35] (tertiary). A [removed, 12 item 26] tree of scope. Two rules: [removed, 12 item 26] no two elements overlap in scope, because overlap causes duplicated work [removed, 12 item 26].
 - SYNTHESIS. Those rules are stated *within one tree*. Across two programmes each with its own tree, nothing in the rule detects overlap; that takes a separate function.
 - **Overlap detected across programmes.** SOURCED [S56]. One national audit body does this as a standing annual review of fragmentation, overlap and duplication across government: 2,148 matters and recommendations from 2011 to 2026 and about $774.3 billion in financial benefits claimed (the auditor's own figure). SYNTHESIS: detection is by a body outside every programme, with authority to report but not to merge.
-- **Shared.** SOURCED [S44] (tertiary), [S55]. Product-line engineering separates building the shared platform (common and variable requirements, reference architecture, variability model) from building each product on it. One economic model cites a break-even at two to three products, from another model's data; its own examples are hypothetical; it states that a product line "is not always the best economic choice".
+- **Shared.** SOURCED [S55]. [removed, 12 item 27] One economic model cites a break-even at two to three products, from another model's data; its own examples are hypothetical; it states that a product line "is not always the best economic choice".
 - **Pruned / diverged.** SOURCED [S47] (abstract only). Seven case studies of complex product families: commonality is highest at planning and drops significantly through the lifecycle, for good and bad reasons; development is mostly sequential and reuses the previous product's baseline more than it designs for future sharing; differences in timing between family members change who gains and who pays.
-- **Who decides.** A programme or platform authority. SYNTHESIS: the sources read do not say how that authority is constituted; I did not find a primary source on this.
+- **Who decides.** [removed, 12 item 28] SYNTHESIS: the sources read do not say how that authority is constituted; I did not find a primary source on this.
 - **Evidence against.** SOURCED [S19] (summary page only). A defence research institute found joint combat-aircraft programmes historically had substantially higher acquisition cost growth than single-service ones, that the maximum theoretical savings were too small to offset it, and recommended avoiding such joint programmes unless the participants have identical, stable requirements.
 
 ### 3.11 Software architecture practice
 
-- **Share.** SOURCED [S26] (secondary account of the standard text on modularity). Six operators on a modular design: split, substitute, augment, exclude, invert, port. **Inversion** is the hoist: find similarities across modules, split out the common part, create a new module one level up. It "creates a new source of visible information" (new rules everyone must now obey), reduces flexibility, and yields scale economies.
-- **When.** SOURCED [S39] (tertiary). A practitioner rule: tolerate two copies, extract on the third, because extracting early risks the wrong abstraction.
+- **Share.** [removed, 12 item 29]
+- **When.** [removed, 12 item 30]
 - **Un-share.** SOURCED [S18], practitioner essay. Wrong abstractions arise in a recognisable sequence (extract; a near-fit arrives; a parameter and a conditional are added; repeat; sunk cost prevents retreat). The remedy is to inline the shared code back into each caller, delete what each does not use, and re-extract from what remains.
 - **Deliberate duplication.** SOURCED [S22], case studies of two systems, subjective ratings. Eleven patterns of intentional copying (forking for platform or experimental variation, templating, customisation). Share of sampled copies judged good ranged from 33% to 71% across four samples.
 - **Who decides / structure follows organisation.** SOURCED [S45]. A design's structure copies the communication structure of the organisation that made it; because the first design is rarely the best, the organisation must stay small and re-arrangeable. SYNTHESIS: two plans directed separately will produce two architectures unless a communication path between the directors exists; the overlap is a property of the organisation before it is a property of the code.
-- **Coordination cost.** SOURCED [S41] (tertiary). Adding people to a late project delays it, through ramp-up and communication overhead; divisible, modular work is the stated exception.
+- **Coordination cost.** [removed, 12 item 31]
 
 ### 3.12 Fields considered and set aside
 
@@ -217,18 +217,18 @@ SYNTHESIS. The support is strongest where identity is exact and mechanical (item
 
 1. **Shared programmes can cost more than separate ones.** SOURCED [S19]. Joint aircraft programmes: higher cost growth than single-service programmes; theoretical savings too small to offset; avoid unless requirements are identical and stable. (Summary page only; figures not seen.)
 2. **Commonality decays.** SOURCED [S47]. Planned sharing declined significantly over the lifecycle in seven product families. (Abstract only.)
-3. **The wrong abstraction is worse than duplication.** SOURCED [S18, S39]. Practitioner essay and rule of thumb; not measured.
+3. **The wrong abstraction is worse than duplication.** SOURCED [S18 [removed, 12 item 32]]. Practitioner essay [removed, 12 item 32]; not measured.
 4. **Much duplication is deliberate and judged good.** SOURCED [S22]. 33%–71% of sampled copies rated good; subjective, two systems.
 5. **Forcing one shared version is computationally hard; allowing duplicates is the escape.** SOURCED [S16].
 6. **Optimal merging is NP-hard.** SOURCED [S13] (plan merging), [S31] (best ordering for canonical sharing), [S21] (exhaustive multi-query sharing doubly exponential). ASSEMBLED: every field settles for heuristics.
-7. **Sharing a result has a holding cost.** SOURCED [S42]. Past a point, recomputing is cheaper.
+7. **Sharing a result has a holding cost.** SOURCED [S42]. [removed, 12 item 33]
 8. **"Same" is not reliably detectable.**
-   - SOURCED [S34]: undecidable in general for programs.
+   - [removed, 12 item 34]
    - SOURCED [S25, S38]: same state, different history, different behaviour.
    - SOURCED [S29]: same key, different untracked input, wrong reuse.
    - SOURCED [S23]: about a third of textually clean merges were broken at build or test.
    - SOURCED [S33]: fuzzy matching always trades false links against missed links and needs a human band.
-9. **Coordination itself costs.** SOURCED [S6]: 58%–285% overhead; up to −70% on sequential tasks. SOURCED [S48]: about 30% lower success for two cooperating agents than one. SOURCED [S1, S58]: 3–15 times the tokens. SOURCED [S41]: communication overhead with headcount. SOURCED [S12]: accept minor inefficiency over paying to remove it. SOURCED [S4]: a dedicated integrator became the bottleneck and was removed.
+9. **Coordination itself costs.** SOURCED [S6]: 58%–285% overhead; up to −70% on sequential tasks. SOURCED [S48]: about 30% lower success for two cooperating agents than one. SOURCED [S1, S58]: 3–15 times the tokens. [removed, 12 item 35] SOURCED [S12]: accept minor inefficiency over paying to remove it. SOURCED [S4]: a dedicated integrator became the bottleneck and was removed.
 10. **Parallel duplicate effort is sometimes the right choice.** SOURCED [S24] (abstract only): running several approaches to the same objective is justified when the advance sought is large, it is uncertain which approach is best, and trying is cheap relative to the whole. SOURCED [S8, S59]: agent guidance deliberately runs competing hypotheses or repeated attempts in parallel. SYNTHESIS: early in a plan's life, duplication buys information; merging then destroys it.
 11. **But "independent" duplicates are less independent than assumed.** SOURCED [S52]: 27 separately written versions of one specification, a million tests; coincident failures far more frequent than independence predicts; independence rejected at the 1% level. SYNTHESIS: for agents built on the same model this is likely stronger, not weaker; that is untested here.
 12. **Convergence without intent.** SOURCED [S17w]; SYNTHESIS for the inference. A lawful merge guarantees the replicas agree, not that the agreed result is right.
@@ -242,13 +242,13 @@ All SYNTHESIS, each resting on the sections cited.
 
 | Question | One answer | The opposite answer |
 |---|---|---|
-| When to merge | As early and often as possible (3.3: daily; preview tree) | As late as possible (3.6: keep all equivalents and choose at the end; 3.11: wait for the third copy; 3.10: parallel efforts under uncertainty) |
+| When to merge | As early and often as possible (3.3: daily; preview tree) | As late as possible (3.6: keep all equivalents and choose at the end; [removed, 12 item 36] 3.10: parallel efforts under uncertainty) |
 | Is duplication waste? | Yes, eliminate it (3.4 minimality; 3.10 no-overlap rule) | No, it is an option worth holding (3.5 coexisting versions; 3.11 forking; item 10 above) |
 | Does merging need a common ancestor? | Yes (3.3 three-way) | No, design the data so any two states merge (3.8 replicated types) |
 | Who decides? | A cost function, mechanically (3.4, 3.6, 3.7) | A human or an authority hierarchy (3.3 conflicts, 3.2 authority weights, 3.9 review band, 3.10) |
 | Is pruning destructive? | Yes: cut and forget (3.7 branch and bound) | No: starve but keep (3.7 sampling search), or mark and remove later (3.8 deletion markers; 3.3 superseded history retained) |
 | Global optimum? | Guaranteed by an admissible bound (3.7) | Explicitly given up; local improvement only (3.2, 3.6 heuristics) |
-| Central or flat? | Central coordination contains errors better (S6: 4.4x vs 17.2x) and had the lowest run time (S12) | Central integrator is a bottleneck (S4); flat peers under one list ship (S8, S5) |
+| Central or flat? | Central coordination contains errors better (S6: 4.4x vs 17.2x) [removed, 12 item 37] | Central integrator is a bottleneck (S4); flat peers under one list ship (S8, S5) |
 
 SYNTHESIS. The disagreements line up on one axis: **how exact identity is, and how costly a wrong merge is to undo.** Where identity is a hash and reuse is reversible, fields merge eagerly and mechanically. Where identity is a judgement and the shared thing becomes something others build on, fields delay, score, review and keep the exit open.
 
@@ -567,3 +567,65 @@ Also withdrawn, because they name no source read: the two BACKGROUND statements 
 - **One row for each pattern.** 11.4: 13 rows from AI agent systems, 33 from other fields.
 - **No product recommended, no design proposed.** This part names projects and papers only in the source table of 11.1 and recommends none. It proposes nothing for this handbook or its map.
 - **Not done in this pass.** No source was read in full as page text except S8 and the repository passages named. S17, S53 and the four preprints named by title in 3.1 remain unread. Nothing was tested.
+
+---
+
+## 12. Passages removed
+
+Added 2026-11-29 by a fourth session (not the writer of any part above), for issue 118 on the ticket of issue 106. It removed from parts 1 to 9 the sentences that part 11 withdrew, and the parts of the first writer's synthesis that rested only on one of them. It did no research, read no source and reviewed nothing else. Parts 10 and 11 were not edited; they describe parts 1 to 9 as they stood at commit `8bd72fe`, where the removed text can still be read. Parts 1 to 9 are therefore no longer the first session's draft byte for byte.
+
+**Why.** The ticket's first "Resolved when" line reads "Every claim in it names a primary source and says how that source was read". Part 11 withdrew these claims because no primary source for them was read, and left them printed in place. A sentence with no source is still a claim: the handbook's manual on evidence gives a claim with no pointer that opens the lowest grade and the basis GUESS, and has no class of passage that is not a claim (ARA-005 Sections 2 and 4). So they were taken out, not kept with a rule for reading them. Removal does not say that any of them is false (11.2: "A withdrawn claim may well be true; this file does not say").
+
+**Removed, by heading and first words.** Each place carries a marker that names its item here. "11.2 Sxx" names the row of 11.2 that withdrew the claim.
+
+| Item | Where | What was removed (first words) | Why |
+|---|---|---|---|
+| 1 | Part 2, row 1 (Identify), "What it needs" | "a position hash," | Synthesis resting only on item 18 (11.2 S38). |
+| 2 | Part 2, row 3 (Share), "Observed in" | "S26," | 11.2 S26: "part 2 row 3 loses S26 as an observation". |
+| 3 | Part 2, row 4 (Merge), "Observed in" | ", S54" | 11.2 S54: not replaced; supports nothing. |
+| 4 | Part 2, "An invariant" | "the 100% rule;" | 11.2 S35: "Part 2's mention of "the 100% rule" as an invariant goes with it". |
+| 5 | 3.2 Evidence | "; a central organisation had the lowest actual run time among coordinated variants" | 11.3 item 8: withdrawn, columns not reliably readable. |
+| 6 | 3.3 Structure, the citation | ", S40" | 11.2 S40: the sentence now rests on P1 alone, which 11.2 reads for S27. |
+| 7 | 3.3 Merged, second sentence | "SOURCED [S54] (secondary, summarising the standard survey): merge methods are classed as textual, syntactic, semantic or structural" | 11.2 S54. |
+| 8 | 3.3 Limits stated, last sentence | "SOURCED [S54]: the survey's authors called for more empirical research" | 11.2 S54. |
+| 9 | 3.4 Evidence | "SYNTHESIS. Ubiquity in practice;" | 10.1 item 9 re-marked it BACKGROUND; withdrawn by 11.2, "Also withdrawn". "I did not read a measured cache-hit study" stays. |
+| 10 | 3.5 Who decides | "A solver, or a fixed rule." | Unmarked sentence (10.3); withdrawn by 11.2, "Also withdrawn". |
+| 11 | 3.5 Invariant | "One version per package (or per major line)." | The same. |
+| 12 | 3.6 Structure | "Expression or plan trees." | The same. |
+| 13 | 3.6 Shared | "; too many held values cause spills that can be slower than recomputing" | 11.2 S42: withdrawn as a general statement. |
+| 14 | 3.6 Pruned (two statements) | "By cost at extraction." and "BACKGROUND (not read; the two primary sources failed to load): rule-based optimisers keep a memo of groups" | The first is unmarked (10.3), the second BACKGROUND; both withdrawn by 11.2, "Also withdrawn". |
+| 15 | 3.6 Who decides | "A cost model." | Unmarked (10.3); withdrawn. |
+| 16 | 3.6 Invariant | "Semantics preserved by every rewrite." | Unmarked (10.3); withdrawn. |
+| 17 | 3.6 Limits stated | "SOURCED [S34] (tertiary): whether two programs compute the same function is undecidable in general." | 11.2 S34: withdrawn as a sourced claim; "unverified BACKGROUND". |
+| 18 | 3.7 Overlap detected, second sentence | "SOURCED [S38] (tertiary): a table keyed by a hash of the position recognises a state reached by a different order of moves." | 11.2 S38 withdrew "a table keyed by a hash of the position", the subject of the sentence; the whole sentence was removed. |
+| 19 | 3.7 Merged, last sentence | "SOURCED [S38]: reuse of stored results turns the search tree into a graph." | 11.2 S38. |
+| 20 | 3.7 Pruned | ", and this can miss trap lines" | 11.2 S30. |
+| 21 | 3.7 Who decides | "A bound, or a visit-count formula balancing exploitation against exploration." | Unmarked (10.3); withdrawn. |
+| 22 | 3.7 Evidence | "SOURCED [S38] (tertiary): reported speed-ups from 0–50% in complex positions up to five times in simple ones." | 11.2 S38. |
+| 23 | 3.8 Persistent structures | "The strongest form allows two versions to be merged." | 11.2 S40. |
+| 24 | 3.8 Log-structured merge trees (three statements) | "newer entries supersede older;", "Merging often costs writes and saves reads; merging rarely does the reverse." and "SYNTHESIS: *when* to merge is a tunable cost trade, not a correctness question." | 11.2 S37; the synthesis "is withdrawn with it". |
+| 25 | 3.9 (two statements) | "Deterministic linkage requires exact identifier agreement." and "; robust systems make several blocking passes" | 11.2 S33. |
+| 26 | 3.10 Structure (three statements) | "deliverable-oriented", "children account for exactly 100% of the parent, and", "and unclear responsibility" | 11.2 S35. The sentence still says "Two rules" and now gives one. |
+| 27 | 3.10 Shared | "Product-line engineering separates building the shared platform (common and variable requirements, reference architecture, variability model) from building each product on it." and the citation "[S44] (tertiary)," | 11.2 S44: the list and the two-process description are withdrawn. |
+| 28 | 3.10 Who decides | "A programme or platform authority." | Unmarked (10.3); withdrawn. The synthesis after it stays and now refers to an authority the line no longer names. |
+| 29 | 3.11 Share | "SOURCED [S26] (secondary account of the standard text on modularity). Six operators on a modular design" (the whole bullet) | 11.2 S26. |
+| 30 | 3.11 When | "SOURCED [S39] (tertiary). A practitioner rule: tolerate two copies, extract on the third" (the whole bullet) | 11.2 S39. |
+| 31 | 3.11 Coordination cost | "SOURCED [S41] (tertiary). Adding people to a late project delays it" (the whole bullet) | 11.2 S41. |
+| 32 | Part 5 item 3 | ", S39" and "and rule of thumb" | 11.2 S39: "part 5 item 3 keeps only S18". |
+| 33 | Part 5 item 7 | "Past a point, recomputing is cheaper." | The general statement of item 13 again (11.2 S42). The heading and its citation stay; 11.2 gives what one compiler's source says. |
+| 34 | Part 5 item 8, first bullet | "SOURCED [S34]: undecidable in general for programs." | 11.2 S34. |
+| 35 | Part 5 item 9 | "SOURCED [S41]: communication overhead with headcount." | 11.2 S41. |
+| 36 | Part 6, row "When to merge" | "3.11: wait for the third copy;" | Synthesis resting only on item 30 (11.2 S39). |
+| 37 | Part 6, row "Central or flat?" | "and had the lowest run time (S12)" | Synthesis resting only on item 5 (11.3 item 8). |
+
+Counts: 31 statements in part 3 (21 that carried a source mark, 2 BACKGROUND, 8 unmarked); 4 repeats of them in part 5; 7 parts of the first writer's synthesis (4 in part 2, 1 in 3.8 and 2 in part 6); 2 citations (items 6 and 27).
+
+**Read and left in place, with the reason.**
+- **The source table of part 8.** It is the first session's record of what it read, and was not edited. Its rows for S26, S36, S39, S41 and S54 now support nothing in the body. Its "Finding used" and "Figure" cells still name withdrawn claims in a few words: "100% rule" (S35), "Program equivalence undecidable" (S34), "supersession; ... policy trade" (S37), "tree becomes graph" and "0–50% up to 5x" (S38), "mergeable versions" (S40). Read none of these as a claim of this file. The line under "Not read" that says "Statements about them are marked BACKGROUND" points to a statement that is item 14.
+- **Sentences that part 11 corrected and did not withdraw.** They still stand in parts 1 to 9 in the first wording, and 11.2 and 11.3 govern them: 3.8 replicated types, "no common ancestor" (the third session's inference, not the source's) and "these can grow without bound" (not in P16 as read); 3.8 decision diagrams and part 5 item 6, "NP-hard" (P7 as read: "coNP-Complete"); 3.7 Structure, "from NP-complete upward" (P11: from polynomial upward); 3.3 Evidence, "specifically"; 3.1 Pruned, the stall rule; 3.2 Structure, "carries a rating" (not confirmed); 3.6 Shared, "only when holding it costs less than recomputing" (narrowed to one compiler).
+- **Limits that part 10 stated and nobody withdrew.** 10.1 items 1 to 8, 10, 13 and 14 and 10.2 items 1, 2 and 4, among them "tasks of minutes (S48, S57)" in part 7 item 10, which 11.3 item 5 leaves unsupported for S48, and the 3.6 synthesis "which is why rule order stops mattering", which rests on an abstract.
+- **Synthesis that leans on a removed sentence and on something else.** Part 1 sentence 3, "meaning-level sameness is undecidable in general", and the 3.6 synthesis under "Limits stated": by 11.2 they rest on P12's theorem; the step from it to program equivalence has no source read. Part 2 row 5, "newer supersedes older": 3.3 "Pruned" still holds a superseding strategy on S27. Part 6, row "Who decides?": its "(3.4, 3.6, 3.7)" now points to two removed cells; 11.4 gives what the sources say there. Part 6, row "Is duplication waste?", "3.10 no-overlap rule": the rule stays on P15.
+
+**What still does not meet the letter of "every claim names a primary source".** Every statement marked SYNTHESIS in parts 1 to 7 and 9: each is an inference that names the sections it is drawn from, and no source states it. The corrected sentences listed above, until they are reworded to what 11.2 says. The words in the source table listed above. The weak readings 11.2 lists (8 abstracts, 1 summary page, 1 extract of an excerpt, several sources returned in part).
+
+**Not done.** No source was read or fetched. Parts 1 to 9 were searched for each id and phrase that 11.2, 11.3 and 10.3 withdraw, and each hit was read; they were not checked sentence by sentence against every source row. Nothing here has been tried on a real system.
