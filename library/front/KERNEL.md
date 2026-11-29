@@ -1,10 +1,10 @@
 # Kernel: start here
 
-DOC ARA-000-K · ISSUE 5 · 2026-11-28 · VENDOR-NEUTRAL
+DOC ARA-000-K · ISSUE 6 · 2026-11-29 · VENDOR-NEUTRAL
 
 ## 0. Opening
 
-This library is one architecture for systems of AI agents, in twelve manuals: ARA-001 to ARA-012. Nothing in it has yet been tested on a real system.
+This library is one architecture for systems of AI agents, in thirteen manuals: ARA-001 to ARA-013. Nothing in it has yet been tested on a real system.
 
 ### The one loop
 
@@ -24,20 +24,20 @@ If this page and a manual differ, the manual is correct.
 
 ## 1. What this page is
 
-This page adds no rule and no glossary term. Each principle, each step and each sign names the manual sections that hold its rules. Reading level, sign, the level names, the eight headings of Section 2 and the two words for sources are labels of this page, not terms.
+This page adds no rule and no glossary term. Each principle, each step and each sign names the manual sections that hold its rules. Reading level, sign, the level names, the nine headings of Section 2 and the two words for sources are labels of this page, not terms.
 
 - 0 OPENING: Section 0, 179 words.
-- 1 KERNEL: Sections 1 to 7, 5,600 words with marks. The kernel has no word limit. Each issue of the kernel is tested on held-out cases. It holds when a reader who starts from the kernel and opens sections on demand returns the same findings as a reader of all the manuals. When the kernel grows, a refinement pass moves text down a level only where that test still passes ("Read first", Section 1). Levels 0 and 1 load in each session, or the glossary and the unified view in their place ("Read first", Section 6).
+- 1 KERNEL: Sections 1 to 7, 7,700 words with marks. The kernel has no word limit. Each issue of the kernel is tested on held-out cases. It holds when a reader who starts from the kernel and opens sections on demand returns the same findings as a reader of all the manuals. When the kernel grows, a refinement pass moves text down a level only where that test still passes ("Read first", Section 1). Levels 0 and 1 load in each session, or the glossary and the unified view in their place ("Read first", Section 6).
 - 2 DETAIL: the manuals, the glossary, the unified view, the resolution log. On demand. They have the authority: a difference is a fault of this page, to record ("Read first", Sections 2 and 7).
 - 3 SOURCES: each Appendix A, the transcripts, the research reports. No authority.
 
-STATE OF THE TESTS: The load of this page has not passed the EFFECT test of ARA-001 Section 8. Issue 4 was tested on a held-out case, and this issue is the repairs after that test: it is not tested itself (Appendix K, A9).
+STATE OF THE TESTS: The load of this page has not passed the EFFECT test of ARA-001 Section 8. Issue 4 is the last issue that was tested on a held-out case. Issue 5 was the repairs after that test. This issue, issue 6, adds what ARA-013 changes. Issues 5 and 6 are not tested on held-out cases (Appendix K, A9 and A10).
 
-Each principle has one word for its sources. ASSEMBLED: an Appendix A calls its method an assembly: the parts have sources, the combination has none. SYNTHESIS: a session reasoned it. None is tested. None rests on independent studies that agree. For principles 3, 7, 8, 11, 15, 16 and 18 the word is a default: the appendices of ARA-001 to ARA-005 were not available. Appendix K, A4 has the source lines. Principle 20 is from the twelfth pass. The example values of ARA-012 are not tested.
+Each principle has one word for its sources. ASSEMBLED: an Appendix A calls its method an assembly: the parts have sources, the combination has none. SYNTHESIS: a session reasoned it. None is tested. None rests on independent studies that agree. For principles 3, 7, 8, 11, 15, 16 and 18 the word is a default: the appendices of ARA-001 to ARA-005 were not available. Appendix K, A4 has the source lines. Principle 20 is from the twelfth pass. The example values of ARA-012 are not tested. Principle 21 is from the thirteenth pass. Its pattern is not tested, and its central statement is not proved (ARA-013 Section 1).
 
-## 2. Twenty principles
+## 2. Twenty-one principles
 
-A principle is a pattern of the manuals, not a rule. Appendix K, A2 maps the fifty-six decisions of ARA-001 to ARA-011 to the first nineteen: four apply none. The six decisions of ARA-012 apply principle 20. A person answers ASK from records.
+A principle is a pattern of the manuals, not a rule. Appendix K, A2 maps the fifty-six decisions of ARA-001 to ARA-011 to the first nineteen: four apply none. The six decisions of ARA-012 apply principle 20. The five decisions of ARA-013 apply principle 21. A person answers ASK from records.
 
 THE WORK.
 
@@ -109,7 +109,7 @@ ASK: Can a text from a tool, a document or an agent approve an action or change 
 
 ### 11 LIMIT WHAT A SESSION CAN DO (SYNTHESIS)
 
-One identity for each agent that does work; a surface that only relays is an exception that is not tested. One session has a maximum of two of these: input that is not trusted, access to sensitive data, the ability to change state or send data out (ARA-002 Section 9). Do not list an action in the tools of a party that has no standing to use it (ARA-003 Section 3). Put each limit in the runtime: a limit in the brief only is an instruction (ARA-002 Section 10). Do not make one tool for each function of an interface that exists (ARA-010 Section 3).
+One identity for each agent that does work; a surface that only relays is an exception that is not tested. One session has a maximum of two of these: input that is not trusted, access to sensitive data, the ability to change state or send data out (ARA-002 Section 9). Do not list an action in the tools of a party that has no standing to use it (ARA-003 Section 3). Put each limit in the runtime: a limit in the brief only is an instruction (ARA-002 Section 10). Do not make one tool for each function of an interface that exists (ARA-010 Section 3). For a tool that the standing permits and that the work does not need: principle 21 (ARA-013 Section 4).
 
 ASK: Does the runtime or the store hold each limit, and does no session have all three with no principal who supervises (ARA-002 Sections 9 and 10)?
 
@@ -175,7 +175,7 @@ An action that occurs with no person before it has a grant for its action class,
 
 A grant rests on ten grounds, in order: remove, replace, bound, block, rehearse, contain, repair, judge, instruction, approval. With no person, it rests on the first seven. Grounds that can fail for one cause count as one (ARA-012 Section 5). Three cases wait for a person: a residue with no mitigation, a largest loss with no bound, and a loss on a party that did not agree, unless the form is shown to leave none (ARA-012 Sections 4, 7 and 10). A general sentence by which a party gives up its claims is not an agreement. "Shown" means two things on record: the list of what the party can do on the action and lose by it, and a rehearsal that a person who did not make the form read (ARA-012 Section 7). The closing plan is tested and is faster than the harm. A closing plan that was not tested counts as none (ARA-012 Sections 3 and 8). A named person accepts the loss before the work, and only a loss of the principal (ARA-012 Section 7).
 
-The states of a grant, in order: NONE, SHADOW, BY APPROVAL, FRACTION, FULL. The principal raises a grant, or a person whom the principal named, and not the party whose work goes faster with it. One step is: from NONE to SHADOW or to BY APPROVAL; from one of those two to FRACTION; from FRACTION to FULL. So SHADOW to FRACTION is one step. The record is of observations of this action class in this operating range: others do not count. A mechanism lowers a grant at once. At a change of the model, of the release or of a tool, it lowers the grant by one state, and the earlier record counts again only after the held-out cases and the rehearsal pass under the new release (ARA-012 Sections 3 and 6).
+The states of a grant, in order: NONE, SHADOW, BY APPROVAL, FRACTION, FULL. The principal raises a grant, or a person whom the principal named, and not the party whose work goes faster with it. One step is: from NONE to SHADOW or to BY APPROVAL; from one of those two to FRACTION; from FRACTION to FULL. So SHADOW to FRACTION is one step. The record is of observations of this action class in this operating range: others do not count. A mechanism lowers a grant at once. At a change of the model, of the release or of a tool, it lowers the grant by one state, and the earlier record counts again only after the held-out cases and the rehearsal pass under the new release (ARA-012 Sections 3 and 6). A grant does not say which party does the action. Where stations are set, the tool of an action class with a grant goes only to the stations that have a line for that action in the work that they do (ARA-012 Section 6. Principle 21).
 
 The ten conditions for FRACTION or FULL (ARA-012 Section 10):
 
@@ -192,13 +192,35 @@ The ten conditions for FRACTION or FULL (ARA-012 Section 10):
 
 ASK: For each action class that acts alone: does the row of the trust register have an item for each of the ten conditions, and can the session change a bound, the stop or its own grant (ARA-012 Sections 10 and 12)? The second answer must be no.
 
+WHAT EACH PARTY GETS AND GIVES BACK.
+
+### 21 SAY WHAT EACH PARTY IS FOR (SYNTHESIS)
+
+This pattern is not tested, and its central statement is not proved. The statement is: a party that can reach more than its work needs does more work that is not its own. No study that the thirteenth pass found changes what an agent can reach, with the work and the instructions fixed, and counts the work that the agent does outside what it is for. The statement rests on one case of the keeper of the library, on one sentence in the documentation of one party that sells a model, and on inference from studies that measured other things (ARA-013 Section 1). Seven items go against a simple form of the pattern. The strongest result on cause points to the text and to the product, and not to the tools. A wide general tool frequently does well. A division into stations frequently makes the work worse. A station that is made for the model of today can be wrong for the next one. A name does little. By the one record that counts it, an agent that leaves its stated part is a small part of the failures of systems of many agents: 1.5%, a figure with three limits. A station and a bound against risk may be one view. Read ARA-013 Section 16 before you rely on a rule of its Sections 3 to 9.
+
+An agent uses the actions that it can see (ARA-003 Section 3). So what a party can reach says what the party is for, if that was intended or not. Say what each party is for. Give it each thing that this work needs, and let it act inside that with no question. Leave out what the work does not need, also where it can do no harm. Say what the party gives back, and to which party. The aim is that what goes in and what comes out is what the next party expects. The aim is not to restrict (ARA-013 Section 1).
+
+Write a station for a kind of party, not for one session. Apply the station test when the parties of a goal are set, and when a session class gets a tool, a source of data or a place. The five questions: more than one party acts on the goal; the party is to direct, to test or to advise, and its tools let it change the artifact; a different party or a program acts on what the party gives back, and needs it in a known form; the party can use tools, data or places that this work does not need, and no person reads each action; a session record shows that a party of this kind did work that was not its own. If one answer is yes, the party gets a row in the station register, and the five decisions are made for it. If each answer is no, the party has no row: the request or the brief says what the party is for, and the tool list and the operating range that exist hold it. The party that will work at the station is not the only party that applies the test, and it does not write its own station: the principal or the operator sets it. Apply the test again at MODEL CHANGE (ARA-013 Section 2).
+
+The five decisions (ARA-013 Sections 3 to 7):
+
+- PURPOSE: one sentence that says what the party is for; the kinds of work that it does; and the near work that it does not do, each line with the party or the mechanism that does it. A line that names none is not complete. A name is not a station. A station gives no standing (ARA-013 Section 3).
+- EQUIP: work back from the pieces of work to six parts: tools, data, working context, place, memory and model. Give the party each thing that the work needs: a party that cannot see or use what the work needs fails, or goes around. Leave out a tool that no line of its work needs, or record the reason where it stays. Do not read "leave out" as "make narrow": the number of tools and the reach are two things. Give a party that changes the artifact an own copy. Do not change the tool list during a session (ARA-013 Section 4. ARA-008 Section 5).
+- GIVE BACK: the form, the one next party, what says that the work is complete, and the area: the part of the artifact that the party can change. A thing outside the station that the party finds is written into what it gives back. It is not done. At the handoff, a command compares what changed with the area. A result that is not what the next party expected is a fault of the station, also where it did no harm and also where it is better work (ARA-013 Section 5).
+- HOLD: three means hold a station. REMOVE: the ability is not there. BOUND: the party can do each thing, inside one place. INSTRUCTION: the party is told. Write the instruction first: only an instruction can say what the station is for. Then hold each line of what the party does not do, and the area, with REMOVE where that is possible, and with BOUND where the work needs a general interface. Record each line that only the instruction holds. An approval is not one of the means: inside the station the party acts with no question; the best-measured comparison of the thirteenth pass goes against this rule. A check is not one of them: it finds work outside a station after it was done (ARA-013 Section 6).
+- APART: for each party that directs, record one of two arrangements. DIRECTS ONLY: its tool list has no tool that changes the artifact, and a unit that needs those tools goes to a worker. ALSO A WORKER, for a goal with few workers: the station names the kinds of unit that it does itself, and a check or a party that is not the owner decides DONE for those units; where the store has no handoff check and no such party exists, the row records that no party other than the worker decided it. A party that tests does not repair. It gives back PASS or FAIL, the item and the list of faults. It has no tool that changes the artifact, or a copy from which nothing is merged. This decision gives no reason to go out a span, and it does not apply to one party that does all the work. Open ARA-013 Section 7 for a goal whose units are in sequence, and for a party that directs and needs a general interface to read (ARA-013 Section 7).
+
+Apply the station test also where the grant test of ARA-012 Section 2 gives no row: trust in a party does not make its station wider. A station never makes a bound against risk wider: where the station asks for a thing that the operating range, a grant, a policy boundary, the readers of a record kind or the rule TWO OF THREE does not permit, the risk decision stays, and the station is recorded as short (ARA-013 Sections 8 and 9). A worker can have a tool that its owner does not have when three things are true: the tool and its targets are inside the operating range that the principal set for the goal; the principal or the operator wrote the tool list of the session class of the worker into the configuration, and the owner did not; and no gate refused the action to the owner because the goal does not permit it. A refusal that comes only from the station of the owner is not a refusal of that kind (ARA-013 Section 7. ARA-002 Section 9).
+
+ASK: For each kind of party with a yes in the station test: does its row in the station register have the sentence that says what the party is for, the next party, the form of what it gives back, and a means for each line of what it does not do; was each REMOVE and each BOUND made to fail one time; and did the party at the station write the row (ARA-013 Sections 11 and 13)? The last answer must be no.
+
 ## 3. One person, one session
 
 Span 1: the agent does all the work, and the principal is present. Eleven steps.
 
 ### Before the work
 
-1. Write the outcome and its test. If the work fits one working context, do it at Span 1. That ends the coordination steps only (ARA-002 Section 11).
+1. Write the outcome and its test. If the work fits one working context, do it at Span 1. That ends the coordination steps only (ARA-002 Section 11). The session has one station, and the request states it (ARA-013 Section 2).
 2. Declare the counterpart (ARA-003 Section 4). With the counterpart PRINCIPAL and no latitude setting, the latitude is ASSIST: the person does the work, the agent acts on request. For more, first set the latitude, its operating range and its fallback (ARA-007 Section 4).
 3. Give the whole request in the first turn (ARA-008 Section 3).
 4. Apply the solution test to the outcome, and not the agent alone (ARA-004 Section 2). If one answer is yes, look before the design starts. At Span 1 the catalog is a summary of interfaces at the top of the record (ARA-004 Section 9). Outside the workspace: ARA-004 Section 5.
@@ -221,14 +243,15 @@ Span 1: the agent does all the work, and the principal is present. Eleven steps.
 - Units, workers, briefs, leases, channels (ARA-002 Section 11).
 - A look record, an item of evidence, a candidate, a referral, a row in the tool register or the records register, when each answer of its short test is no (Section 2 of ARA-004 to ARA-007, ARA-010 and ARA-011). The basis of a claim, the record of the action and the keeping period stay.
 - A build-time loop, where no party exists that is not the session. Record the limit (ARA-006 Section 3).
+- A row in the station register, when each answer of the station test is no (principle 21). Where the person reads the work, this is the usual result (ARA-013 Section 2). If the pattern of principle 21 holds for one person with one session is not known (ARA-013 Section 16).
 
 Open: which of the other registers one person with one session keeps (Appendix K, A6).
 
 ## 4. Open a manual when
 
-Thirty signs.
+Thirty-six signs. For signs 31 to 36, read ARA-013 Section 16 first: the pattern is not tested.
 
-1. More than one agent does the work, an owner must see or stop other sessions, or a second platform, account or principal takes part. [ARA-002 Section 2, then Sections 3, 6, 7, 8 and 9. ARA-008 Section 8. ARA-003 Section 6]
+1. More than one agent does the work, an owner must see or stop other sessions, or a second platform, account or principal takes part. [ARA-002 Section 2, then Sections 3, 6, 7, 8 and 9. ARA-008 Section 8. ARA-003 Section 6. ARA-013 Section 2]
 2. The work is longer than one session. [ARA-002 Section 5. ARA-008 Section 7]
 3. No party is in charge, agents share one identity, agents that were not asked start work, or the work is a list with no outcome. [ARA-003 Sections 2 and 3. ARA-002 Sections 4 and 9]
 4. No person is at the other end of a session. [Section 5]
@@ -250,14 +273,20 @@ Thirty signs.
 20. A person approves almost all that arrives, or no person can explain a part of what was made, or can see or stop the work. [ARA-007 Sections 3, 5 and 7]
 21. The agent follows what a party says and not the evidence, or a model is selected by how frequently people approved. [ARA-007 Section 6]
 22. The agent tries again and again and no person decides each time, or a result must be correct each time. [ARA-009 Section 2, then Sections 4, 8 and 9]
-23. A tool is made, added or changed, a party outside the trust domain wrote its tool definition, or agents will use a product that was made for people. [ARA-010 Section 2, then Sections 3, 5, 7, 8 and 10]
+23. A tool is made, added or changed, a party outside the trust domain wrote its tool definition, or agents will use a product that was made for people. [ARA-010 Section 2, then Sections 3, 5, 7, 8 and 10. ARA-013 Section 2]
 24. A tool returns a failure, an empty result, a cut result or a form of its own, or an outside action gets no answer: no answer is not a refusal, so ask before you send again. [ARA-010 Section 6. ARA-009 Section 7]
 25. A record can hold a value about a person, it holds what a tool returned or a person typed, a later session or a different party reads it, a copy leaves the store, or a duty says to keep or to erase it. [ARA-011 Section 2, then Sections 3 and 5]
 26. A person asks for an erasure or a correction, or an agent writes into a memory about a person. [ARA-011 Sections 7 and 8]
-27. The text that sessions run under, or the model version, will change. [ARA-006 Sections 3, 6, 7, 8 and 10]
+27. The text that sessions run under, or the model version, will change. [ARA-006 Sections 3, 6, 7, 8 and 10. ARA-013 Sections 2 and 4]
 28. A fault that no sign names. [The symptom index]
 29. An action is to occur with no person before it, or each outside action waits for a person who approves in seconds. [ARA-012 Section 2, then Sections 5 and 10]
 30. A loss falls on a party outside the goal, a bound is made wider after it was reached, or a closing plan was not tested. [ARA-012 Sections 6 to 8. The rules below the trust register: ARA-012 Section 12]
+31. A party that directs changes the artifact while its workers hold the units, or a checker gives back PASS and the artifact changed during the check. [ARA-013 Section 7, then Section 6]
+32. A worker gives back changes that its unit did not name, a session changes what the request did not name, the next party cannot use what comes back, or a party starts work on a thing that it read and that the goal does not name. [ARA-013 Section 5, then Sections 4 and 10]
+33. A party that lacks a tool gets the same effect by a second path, or a party fails, or asks again and again, on work that is inside its station. [ARA-013 Section 4, then Section 9]
+34. Each kind of party has the same tool list, a party got a name in its instruction and works as each other party does, a party that is trusted got each tool, or a party asks a person before each action inside its own place. [ARA-013 Section 2, then Sections 3, 6 and 8]
+35. A worker has a tool that its owner does not have, or a worker that the owner briefed does an action that a gate refused to the owner. [ARA-013 Section 7. ARA-002 Section 9. ARA-010 Section 11]
+36. The work was divided into many stations by the name of a trade, a stronger model is held to a division that was made for a weaker one, or a tool was taken away during a session. [ARA-013 Sections 3 and 4. ARA-008 Section 5]
 
 ## 5. No person at the other end
 
@@ -268,14 +297,15 @@ With the counterpart AGENT or NONE, remove the interactive question function. Wi
 - No approval exists during the work. The bounds that are set before the work, and the sample that is examined after it, take its place. An action that is not reversible is outside the range, unless its action class has a grant (ARA-007 Section 8).
 - Only counts can show a fault of the working context. The runtime holds the FILL, RESULT SIZE, STALL and TIME limits (ARA-008 Section 10).
 - Only work that passed the round test runs in rounds. A mechanism applies the keep rule (ARA-009 Section 11).
-- The tool list, the confined place and the gates are what holds. A tool whose class is NOT REVERSIBLE is in the tool list only for an action class with a grant in the state FRACTION or FULL (ARA-010 Section 11).
+- The tool list, the confined place and the gates are what holds. A tool whose class is NOT REVERSIBLE is in the tool list only for an action class with a grant in the state FRACTION or FULL (ARA-010 Section 11. Principle 20).
 - Four things are denied, and not asked for: a new note about a described person, a new reader of a record kind, a new place in the copy list outside the trust domain, and a copy of content to telemetry (ARA-011 Section 9).
 - At each span, the session that saw the fault is not the party that proves the change (ARA-006 Section 12).
 - D-84, resolved: a grant in the state FRACTION or FULL takes the place of the approval for its action class, when each of the ten conditions holds. A message of a fixed form to an outside party can be such an action class. Where a condition is absent, the action waits for a person as a record (ARA-012 Sections 9 to 11).
+- Of the three means of principle 21, only REMOVE and BOUND hold a station. Examine three counts for each station with the sample: the actions that a gate or a bound refused, the changes outside the area that the command at the handoff found, and the times that the form check rejected what the party gave back (ARA-013 Sections 8 and 10).
 
 ## 6. Terms
 
-Thirty terms in glossary words. Each other glossary word has its glossary sense here.
+Thirty-two terms in glossary words. Each other glossary word has its glossary sense here.
 
 - Principal: The person who has authority for a goal.
 - Counterpart: The party at the other end of a session: PRINCIPAL, AGENT or NONE.
@@ -307,6 +337,8 @@ Thirty terms in glossary words. Each other glossary word has its glossary sense 
 - Ground: One thing that a decision to permit an action of an action class can rest on.
 - Residue: What stays after an action that was wrong, when all that can be put back was put back.
 - Closing plan: The written and tested actions that end or decrease each residue of one action class after an action that was wrong.
+- Reach: The resources that a party can use with its own tools and identity.
+- Station: What is stated for one kind of party in the work of a goal: what the party is for, what it gets, its reach, what it gives back and to which party, and which near work it leaves to a different party. It is not a standing and not a session class.
 
 ## 7. What this page leaves out
 
@@ -322,6 +354,7 @@ Thirty terms in glossary words. Each other glossary word has its glossary sense 
 - ARA-010: SHAPE, SHOW, DESCRIBE, RESPOND, DECLARE, TRUST, EXERCISE. Its Section 1 names four open matters: more loaded tools or fewer, a general interface or tools of one purpose, examples in a tool definition, text about a workspace that loads in each session. The rules in principles 10 and 11 are not open.
 - ARA-011: record lines and record content, exclusion, readers, memory about a person, the steps of an erasure.
 - ARA-012: the dimensions, the kinds of residue, the loss allowance, the parts of a closing plan, the ten conditions one by one.
+- ARA-013: the parts of a purpose and of what a party gives back one by one, the table of the three means, the cases in which a station and a bound against risk differ, the same pattern at each span, the sixteen items of its Section 16 with their figures. Its Section 18 names four open matters, among them which sessions of one principal load which memory, and if a party that cannot be trusted at Span 1 is to be divided into a party that directs and workers.
 - Each procedure, worked example, register and fault table. The scales, closed sets and events (unified view, Sections 4 to 6).
 
 Basis, the table of the fifty-six decisions and open items: Appendix K.

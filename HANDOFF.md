@@ -4,8 +4,8 @@ Carry-over for any session, human or agent, that picks this work up. Written 202
 
 ## State
 
-- **Library:** twelve manuals, ARA-001 to ARA-012. Kernel (ARA-000-K) issue 5. Symptom index (ARA-000-S) issue 3. Front pages (read, unified, log) issue 9. Glossary issue 8, 205 terms.
-- **Next free numbers:** difference D-91, term decision N-30. Check `library/front/log.html` before using either.
+- **Library:** thirteen manuals, ARA-001 to ARA-013. Kernel (ARA-000-K) issue 6. Symptom index (ARA-000-S) issue 4. Front pages (read, unified, log) issue 10. Glossary issue 9, 206 terms.
+- **Next free numbers:** difference D-97, term decision N-34. Check `library/front/log.html` before using either.
 - **Published copy:** https://claude.ai/artifact/VtswaFtAK3ueEgGWfpKj1E. Until this repository builds it, the page is published by hand from `library/`.
 - **Nothing has been run on a real system.** Every score below is a reading test or a rubric review.
 
@@ -17,7 +17,7 @@ Carry-over for any session, human or agent, that picks this work up. Written 202
 | Held-out case 3 (33 faults, 20 on trust and risk; 8 decoys), kernel issue 4 | Full library 33/33, 8 decoys cleared. Kernel first 33/33, 8 cleared, about 14,300 words opened. Kernel only 31/33 plus 1 in part, 1 false positive. |
 | Rubric review (16 questions, /32) | 21 (six manuals), 26 (eleven), 28 (eleven, kernel first), 27 (twelve, kernel issue 5). |
 
-Limits of this record: the cases were written by sessions that had read the manuals; the coordinator who directed fixes also graded the readers; kernel issues 3 and 5 are each one repair past the issue that was tested. The held-out cases and their answer keys are deliberately not in this repository.
+Limits of this record: the cases were written by sessions that had read the manuals; the coordinator who directed fixes also graded the readers; kernel issues 3 and 5 are each one repair past the issue that was tested; kernel issue 6, which adds ARA-013, is not tested on held-out cases, and issue 4 is the last kernel issue that was tested. The held-out cases and their answer keys are deliberately not in this repository.
 
 ## How a change is made
 
@@ -44,7 +44,7 @@ A new manual has been made in this order, one at a time, never in parallel. The 
 2. **Merge.** The same session then reads the library and adds one manual (manual, sources, transcript), citing overlap instead of repeating it.
 3. **Independent review.** A session that did not write it checks consistency, evidence, the rest of the library, terms, front pages and intent.
 4. **Fixes**, verified against the text before being applied.
-5. **Mechanical checks:** `python3 tools/chk.py library`. The symptom index is made by `tools/mkidx.py`. `tools/vfy.py` compares each row of the symptom index with its manual, and the two forms of the index and of the kernel with each other. It only prints: it has no failing exit, so nothing stops when it reports a difference. Run on `main` at `a7d73a1` on 2026-11-29 it printed "cells not found 0", then "index forms: words 9068 9650 DIFFER" and a list of differences between the two kernel forms, and exited 0. Whether those differences are in the pages or come from how the script splits words was not examined.
+5. **Mechanical checks:** `python3 tools/chk.py library`. The symptom index is made by `tools/mkidx.py`. `tools/vfy.py` compares each row of the symptom index with its manual, and the two forms of the index and of the kernel with each other. It only prints: it has no failing exit, so nothing stops when it reports a difference. Run on `main` at `a7d73a1` on 2026-11-29 it printed "cells not found 0", then "index forms: words 9068 9650 DIFFER" and a list of differences between the two kernel forms, and exited 0. Whether those differences are in the pages or come from how the script splits words was not examined. As committed, `tools/mkidx.py` and `tools/vfy.py` hold the section numbers of twelve manuals. The symptom index of issue 4 was made and compared on 2026-11-29 with local copies that read thirteen; the copies are not in this repository, and `library/sessions/k1/sources.html`, A10 says what was changed in them. Run on that index, `tools/vfy.py` as committed stops with `KeyError: 13`.
 6. **Kernel and symptom index** updated from the reviewed manual's words.
 7. **Held-out test** of the new kernel issue; repairs from what readers lacked.
 8. Commit, then publish.
@@ -83,17 +83,17 @@ The library under `library/` is complete: every file its index lists is present,
 
 Each sentence here was confirmed on 2026-11-29 against `main` at `a7d73a1`, by reading the files and by read-only calls to GitHub, except where it says otherwise.
 
-- `.github/workflows/library-check.yml` is on `main`. Its `check` job runs `python3 tools/chk.py library` on every `pull_request` event and on every push to `main`. Two runs exist, both passed: one on pull request 2, one on the push of `a7d73a1` to `main`. Pull request 1 was merged before the workflow existed and had no check.
+- `.github/workflows/library-check.yml` is on `main`. Its `check` job runs `python3 tools/chk.py library` on every `pull_request` event and on every push to `main`. On 2026-11-29, with `main` at `2e26d7f` and before the pull request that wrote this sentence, eight runs existed, and all eight passed: five on pull requests (one on 2, one on 73, three on 111) and three on pushes to `main` (`a7d73a1`, `f0fd4a0`, `2e26d7f`). Pull request 1 was merged before the workflow existed and had no check.
 - `tools/chk.py` exits 1 on any of three faults: unbalanced markup in an `.html` file; active content (a script, an event-handler attribute, a `javascript:` address, an `iframe` or a `form`) in an `.html` file other than an `index.html`; a file the index lists that is missing. It needs `node` to read the index. Seen on 2026-11-29: exit 0 on the library; exit 1 on a copy with two unclosed tags added to one page. The other two faults were not tried that day; pull request 2 says the script was seen to fail on 2026-11-28 on a copy with one file deleted and one page broken. It does not check any of the eight review faults listed above.
 - `main` is not protected: GitHub reports `protected: false` and no rulesets. So the guard is advisory: nothing stops a direct push. Setting protection (pull request required, this check required) is the owner's alone to do (issue 31). Because every session acts with the owner's admin rights, protection is not known to hold against a session even once set (issues 27 and 54).
 - The first commits to `main`, up to `7430bd0` (the initial load, README, this file, `CLAUDE.md`), were pushed directly, with no pull request and no check run. They have not been independently reviewed; whether they will be is not decided (issue 52).
-- The owner decides each merge; agents do not merge. GitHub records both merged pull requests as merged by `getfatday`, the account sessions also act through, so the record alone does not show that a person merged.
+- The owner decides each merge; agents do not merge. GitHub records the four merged pull requests (1, 2, 73 and 111, as of 2026-11-29 with `main` at `2e26d7f`) as merged by `getfatday`, the account sessions also act through, so the record alone does not show that a person merged.
 
 ## The map and the tracker
 
 - **The map.** Planning is run on GitHub issue 20 of this repository (label `wayfinder:map`): a destination, notes that every session reads, one line for each closed ticket under "Decisions so far", and what is not yet specified. Its tickets are sub-issues of it. The map makes decisions; no ticket on it edits `library/`. Its Destination is provisional until the owner confirms it (issue 21).
 - **"Resolved when".** Every ticket body has a section `## Resolved when` that states the evidence that must appear on the ticket for its resolution to count. A resolution is judged from the tracker alone, against that section, whatever the session reports.
-- **Research findings** are not on `main`, where `research/` holds only `drafts/`. Each research ticket pushed one file, `research/findings/<name>.md`, to a branch `research/<name>` that has no pull request and is not to be merged. As of 2026-11-29 there are nine: `decidable-from-repository`, `existing-audits`, `field-evidence-return`, `gap-to-change`, `github-mechanisms`, `packaging-a-rule-set`, `proxy-refusals`, `scriptable-review-faults`, `worker-hosts`. The ticket's resolution comment links the file at its commit.
+- **Research findings** are not on `main`, where `research/` holds only `drafts/`. Each research ticket pushed one file, `research/findings/<name>.md`, to a branch `research/<name>` that has no pull request and is not to be merged. As of 2026-11-29, with `main` at `2e26d7f`, there are twenty-four: `asking-less-as-trust-builds`, `decidable-from-repository`, `existing-audits`, `field-evidence-return`, `gap-to-change`, `github-mechanisms`, `index-forms-differ`, `licences`, `map-to-building-handoff`, `memory-rules-and-roles`, `named-solutions`, `networks-of-plans`, `one-party-directing-a-workflow`, `overlap-between-plans`, `packaging-a-rule-set`, `planning-methods-and-the-person`, `proxy-refusals`, `question-or-corpus`, `register-rules-decidable`, `revising-a-plan`, `sarif-specification`, `scriptable-review-faults`, `wayfinder-against-manuals`, `worker-hosts`. The ticket's resolution comment links the file at its commit.
 - **No lock.** The map body and this file have several writers and nothing holds one writer at a time (issue 72).
 
 ## Open items

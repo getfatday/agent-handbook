@@ -1,12 +1,12 @@
 # Symptom index
 
-DOC ARA-000-S · ISSUE 3 · 2026-11-28 · VENDOR-NEUTRAL
+DOC ARA-000-S · ISSUE 4 · 2026-11-29 · VENDOR-NEUTRAL
 
-This page is an index. A program made it from the twelve manuals, and it can be made again (ARA-005 Section 7). It holds no rule and no term. Each row is the text of a manual, word for word. If a row and its manual differ, the manual is correct and this page is made again.
+This page is an index. A program made it from the thirteen manuals, and it can be made again (ARA-005 Section 7). It holds no rule and no term. Each row is the text of a manual, word for word. If a row and its manual differ, the manual is correct and this page is made again.
 
 It loads on demand. Use it for a fault that no sign of the kernel names. Find the symptom. Then open the section of the manual: the row there gives the action.
 
-Section 1 has the 247 rows of the twelve "Fault isolation" sections. Section 2 has the 99 rules below the twelve registers. The column "Kernel" in Section 1 is not a part of the copied rows. The session that made the kernel wrote it by hand: it names the principle of the kernel that the row is nearest to, by the judgment of that session. For the rows of ARA-012, the session that made that manual wrote it. No second party examined each cell. An empty cell means that no principle is near.
+Section 1 has the 261 rows of the thirteen "Fault isolation" sections. Section 2 has the 110 rules below the thirteen registers. The column "Kernel" in Section 1 is not a part of the copied rows. The session that made the kernel wrote it by hand: it names the principle of the kernel that the row is nearest to, by the judgment of that session. For the rows of ARA-012, the session that made that manual wrote it. For the rows of ARA-013, the session that brought the kernel up to date with that manual wrote it. No second party examined each cell. An empty cell means that no principle is near.
 
 ## 1. Fault rows
 
@@ -317,6 +317,25 @@ Section 1 has the 247 rows of the twelve "Fault isolation" sections. Section 2 h
 | THIRD PARTY PAID | A loss fell on a party that did not agree, and the row said that the loss was accepted. | 20 EARN, BOUND AND CLOSE |
 | GRANT METHOD ON ALL ACTIONS | Each action in the workspace has a row, a loss allowance and a closing plan. The work is slow. HEAVY PLAN (ARA-002 Section 14) is near. | 1 TEST FIRST |
 
+### ARA-013 Section 14, Fault isolation. 14 rows.
+
+| Symptom | Probable cause | Kernel |
+|---|---|---|
+| OWNER DOES THE UNITS | The party that directs changes the artifact while its workers hold the units. Its tool list has the tools of the workers, and only an instruction holds its station. SENDS OUT TOO MUCH (ARA-003 Section 10) is the opposite fault. | 21 SAY WHAT EACH PARTY IS FOR |
+| CHECKER REPAIRS | A checker gives back PASS, and the artifact changed during the check. No list of faults exists. The checker can change what it tests. REVIEWER BUILDS (ARA-004 Section 13) is near: there the party reads across goals. | 21 SAY WHAT EACH PARTY IS FOR |
+| MORE THAN ASKED | A worker gives back changes that its unit did not name. Its place is the whole workspace, and its station names no area. COLLISION (ARA-002 Section 14) is near. | 21 SAY WHAT EACH PARTY IS FOR |
+| GOES AROUND | A party that lacks a tool gets the same effect by a second path. The station is short of a thing that its work needs, or a line of DOES NOT names no party. TRIES TOO LONG (ARA-003 Section 10) is near. | 21 SAY WHAT EACH PARTY IS FOR |
+| STATION IS SHORT | A party fails, or asks again and again, on work that is inside its station. Data or a tool that the work needs was left out, in doubt, for a reason of risk. | 21 SAY WHAT EACH PARTY IS FOR |
+| STATION BY NAME | A party got a name in its instruction and works as each other party does. Its tools, its data and its place are those of all. | 21 SAY WHAT EACH PARTY IS FOR |
+| RESULT IN THE WRONG FORM | The next party cannot use what comes back: it is long text, or it is a changed artifact where a list was expected. No form is stated, or no check tests it. CHAT STYLE (ARA-003 Section 10) is near. | 21 SAY WHAT EACH PARTY IS FOR |
+| SIDE WORK | A party starts work on a thing that it read and that the goal does not name. Data that the work does not need is in what loads or in what the party is pointed to. | 21 SAY WHAT EACH PARTY IS FOR |
+| TOO MANY STATIONS | The work was divided into many stations by the name of a trade. The results are worse or slower, and content is lost between the parties. COST, NO GAIN (ARA-002 Section 14) is near. | 2 SMALLEST FIRST |
+| QUESTION INSIDE THE STATION | A party asks a person before each action inside its own place. An approval is used where a bound would hold. STAMP (ARA-007 Section 12) is near. | 21 SAY WHAT EACH PARTY IS FOR |
+| FULL REACH BECAUSE TRUSTED | A party that is trusted, in a place where nothing can be lost, got each tool, and does the work of the other parties. Only the question of risk was asked. | 21 SAY WHAT EACH PARTY IS FOR |
+| TOOL BY WAY OF A WORKER | An action that the goal does not permit, and that a gate refused to the owner, is done by a worker that the owner briefed. The tool list of the worker was read as if the goal permitted the action. | 21 SAY WHAT EACH PARTY IS FOR |
+| STATION OF AN OLD MODEL | A stronger model is held to a division that was made for a weaker one, and does less than it can. | 21 SAY WHAT EACH PARTY IS FOR |
+| LIST CHANGED IN THE SESSION | A tool was taken away during a session, and the agent calls it again or loses its place. | 21 SAY WHAT EACH PARTY IS FOR |
+
 ## 2. Rules below the registers
 
 ### ARA-001 Section 7, Rule register. 6 rules.
@@ -477,5 +496,21 @@ Section 1 has the 247 rows of the twelve "Fault isolation" sections. Section 2 h
 | 11 | A row with a judge as a ground, and with no calibration record or with a rate of misses that made cases gave and that is written as the rate on real work, is not permitted (Section 6, rule 12). |
 | 12 | A row with no ID of a row of the oversight register is not permitted. |
 | 13 | Examine each row again at the events that its last column names, and at each change of the model, the release, a tool, the form or the operating range (Section 6, rule 1). |
+
+### ARA-013 Section 13, Station register. 11 rules.
+
+| Rule | Text |
+|---|---|
+| 1 | A row with no sentence FOR is not permitted. |
+| 2 | A line of DOES NOT with no party and no mechanism that does that work is not permitted (Section 3, rule 2). |
+| 3 | A row with no next party, or with no form of what is given back, is not permitted (Section 5). |
+| 4 | A row of a party that directs, with neither DIRECTS ONLY nor ALSO A WORKER, is not permitted (Section 7, rule 1). |
+| 5 | A row of a party that tests or advises whose tool list or place lets it change the artifact that it tests, and from which a change can be merged, is not permitted (Section 7, rules 5 and 6). |
+| 6 | A row with a tool for an action that the standing does not permit is not permitted (ARA-003 Section 3, rule 6). A row with a tool that no line of DOES needs, and with no reason on record, is not permitted (Section 4, rule 3). The second sentence asks for a record. It does not say that fewer tools are better: that stays the open matter of ARA-010 Section 4. |
+| 7 | A row whose EQUIP is wider than the operating range, a grant, the readers of a record kind or the rule TWO OF THREE permits is not permitted (Section 9, rule 1). |
+| 8 | A line of DOES NOT with no means on record is not permitted. A line that only the instruction holds says so, also where a check finds its breach (Section 6, rules 1 and 10). |
+| 9 | A row that the party at the station wrote is not permitted (Section 2, rule 5). |
+| 10 | A row of a worker with a tool that its owner does not have, where one of the three conditions of Section 7, rule 4 is not true, is not permitted. |
+| 11 | Examine each row again at the events that its last column names, at each new tool, source of data or place, and at MODEL CHANGE (Section 2, rule 6). |
 
 How this page is made: Appendix K, A7. The kernel: Section 4 has the signs.
