@@ -18,6 +18,8 @@ This directory holds the recipes and working files of the effort that makes the 
 | `briefs/s13a-research-brief-as-received.md` | The brief research session s13a was given, written out by that session, with its own record of the tools it used. |
 | `briefs/s14a-research-brief-as-received.md` | The same for research session s14a. |
 | `briefs/s15a-research-brief-as-received.md` | The same for research session s15a. |
+| `briefs/verifier-of-a-ticket-instructions-as-received.md` | Every instruction message the session that verified ticket 103 received (three messages), written out by that session. |
+| `briefs/writer-of-the-kernel-update-instructions-as-received.md` | Every instruction message the session that wrote the kernel update, pull request 112, received (three messages), written out by that session. |
 | `briefs/tools-note.md` | The directing session's note on what the host gives a research session beyond its brief. |
 
 ## Reading the briefs
