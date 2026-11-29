@@ -85,7 +85,7 @@ Evidence about people and tools in general, not about agents, unless marked.
 - **[SOURCED S38]** In studies of AI-advised decisions on three datasets, explanations attached to a recommendation did not increase the team's gain over the AI's bare help, and they raised the chance that people accepted the recommendation "even when the recommendation was wrong". Abstract only; about classification-style tasks.
 - **[SOURCED S39]** In an experiment with 199 people, designs that forced people to think before seeing or accepting an AI recommendation reduced over-reliance compared with simple explanation designs, and the designs that reduced it most were rated least favourably by participants; the benefit went more to people who enjoy effortful thinking. Abstract-level read.
 - **[SOURCED S40]** A field study of over 25 million browser security warnings found that the share of people who clicked through ranged from about 10% to 70.2% depending on the warning type and the browser's design. About people and warnings. It shows that click-through on an interrupting prompt is not a constant: design and stakes move it a great deal.
-- **[PART SOURCED S51, PART UNSOURCED BACKGROUND, not relied on by any finding; mark added by a third session, see 10.6: the override range is S51; the automation-bias figure names no source]** **[ASSEMBLED, unverified]** Two medical-informatics reviews are often cited here: a systematic review of automation bias reporting that erroneous advice from decision support raised the risk of a wrong decision by about a quarter, and a review reporting that clinicians override roughly half to nearly all drug safety alerts. Both fetches were refused (section 7). I recall those figures but did not read them in this session; treat them as unverified.
+- **[SOURCED S51; reduced by a fourth session, see 10.7 item 1]** A review reports that clinicians override roughly half to nearly all drug safety alerts.
 - **[SOURCED S6, S20]** Two methods show awareness of the effect in their own text. One names passive acceptance as its main failure and says "A session with no pushback from you is a session you didn't need." The other tells the agent to ask its first questions "with no example answers attached. Their own words carry intent that your options can't", and to attach options and a pick only once the person's reasons are known.
 - **[SYNTHESIS]** Three consequences follow for a trust layer. First, an acceptance rate is not a measure of recommendation quality; it is inflated by the default effect and by fatigue. Second, where a preference is truly the person's own, eliciting it before showing a recommendation gives a cleaner answer than asking for a yes. Third, the questions on which a person nearly always accepts are candidates for not being asked, but only if an independent check (a later outcome, a sampled review, a blind comparison where the person answers before seeing the recommendation) shows the recommendation was right.
 
@@ -102,7 +102,7 @@ For each field: the record kept; what lets a later case be decided from it; who 
 
 ### 5.2 Law: precedent
 
-- **[UNSOURCED BACKGROUND, not relied on by any finding; mark added by a third session, see 10.6]** **[ASSEMBLED, doctrine unverified]** Record: published decisions with their reasons. Deciding a later case: a court is bound by the holding of a higher court on materially like facts, may distinguish a case whose material facts differ, and treats its own earlier decisions as presumptively binding. Who may change it: the same court or a higher one, or the legislature. This description is general background; the official report I tried to read on the doctrine did not load (section 7).
+- [Removed by a fourth session; see 10.7 item 2.]
 - **[SOURCED S42]** Evidence: an analysis of one supreme court's whole record found 236 of 29,202 rulings (fewer than 1%) overturned an earlier decision; in the last twenty terms, 21 of 1,471 (1.4%). Overturned decisions had stood about 29 years on average; 57% of them fewer than 25 years; 3% a century or more.
 - **[SYNTHESIS]** Two readings, both fair. Precedent gives a very stable way to decide later cases without re-arguing them. And when a precedent is wrong it stays in force for a long time, because the mechanism for change is slow and needs a fitting case to arrive. A precedent system needs a cheap route for challenge, or it trades asking for persistence of error.
 
@@ -117,18 +117,18 @@ For each field: the record kept; what lets a later case be decided from it; who 
 
 - **[SOURCED S45]** A book on running large services by an operator of them states that "thinking through and recording the best practices ahead of time in a playbook produces roughly a 3x improvement in MTTR", that "roughly 70% of outages are due to changes in a live system", and that "Humans add latency." Operator's own claim, no method or sample stated in the extract.
 - **[SOURCED S37]** A tiered approval design for a coding agent, reported by its developer: read-only actions and the person's own always-allow rules pass with no check; file edits inside the project pass; everything else goes to a classifier with more than twenty block rules; three denials in a row or twenty in total stop the agent and escalate to the person. Measured on the developer's own data: false-positive rate 0.4% on 10,000 real tool calls; false-negative rate 17% on 52 real over-eager actions and 5.7% on 1,000 synthetic data-exfiltration attempts. The developer says the system "is not a drop-in replacement for careful human review on high-stakes infrastructure". When the mode is entered, broad standing permissions the person had granted earlier are dropped and narrow ones kept.
-- **[UNSOURCED BACKGROUND, not relied on by any finding; mark added by a third session, see 10.6]** **[ASSEMBLED, unverified]** In service management practice a "standard change" is a pre-authorised, low-risk, well-understood change that follows a set procedure without individual approval. I saw this only as search-result titles and did not read a primary definition.
+- [Removed by a fourth session; see 10.7 item 3.]
 - **[SYNTHESIS]** Operations gives the clearest working example of moving a class from "always ask" to "decided": classes are defined by reversibility and reach (read-only, inside the workspace, outside it), the standing record is written by the person and scoped narrowly, repeated denials are the trigger for escalation, and the error rate of the unasked path is measured and published. It also shows the price: a measured miss rate that is not zero.
 
 ### 5.5 Organisations: delegation of authority and decision rights
 
 - **[SOURCED S46]** A survey of the economics literature on decentralisation within firms lists what goes with more delegation: congruence of preferences between the one delegating and the one acting (proxied by trust), competition, skill, and information technology; and says there are "substantial gaps between theory and empirical work". Abstract only; no figures read.
-- **[UNSOURCED BACKGROUND, not relied on by any finding; mark added by a third session, see 10.6]** **[ASSEMBLED, unverified]** Common practice, stated from general knowledge and not read in a source this session: a delegation-of-authority schedule records, per class of decision, who may decide up to what limit (often a money value) and who must be consulted; the owner of the schedule is the governing body; later cases are decided by matching the class and the limit; internal audit samples decisions after the fact.
-- **[SYNTHESIS]** The transferable parts are the limit (delegation is by class and by size of consequence, not all-or-nothing), the condition found by the survey (delegation follows demonstrated agreement of preferences), and audit after the fact in place of approval before it.
+- [Removed by a fourth session; see 10.7 item 4.]
+- **[SYNTHESIS]** The transferable parts are [removed, 10.7 item 6] the condition found by the survey (delegation follows demonstrated agreement of preferences) [removed, 10.7 item 6].
 
 ### 5.6 Expert systems and decision tables
 
-- **[UNSOURCED BACKGROUND, not relied on by any finding; mark added by a third session, see 10.6]** **[ASSEMBLED, unverified]** I could not read a primary source here (the fetch of the best-known maintenance account was refused, section 7). From general knowledge only: rule-based expert systems recorded experts' answers as condition-action rules that decided later cases by matching conditions; their widely reported failure was the cost of keeping the rule base current as the domain changed, and brittleness at the edges of the rules. Decision tables record every combination of conditions with its action, which makes gaps and conflicts checkable. No figures are given because none were read.
+- [Removed by a fourth session; see 10.7 item 5.]
 
 ### 5.7 What the fields share
 
@@ -272,14 +272,14 @@ A question that is not a fact and not covered by a decided class goes to the per
 
 ### 9.3 The record
 
-An entry for a decided class holds: the class, stated as conditions that can be checked; the limit of consequence inside which it applies; the answer; the reason; the owner; the date and the evidence it rested on; its status (in force, superseded by which entry); and the cases it has decided since, with any corrections. **[ASSEMBLED]** Each field has a counterpart in section 5: conditions and authorising owner (S41), reason and status (S43), limit (5.5, unverified), cases decided (5.2). The entry is written only by the owner or on the owner's explicit confirmation; the agent may propose an entry and may not create or widen one. **[SOURCED S7, S26]** One method's documents record the failure this rule prevents: an agent wrote an exemption into notes it owned and "in later sessions the agent read that line back as permission"; and a developer's specification forbids a model to "modify its own instructions or scope".
+An entry for a decided class holds: the class, stated as conditions that can be checked; the limit of consequence inside which it applies; the answer; the reason; the owner; the date and the evidence it rested on; its status (in force, superseded by which entry); and the cases it has decided since, with any corrections. **[ASSEMBLED]** Each field has a counterpart in section 5: conditions and authorising owner (S41), reason and status (S43), [removed, 10.7 item 7] cases decided (5.2). The entry is written only by the owner or on the owner's explicit confirmation; the agent may propose an entry and may not create or widen one. **[SOURCED S7, S26]** One method's documents record the failure this rule prevents: an agent wrote an exemption into notes it owned and "in later sessions the agent read that line back as permission"; and a developer's specification forbids a model to "modify its own instructions or scope".
 
 ### 9.4 Promotion, demotion, expiry
 
 - A class is proposed for promotion when the person has answered the same class the same way several times and an independent check agrees. Acceptance alone does not count (section 4).
 - A class is demoted to "ask" on any correction by the owner, on a failed outcome check, or when a condition it rested on has changed.
 - Entries carry a review trigger: a date, or a change in a named dependency. **[ASSEMBLED]** Without one, the evidence is of long-lived error (S42) and propagated error (S49).
-- Unasked decisions are listed for the person in one place and sampled. **[ASSEMBLED]** This replaces approval before with audit after (5.4, 5.5) and keeps the ability to step in that people value (S47, S31).
+- Unasked decisions are listed for the person in one place and sampled. **[ASSEMBLED]** This [removed, 10.7 item 8] keeps the ability to step in that people value (S47, S31).
 
 ### 9.5 What this does not settle
 
@@ -379,3 +379,35 @@ No fetch asked for a permission. Each failing route was tried once and not waite
   These three are marked SYNTHESIS or ASSEMBLED by their writer and, as 10.1 says, are not findings of this ticket. They were not edited. Anyone carrying the pattern further should not treat the "limit" field or "audit after" as sourced.
 
 **What this does not do.** It does not make the four unsourced passages true or false; they are the first session's recall. It does not strengthen any other "how read" mark. S50 remains a practitioner's account on a vendor's site, read through an extract, and is used in section 6 only as a named single account.
+
+### 10.7 Passages removed (added 2026-11-29 by a fourth session)
+
+A fourth session removed from sections 1 to 9 every passage that 10.6 marked UNSOURCED BACKGROUND, and the parts of the draft's own synthesis that rested only on such a passage. It did no research, read no source and reviewed nothing else. The removed text is in this file at commit `a433a5d` and before. Where this section disagrees with 10.5 or 10.6, this section is the one to read: the marks that 10.6 says are "now in the file" are gone with their passages.
+
+**Why.** The ticket's first "Resolved when" line reads "Every claim in it names a primary source and says how that source was read". A passage with no source is still a claim: the handbook's manual on evidence gives a claim with no pointer that opens the lowest grade and the basis GUESS, and has no class of passage that is not a claim (ARA-005 Sections 2 and 4). 10.6 found that no finding of the ticket and no statement marked SOURCED rests on these passages. So they were taken out, not kept with a warning. Removal does not say that any of them is false.
+
+**Removed, by heading and first words.** Each place carries a marker that names its item here.
+
+| Item | Where | What was removed (first words) | Why |
+|---|---|---|---|
+| 1 | Section 4, seventh bullet | "Two medical-informatics reviews are often cited here: a systematic review of automation bias reporting that erroneous advice from decision support raised the risk of a wrong decision by about a quarter", and the closing "Both fetches were refused (section 7). I recall those figures but did not read them in this session; treat them as unverified." | The automation-bias figure names no source (10.6: three routes failed). "Often cited" names none. The bullet now holds only the override range, on S51 (one abstract sentence, through a model-written extract), reworded to "A review reports that clinicians override roughly half to nearly all drug safety alerts." Its two earlier marks were replaced by one. |
+| 2 | 5.2 Law: precedent, first bullet | "Record: published decisions with their reasons. Deciding a later case: a court is bound by the holding of a higher court" (the whole bullet) | Marked UNSOURCED BACKGROUND; no source read. |
+| 3 | 5.4 Operations, third bullet | "In service management practice a "standard change" is a pre-authorised, low-risk, well-understood change" (the whole bullet) | Marked UNSOURCED BACKGROUND; seen only as search-result titles. |
+| 4 | 5.5 Organisations, second bullet | "Common practice, stated from general knowledge and not read in a source this session: a delegation-of-authority schedule records" (the whole bullet) | Marked UNSOURCED BACKGROUND; no source sought. |
+| 5 | 5.6 Expert systems and decision tables, its only bullet | "I could not read a primary source here" ... "From general knowledge only: rule-based expert systems recorded experts' answers as condition-action rules" (the whole bullet; the heading now has no content) | Marked UNSOURCED BACKGROUND; fetch refused. |
+| 6 | 5.5 Organisations, the SYNTHESIS bullet | Two of its three parts: "the limit (delegation is by class and by size of consequence, not all-or-nothing)," and ", and audit after the fact in place of approval before it" | Both rested only on the bullet of item 4. The third part rests on S46 and stays. |
+| 7 | 9.3 The record, the ASSEMBLED sentence | "limit (5.5, unverified)," | Its only counterpart was the bullet of item 4. The sentence still says "Each field has a counterpart in section 5"; for the "limit" field it now names none. |
+| 8 | 9.4, last bullet, the ASSEMBLED sentence | "replaces approval before with audit after (5.4, 5.5) and" | 10.6: the audit half rested on the bullet of item 4, and what 5.4 has from a source is a check before the action, not an audit after it. |
+
+Counts: 5 passages (4 whole bullets and part of 1) and parts of 3 sentences of synthesis.
+
+**Read and left in place, with the reason.**
+- 5.7, "In every field above ... the same five parts" (SYNTHESIS). It does not rest only on removed passages. "Every field above" is now a statement about what section 5 still holds: medicine (S41), the counts on precedent (S42), decision records (S43, S44, S4), operations (S45, S37) and the survey on delegation (S46, abstract only). Its part (b), "a limit on consequence", has no sourced counterpart in section 5 other than the tiers of S37 (10.6).
+- 9.3, first sentence, "the limit of consequence inside which it applies", and "cases decided (5.2)". The first is the writer's SYNTHESIS with the same thin support as 5.7 (b). The second now rests on S42's counts alone; the description of the doctrine it also leaned on is item 2.
+- 5.2, the SYNTHESIS bullet ("Two readings, both fair"): 10.6 found it rests on S42.
+- Section 7, three rows of the table of what could not be read, which say "Figure in section 4 is from recall, unverified", "Range in section 4 is from recall, unverified" and "Doctrine in 5.2 is unverified background". They are the record of what was refused and were not edited. The figure and the doctrine they point to are no longer in the file; the range is now on S51.
+- 10.5 and 10.6 were not edited. They describe the file as it was at `5d3396b` and `a433a5d`.
+
+**What still does not meet the letter of "every claim names a primary source".** Every statement marked SYNTHESIS, and the inferences inside statements marked ASSEMBLED, in sections 1, 3 to 6 and 9: each is the first writer's inference, names the sources or sections it is drawn from, and is stated by no source. They are not findings of the ticket (10.1). S50 is a practitioner's account on a vendor's site. The Kiro row and S24 to S50 were read only through model-written extracts, abstracts or titles, as their marks say.
+
+**Not done.** No source was read or fetched. The reasoning of sections 3 to 7 and 9 has still not been reviewed. Nothing here has been tried on a real system.
