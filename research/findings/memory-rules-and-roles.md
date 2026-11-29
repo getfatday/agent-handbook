@@ -283,7 +283,7 @@ All twelve have at least one row above. For the sections I did not open, I searc
 | ARA-005 | 6 | Sections 1 to 5, 9, 12 to 14, 16 to 19 not opened. Section 4 gives a memory note grade D or E; the same is in Section 7. |
 | ARA-006 | 20 (whole manual read) | Nothing more to search. |
 | ARA-007 | 3 | Sections 1 to 3, 5 to 7, 9 to 11, 13 to 16 not opened. Nothing found there on parts 1, 2, 6 or 8. Section 6 (challenge, blinding) bears on part 3 and was not read. |
-| ARA-008 | 11 | Sections 4, 5, 9, 12, 15 to 18 not opened in full. Section 16 repeats: "Memory has the lowest authority. It is not a source. A rule that must hold is not in memory." |
+| ARA-008 | 10 | Sections 4, 5, 9, 12, 15 to 18 not opened in full. Section 16 repeats: "Memory has the lowest authority. It is not a source. A rule that must hold is not in memory." |
 | ARA-009 | 3 | Nothing found on parts 1, 2, 5, 6. The word `memor` does not occur in ARA-009. |
 | ARA-010 | 1 | Nothing found on parts 1, 2, 4, 6, 8. `memor` occurs once, about a product, not about a rule. Section 8 (a promoted copy of a tool definition, with two hashes) is a case of two copies of one text with a rule for which copy loads; it is about tool text from outside the trust domain and I did not read it in full. |
 | ARA-011 | 3 | Sections 1 to 6, 8, 10 to 12, 14 to 17 not opened in full. Section 8, rule 23, found by search: "The transcripts and the research reports of this library are record content also." It is the only place found where a manual speaks of this library itself. |
@@ -329,7 +329,7 @@ Answered:
 - The judge is not the maker. The CHECKER does not "Make the work that it tests." (ARA-002 Section 3.) "Make the checker independent. Use this order. First: a check that a command decides. Second: a party that did not see the work and cannot change the check. Third: a different model as a second judge." (ARA-002 Section 3, rule 5.) "To send work to a second worker is not to verify it." (ARA-005 Section 8, rule 7.)
 - The same separation is stated once in almost every later manual, each for its own act: "the session that saw the fault is not the party that proves the change" (ARA-006 Section 12); "the party that asks for an approval is not the party that counts the approvals" (ARA-007 Section 8); "the party that does the work is not the party that keeps it" (ARA-009 Section 11); "the party that writes a tool definition is not the party that decides if a session loads it" (ARA-010 Section 11); "the party that raises a grant is not the party that acts under it" (ARA-012 Section 9).
 - An eager party. "Do not let a party give standing to itself. An offer to help is a comment. It is not a lease." (ARA-003 Section 2, rule 2.) "A view of work that a party has no standing to do is an invitation to do it." (ARA-003 Section 6.) What holds it: "Do not list an action in the tool set of a party that has no standing to use it. An agent uses the actions that it can see." (ARA-003 Section 3, rule 6.) An instruction alone stops "Nothing with certainty." (ARA-003 Section 3, rung 6.)
-- The party that talks to the principal. "The party that talks to the principal is the surface. The surface can change. The owner does not." (ARA-002 Section 3, rule 9.) "If the surface is not the owner, the surface relays. It sends the words of the principal to the owner with the PRINCIPAL label. It does not start work." (ARA-003 Section 2, rule 5.)
+- The party that talks to the principal. "The party that talks to the principal is the surface. The surface can change. The owner does not (ARA-003 Section 2)." (ARA-002 Section 3, rule 9.) "If the surface is not the owner, the surface relays. It sends the words of the principal to the owner with the PRINCIPAL label. It does not start work." (ARA-003 Section 2, rule 5.)
 - A reviewer that starts to do the work is a named fault with a permission as its action (REVIEWER BUILDS, Section 2.6 above).
 
 Where the manuals point the other way, or stop:
@@ -358,7 +358,7 @@ Rows: ARA-002 Sections 2, 3, 6, 9, 11, 13; ARA-003 Sections 2, 3, 4, 6, 7; ARA-0
 - What keeps them apart: the enforcement ladder of ARA-003 Section 3 (identity, delivery, lease, fence, expiry, and last an instruction); a separate working context that gets "The brief only", or for a checker "The artifact and the acceptance condition. Not the trail and not the reasoning of the worker." (ARA-008 Section 8.) With one shared identity "Rules 1 to 7 become instructions only." (ARA-003 Section 2, caution.)
 - A session class is "A set of sessions that load the same text at START, before the request, and that get their work in the same form." (ARA-008 Section 1.)
 
-Not answered: sessions divided by their function toward the principal. The roles (principal, owner, worker, checker), the standings (owner, worker, adviser, observer) and the surface are the only divisions read. None of the five reasons of ARA-002 Section 2 is "the party that directs should not also do".
+Not answered: sessions divided by their function toward the principal. The roles (principal, owner, worker, checker), the standings (owner, worker, adviser, observer) and the surface are the only divisions read. None of the five reasons of ARA-002 Section 2 is that the party that directs should not also do the work.
 
 ### Part 6. A memory that sessions meant to be apart all load: **answered in part**
 
@@ -415,8 +415,8 @@ Each is a question. "No manual" means: not in what was read, and not found by th
 6. How many workers are "many workers", after which the owner does not do unit work?
 7. May the owner of a goal be the checker of a unit of that goal, or judge the report of its own worker, and with what record?
 8. When an owner is also the worker of a unit and the store has no handoff check, who sets DONE?
-9. What holds "the surface does not start work" above an instruction, when the surface has the same tools as a worker?
-10. Is "the party that directs is not the party that does" a reason to leave Span 1, beside the five reasons of ARA-002 Section 2?
+9. What holds the rule that the surface does not start work above an instruction, when the surface has the same tools as a worker?
+10. Is keeping the party that directs apart from the party that does a reason to leave Span 1, beside the five reasons of ARA-002 Section 2?
 11. Is a session defined by its function toward the principal (to take corrections, to direct, to judge) a session class, and what must differ in what each loads?
 12. Does a worker, a checker or a judge load the memory of the principal or of the party that directs it?
 13. How is a memory divided between sessions of one principal in one workspace that have different roles?
