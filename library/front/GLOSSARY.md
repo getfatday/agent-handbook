@@ -889,5 +889,5 @@ _Avoid_: rollback plan, runbook, incident plan, playbook
 ARA-013. What a party is for, what it gets and gives back, and what keeps it at that work.
 
 **Station**:
-The stated place of one kind of **party** in the work of a **goal**: what the party is for, what it gets, its **reach**, what it gives back and to which party, and which near work it leaves to a different party. It is not a **standing** and not a **session class**.
+What is stated for one kind of **party** in the work of a **goal**: what the party is for, what it gets, its **reach**, what it gives back and to which party, and which near work it leaves to a different party. It is not a **standing** and not a **session class**.
 _Avoid_: role, lane, remit

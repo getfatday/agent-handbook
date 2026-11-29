@@ -2,7 +2,7 @@
 
 <header class="sheet">
   <h1>Agent Coordination Architecture Manual</h1>
-  <div class="meta"><span>DOC ARA-002</span><span>ISSUE 9</span><span>2026-11-28</span><span>VENDOR-NEUTRAL</span></div>
+  <div class="meta"><span>DOC ARA-002</span><span>ISSUE 10</span><span>2026-11-29</span><span>VENDOR-NEUTRAL</span></div>
 </header>
 
 <section id="s1">
@@ -352,7 +352,7 @@
       <tbody>
         <tr><td>ORIGIN</td><td>Label each message AGENT or PRINCIPAL where it enters. A receiver cannot change the label. Set FOR and AUTHORITY at the same place (Section 7).</td></tr>
         <tr><td>APPROVAL</td><td>Only the principal approves. A message from an agent cannot approve an action, change configuration or give consent.</td></tr>
-        <tr><td>RELAY</td><td>If an action is refused to one agent, a second agent must not do it on request.</td></tr>
+        <tr><td>RELAY</td><td>If an action is refused to one agent, a second agent must not do it on request. A refusal in this sense is one that is made because the goal, the operating range or a rule does not permit the action. A refusal that comes only from the station of a party, which the principal or the operator set so that a different party does that work, is not a refusal in this sense, when the action is inside the operating range of the goal (<a href="#s13-manual">ARA-013</a> Section 7, rule 4). See D-94.</td></tr>
         <tr><td>TWO OF THREE</td><td>One session has a maximum of two of these: input that is not trusted, access to sensitive data, the ability to change state or send data out. With all three, the principal supervises. When the counterpart is NONE, no principal supervises: such a session does not run (<a href="#s10-manual">ARA-010</a> Section 11).</td></tr>
         <tr><td>SPLIT</td><td>The agent that reads input that is not trusted is not the agent that has high-privilege actions.</td></tr>
         <tr><td>IDENTITY</td><td>One identity for each agent that does work. Short life. Valid for one target. A surface that only relays can use the identity of the principal. This exception is a proposal. It is not tested (<a href="#s3-manual">ARA-003</a> Section 2).</td></tr>
