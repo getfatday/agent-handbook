@@ -2,7 +2,7 @@
 
 <header class="sheet">
   <h1>Agent Trust and Risk Architecture Manual</h1>
-  <div class="meta"><span>DOC ARA-012</span><span>ISSUE 1</span><span>2026-11-28</span><span>VENDOR-NEUTRAL</span></div>
+  <div class="meta"><span>DOC ARA-012</span><span>ISSUE 2</span><span>2026-11-29</span><span>VENDOR-NEUTRAL</span></div>
 </header>
 
 
@@ -62,6 +62,7 @@
     <li>Cut the action class so that each action in it leaves the same kinds of residue and has the same largest loss. A message in a fixed form and a message with free text are two action classes. A payment to a payee on a list and a payment to a new payee are two action classes. Synthesis. <a href="#s10-manual">ARA-010</a> Section 7, rule 1 has the same reason for tools: one risk for one tool.</li>
     <li>Do not let the party that will do the action be the only party that applies the test (<a href="#s7-manual">ARA-007</a> Section 2, rule 3).</li>
     <li>Apply the test again when the action class gets a new tool, a new resource, a new form of content, a new addressee kind or a higher rate.</li>
+    <li>That an action class has no row (rule 3) says nothing on which party gets its tool. For a station that has a row in the station register, <a href="#s13-manual">ARA-013</a> Section 4, rule 3 leaves out a tool that no line of the purpose of the station needs, also a tool of the lowest risk, or asks for the reason that it stays. See D-93.</li>
   </ol>
 </section>
 
