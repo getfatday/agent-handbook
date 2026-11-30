@@ -19,7 +19,14 @@ class P(HTMLParser):
         else: s.err.append((t,s.getpos()))
 # One token of the index's LIBRARY literal: space, a comment, a JSON string, a number,
 # a name, or one of [ ] { } , : ; Anything else is not data, and the check fails.
-TOK=re.compile(r'\s+|/\*.*?\*/|//[^\n]*|"(?:[^"\\\n]|\\.)*"|-?\d+(?:\.\d+)?|[A-Za-z_$][\w$]*|[\[\]{},:;]',re.S)
+# Each token must mean the same here as in JavaScript, so that the list read is the
+# list a browser or node would read. With re.ASCII, space is only the six characters
+# " \t\n\r\f\v", each of which JavaScript also takes as space or a line end; any
+# other character that JavaScript or Python counts as space (U+001C to U+001F, U+0085,
+# U+00A0, U+2028, U+2029, ...) fails the check where it stands between tokens. A line
+# comment ends at every line end that JavaScript knows: \n, \r, U+2028 and U+2029, so
+# the text after it is read as JavaScript reads it. Names and numbers are ASCII only.
+TOK=re.compile(r'\s+|/\*.*?\*/|//[^\n\r\u2028\u2029]*|"(?:[^"\\\n]|\\.)*"|-?\d+(?:\.\d+)?|[A-Za-z_$][\w$]*|[\[\]{},:;]',re.S|re.ASCII)
 def library(js):
     """Return the LIBRARY list of the index as data. It is parsed, never run."""
     # The script's first statement, after space and comments only, must be
@@ -111,11 +118,14 @@ try:
 except (OSError,ValueError) as e:
     print('INDEX NOT READ:',e)
 def present(s):
-    """A listed path is present if it is relative, stays inside L, has no symbolic
-    link in it, and names a regular file."""
+    """A listed path is present if it is relative, has no part "..", has no symbolic
+    link in it, and, as it is listed, names a regular file. The path as listed is the
+    one tested, not a normalised form of it: "front/x.html/" or "front/x.html/." names
+    no file (a page would ask for it as listed), so it counts as missing."""
+    if not s or os.path.isabs(s) or '..' in s.split('/'): return False
     n=os.path.normpath(s)
-    if os.path.isabs(s) or n=='..' or n.startswith('../') or n=='.': return False
-    return nolink(n) and os.path.isfile(os.path.join(L,n))
+    if n=='.': return False
+    return nolink(n) and os.path.isfile(os.path.join(L,s))
 missing=[s for s in srcs if not present(s)] if srcs is not None else None
 print('missing locally:',missing)
 if bad or act or links or walkerr or missing or srcs is None:
