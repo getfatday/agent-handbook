@@ -1,20 +1,43 @@
 name: Library check
+# The check's code comes from where the pull request it judges cannot change it.
+# - Trigger pull_request_target: GitHub runs this file as it is on the default branch,
+#   and the first checkout below takes the default branch, so the tools/chk.py that
+#   runs is main's copy. The pull request's files are checked out apart, into pr/, and
+#   are only read as data: tools/chk.py parses them and runs nothing from them.
+# - No pull_request trigger: under it GitHub runs the pull request's own copy of this file.
+# - No push trigger: a push of any branch runs that branch's copy of this file, which
+#   could post a run named "check" on the same commit.
+# - The job has no "if": a job skipped by a condition reports success.
+# - The token can only read (permissions below) and is not left on disk
+#   (persist-credentials: false); no secret is named.
 on:
-  pull_request:
-  push:
-    branches: [main]
+  pull_request_target:
 permissions:
   contents: read
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: The judge, from the default branch
+        uses: actions/checkout@v4
         with:
-          node-version: 20
+          path: base
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: The pull request's files, as data only
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: pr
+          persist-credentials: false
       - name: Markup, active content and index check
-        run: python3 tools/chk.py library
+        env:
+          EVENT: ${{ github.event_name }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          test "$EVENT" = pull_request_target || { echo "unexpected event $EVENT"; exit 1; }
+          test "$(git -C pr rev-parse HEAD)" = "$HEAD_SHA" || { echo "pr/ is not the pull request's head"; exit 1; }
+          echo "judge: tools/chk.py of $(git -C base rev-parse HEAD); judged: library/ of $HEAD_SHA"
+          python3 -I base/tools/chk.py pr/library
