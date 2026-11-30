@@ -19,8 +19,10 @@ class P(HTMLParser):
         else: s.err.append((t,s.getpos()))
 # One token of the index's LIBRARY literal: space, a comment, a JSON string, a number,
 # a name, or one of [ ] { } , : ; Anything else is not data, and the check fails.
-# Each token must mean the same here as in JavaScript, so that the list read is the
-# list a browser or node would read. With re.ASCII, space is only the six characters
+# Each token must mean the same here as in JavaScript, so that the list read from the
+# script's text up to "var cache" is the list node reads from that text, or the check
+# fails. The text after "var cache" is not read token by token (see library() below).
+# With re.ASCII, space is only the six characters
 # " \t\n\r\f\v", each of which JavaScript also takes as space or a line end; any
 # other character that JavaScript or Python counts as space (U+001C to U+001F, U+0085,
 # U+00A0, U+2028, U+2029, ...) fails the check where it stands between tokens. A line
@@ -71,10 +73,26 @@ def library(js):
         nxt.append(s)
     if nxt!=['var','cache']: raise ValueError('the list is not followed by "var cache": %r'%nxt)
     # After the list, the name may only be read by LIBRARY.forEach( ; any other use
-    # (another declaration, an assignment, a change to the list) fails the check.
+    # (another declaration, an assignment, a change to the list) fails the check. The
+    # text after "var cache" is only searched for the text LIBRARY: it is not read token
+    # by token, so a character between its tokens is not looked at, and code there that
+    # lists a file without naming LIBRARY, or a syntax error that stops a browser from
+    # running the page, is not seen; main's script did not read that text either.
     for u in re.finditer(r'LIBRARY',js[i:]):
         if not js[i+u.start():].startswith('LIBRARY.forEach('): raise ValueError('LIBRARY used after its list other than by LIBRARY.forEach(: %r'%js[i+u.start()-20:i+u.start()+40])
-    v=json.loads(''.join(out))
+    # The tokens are joined with a space, so that JSON's grammar applies to the same
+    # tokens JavaScript sees: "1 5" stays two numbers, which json.loads refuses, and is
+    # never read as 15. A key given twice in one object, or the key __proto__ (which in
+    # JavaScript sets the prototype and is not a property, and may not be given twice),
+    # is refused, so that every object read has the properties JavaScript gives it.
+    def obj(pairs):
+        d={}
+        for k,x in pairs:
+            if k=='__proto__': raise ValueError('the key __proto__ in the list')
+            if k in d: raise ValueError('the key %r given twice in one object'%k)
+            d[k]=x
+        return d
+    v=json.loads(' '.join(out),object_pairs_hook=obj)
     if not (isinstance(v,list) and all(isinstance(g,dict) and isinstance(g.get('items'),list) and all(isinstance(x,dict) and isinstance(x.get('src'),str) for x in g['items']) for g in v)):
         raise ValueError('LIBRARY is not a list of groups, each with items that each have a src')
     return v
