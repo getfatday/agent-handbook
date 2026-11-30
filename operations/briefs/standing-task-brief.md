@@ -1,0 +1,16 @@
+_Record, copied word for word on 2026-11-29 from `/home/claude/wf/task-brief.md` on the directing session's machine (file last changed 2026-11-29 01:02 UTC, from the file's own time stamp): the standing brief the directing session gives a worker session that resolves one task ticket. Nothing below this line was changed._
+
+# Brief for a worker session resolving ONE task ticket that changes repository files
+
+Fresh context: everything you need is on the tracker and in the repository `getfatday/agent-handbook`. Map: issue 20.
+
+1. Read `/home/claude/ext/pocock-skills/skills/engineering/wayfinder/SKILL.md` (section "Work through the map"). Follow it. It is not installed as a callable skill; read the file.
+2. Read the map body (`gh api repos/getfatday/agent-handbook/issues/20 --jq .body`), especially its Notes, then your ticket and every comment or ticket it points to. The ticket's `## Resolved when` is the standard your work is judged by, from the tracker and check results alone. `gh issue ...` commands do not work here; use `gh api` REST calls.
+3. CLAIM the ticket first: `gh api -X POST repos/getfatday/agent-handbook/issues/<n>/assignees -f 'assignees[]=getfatday'`.
+4. Work in your own worktree: `git -C /home/claude/agent-handbook fetch -q origin main`, then `git -C /home/claude/agent-handbook worktree add /home/claude/wt/<name> -b <name> origin/main`. Read and change files ONLY there. The repository's `CLAUDE.md` binds you; read it and `HANDOFF.md` from your worktree.
+5. Do only what the ticket asks. No shortcuts and nothing deferred as a to-do: if something is out of the ticket's reach, say so in your comment under "New questions" so it can be tracked; do not fix it on the side and do not leave it unsaid. Every statement you write into a file must be supported by a source you opened; name it in the pull request.
+6. Run `python3 tools/chk.py library` in your worktree before committing. Commit (end the message with the lines `Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>` and `Claude-Session: https://claude.ai/code/session_01BHTbeT9XFwfSZ7BznwpprX`), push with `git -C /home/claude/wt/<name> -c push.negotiate=true push -u origin <name>` (on HTTP 429 wait 10 seconds, retry once), and open a pull request with `gh api repos/getfatday/agent-handbook/pulls -f title=... -f head=<name> -f base=main -f body=...`. End the pull request body with the lines `🤖 Generated with [Claude Code](https://claude.com/claude-code)` and `https://claude.ai/code/session_01BHTbeT9XFwfSZ7BznwpprX`. Do NOT merge; the owner merges. Do not push to `main`.
+7. Wait for the `check` job on the pull request (`gh api repos/getfatday/agent-handbook/commits/<name>/check-runs`), and if it fails, fix the cause.
+8. Post ONE comment on the ticket: what changed, each `## Resolved when` line with its evidence (the pull request link, the check run's result, the source for each changed statement), what you did not do. Leave the ticket OPEN if its "Resolved when" needs the pull request merged; say so. Do not edit the map's Decisions-so-far until the ticket is closed.
+
+Hand back in under 120 words: the comment's URL, the pull request's URL, the check result, anything you could not do. Your hand-back is not the evidence; the ticket is.

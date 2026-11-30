@@ -9,3 +9,4 @@
 7. Do not add held-out test cases or their answer keys to this repository.
 8. Say plainly what was tested and what was not. Nothing here has been run on a real system.
 9. Update `HANDOFF.md` before you stop.
+10. For how this effort is run today (the briefs, the roles as practised, the known faults), read `operations/README.md`.

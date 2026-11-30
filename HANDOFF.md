@@ -8,6 +8,8 @@ Carry-over for any session, human or agent, that picks this work up. Written 202
 - **Next free numbers:** difference D-97, term decision N-34. Check `library/front/log.html` before using either.
 - **Published copy:** https://claude.ai/artifact/VtswaFtAK3ueEgGWfpKj1E. Until this repository builds it, the page is published by hand from `library/`.
 - **Nothing has been run on a real system.** Every score below is a reading test or a rubric review.
+- **Pull requests:** five merged (1, 2, 73, 111 and 112). One open besides the one that wrote this line: 120, "Add ARA-014: which questions of an agent go to a person (first half of #107)", branch `ara-014-when-to-ask`, `check` passed on `0d93077`, not merged. As of 2026-11-29 with `main` at `8223040`.
+- **How the effort is run today** (the briefs given to worker sessions, the roles as practised, the known faults, what is not recovered): `operations/README.md`. A first home for recipes, pending issue 99.
 
 ## Test record
 
@@ -87,7 +89,7 @@ Each sentence here was confirmed on 2026-11-29 against `main` at `a7d73a1`, by r
 - `tools/chk.py` exits 1 on any of three faults: unbalanced markup in an `.html` file; active content (a script, an event-handler attribute, a `javascript:` address, an `iframe` or a `form`) in an `.html` file other than an `index.html`; a file the index lists that is missing. It needs `node` to read the index. Seen on 2026-11-29: exit 0 on the library; exit 1 on a copy with two unclosed tags added to one page. The other two faults were not tried that day; pull request 2 says the script was seen to fail on 2026-11-28 on a copy with one file deleted and one page broken. It does not check any of the eight review faults listed above.
 - `main` is not protected: GitHub reports `protected: false` and no rulesets. So the guard is advisory: nothing stops a direct push. Setting protection (pull request required, this check required) is the owner's alone to do (issue 31). Because every session acts with the owner's admin rights, protection is not known to hold against a session even once set (issues 27 and 54).
 - The first commits to `main`, up to `7430bd0` (the initial load, README, this file, `CLAUDE.md`), were pushed directly, with no pull request and no check run. They have not been independently reviewed; whether they will be is not decided (issue 52).
-- The owner decides each merge; agents do not merge. GitHub records the four merged pull requests (1, 2, 73 and 111, as of 2026-11-29 with `main` at `2e26d7f`) as merged by `getfatday`, the account sessions also act through, so the record alone does not show that a person merged.
+- The owner decides each merge; agents do not merge. GitHub records the five merged pull requests (1, 2, 73, 111 and 112, as of 2026-11-29 with `main` at `8223040`) as merged by `getfatday`, the account sessions also act through, so the record alone does not show that a person merged.
 
 ## The map and the tracker
 
