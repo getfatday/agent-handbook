@@ -87,7 +87,7 @@ Add one manual, ARA-014, to the library, from the research file, as a pull reque
 
 This section was added after the review. The sections above were not changed: they describe issue 1.
 
-Issue 1 was merged into `main` (merge commit `8b53711`, 2026-11-30) before the fixes of the review were made. This session did not merge it and took no action that could have: it pushed one branch, opened pull request 120 and read the result of the check. Under the one account that every session and the keeper act through, the tracker does not show which party merged.
+Issue 1 was merged into `main` (merge commit `8b53711`, 2026-11-30T00:03:24Z by the tracker, which is 2026-11-29 in the time of the host) before the fixes of the review were made. This session did not merge it and took no action that could have: it pushed one branch, opened pull request 120 and read the result of the check. Under the one account that every session and the keeper act through, the tracker does not show which party merged.
 
 A review of pull request 120 gave "pass with fixes", with eighteen findings. The reviewer was a session of the same host, account and model. This session examined each finding against the text and found none wrong. Between issue 1 and the review, a fourth session took the passages that named no source out of the research file (commit `71c591f`), so this session is the fifth, where Section 1 above says the fourth. What changed in issue 2, on a new branch from `main`:
 
@@ -103,3 +103,5 @@ A review of pull request 120 gave "pass with fixes", with eighteen findings. The
 10. Not done: a sixth count; anything in the kernel or the symptom index; `HANDOFF.md`.
 
 Checks after the changes: the counts again (six questions of the test, 21 doubts as 8, 2, 3, 2, 2, 2 and 2; twelve rules in Section 4); `python3 tools/chk.py library`.
+
+After those changes the reviewer compared them with its findings and named six more points. Each was fixed in the same issue: Section 4 rule 12 now binds only a row in the state COMPARED or DECIDED whose answer is a rule by which the agent selects, of either kind; a row in the state ASKED can hold for more goals; D-101 cites the row IN WORK of the placement test for the row of one goal; the index foot gives the two issue numbers; the dates are stated with their time zone; four avoid words were replaced. No new D or N number.
