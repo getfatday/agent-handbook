@@ -1,0 +1,9 @@
+# Issue 56. A pull request that changes a file under /.github/ (the workflow of the library
+# check among them) or under /tools/ (tools/chk.py among them) needs an approving review from
+# a code owner before it can be merged, once the ruleset on main requires review from code
+# owners. Other files of a pull request that the check reads (library/, and a .gitattributes
+# anywhere) are not covered here; the workflow holds those (its comments say how). GitHub
+# reads this file from the pull request's base branch, so a pull request cannot change it
+# for itself. This file is under /.github/, so it covers itself.
+/.github/ @getfatday
+/tools/ @getfatday
