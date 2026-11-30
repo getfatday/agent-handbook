@@ -4,7 +4,7 @@ This directory holds the recipes and working files of the effort that makes the 
 
 **A first home, not a decided one.** The owner has ruled that recipes live apart from the architecture and the plan, with a clear division. Where they live and how the division is drawn is not decided: it is the open ticket [Where do recipes and cookbooks live, and how is the division from the architecture and the plan drawn, where the manuals leave it open?](https://github.com/getfatday/agent-handbook/issues/99). This directory can be moved or removed whole when that ticket is resolved. Nothing under `library/` points to it.
 
-**A dated record.** `STATE.md` was made by one session on 2026-11-29. No session is yet charged with keeping it; where it differs from the map or the tracker, they win.
+**A dated record.** `STATE.md` is a dated record: its first paragraph says when each part was written, by which session and with `main` at which commit. No session is yet charged with keeping it; where it differs from the map or the tracker, they win.
 
 **Not tested.** Nothing here has been tested beyond its use in this effort. A brief is a record of what a session was told, not a method shown to work. `STATE.md` lists the known faults of the practice with the ticket that holds each.
 
