@@ -1,6 +1,6 @@
 # State of the practice
 
-Written 2026-11-29 by a worker session, with `main` at `8223040`, from the files and tracker pages named in each part; section 3 was corrected once the same day after a review on pull request 121. It records the practice as it is, faults included. It designs nothing and decides nothing.
+Written 2026-11-29 by a worker session, with `main` at `8223040`, from the files and tracker pages named in each part; the file was corrected once the same day after a review on pull request 121 (this head, sections 3 and 4, a new section 5, and the last section renumbered to 6). It records the practice as it is, faults included. It designs nothing and decides nothing.
 
 **Who keeps this file.** It is a dated record made by one session on one day. Sections 1 and 3 quote the map's Notes and the tracker, so they are a second copy that goes out of date. Where this file differs from the map (issue 20) or the tracker, they win. No session is yet charged with keeping it, and `CLAUDE.md` rule 9 names `HANDOFF.md` only. Whether it is kept at all, and by whom, is the owner's to decide; the tickets that will settle it are [72](https://github.com/getfatday/agent-handbook/issues/72) (the one writer of the map and of `HANDOFF.md`), [99](https://github.com/getfatday/agent-handbook/issues/99) (where recipes live) and [102](https://github.com/getfatday/agent-handbook/issues/102) (the session the owner teaches and the system becoming one thing).
 
@@ -40,7 +40,7 @@ How one verification and one writing task were instructed, message by message, i
 
 ## 3. Known faults of the practice, and the ticket that holds each
 
-Each row is taken from the map, a ticket or `HANDOFF.md`, and says which. The table is not complete: issue 43 ("Found since charting") and `HANDOFF.md` ("Where our own process breaks the handbook") hold the lists it was drawn from. No row's practice is changed by being listed here. Tracker state was read again on 2026-11-29 after issue 118 closed; every ticket named in the right-hand column was open then.
+Each row is taken from the map, a ticket or `HANDOFF.md`, and says which. The table is not complete: issue 43 ("Found since charting") and `HANDOFF.md` ("Where our own process breaks the handbook") hold the lists it was drawn from. No row's practice is changed by being listed here. Tracker state was read again on 2026-11-29 after issue 118 closed; every ticket named there as holding a fault was open then.
 
 | Fault | Where it is recorded | Ticket that holds it |
 |---|---|---|
@@ -54,7 +54,7 @@ Each row is taken from the map, a ticket or `HANDOFF.md`, and says which. The ta
 | The map body has several writers: "The map body has several writers and nothing locks it". | Map Notes, "Who does what" | [72](https://github.com/getfatday/agent-handbook/issues/72) |
 | An acceptance line that no session could meet: the third line of issue 103 "asked the review to name the writing session", and "Line 3 of this ticket could not be met as written by any session." | Issue 43, "Found since charting", fact 3 | [43](https://github.com/getfatday/agent-handbook/issues/43), [53](https://github.com/getfatday/agent-handbook/issues/53) |
 | A last commit merged without a second reader: "the last commit of pull request 111, `129801a`, was not read by a session other than its writer before the merge." Issue 43 adds that it was read afterwards and holds. | Issue 43, fact 4 | [43](https://github.com/getfatday/agent-handbook/issues/43) |
-| No source was opened for ARA-013 by those who wrote and reviewed it: "no source was opened by writer or reviewer". | The map's line for issue 103 | [116](https://github.com/getfatday/agent-handbook/issues/116), [117](https://github.com/getfatday/agent-handbook/issues/117) (named by the map's "Not yet specified" as the two outside questions this leaves) |
+| No source was opened for ARA-013 by those who wrote and reviewed it: "no source was opened by writer or reviewer". | The map's line for issue 103 | [116](https://github.com/getfatday/agent-handbook/issues/116), [117](https://github.com/getfatday/agent-handbook/issues/117) (named by the map's "Not yet specified" as the two outside questions this leaves; 117 is about the fields outside AI that the research named and did not read, a neighbouring gap) |
 | Publishing: "Publishing to a public page is an outside-reaching action with no trust-register row, no stated bound and an untested rollback (ARA-012)." | `HANDOFF.md`, "Where our own process breaks the handbook" | [47](https://github.com/getfatday/agent-handbook/issues/47) and [51](https://github.com/getfatday/agent-handbook/issues/51), by this session's reading of their titles |
 | "Writer, reviewer and grader are the same model, and the coordinator grades its own direction (ARA-005)." | `HANDOFF.md`, same section | [44](https://github.com/getfatday/agent-handbook/issues/44), which quotes this sentence |
 | "The checks above are a reviewer's memory, not a mechanism (ARA-001)." | `HANDOFF.md`, same section | [63](https://github.com/getfatday/agent-handbook/issues/63) (which review faults get a check first), named by `HANDOFF.md` |
