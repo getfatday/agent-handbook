@@ -14,16 +14,24 @@ name: Library check
 #   judged (git ls-tree against git hash-object --no-filters), so that a .gitattributes in
 #   the pull request cannot make the judge read other bytes than the commit holds.
 # - A pull request whose base is not the default branch fails here. That holds only while
-#   the base branch's copy of this file is this one: under pull_request GitHub runs the
-#   file of the merge commit, so a base branch with its own copy of this file can give a
-#   "check" that passes on any head commit. That is open (the pull request's description,
-#   Section 4, point 1); only someone with write access can make such a branch.
+#   the merge commit's copy of this file is this one: under pull_request GitHub runs the
+#   file of the merge commit, so a head merged with a branch that holds another copy of
+#   this file can get a "check" that passes, on the head commit. Such branches exist: a
+#   branch made from main before this change holds main's earlier copy, and a pull request
+#   from a fork can take any branch of this repository as its base, so no write access is
+#   needed. This file cannot hold that. The ruleset's "Require branches to be up to date
+#   before merging" can, once the owner sets it: a head that holds main's tip and does not
+#   change this file holds this copy, and its merge with such a branch carries this copy
+#   (or conflicts, and then no run is made). That is inference, not tested (the pull
+#   request's description, R3 and R5). A branch made to defeat it by someone with write
+#   access stays open (the description, Section 4, point 1).
 # - Both tokens can only read (permissions below), neither is left on disk
 #   (persist-credentials: false), and no secret is named in this file.
 # - Under pull_request GitHub runs the pull request's own copy of this file, so a pull
-#   request could rewrite all of the above. That is held by .github/CODEOWNERS and the
-#   ruleset's code owner review, not by this file: a pull request that changes .github/ or
-#   tools/ needs the owner's approving review before it can be merged.
+#   request can rewrite all of the above and pass. This file cannot hold that. What is to
+#   hold it is .github/CODEOWNERS with a ruleset on main that requires review from code
+#   owners: once the owner sets that rule, a pull request that changes .github/ or tools/
+#   needs his approving review before it can be merged. Until he sets it, nothing holds it.
 # - "check" has one "if", always(), which is true even when the run is canceled: without
 #   it, "check" would be skipped when "index" fails, and a job skipped by a condition
 #   reports success. With it, "check" runs, and an empty list fails it.
