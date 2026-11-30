@@ -10,10 +10,10 @@ As of 2026-11-30 (UTC), with `main` at `4d045e6`. Each line was read from `origi
 - **Front pages, three issue numbers:** the resolution log is at issue 12; "Read first" and the unified view are at issue 11. They no longer share one number (`library/front/log.html`, Section 18).
 - **Kernel and symptom index: one manual behind, and untested.** Kernel (ARA-000-K) issue 6 and symptom index (ARA-000-S) issue 4 are views of thirteen manuals and do not name ARA-014 (issue 126). Kernel issue 6 is not tested on a held-out case (issue 113).
 - **Next free numbers:** difference D-102, term decision N-38. Check `library/front/log.html` before using either.
-- **D-97: answered by the owner, ruling not yet written into the library** (issue 123). The question: when a question that only he can answer reaches him, is the agent's recommended answer shown with it, or held back until he has answered. In the library it is still open: ARA-003 Section 4, questions, rule 8 and ARA-007 Section 3, the packet, rule 10 end with "Until a ruling, this rule is not in force", and the candidate in ARA-014 Section 5 is "held back". His answer, as the directing session relayed it to the pass that wrote this line (not typed by him on the tracker): "My preference is always to have a recommendation and why." The library change that records it, its review and his merge are not started.
+- **D-97: answered by the owner, ruling not yet written into the library** (issue 123). The question: when a question that only he can answer reaches him, is the agent's recommended answer shown with it, or held back until he has answered. In the library it is still open: ARA-003 Section 4, questions, rule 8 and ARA-007 Section 3, the packet, rule 10 each end with the words "Until a ruling, this rule is not in force, and neither reading is the rule of the library.", and the candidate in ARA-014 Section 5 is "held back". His answer, as the directing session relayed it to the pass that wrote this line (not typed by him on the tracker): "My preference is always to have a recommendation and why." As of this pass (2026-11-30 UTC) nothing of the ruling is on the tracker: no pull request for it is open, and a branch `d-97-ruling` was looked for on the remote and not found. The directing session reports that it started a writer on a branch of that name under issue 123; that is its report, not something seen. The writer of that change updates this line.
 - **Open with no D number:** whether approvals in a class with a pass rate near 100% count toward a grant under ARA-012 Section 6 (log Section 18; issue 124). Whether ARA-014 gets a sixth count, for the person's time (issue 125).
 - **Published copy:** https://claude.ai/artifact/VtswaFtAK3ueEgGWfpKj1E. It is published by hand from `library/`, and it is behind `main`: issue 47 records that pull requests 111 and 112 were not followed by a republish, pull request 120 says "Site not published", and nothing on the tracker says it was republished after 122; so by the tracker it lacks ARA-013, kernel issue 6, ARA-014 and ARA-014 issue 2 (issue 47 says it shows twelve manuals). The pass that wrote this line did not open the page. Who or what may publish is not decided (issue 47); no session publishes.
-- **Nothing has been run on a real system.** Every score below is a reading test or a rubric review. ARA-013 and ARA-014 are synthesis from research; no source was opened by their writers or reviewers, and the two readings of pull request 122 came from sessions of one host, one account and one model (issue 44).
+- **Nothing has been run on a real system.** Every score below is a reading test or a rubric review. ARA-013 and ARA-014 each mark parts of their text as synthesis, parts as sourced and parts as assembled; none is tested. The session that wrote each manual "did not do the research and opened no source" (Appendix A, A1, of `library/sessions/s13/sources.html` and of `s14/sources.html`). The review of pull request 120 and both readings of pull request 122 say that no source was opened; for the reviewers of ARA-013 the record is the map's line for issue 103, "no source was opened by writer or reviewer". The two readings of pull request 122 came from sessions of one host, one account and one model (issue 44).
 - **Pull requests:** eight merged (1, 2, 73, 111, 112, 121, 120 and 122, in that order). None open besides the one that wrote this line. Pull request 120 (ARA-014) was merged at its first commit, `8b53711`, before the fixes of its review; pull request 122 (`4d045e6`) is those fixes, as issue 2 of the manual. `operations/STATE.md`, Section 7, has the account.
 - **How the effort is run today** (the briefs given to worker sessions, the roles as practised, the known faults, what is not recovered): `operations/README.md`. A first home for recipes, pending issue 99.
 
@@ -106,13 +106,13 @@ Each sentence here was confirmed on 2026-11-29 against `main` at `a7d73a1`, by r
 
 ## Not started
 
-Each of these has a ticket and no work behind it, as of 2026-11-30 (UTC).
+Each of these has a ticket and, as far as the tracker and the remote showed on 2026-11-30 (UTC), no work behind it.
 
 - **The party that directs with a limited tool list** (issue 109), and the plan of the project's interface it waits on (issue 104). The session that directed the work until now is reported, by its own message to the pass that wrote this line, to stop after that pass. Nothing on the tracker names who directs next.
 - **A manual from the networks-of-plans research**, the second half of issue 107: `research/findings/networks-of-plans.md` on branch `research/networks-of-plans`. No manual, branch or pull request for it exists.
 - **The held-out test of kernel issue 6** (issue 113), and the refinement pass that waits on it (issue 119).
 - **The kernel and the symptom index for ARA-014** (issue 126).
-- **The library change that records the owner's answer on D-97** (issue 123).
+- **The library change that records the owner's answer on D-97** (issue 123): nothing of it was on the tracker as of this pass; see the D-97 line under "State" for what the directing session reports.
 - **The tools and `README.md`:** `tools/mkidx.py` and `tools/vfy.py` hold twelve manuals (issue 114); `README.md` counts twelve manuals, twenty principles and thirty signs (issue 115).
 - **Publishing** (issue 47).
 
@@ -132,7 +132,9 @@ Things only the owner can do. No session attempts them.
 1. Read this file, then the map (issue 20: its Destination and Notes), then `operations/README.md` and `operations/STATE.md`.
 2. Read `library/front/KERNEL.md` before judging or changing any rule, and `library/front/read.html` Section 7 before any change under `library/`. The kernel is one manual behind: for questions to a person, read ARA-014 itself.
 3. Open tickets are the open sub-issues of the map, and issues 127 and 128. Take one; do not start work that has no ticket; put the brief of any session you start on its ticket before it starts (issue 128).
-4. The tracker and this repository are meant to hold everything. Where this file differs from them, they win, and this file is corrected.
+4. `CLAUDE.md` binds every session. Its rule 4: "One writer at a time in `library/`. Never merge two manuals in parallel." The owner merges; a session does not.
+5. On the tracker use the REST API through `gh api`. The map's Notes, "Tracker": "`gh issue` commands may fail where GraphQL is blocked; use the REST API through `gh api`." The pass that wrote this line was told that `gh pr` does not work here either; it used `gh api` for every call and tried neither command.
+6. The tracker and this repository are meant to hold everything. Where this file differs from them, they win, and this file is corrected.
 
 ## Open items
 
