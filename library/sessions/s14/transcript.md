@@ -82,3 +82,26 @@ Add one manual, ARA-014, to the library, from the research file, as a pull reque
 - Each figure of the manual against the research file, by reading. Three statements were corrected: three methods and not four let the agent decide; six of the seven methods were read as files; a count of products that the research file does not give was taken out.
 - `python3 tools/chk.py library`: passed.
 - Not done: a test of any rule on a real system; a reading of any source; a second reader for the manual; a search of the earlier manuals and the front pages for each avoid word by a program; a full reading of ARA-001, ARA-004, ARA-008, ARA-009, ARA-010 and of most sections of the others.
+
+## 8. After the review
+
+This section was added after the review. The sections above were not changed: they describe issue 1.
+
+Issue 1 was merged into `main` (merge commit `8b53711`, 2026-11-30T00:03:24Z by the tracker, which is 2026-11-29 in the time of the host) before the fixes of the review were made. This session did not merge it and took no action that could have: it pushed one branch, opened pull request 120 and read the result of the check. Under the one account that every session and the keeper act through, the tracker does not show which party merged.
+
+A review of pull request 120 gave "pass with fixes", with eighteen findings. The reviewer was a session of the same host, account and model. This session examined each finding against the text and found none wrong. Between issue 1 and the review, a fourth session took the passages that named no source out of the research file (commit `71c591f`), so this session is the fifth, where Section 1 above says the fourth. What changed in issue 2, on a new branch from `main`:
+
+1. The question test has a sixth question, ROW WITH THE PERSON, before CHOICE. In issue 1 a question of a row in the state ASKED or COMPARED of the kind WORKING DECISION got five times no, and the worked example called the question of row C-04 a CHOICE. The example now has two doubts under the new question; the count of questions stays 8.
+2. D-101: a row of the kind WORKING DECISION holds for one goal; a rule that is to hold across goals is a candidate for the procedures (ARA-006 Sections 4 and 7). Rows C-02 and C-04 changed to match. The manual was changed to agree; no earlier manual was.
+3. D-97 is recorded as an open difference, with the two readings of ARA-003 and ARA-007 and the earlier resolution as one candidate, marked synthesis and not ruled on by the keeper. Each place of the manual that depends on the candidate says so. Words were added at the end of the two rules that issue 1 put into ARA-003 and ARA-007.
+4. Statements that rested on text which is no longer in the research file were re-based on its Section 10.7. Appendix C was not changed (a research report is not changed); Appendix D holds the research file at `71c591f`.
+5. Row C-01 of the register is shown in the state ASKED, after the correction of the example. The sample of the example has four lines.
+6. One sentence at the end of ARA-007 Section 2, rule 7: what a recorded choice does to the referral test of the action.
+7. "In two of the three" fields for a named person who gives the answer; the kind OUTCOME has S33 and S30 against it.
+8. The CAUTION of the example lists what the person does in the place of the questions. Section 15, item 16 says that the brief carried the keeper's own answer.
+9. N-37: the name ROW WITH THE PERSON, and the labels that the review's program found in an earlier table.
+10. Not done: a sixth count; anything in the kernel or the symptom index; `HANDOFF.md`.
+
+Checks after the changes: the counts again (six questions of the test, 21 doubts as 8, 2, 3, 2, 2, 2 and 2; twelve rules in Section 4); `python3 tools/chk.py library`.
+
+After those changes the reviewer compared them with its findings and named six more points. Each was fixed in the same issue: Section 4 rule 12 now binds only a row in the state COMPARED or DECIDED whose answer is a rule by which the agent selects, of either kind; a row in the state ASKED can hold for more goals; D-101 cites the row IN WORK of the placement test for the row of one goal; the index foot gives the two issue numbers; the dates are stated with their time zone; four avoid words were replaced. No new D or N number.
