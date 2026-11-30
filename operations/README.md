@@ -4,7 +4,7 @@ This directory holds the recipes and working files of the effort that makes the 
 
 **A first home, not a decided one.** The owner has ruled that recipes live apart from the architecture and the plan, with a clear division. Where they live and how the division is drawn is not decided: it is the open ticket [Where do recipes and cookbooks live, and how is the division from the architecture and the plan drawn, where the manuals leave it open?](https://github.com/getfatday/agent-handbook/issues/99). This directory can be moved or removed whole when that ticket is resolved. Nothing under `library/` points to it.
 
-**A dated record.** `STATE.md` was made by one session on 2026-11-29. No session is yet charged with keeping it; where it differs from the map or the tracker, they win.
+**A dated record.** `STATE.md` is a dated record: its first paragraph says when each part was written, by which session and with `main` at which commit. No session is yet charged with keeping it; where it differs from the map or the tracker, they win.
 
 **Not tested.** Nothing here has been tested beyond its use in this effort. A brief is a record of what a session was told, not a method shown to work. `STATE.md` lists the known faults of the practice with the ticket that holds each.
 
@@ -14,7 +14,7 @@ This directory holds the recipes and working files of the effort that makes the 
 
 | Path | What it is |
 |---|---|
-| `STATE.md` | What a session starting cold needs and no other file holds: the roles as practised, how a ticket is worked, the known faults with their tickets, what is not recovered, what is open for the owner, and what is on the directing session's machine and not known to survive it. |
+| `STATE.md` | What a session starting cold needs and no other file holds: the roles as practised, how a ticket is worked, the known faults with their tickets, what is not recovered, what is open for the owner, what is on the directing session's machine and not known to survive it, and, in a section added later, the merge of pull request 120 before the fixes of its review, the directing session stopping, and the path for a session that picks this up. |
 | `briefs/standing-research-brief.md` | The standing brief for a worker session that resolves one research ticket. |
 | `briefs/standing-task-brief.md` | The standing brief for a worker session that resolves one task ticket by a pull request. |
 | `briefs/s13a-research-brief-as-received.md` | The brief research session s13a was given, written out by that session, with its own record of the tools it used. |
