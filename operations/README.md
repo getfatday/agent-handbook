@@ -14,7 +14,7 @@ This directory holds the recipes and working files of the effort that makes the 
 
 | Path | What it is |
 |---|---|
-| `STATE.md` | What a session starting cold needs and no other file holds: the roles as practised, how a ticket is worked, the known faults with their tickets, what is not recovered, what is open for the owner, and what is on the directing session's machine and not known to survive it. |
+| `STATE.md` | What a session starting cold needs and no other file holds: the roles as practised, how a ticket is worked, the known faults with their tickets, what is not recovered, what is open for the owner, what is on the directing session's machine and not known to survive it, and, in a section added later, the merge of pull request 120 before the fixes of its review, the directing session stopping, and the path for a session that picks this up. |
 | `briefs/standing-research-brief.md` | The standing brief for a worker session that resolves one research ticket. |
 | `briefs/standing-task-brief.md` | The standing brief for a worker session that resolves one task ticket by a pull request. |
 | `briefs/s13a-research-brief-as-received.md` | The brief research session s13a was given, written out by that session, with its own record of the tools it used. |
