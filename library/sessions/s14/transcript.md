@@ -105,3 +105,22 @@ A review of pull request 120 gave "pass with fixes", with eighteen findings. The
 Checks after the changes: the counts again (six questions of the test, 21 doubts as 8, 2, 3, 2, 2, 2 and 2; twelve rules in Section 4); `python3 tools/chk.py library`.
 
 After those changes the reviewer compared them with its findings and named six more points. Each was fixed in the same issue: Section 4 rule 12 now binds only a row in the state COMPARED or DECIDED whose answer is a rule by which the agent selects, of either kind; a row in the state ASKED can hold for more goals; D-101 cites the row IN WORK of the placement test for the row of one goal; the index foot gives the two issue numbers; the dates are stated with their time zone; four avoid words were replaced. No new D or N number.
+
+## 9. The ruling on D-97: issue 3
+
+This section was added for issue 3. Nothing above it was changed.
+
+Pull request 122 was merged by the keeper (merge commit `4d045e6`). The coordinator then relayed the keeper's answer on D-97, said to the coordinating session at 18:23 on 2026-11-29 (America/Chicago): "My preference is always to have a recommendation and why." This session did not hear it. Issue 123 of the tracker records it, in a comment that a session wrote.
+
+What the session did, on a new branch from `main`:
+
+1. Section 5 of ARA-014: the ruling is the principle; the candidate of issue 2 (the recommended answer held back) is withdrawn; the table and rules 2, 3, 6, 7, 9 and 11 were written again under their numbers; rule 12 is new at the end.
+2. The state COMPARED is not in use: the keeper always gets the recommended answer, so no answer is given before it is seen. The state stays in the list with no row. Section 6 rule 15, new at the end, says which evidence stays (later results, the sample, and an answer that changed the recommended answer, in one direction) and how much weaker it is. No new mechanism was put in the place of the comparison.
+3. The example and the register: no row in the state COMPARED. C-02 rests on later results and the sample; C-04 has the state ASKED. The counts are as before: 21, 8, 13, 1 of 13.
+4. Words added at the ends of ARA-003 Section 4, questions, rule 8 and ARA-007 Section 3, the packet, rule 10 (each issue 8): the ruling, and the end of "not in force".
+5. D-102, open: where "the work that is blocked" goes in the packet. The keeper's words do not say.
+6. Decided by this session and marked as synthesis: the part CLAIMS as the place of the recommended answer and its reason; that an answer which changed the recommended answer counts against it.
+7. Questions that the ruling raises and that this session did not answer: if a class can be set to be answered first as an exception to "always"; if one word can take a recommended answer (the manual now sets no rule); D-102.
+8. Not done: the kernel and the symptom index; any source; a second reader.
+
+Checks: the counts of the example again; each place that the reviewer of pull request 122 listed for D-97; `python3 tools/chk.py library`.
