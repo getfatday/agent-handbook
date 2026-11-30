@@ -10,6 +10,9 @@ name: Library check
 # - The job has no "if": a job skipped by a condition reports success.
 # - The token can only read (permissions below) and is not left on disk
 #   (persist-credentials: false); no secret is named.
+# - A pull request from a fork fails at the second checkout: actions/checkout v4 refuses
+#   a fork's head commit under pull_request_target unless allow-unsafe-pr-checkout is
+#   true, and it is not set here.
 on:
   pull_request_target:
 permissions:

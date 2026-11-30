@@ -2,8 +2,10 @@ import os,re,sys,json
 from html.parser import HTMLParser
 # The library's text is read as data and never run. The workflow runs this file
 # from the default branch on text that a pull request supplies (pull_request_target),
-# so nothing in that text may be executed: the index is parsed, not evaluated, and
-# no symbolic link is followed. See .github/workflows/library-check.yml.
+# so nothing in that text may be executed: the index is parsed, not evaluated. A
+# symbolic link is never opened or walked into: the folder given, any entry under it
+# and any path the index lists fail the check if they are a link, and every listed
+# path must stay inside the folder. See .github/workflows/library-check.yml.
 L=sys.argv[1]
 void={'br','hr','img','meta','link','input','path','rect','line','circle','polygon','polyline','ellipse','use','stop'}
 class P(HTMLParser):
@@ -20,9 +22,20 @@ class P(HTMLParser):
 TOK=re.compile(r'\s+|/\*.*?\*/|//[^\n]*|"(?:[^"\\\n]|\\.)*"|-?\d+(?:\.\d+)?|[A-Za-z_$][\w$]*|[\[\]{},:;]',re.S)
 def library(js):
     """Return the LIBRARY list of the index as data. It is parsed, never run."""
-    m=re.search(r'\bvar\s+LIBRARY\s*=\s*',js)
-    if not m: raise ValueError('no "var LIBRARY =" in the index script')
-    toks=[]; i=m.end()
+    # The script's first statement, after space and comments only, must be
+    # "var LIBRARY = [...];". The text before it is read with the same tokens, so a
+    # "var LIBRARY =" inside a comment is skipped as a comment, not taken as the list.
+    i=0; head=[]
+    while len(head)<2:
+        t=TOK.match(js,i)
+        if not t: raise ValueError('not data at character %d: %r'%(i,js[i:i+40]))
+        i=t.end(); s=t.group()
+        if s.isspace() or s.startswith('/*') or s.startswith('//'): continue
+        head.append(s)
+    eq=re.compile(r'[ \t\r\n]*=[ \t\r\n]*').match(js,i)
+    if head!=['var','LIBRARY'] or not eq: raise ValueError('the index script does not open with "var LIBRARY =": %r'%head)
+    i=eq.end()
+    toks=[]
     while True:
         t=TOK.match(js,i)
         if not t: raise ValueError('not data at character %d: %r'%(i,js[i:i+40]))
@@ -39,15 +52,42 @@ def library(js):
         if s in ('true','false','null') or s in '[]{},:' or s[0] in '"-0123456789': out.append(s)
         elif re.match(r'[A-Za-z_$]',s) and toks[k+1]==':': out.append('"%s"'%s)
         else: raise ValueError('not data: %r'%s)
+    # The next statement, after space and comments only, must be "var cache": main's
+    # copy of this script (up to 1a75edd) ran the text before "var cache" in node, so
+    # nothing that it ran beyond the list may stand there unread here.
+    j=i; nxt=[]
+    while len(nxt)<2:
+        t=TOK.match(js,j)
+        if not t: break
+        j=t.end(); s=t.group()
+        if s.isspace() or s.startswith('/*') or s.startswith('//'): continue
+        nxt.append(s)
+    if nxt!=['var','cache']: raise ValueError('the list is not followed by "var cache": %r'%nxt)
+    # After the list, the name may only be read by LIBRARY.forEach( ; any other use
+    # (another declaration, an assignment, a change to the list) fails the check.
+    for u in re.finditer(r'LIBRARY',js[i:]):
+        if not js[i+u.start():].startswith('LIBRARY.forEach('): raise ValueError('LIBRARY used after its list other than by LIBRARY.forEach(: %r'%js[i+u.start()-20:i+u.start()+40])
     v=json.loads(''.join(out))
     if not (isinstance(v,list) and all(isinstance(g,dict) and isinstance(g.get('items'),list) and all(isinstance(x,dict) and isinstance(x.get('src'),str) for x in g['items']) for g in v)):
         raise ValueError('LIBRARY is not a list of groups, each with items that each have a src')
     return v
+def nolink(rel):
+    """True if no part of L/rel, from L down, is a symbolic link. Each part is tested
+    with lstat before the next is looked at, so no link is resolved."""
+    q=L
+    if os.path.islink(q): return False
+    for part in rel.split('/'):
+        q=os.path.join(q,part)
+        if os.path.islink(q): return False
+    return True
 bad=0
 act=[]
 links=[]
-for d,ds,fs in os.walk(L):
-    if '.git' in d: continue
+walkerr=[]
+top=os.path.islink(L) or not os.path.isdir(L)
+if os.path.islink(L): print('LINK',L); links.append(L)
+elif top: print('NOT A FOLDER',L); walkerr.append(L)
+for d,ds,fs in (os.walk(L,onerror=lambda e:(print('NOT READ',e),walkerr.append(e))) if not top else []):
     for n in ds+fs:
         if os.path.islink(os.path.join(d,n)): print('LINK',os.path.join(d,n)); links.append(os.path.join(d,n))
     for f in fs:
@@ -60,6 +100,7 @@ for d,ds,fs in os.walk(L):
 print('html files with faults:',bad)
 srcs=None
 try:
+    if top: raise ValueError('the folder is not read')
     if os.path.islink(L+'/index.html'): raise ValueError('index.html is a symbolic link')
     idx=open(L+'/index.html').read()
     js=re.search(r'<script>(.*)</script>',idx,re.S)
@@ -69,8 +110,14 @@ try:
     print('\n'.join('%s:%s%s'%(g.get('n'),g.get('title'),' (pending)' if g.get('pending') else '') for g in lib))
 except (OSError,ValueError) as e:
     print('INDEX NOT READ:',e)
-missing=[s for s in srcs if not os.path.exists(L+'/'+s)] if srcs is not None else None
+def present(s):
+    """A listed path is present if it is relative, stays inside L, has no symbolic
+    link in it, and names a regular file."""
+    n=os.path.normpath(s)
+    if os.path.isabs(s) or n=='..' or n.startswith('../') or n=='.': return False
+    return nolink(n) and os.path.isfile(os.path.join(L,n))
+missing=[s for s in srcs if not present(s)] if srcs is not None else None
 print('missing locally:',missing)
-if bad or act or links or missing or srcs is None:
+if bad or act or links or walkerr or missing or srcs is None:
     print('CHECK FAILED'); sys.exit(1)
 print('CHECK PASSED')
