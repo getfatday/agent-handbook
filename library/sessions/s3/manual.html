@@ -2,7 +2,7 @@
 
 <header class="sheet">
   <h1>Agent Standing Architecture Manual</h1>
-  <div class="meta"><span>DOC ARA-003</span><span>ISSUE 6</span><span>2026-11-29</span><span>VENDOR-NEUTRAL</span></div>
+  <div class="meta"><span>DOC ARA-003</span><span>ISSUE 7</span><span>2026-11-29</span><span>VENDOR-NEUTRAL</span></div>
 </header>
 
 <section id="s1">
@@ -199,7 +199,7 @@
     <li>At STOP, examine the final message. If it ends with a question or an offer and the state is not NEEDS INPUT, reject the finish. Return this instruction: decide, or set NEEDS INPUT. This is a form check. It tests the form of the finish. Do not use a check of this kind for a claim of fact (<a href="#s5-manual">ARA-005</a> Section 8).</li>
     <li>Make the finish one report with one state from a closed set. The owner must not read free text to find the state. The state is a proposal. The handoff check, or the owner, makes the change of state (<a href="#s5-manual">ARA-005</a> Section 8).</li>
     <li>A NEEDS INPUT report that will go to a person carries the packet (<a href="#s7-manual">ARA-007</a> Section 3). The owner sends the pointers on. It does not write the packet again in its own words.</li>
-    <li>The four fields of rule 2 are the fields of the NEEDS INPUT report, and its addressee is the owner. They are not a list of what a person receives: the packet of rule 7 is. Where the default that the worker recommends is given to a person, it is a claim in the part CLAIMS of the packet, and not a mark on one of the options (<a href="#s14-manual">ARA-014</a> Section 5, rule 6). See D-97.</li>
+    <li>The four fields of rule 2 are the fields of the NEEDS INPUT report, and its addressee is the owner. They are not a list of what a person receives: the packet of rule 7 is. Where the default that the worker recommends is given to a person, it is a claim in the part CLAIMS of the packet, and not a mark on one of the options (<a href="#s14-manual">ARA-014</a> Section 5, rule 6). See D-97. From issue 7: this rule states one candidate. D-97 is an open difference between rule 2 and the packet of <a href="#s7-manual">ARA-007</a> Section 3: by rules 2 and 7 the person sees the default that the worker recommends with the question, and by the packet the person receives no such part. The keeper of the library has not ruled on it. Until a ruling, this rule is not in force, and neither reading is the rule of the library.</li>
     <li>Before a question goes up, and before a session with the counterpart PRINCIPAL puts a question to the person, the party applies the question test of <a href="#s14-manual">ARA-014</a> Section 2. A doubt of rule 4 does not go up when the goal record, the corpus, the workspace or a row of the question register in the state DECIDED holds its answer. A doubt of rule 3 goes up when later work will be built on the decision. See D-98.</li>
   </ol>
   <h3>Approvals</h3>
