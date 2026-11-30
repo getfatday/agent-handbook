@@ -1,0 +1,7 @@
+# Issue 56. A pull request that changes the library check, or what it loads, needs an
+# approving review from a code owner before it can be merged, once the ruleset on main
+# requires review from code owners. GitHub reads this file from the pull request's base
+# branch, so a pull request cannot change it for itself. This file is under /.github/,
+# so it covers itself.
+/.github/ @getfatday
+/tools/ @getfatday

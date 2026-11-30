@@ -1,46 +1,68 @@
 name: Library check
-# The check's code comes from where the pull request it judges cannot change it.
-# - Trigger pull_request_target: GitHub runs this file as it is on the default branch,
-#   and the first checkout below takes the default branch, so the tools/chk.py that
-#   runs is main's copy. The pull request's files are checked out apart, into pr/, and
-#   are only read as data: tools/chk.py parses them and runs nothing from them.
-# - No pull_request trigger: under it GitHub runs the pull request's own copy of this file.
-# - No push trigger: a push of any branch runs that branch's copy of this file, which
-#   could post a run named "check" on the same commit.
+# Issue 56. The job "check" runs on every pull request and on every push to main, and
+# reports on the pull request's head commit, as before. What changes:
+# - The judge is not the pull request's copy. tools/chk.py is checked out into judge/ from
+#   the pull request's base commit (on a push to main: the pushed commit), and the tree
+#   judged is checked out apart, into tree/. The run step checks that judge/ is that commit.
+# - A pull request whose base is not the default branch fails, so that a pass judged by
+#   another branch's tools/chk.py cannot stand on a head commit that is later retargeted.
+# - node runs the index's script text, which the pull request supplies. The token can only
+#   read (permissions below), is not left on disk (persist-credentials: false), and no
+#   secret is named in this file.
+# - Under pull_request GitHub runs the pull request's own copy of this file, so a pull
+#   request could rewrite all of the above. That is held by .github/CODEOWNERS and the
+#   ruleset's code owner review, not by this file: a pull request that changes .github/ or
+#   tools/ needs the owner's approving review before it can be merged.
 # - The job has no "if": a job skipped by a condition reports success.
-# - The token can only read (permissions below) and is not left on disk
-#   (persist-credentials: false); no secret is named.
-# - A pull request from a fork fails at the second checkout: actions/checkout v4 refuses
-#   a fork's head commit under pull_request_target unless allow-unsafe-pr-checkout is
-#   true, and it is not set here.
 on:
-  pull_request_target:
+  pull_request:
+  push:
+    branches: [main]
 permissions:
   contents: read
 jobs:
   check:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
-      - name: The judge, from the default branch
-        uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          path: base
-          persist-credentials: false
+          node-version: 20
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: The pull request's files, as data only
+      - name: The judge, from the base commit (or the pushed commit on main)
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
-          path: pr
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          path: judge
+          persist-credentials: false
+      - name: The tree judged (the pull request's merge commit, or the pushed commit)
+        uses: actions/checkout@v4
+        with:
+          path: tree
           persist-credentials: false
       - name: Markup, active content and index check
         env:
           EVENT: ${{ github.event_name }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          REF: ${{ github.ref }}
+          SHA: ${{ github.sha }}
+          BASE_REF: ${{ github.base_ref }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
-          test "$EVENT" = pull_request_target || { echo "unexpected event $EVENT"; exit 1; }
-          test "$(git -C pr rev-parse HEAD)" = "$HEAD_SHA" || { echo "pr/ is not the pull request's head"; exit 1; }
-          echo "judge: tools/chk.py of $(git -C base rev-parse HEAD); judged: library/ of $HEAD_SHA"
-          python3 -I base/tools/chk.py pr/library
+          test -n "$DEFAULT_BRANCH" || { echo "no default branch in the event"; exit 1; }
+          case "$EVENT" in
+            pull_request)
+              test "$BASE_REF" = "$DEFAULT_BRANCH" || { echo "the base branch is '$BASE_REF', not $DEFAULT_BRANCH"; exit 1; }
+              JUDGE="$BASE_SHA" ;;
+            push)
+              test "$REF" = "refs/heads/$DEFAULT_BRANCH" || { echo "a push to $REF, not to $DEFAULT_BRANCH"; exit 1; }
+              JUDGE="$SHA" ;;
+            *) echo "unexpected event $EVENT"; exit 1 ;;
+          esac
+          test -n "$JUDGE" && test "$(git -C judge rev-parse HEAD)" = "$JUDGE" || { echo "judge/ is not at $JUDGE"; exit 1; }
+          test "$(git -C tree rev-parse HEAD)" = "$SHA" || { echo "tree/ is not at $SHA"; exit 1; }
+          echo "judge: tools/chk.py of $JUDGE; judged: library/ of $SHA"
+          python3 -I judge/tools/chk.py tree/library
