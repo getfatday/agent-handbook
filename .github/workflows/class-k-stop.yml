@@ -102,9 +102,9 @@ jobs:
         with:
           # GATE_APP_ID first. The environment holds it (setting 1), and an environment's
           # variable takes precedence over one of the same name at the repository or the
-          # organization, so while it holds it no copy at another level, made at any time, is
-          # read here. GATE_APP_CLIENT_ID is read only while the environment holds no GATE_APP_ID:
-          # so GATE_APP_ID stays in the environment.
+          # organization. So while the environment holds it, no copy of either name at another
+          # level, made at any time, changes the value given here. GATE_APP_CLIENT_ID counts only
+          # while no level holds GATE_APP_ID, so GATE_APP_ID stays in the environment.
           client-id: ${{ vars.GATE_APP_ID || vars.GATE_APP_CLIENT_ID }}
           private-key: ${{ secrets.GATE_APP_KEY }}
           permission-contents: read
