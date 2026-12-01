@@ -1,0 +1,143 @@
+name: Class K merge
+# Issue 51, pull request 2 of the class K mechanism (the brief: issue 51, comment 7323029916;
+# research/findings/class-k-mechanism.md at 7bcc018, Section 3). It merges a pull request of
+# class K into main with a token of the owner's GitHub App, only while the environment's
+# variable CLASS_K_MERGE is exactly "on". While it is anything else it merges nothing and
+# posts "would merge" or "would not merge", with the reasons, on the pull request (R3 =
+# research/findings/narrow-merge-class.md at 068a404, Section 7, step 11).
+#
+# WHEN IT ACTS. On a status event (from main's copy: for "status" GITHUB_REF is the default
+# branch) whose context is gate/verdict and state success. Job "merge" then checks that the
+# status was set by the App (the event's sender is the App's bot) and reads everything
+# again from GitHub. A gate/verdict set by anyone else starts nothing that merges.
+#
+# IT MERGES ONLY IF ALL HOLD, each read from GitHub during the run by tools/classk.py merge
+# (main's copy; the module's docstring says it in full):
+#   1. At the sha S of the event, the App's latest gate/verdict and gate/reading are
+#      success (a status of the same name by anyone else counts for nothing). The pull
+#      request is the one the App's gate/verdict names.
+#   2. The pull request is open, not a draft, into the default branch, from this
+#      repository, and its head is S. The latest check run "check" of GitHub Actions
+#      (app 15368) at S is completed/success.
+#   3. The selection of class K (select_reasons, as "classk.py select") on GitHub's
+#      comparison of the default branch with S, named by its full sha, so the list is of
+#      S and not of the head at the call; with the merges of class K in the last 7 days,
+#      counted from GitHub, fewer than 5.
+#   4. Class K is not stopped (the App's class-k/stop records at the anchor commit equal
+#      the variable CLASS_K_STOPS_CLEARED), and no start of the stop holds (T5, T2, the
+#      number, class-k-stop.yml not active). A start that holds is recorded here, so the
+#      merge is refused even when the stop's own workflow cannot run.
+#   5. CLASS_K_MERGE is exactly "on".
+#   6. Just before the merge call: the stop's records and the head are read again. Then a
+#      reservation is set at the anchor, and the merge call names sha = S, with the method
+#      "merge" (GitHub refuses it if the head is no longer S).
+# Each merge is recorded on issue 51. After it, T5 and T2 are read for the merge commit
+# against its first parent, and the number, at once.
+#
+# NO TWO RUNS COUNT AT ONCE. Job "merge" is in one concurrency group for the repository,
+# with queue: max, so a pending run waits and is not replaced by a later one. A stop's own
+# workflow is not in that group, so no run of this file can cancel it.
+#
+# FROM MAIN'S COPY. No code of the pull request is checked out or run: tools/classk.py is
+# checked out alone from github.sha, main's commit. Text from GitHub reaches the script as
+# environment variables, never inside a script.
+#
+# THE KEY AND THE SWITCH. Only job "merge" names the environment class-k-gate (limited to
+# main by the owner), and only after job "pre" has seen that the environment exists, so no
+# run of this file creates it. The App's token is asked for contents (write; the merge),
+# statuses (write; the records and reservations), issues (write; the comments) and pull
+# requests (read), and is revoked when the job ends. The job's own token can only read.
+on:
+  status:
+permissions: {}
+jobs:
+  pre:
+    if: >-
+      github.event.context == 'gate/verdict' &&
+      github.event.state == 'success' &&
+      github.event.sender.type == 'Bot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read # GET .../environments/{name}
+    outputs:
+      go: ${{ steps.pre.outputs.go }}
+    steps:
+      - name: Run from the default branch, and only if the environment exists
+        id: pre
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          REF: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          echo "go=false" >> "$GITHUB_OUTPUT"
+          DEFAULT_BRANCH="$(gh api "repos/$REPO" --jq '.default_branch')"
+          test "$REF" = "refs/heads/$DEFAULT_BRANCH" || { echo "::error::run from $REF, not the default branch"; exit 1; }
+          if ! gh api "repos/$REPO/environments/class-k-gate" --silent 2>/dev/null; then
+            echo "::notice::nothing done: the environment class-k-gate does not exist"
+            exit 0
+          fi
+          echo "go=true" >> "$GITHUB_OUTPUT"
+  merge:
+    needs: pre
+    if: needs.pre.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: class-k-gate
+    concurrency:
+      group: class-k-merge
+      cancel-in-progress: false
+      queue: max
+    permissions:
+      contents: read # the checkout of tools/classk.py
+      actions: read # the state of class-k-stop.yml
+      checks: read # the check run "check" at S
+    steps:
+      - name: tools/classk.py from main's commit (no code of the pull request)
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ github.sha }}
+          path: judge
+          sparse-checkout: tools/classk.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Skip while the App is not set up
+        if: vars.GATE_APP_CLIENT_ID == '' && vars.GATE_APP_ID == ''
+        run: |
+          echo "::notice::nothing done: neither GATE_APP_CLIENT_ID nor GATE_APP_ID is in the environment class-k-gate"
+      - name: The App's token
+        id: app
+        if: vars.GATE_APP_CLIENT_ID != '' || vars.GATE_APP_ID != ''
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          # The client ID once the owner adds it; until then the App ID, which this
+          # version of the action takes through the same input (it reads client-id, or
+          # else app-id, into one value).
+          client-id: ${{ vars.GATE_APP_CLIENT_ID || vars.GATE_APP_ID }}
+          private-key: ${{ secrets.GATE_APP_KEY }}
+          permission-contents: write
+          permission-statuses: write
+          permission-issues: write
+          permission-pull-requests: read
+      - name: Merge class K, or say why not
+        if: vars.GATE_APP_CLIENT_ID != '' || vars.GATE_APP_ID != ''
+        env:
+          APP_TOKEN: ${{ steps.app.outputs.token }}
+          APP_BOT: ${{ steps.app.outputs.app-slug }}[bot]
+          GH_TOKEN: ${{ github.token }}
+          SENDER: ${{ github.event.sender.login }}
+          SHA: ${{ github.event.sha }}
+          REPO: ${{ github.repository }}
+          REF: ${{ github.ref }}
+          MAIN_SHA: ${{ github.sha }}
+          CLASS_K_MERGE: ${{ vars.CLASS_K_MERGE }}
+          CLASS_K_STOPS_CLEARED: ${{ vars.CLASS_K_STOPS_CLEARED }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          test "$(git -C judge rev-parse HEAD)" = "$MAIN_SHA" || { echo "::error::judge/ is not $MAIN_SHA"; exit 1; }
+          DEFAULT_BRANCH="$(GH_TOKEN="$APP_TOKEN" gh api "repos/$REPO" --jq '.default_branch')"
+          test "$REF" = "refs/heads/$DEFAULT_BRANCH" || { echo "::error::run from $REF, not the default branch"; exit 1; }
+          export DEFAULT_BRANCH
+          python3 -I judge/tools/classk.py merge

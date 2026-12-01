@@ -1,9 +1,12 @@
 name: Class K T0
 # Issue 51, test T0 of the class K mechanism (research/findings/class-k-mechanism.md at
-# 7bcc018, Section 5): the cases of R3 Section 7 step 6 as tests of tools/classk.py. Runs on
-# a pull request that changes the script, its tests or this file. Under pull_request GitHub
-# runs the pull request's own copy of all three, so this shows that the copy proposed passes
-# its own tests, and holds nothing against a pull request that changes them. No secret, no
+# 7bcc018, Section 5): the cases of R3 Section 7 step 6 as tests of tools/classk.py, and,
+# since pull request 2, the decisions of its merge and its stop against a fake GitHub, and
+# some facts of the three class K workflow files read as text. Runs on a pull request that
+# changes the script, its tests, this file or one of those workflow files. Under
+# pull_request GitHub runs the pull request's own copy of all of them, so this shows that
+# the copy proposed passes its own tests, and holds nothing against a pull request that
+# changes them. No secret, no
 # network (the tests use a fake answer for GitHub), a read-only token left off the disk.
 # The job is not named "check": that name is the required check of the ruleset on main.
 on:
@@ -12,6 +15,9 @@ on:
       - tools/classk.py
       - tools/test_classk.py
       - .github/workflows/class-k-t0.yml
+      - .github/workflows/class-k-gate.yml
+      - .github/workflows/class-k-merge.yml
+      - .github/workflows/class-k-stop.yml
 permissions:
   contents: read
 jobs:
