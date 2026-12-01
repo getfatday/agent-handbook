@@ -48,15 +48,28 @@ text of a page.
   definition of the glossary, the name of a rule, and a sentence of a manual that the page
   gives almost word for word. Example: "input that is not trusted". The reason is rule 7
   and rule 10: the words of the library keep their meaning.
-- Rule 8. The pages name the three parts of a page "parts". The brief of ticket 138 names
-  them "layers". In the glossary, a layer is the strength of an enforcer. So the site does
-  not use that word for a part of a page. This is rule 6.
+- Rule 8. The brief of ticket 138 names the three parts of a page "layers". The site does
+  not. In the glossary, a layer is the strength of an enforcer, and `rules.html` uses the
+  word with that meaning. A second meaning on the pages would be against rule 6.
+- Rules 6 and 7. "Part" is a term of the glossary: one section of the corpus with one load
+  rule. No page uses the word with that meaning. The pages and this file use "part" as a
+  plain word, and with more than one meaning:
+  - a part of a page (`index.html`, and this file);
+  - a part of the handbook (the last line of each page, and the status line of `index.html`);
+  - a part of a result (`reads.html`) and the two parts of a record (`records.html`);
+  - a part of the work or of a need (`done.html`, `change.html`, `work.html`);
+  - in this file, a part of the standard, and "part of speech".
+
+  The library also uses "part" as a plain word. Its glossary says, under "People and
+  parties": "Who can act, and in what part." ARA-008, Section 4, says: "The working context
+  gets a pointer, the full size and the first part." So "part" does not have one meaning on
+  the site, and a page does not use it with the meaning of the glossary.
 
 ### Words of the site
 
 The site uses these words for its own things, each with one meaning: "site", "page",
-"first page", "idea", "part" (of a page), "example", "manual", "section", "library",
-"kernel", "glossary", "handbook".
+"first page", "idea", "example", "manual", "section", "library", "kernel", "glossary",
+"handbook". The word "part" is not in this list: see the departure from rules 6 and 7.
 
 ## 3. The sources, with their words
 
@@ -181,9 +194,9 @@ reads the pages for rules 3 to 11.
   opens the section alone, as a file of the library with no design.
 - `site.css` is the one stylesheet.
 
-On GitHub Pages, the folder `site/` is the root of the published site, and `library/` is
-under `library/` (`.github/workflows/pages.yml`). So a page links to the library as
-`library/...`. In the repository, such a link does not open from `site/`.
+On the published site, the folder `site/` is the root, and `library/` is under `library/`
+(`.github/workflows/pages.yml`). So a page links to the library as `library/...`. In the
+repository, such a link does not open from `site/`.
 
 ## 7. To change a page
 
