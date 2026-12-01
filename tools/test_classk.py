@@ -435,7 +435,7 @@ class World:
 def merge_env(**kw):
     env = {"REPO": REPO, "DEFAULT_BRANCH": "main", "SHA": S, "SENDER": BOT, "APP_BOT": BOT,
            "APP_TOKEN": "app", "GH_TOKEN": "gh", "CLASS_K_MERGE": "on",
-           "CLASS_K_STOPS_CLEARED": "", "RUN_URL": "https://github.com/o/r/actions/runs/1"}
+           "CLASS_K_STOPS_CLEARED": "none", "RUN_URL": "https://github.com/o/r/actions/runs/1"}
     env.update(kw)
     return env
 
@@ -681,19 +681,30 @@ class TheCount(unittest.TestCase):
 
 
 class TheStopState(unittest.TestCase):
-    """Stopped while the App's records differ from CLASS_K_STOPS_CLEARED."""
+    """Stopped unless CLASS_K_STOPS_CLEARED is none with no record, or the newest record's id."""
 
     def test_records_against_cleared(self):
         w = World()
-        rec = [w.status("class-k/stop", "failure", desc="hand comment 1")]
-        self.assertEqual(classk.stop_reasons([], BOT, ""), [])
-        self.assertEqual(classk.stop_reasons([], BOT, None), [])
-        self.assertTrue(classk.stop_reasons(rec, BOT, ""))
-        self.assertTrue(classk.stop_reasons(rec, BOT, "0"))
-        self.assertEqual(classk.stop_reasons(rec, BOT, "1"), [])
-        self.assertTrue(classk.stop_reasons(rec, BOT, "2"))  # more than the records: stopped
-        for bad in ("one", "-1", "1.0", " 1", "1 ", "9999999"):
-            self.assertTrue(classk.stop_reasons(rec, BOT, bad), bad)
+        old = w.status("class-k/stop", "failure", desc="hand comment 1")
+        new = w.status("class-k/stop", "failure", desc="hand comment 2")
+        one, two = [old], [old, new]
+        self.assertEqual(classk.stop_reasons([], BOT, "none"), [])
+        self.assertEqual(classk.stop_reasons(one, BOT, str(old["id"])), [])
+        self.assertEqual(classk.stop_reasons(two, BOT, str(new["id"])), [])
+        self.assertTrue(classk.stop_reasons(one, BOT, "none"))
+        self.assertTrue(classk.stop_reasons(two, BOT, str(old["id"])))  # not the newest
+        self.assertTrue(classk.stop_reasons(one, BOT, str(old["id"] + 1)))  # names no record
+        self.assertTrue(classk.stop_reasons([], BOT, str(old["id"])))  # no record: must be none
+        # Absent or empty stops, records or not: the environment must hold the variable.
+        for rec in ([], one):
+            for absent in (None, ""):
+                self.assertIn("absent or empty", classk.stop_reasons(rec, BOT, absent)[0])
+        for bad in ("None", "NONE", "one", "-1", "0", "01", "1.0", " %d" % old["id"], "%d " % old["id"],
+                    "1" * 21):
+            self.assertTrue(classk.stop_reasons(one, BOT, bad), bad)
+        # A record by anyone else is no record: it neither stops nor is the newest.
+        other = w.status("class-k/stop", "failure", creator=OWNER, desc="hand comment 3")
+        self.assertEqual(classk.stop_reasons(one + [other], BOT, str(old["id"])), [])
 
     def test_stopped_is_not_merged_and_cleared_is(self):
         w = World()
@@ -703,8 +714,20 @@ class TheStopState(unittest.TestCase):
         self.assertIn("class K is stopped: 1 stop record(s)", w.comments(7)[-1][1])
         w = World()
         w.anchor.append(w.status("class-k/stop", "failure", desc="hand comment 1"))
-        merge(w, CLASS_K_STOPS_CLEARED="1")
+        merge(w, CLASS_K_STOPS_CLEARED=str(w.anchor[-1]["id"]))
         self.assertEqual(len(w.merges()), 1)
+
+    def test_absent_or_empty_merges_nothing(self):
+        for value in (None, ""):
+            w = World()
+            env = merge_env()
+            if value is None:
+                del env["CLASS_K_STOPS_CLEARED"]
+            else:
+                env["CLASS_K_STOPS_CLEARED"] = value
+            run_quiet(classk.cmd_merge, env, opener=w, now=NOW)
+            self.assertEqual(w.merges(), [])
+            self.assertIn("absent or empty", w.comments(7)[-1][1])
 
     def test_a_stop_just_before_the_merge_call(self):
         w = World()
@@ -803,6 +826,114 @@ class TheStarts(unittest.TestCase):
         self.assertLessEqual(len(key), 140)
 
 
+class TheClear(unittest.TestCase):
+    """The owner's clear turns class K on again after every start once recorded (reading 1
+    of pull request 152, fault 1), and a new start always stops class K whatever the
+    variable holds (fault 4)."""
+
+    def stop_run(self, w, **kw):
+        env = StopCommand.env(None, **kw)
+        return run_quiet(classk.cmd_stop, env, opener=w, now=NOW)
+
+    def newest(self, w):
+        return str(w.stop_records()[-1]["id"])
+
+    def test_after_a_stop_by_comment(self):
+        w = World()
+        w.issue_comments = [{"id": 123, "body": "STOP class K", "html_url": "u", "user": {"login": "a"}}]
+        self.stop_run(w, EVENT="issue_comment", COMMENT_BODY="STOP class K", COMMENT_ID="123")
+        self.assertEqual([r["description"] for r in w.stop_records()], ["hand comment 123"])
+        merge(w, CLASS_K_MERGE="off")
+        self.assertIn("would not merge.", w.comments(7)[-1][1])
+        self.assertIn("is none; the newest is %s (hand comment 123)" % self.newest(w), w.comments(7)[-1][1])
+        merge(w, CLASS_K_MERGE="off", CLASS_K_STOPS_CLEARED=self.newest(w))
+        self.assertIn("would merge.", w.comments(7)[-1][1])
+        merge(w, CLASS_K_STOPS_CLEARED=self.newest(w))
+        self.assertEqual(len(w.merges()), 1)
+        w2 = World()
+        w2.issue_comments = w.issue_comments
+        w2.anchor = [r for r in w.anchor if r["context"] == "class-k/stop"]
+        run_quiet(classk.cmd_merge, merge_env(CLASS_K_STOPS_CLEARED=self.newest(w2)), opener=w2,
+                  now=NOW + datetime.timedelta(days=29))
+        self.assertEqual(len(w2.merges()), 1)
+        self.assertEqual(w2.new_stops(), [])
+
+    def test_after_t5(self):
+        w = World()
+        w.add_app_merge(20, NOW - datetime.timedelta(days=1), files=[added("tools/x.py")])
+        merge(w)
+        self.assertEqual((w.merges(), w.new_stops()), ([], ["T5 #20"]))
+        merge(w, CLASS_K_STOPS_CLEARED=self.newest(w))
+        self.assertEqual(len(w.merges()), 1)
+        self.assertEqual(w.new_stops(), ["T5 #20"])  # not recorded again
+        w2 = World()
+        w2.add_app_merge(20, NOW - datetime.timedelta(days=1), files=[added("tools/x.py")])
+        w2.anchor.append(w2.status("class-k/stop", "failure", desc="T5 #20"))
+        run_quiet(classk.cmd_merge, merge_env(CLASS_K_STOPS_CLEARED=self.newest(w2)), opener=w2,
+                  now=NOW + datetime.timedelta(days=20))
+        self.assertEqual(len(w2.merges()), 1)
+
+    def test_after_t2_and_unreserved(self):
+        w = World()
+        w.add_app_merge(20, NOW - datetime.timedelta(days=1), reserve=False)
+        w.add_app_merge(21, NOW - datetime.timedelta(days=1))
+        w.commits[w.prs[21]["merge_commit_sha"]]["parents"][1] = {"sha": T}
+        merge(w)
+        self.assertEqual(w.merges(), [])
+        merge(w, CLASS_K_STOPS_CLEARED=self.newest(w))
+        self.assertEqual(len(w.merges()), 1)
+
+    def test_a_start_not_yet_recorded_refuses_even_when_cleared(self):
+        w = World()
+        w.anchor.append(w.status("class-k/stop", "failure", desc="hand comment 1"))
+        cleared = self.newest(w)
+        w.add_app_merge(20, NOW - datetime.timedelta(days=1), files=[added("tools/x.py")])
+        merge(w, CLASS_K_STOPS_CLEARED=cleared)
+        self.assertEqual(w.merges(), [])
+        self.assertIn("not yet recorded", w.comments(7)[-1][1])
+        self.assertEqual(w.new_stops(), ["T5 #20"])
+        merge(w, CLASS_K_STOPS_CLEARED=cleared)  # the old clear no longer holds
+        self.assertEqual(w.merges(), [])
+
+    def test_the_stop_workflow_not_active_holds_whatever_the_clear(self):
+        w = World()
+        w.workflow = (200, {"state": "disabled_manually", "updated_at": "2026-12-09T00:00:00Z"})
+        merge(w)
+        self.assertEqual(w.new_stops(), ["stop workflow disabled_manually 2026-12-09T00:00:00Z"])
+        merge(w, CLASS_K_STOPS_CLEARED=self.newest(w))
+        self.assertEqual(w.merges(), [])
+        self.assertIn("is disabled_manually, not active", w.comments(7)[-1][1])
+        w.workflow = (200, {"state": "active", "updated_at": "2026-12-10T00:00:00Z"})
+        merge(w, CLASS_K_STOPS_CLEARED=self.newest(w))
+        self.assertEqual(len(w.merges()), 1)
+
+    def test_the_number_holds_whatever_the_clear(self):
+        w = World()
+        for i in range(5):
+            w.add_app_merge(20 + i, NOW - datetime.timedelta(days=1, hours=i))
+        merge(w)
+        self.assertEqual(w.new_stops(), ["number #20"])
+        merge(w, CLASS_K_STOPS_CLEARED=self.newest(w))
+        self.assertEqual(w.merges(), [])
+        self.assertIn("5 class K merges in the period", w.comments(7)[-1][1])
+
+    def test_a_new_start_always_stops(self):
+        # Fault 4: the variable above the records (here, an id that names no record) and
+        # then a manual run of the stop: still stopped. And after a clear, any new record.
+        w = World()
+        w.anchor.append(w.status("class-k/stop", "failure", desc="hand comment 1"))
+        above = str(int(self.newest(w)) + 1000)
+        for value in ("none", self.newest(w), above):
+            w2 = World()
+            w2.anchor = list(w.anchor)
+            w2.ids = w.ids
+            self.stop_run(w2, EVENT="workflow_dispatch", RUN_ID="77")
+            self.assertEqual(w2.new_stops(), ["hand run 77"])
+            merge(w2, CLASS_K_STOPS_CLEARED=value)
+            self.assertEqual(w2.merges(), [], value)
+            self.assertIn("class K is stopped", w2.comments(7)[-1][1], value)
+
+
 class StopCommand(unittest.TestCase):
 
     def env(self, **kw):
@@ -828,7 +959,9 @@ class StopCommand(unittest.TestCase):
                               ACTOR="a-reader")
         self.assertEqual(code, 0)
         self.assertEqual(w.new_stops(), ["hand comment 123"])
-        self.assertTrue(any(n == 51 and "CLASS_K_STOPS_CLEARED" in t and "**1**" in t for n, t in w.comments()))
+        newest = w.stop_records()[-1]["id"]
+        self.assertTrue(any(n == 51 and "CLASS_K_STOPS_CLEARED" in t and "**%d**" % newest in t
+                            for n, t in w.comments()))
         self.assertTrue(any(n == 9 for n, _ in w.comments()))
         # and a merge after it is refused until the owner clears
         merge(w)
@@ -920,7 +1053,9 @@ class WorkflowFiles(unittest.TestCase):
         for name in ("class-k-gate.yml", "class-k-merge.yml", "class-k-stop.yml"):
             text = self.read(name)
             self.assertFalse([l for l in text.splitlines() if l.strip().startswith("app-id:")], name)
-            self.assertIn("client-id: ${{ vars.GATE_APP_CLIENT_ID || vars.GATE_APP_ID }}", text, name)
+            self.assertIn("client-id: ${{ %svars.GATE_APP_CLIENT_ID || vars.GATE_APP_ID }}"
+                          % ("needs.pre.outputs.client-id-elsewhere == 'true' && vars.GATE_APP_ID || "
+                             if name == "class-k-stop.yml" else ""), text, name)
             uses = [l.strip() for l in text.splitlines() if "create-github-app-token" in l and "uses:" in l]
             self.assertTrue(uses, name)
             for u in uses:
@@ -945,6 +1080,24 @@ class WorkflowFiles(unittest.TestCase):
         self.assertNotIn("concurrency", stop_text)
         self.assertIn("cron: \"23 * * * *\"", stop_text)
         self.assertIn("startsWith(github.event.comment.body, 'STOP class K')", stop_text)
+
+    def test_no_other_level_copy_of_the_variables(self):
+        # Reading 1 of pull request 152, fault 2: where the environment holds no copy, vars
+        # in a job that names it reads the repository's or organization's copy. Job "pre"
+        # names no environment, so it sees only those, and refuses (merge) or does without
+        # (stop) while one exists.
+        merge_text = self.read("class-k-merge.yml")
+        pre = merge_text.split("\n  merge:\n")[0].split("\n  pre:\n")[1]
+        self.assertNotIn("environment:", pre)
+        for name in ("CLASS_K_MERGE", "CLASS_K_STOPS_CLEARED", "GATE_APP_CLIENT_ID"):
+            self.assertIn("${{ vars.%s }}" % name, pre, name)
+        self.assertIn('if [ -n "$OTHER_LEVEL_SWITCH$OTHER_LEVEL_CLEARED$OTHER_LEVEL_CLIENT_ID" ]; then', pre)
+        self.assertLess(pre.index("OTHER_LEVEL_CLIENT_ID\" ]; then"), pre.index('echo "go=true"'))
+        stop_text = self.read("class-k-stop.yml")
+        pre = stop_text.split("\n  stop:\n")[0].split("\n  pre:\n")[1]
+        self.assertNotIn("environment:", pre)
+        self.assertIn("OTHER_LEVEL_CLIENT_ID: ${{ vars.GATE_APP_CLIENT_ID }}", pre)
+        self.assertIn('echo "client-id-elsewhere=true" >> "$GITHUB_OUTPUT"', pre)
 
     def test_the_stop_workflow_name_matches(self):
         self.assertTrue(os.path.exists(os.path.join(self.ROOT, classk.STOP_WORKFLOW)))

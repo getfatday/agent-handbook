@@ -51,11 +51,26 @@ Sections 2, 3 and 5, accepted on issue 51). Nothing here merges. Two parts:
    record, once set, stays. Context class-k/stop: one record per start of the stop, state
    failure, its description the start's key. Context class-k/merge: one reservation per
    merge, set just before the merge call, its description "#<number> <sha>".
-   Class K is stopped while the number of the App's class-k/stop records differs from the
-   environment's variable CLASS_K_STOPS_CLEARED (absent or empty is 0). Only the owner
-   sets that variable: neither the App nor a workflow's own token has a permission that
+   THE CLEAR. The environment's variable CLASS_K_STOPS_CLEARED holds "none" (no record is
+   cleared) or the id of one class-k/stop record of the App's. Class K is stopped unless
+   it holds "none" and the App has set no record, or it holds the id of the App's newest
+   record. So every new record stops class K, whatever the variable holds: a new record is
+   the newest, and its id is not the one the variable held. Absent or empty also stops
+   class K: the environment must hold the variable, so that a variable of that name at
+   the repository or organization level, which `vars` reads when the environment holds
+   none, is never read (and class-k-merge.yml refuses while such a variable exists). Only
+   the owner sets it: neither the App nor a workflow's own token has a permission that
    writes an environment's variables. Turning class K on again is his act of setting it
-   to the number of records, after reading why they were set.
+   to the id of the newest record, after reading why the records were set.
+
+   A START IS RECORDED, AND THE RECORD STOPS. A start found by `sweep` that the App has not
+   yet recorded (its key is the description of no record of the App's) is recorded at
+   once, and refuses the merge in the run that found it. A start already recorded stops
+   class K through its record, by the clear above, and no longer by itself: so the
+   owner's clear turns class K on again after a stop by comment, T5, T2 or an unreserved
+   merge, while those stay in the windows that the sweep reads. Two starts are also
+   conditions that hold whatever the records: class-k-stop.yml not active, and the
+   number of the allowance (the count of the selection).
 
    THE STARTS. Each is found by `sweep`, which both commands run, so that a merge is
    refused whenever a start holds, even if the stop's own workflow could not run:
@@ -69,8 +84,9 @@ Sections 2, 3 and 5, accepted on issue 51). Nothing here merges. Two parts:
      hand    a comment whose first line is exactly "STOP class K", by anyone, on any issue
              or pull request (read by its own run of class-k-stop.yml, and by every sweep
              for the comments of the last 30 days); or a manual run of class-k-stop.yml.
-   A start is recorded once per key; a merge is refused while any start holds, recorded
-   or not.
+   A start is recorded once per key. A merge is refused while a start holds that is not
+   yet recorded, while the records are not cleared, while class-k-stop.yml is not active,
+   and while the number is reached.
 
 Exit codes of the command line: 0 yes (a form, or class K; for merge and stop: done, with
 what was done printed); 1 no, with the reasons printed; 2 a fault of the call or of
@@ -366,27 +382,44 @@ def reservations(anchor_statuses, app_bot):
     return out
 
 
-def cleared_value(value):
-    """CLASS_K_STOPS_CLEARED as a count: absent or empty is 0; anything else not digits is None."""
-    if value is None or value == "":
-        return 0
-    if isinstance(value, str) and re.fullmatch(r"[0-9]{1,6}", value):
-        return int(value)
-    return None
+CLEARED_NONE = "none"
+CLEARED_ID_RE = re.compile(r"[1-9][0-9]{0,19}")
+
+
+def clear_value(records):
+    """What CLASS_K_STOPS_CLEARED must hold for these records (the App's, newest first)."""
+    return str(records[0]["id"]) if records else CLEARED_NONE
 
 
 def stop_reasons(anchor_statuses, app_bot, cleared):
-    """Reasons that class K is stopped, or that a stop could not be recorded."""
+    """Reasons that class K is stopped, or that a stop could not be recorded.
+
+    Not stopped only if cleared is "none" and the App has set no record, or cleared is the
+    id of the App's newest record. Any new record is the newest, so it stops class K.
+    """
     reasons = []
     records = by_app(anchor_statuses, STOP_CONTEXT, app_bot)
-    c = cleared_value(cleared)
-    if c is None:
-        reasons.append("CLASS_K_STOPS_CLEARED is %r, not a count" % (cleared,))
-    elif len(records) != c:
-        reasons.append("class K is stopped: %d stop record(s) by the App at the anchor, and "
-                       "CLASS_K_STOPS_CLEARED is %d%s"
-                       % (len(records), c,
-                          "; the latest: %s" % records[0].get("description") if records else ""))
+    newest = ("; the newest is %d (%s), set %s"
+              % (records[0]["id"], records[0].get("description"), records[0].get("created_at"))
+              if records else "")
+    if cleared is None or cleared == "":
+        reasons.append("CLASS_K_STOPS_CLEARED is absent or empty: the environment class-k-gate "
+                       "must hold it (now %s), so that no variable of that name at another "
+                       "level is read" % clear_value(records))
+    elif cleared == CLEARED_NONE:
+        if records:
+            reasons.append("class K is stopped: %d stop record(s) by the App at the anchor, and "
+                           "CLASS_K_STOPS_CLEARED is none%s" % (len(records), newest))
+    elif isinstance(cleared, str) and CLEARED_ID_RE.fullmatch(cleared):
+        if not records:
+            reasons.append("CLASS_K_STOPS_CLEARED is %s, and the App has set no stop record at "
+                           "the anchor (it must be none)" % cleared)
+        elif int(cleared) != records[0]["id"]:
+            reasons.append("class K is stopped: %d stop record(s) by the App at the anchor, and "
+                           "CLASS_K_STOPS_CLEARED is %s, not the id of the newest%s"
+                           % (len(records), cleared, newest))
+    else:
+        reasons.append("CLASS_K_STOPS_CLEARED is %r: neither none nor the id of a record" % (cleared,))
     for context in (STOP_CONTEXT, MERGE_CONTEXT):
         n = sum(1 for s in anchor_statuses if isinstance(s, dict) and s.get("context") == context)
         if n >= ANCHOR_ROOM:
@@ -596,13 +629,16 @@ def report_stop(app, repo, app_bot, new, run_url):
     """A comment on issue 51 for the starts just recorded, with what turns class K on again."""
     if not new:
         return
-    n = len(by_app(anchor_statuses(app, repo), STOP_CONTEXT, app_bot))
+    records = by_app(anchor_statuses(app, repo), STOP_CONTEXT, app_bot)
+    value = clear_value(records)
     app.post("/repos/%s/issues/%d/comments" % (repo, RECORD_ISSUE), {"body": (
         "**Class K stopped.** New stop record(s), set by the App as commit statuses `%s` at `%s`:\n\n"
-        "%s\n\nStop records by the App at that commit now: **%d**. Class K merges nothing until "
-        "the owner, after reading why, sets the variable `CLASS_K_STOPS_CLEARED` of the "
-        "environment `class-k-gate` to %d. Run: %s"
-        % (STOP_CONTEXT, ANCHOR, fence("%s: %s" % kw for kw in new), n, n, run_url))})
+        "%s\n\nStop records by the App at that commit now: %d; the id of the newest: **%s**. "
+        "Class K merges nothing until the owner, after reading why, sets the variable "
+        "`CLASS_K_STOPS_CLEARED` of the environment `class-k-gate` to %s. A record set after "
+        "this one has another id and stops class K again. Run: %s"
+        % (STOP_CONTEXT, ANCHOR, fence("%s: %s" % kw for kw in new), len(records), value, value,
+           run_url))})
 
 
 def comment(app, repo, number, text):
@@ -655,7 +691,16 @@ def cmd_merge(env, opener=None, now=None):
     files = files_of_commit(repo, default, sha, app.token, opener=app.opener)
     reasons += select_reasons(files, sw["count"])
     reasons += stop_reasons(sw["anchor"], app_bot, env.get("CLASS_K_STOPS_CLEARED"))
-    reasons += ["a start of the stop holds: %s" % why for _, why in sw["starts"]]
+    # A start not yet recorded refuses this merge, and is recorded below. A start already
+    # recorded stops class K through its record (stop_reasons), so the owner's clear holds.
+    recorded = {s.get("description") for s in by_app(sw["anchor"], STOP_CONTEXT, app_bot)}
+    reasons += ["a start of the stop holds, not yet recorded: %s" % why
+                for key, why in sw["starts"] if key not in recorded]
+    # Held whatever the records: the stop's own workflow not active. (The number of the
+    # allowance is held by the count in select_reasons above.)
+    if sw["workflow"]["state"] != "active":
+        reasons.append("%s is %s, not active: a stop by hand may not start"
+                       % (STOP_WORKFLOW, sw["workflow"]["state"]))
     report_stop(app, repo, app_bot,
                 record_starts(app, repo, app_bot, sw["starts"], sw["anchor"], run_url), run_url)
     if not switch_is_on(env.get("CLASS_K_MERGE")):

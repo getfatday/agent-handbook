@@ -23,11 +23,13 @@ name: Class K merge
 #      comparison of the default branch with S, named by its full sha, so the list is of
 #      S and not of the head at the call; with the merges of class K in the last 7 days,
 #      counted from GitHub, fewer than 5.
-#   4. Class K is not stopped (the App's class-k/stop records at the anchor commit equal
-#      the variable CLASS_K_STOPS_CLEARED), and no start of the stop holds (T5, T2, the
-#      number, class-k-stop.yml not active, a stop by hand in the comments of the last 30
-#      days). A start that holds is recorded here, so the merge is refused even when the
-#      stop's own workflow cannot run.
+#   4. Class K is not stopped: the variable CLASS_K_STOPS_CLEARED is "none" and the App
+#      has set no class-k/stop record at the anchor commit, or it is the id of the App's
+#      newest record (so any new record stops class K). No start of the stop holds that
+#      is not yet recorded (T5, T2, unreserved, the number, class-k-stop.yml not active,
+#      a stop by hand in the comments of the last 30 days): such a start is recorded
+#      here, so the merge is refused even when the stop's own workflow cannot run. And
+#      class-k-stop.yml is active, whatever the records.
 #   5. CLASS_K_MERGE is exactly "on".
 #   6. Just before the merge call: the stop's records and the head are read again. Then a
 #      reservation is set at the anchor, and the merge call names sha = S, with the method
@@ -45,9 +47,12 @@ name: Class K merge
 #
 # THE KEY AND THE SWITCH. Only job "merge" names the environment class-k-gate (limited to
 # main by the owner), and only after job "pre" has seen that the environment exists, so no
-# run of this file creates it. The App's token is asked for contents (write; the merge),
-# statuses (write; the records and reservations), issues (write; the comments) and pull
-# requests (read), and is revoked when the job ends. The job's own token can only read.
+# run of this file creates it. Job "pre" also refuses while a variable CLASS_K_MERGE,
+# CLASS_K_STOPS_CLEARED or GATE_APP_CLIENT_ID exists at the repository or organization
+# level: where the environment holds no copy, job "merge" would read that one. The App's
+# token is asked for contents (write; the merge), statuses (write; the records and
+# reservations), issues (write; the comments) and pull requests (read), and is revoked
+# when the job ends. The job's own token can only read.
 on:
   status:
 permissions: {}
@@ -64,17 +69,27 @@ jobs:
     outputs:
       go: ${{ steps.pre.outputs.go }}
     steps:
-      - name: Run from the default branch, and only if the environment exists
+      - name: Run from the default branch, only if the environment exists, and no other level holds its variables
         id: pre
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           REF: ${{ github.ref }}
+          # This job names no environment, so vars here holds the repository's and the
+          # organization's variables only. Job "merge" names class-k-gate, and there vars
+          # takes the environment's copy, or else one of these: so none may exist.
+          OTHER_LEVEL_SWITCH: ${{ vars.CLASS_K_MERGE }}
+          OTHER_LEVEL_CLEARED: ${{ vars.CLASS_K_STOPS_CLEARED }}
+          OTHER_LEVEL_CLIENT_ID: ${{ vars.GATE_APP_CLIENT_ID }}
         run: |
           set -euo pipefail
           echo "go=false" >> "$GITHUB_OUTPUT"
           DEFAULT_BRANCH="$(gh api "repos/$REPO" --jq '.default_branch')"
           test "$REF" = "refs/heads/$DEFAULT_BRANCH" || { echo "::error::run from $REF, not the default branch"; exit 1; }
+          if [ -n "$OTHER_LEVEL_SWITCH$OTHER_LEVEL_CLEARED$OTHER_LEVEL_CLIENT_ID" ]; then
+            echo "::error::nothing done: a repository or organization variable CLASS_K_MERGE, CLASS_K_STOPS_CLEARED or GATE_APP_CLIENT_ID exists; only the environment class-k-gate may hold them"
+            exit 1
+          fi
           if ! gh api "repos/$REPO/environments/class-k-gate" --silent 2>/dev/null; then
             echo "::notice::nothing done: the environment class-k-gate does not exist"
             exit 0

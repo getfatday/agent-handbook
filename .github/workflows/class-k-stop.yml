@@ -7,11 +7,12 @@ name: Class K stop
 # THE STATE. A start is recorded as a commit status, context class-k/stop, state failure,
 # set by the owner's App at one fixed commit, the anchor (ANCHOR in tools/classk.py: the
 # first commit of main). GitHub has no call that deletes a commit status. Class K is stopped
-# while the number of the App's class-k/stop records there differs from the variable
-# CLASS_K_STOPS_CLEARED of the environment class-k-gate. Statuses of that name set by anyone
-# else count for nothing. Only the owner sets the variable: that is the act that turns class
-# K on again. Neither the App (it has no Environments permission) nor a workflow's own token
-# (it has no permission for environments or variables) can write it.
+# unless the variable CLASS_K_STOPS_CLEARED of the environment class-k-gate is "none" and
+# the App has set no record there, or is the id of the App's newest record; so every new
+# record stops class K. Statuses of that name set by anyone else count for nothing. Only the
+# owner sets the variable: that is the act that turns class K on again. Neither the App (it
+# has no Environments permission) nor a workflow's own token (it has no permission for
+# environments or variables) can write it.
 #
 # WHAT STARTS IT (no person is needed for any of them):
 #   - every push to main (a merge among them): the sweep below;
@@ -29,8 +30,8 @@ name: Class K stop
 # run here never ran or was cancelled is still recorded by the next sweep.
 #
 # WHEN THIS WORKFLOW CANNOT RUN (disabled, its run cancelled, deleted from main): the merge
-# workflow runs the same sweep before every merge, refuses while any start holds, and
-# records it; and it refuses while this workflow is not active, recording that as a start.
+# workflow runs the same sweep before every merge, and records and refuses on any start not
+# yet recorded; and it refuses while this workflow is not active, recording that as a start.
 #
 # FROM MAIN'S COPY. On push to main, schedule and issue_comment the file and the script are
 # main's. A manual run on another ref runs that ref's copy: job "pre" of this copy refuses
@@ -55,6 +56,7 @@ jobs:
       actions: read # GET .../environments/{name}
     outputs:
       go: ${{ steps.pre.outputs.go }}
+      client-id-elsewhere: ${{ steps.pre.outputs.client-id-elsewhere }}
     steps:
       - name: Run from the default branch, and only if the environment exists
         id: pre
@@ -62,9 +64,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           REF: ${{ github.ref }}
+          # This job names no environment, so vars here holds the repository's and the
+          # organization's variables only. Job "stop" names class-k-gate, and there vars
+          # takes the environment's copy, or else this one.
+          OTHER_LEVEL_CLIENT_ID: ${{ vars.GATE_APP_CLIENT_ID }}
         run: |
           set -euo pipefail
           echo "go=false" >> "$GITHUB_OUTPUT"
+          if [ -n "$OTHER_LEVEL_CLIENT_ID" ]; then
+            echo "::warning::a repository or organization variable GATE_APP_CLIENT_ID exists; the App's token is asked for with GATE_APP_ID alone"
+            echo "client-id-elsewhere=true" >> "$GITHUB_OUTPUT"
+          fi
           DEFAULT_BRANCH="$(gh api "repos/$REPO" --jq '.default_branch')"
           test "$REF" = "refs/heads/$DEFAULT_BRANCH" || { echo "::error::run from $REF, not the default branch"; exit 1; }
           if ! gh api "repos/$REPO/environments/class-k-gate" --silent 2>/dev/null; then
@@ -99,7 +109,9 @@ jobs:
         if: vars.GATE_APP_CLIENT_ID != '' || vars.GATE_APP_ID != ''
         uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
         with:
-          client-id: ${{ vars.GATE_APP_CLIENT_ID || vars.GATE_APP_ID }}
+          # GATE_APP_ID alone while another level holds GATE_APP_CLIENT_ID, so that a wrong
+          # value there cannot keep a stop from being recorded (job "pre").
+          client-id: ${{ needs.pre.outputs.client-id-elsewhere == 'true' && vars.GATE_APP_ID || vars.GATE_APP_CLIENT_ID || vars.GATE_APP_ID }}
           private-key: ${{ secrets.GATE_APP_KEY }}
           permission-contents: read
           permission-statuses: write
