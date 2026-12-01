@@ -31,11 +31,14 @@ name: Publish library to Pages
 #   run of "check" on main would not add that: it runs the pushed commit's copies of the
 #   workflow and of tools/chk.py (inference, not tested). Since 2026-12-01T02:50:54Z (the
 #   ruleset's updated_at) the ruleset requires review from code owners, and
-#   .github/CODEOWNERS names one for /.github/ and /tools/, so a pull request that changes
-#   that workflow or tools/chk.py also needs a code owner's approving review before it can
-#   be merged (by GitHub's documentation, not tested). If "check" fails on the push, the copy is already
-#   published; the rollback is a revert by a pull request, whose merge publishes the
-#   earlier copy again.
+#   .github/CODEOWNERS names one for /.github/ and /tools/. That did not stop pull request
+#   139, which changed this file: it was opened under the account that .github/CODEOWNERS
+#   names, as every session's pull request is, had no review, and was merged at
+#   2026-12-01T04:59:27Z, and GitHub's rule suite of that push gives "pass", not "bypass",
+#   for the rule pull_request. So the rule does not hold back a session's pull request that
+#   changes that workflow or tools/chk.py (why it passed, the author being the code owner,
+#   is inference, not tested). If "check" fails on the push, the copy is already published;
+#   the rollback is a revert by a pull request, whose merge publishes the earlier copy again.
 on:
   push:
     branches: [main]
