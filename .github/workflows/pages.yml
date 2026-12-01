@@ -13,8 +13,11 @@ name: Publish library to Pages
 #   not, and a copy can name that branch under "on: push", or drop the "if" below; so can a
 #   copy started by hand on that branch. A re-run of an earlier run of this file publishes
 #   that run's commit again. What keeps any branch but main from deploying is the rule
-#   "Deployment branches and tags" of the environment github-pages, set to main only, which
-#   only the owner can set and read (inference from GitHub's documentation, not tested).
+#   "Deployment branches and tags" of the environment github-pages, set to main only
+#   (inference from GitHub's documentation, not tested). Only the owner can set that rule.
+#   By GitHub's REST documentation, anyone who can read the repository can read it back
+#   (GET .../environments/github-pages and .../deployment-branch-policies); a session
+#   behind this host's proxy cannot, since the proxy refuses those requests (403).
 # - It does not wait for the job "check" of the library check on the same commit. The
 #   ruleset on main requires a passing "check" on a pull request that is up to date with
 #   main, but under pull_request GitHub runs the pull request's own copy of that workflow,
