@@ -227,6 +227,49 @@ class CommandLine(unittest.TestCase):
             code, out = self.run_main(["select-json", "--files", p, "--merged-in-period", "x"], {})
             self.assertEqual(code, 2)
 
+    def test_select_answer_cut_off(self):
+        # A local stub on 127.0.0.1 (no network) says Content-Length 5000 and sends 20 bytes.
+        # select must end with exit 2 and a message (reading 3's fault 1), not a traceback.
+        import http.server
+        import threading
+        import unittest.mock
+        import urllib.request
+
+        class CutOff(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", "5000")
+                self.end_headers()
+                self.wfile.write(b'{"status": "ahead", ')
+                self.wfile.flush()
+                self.close_connection = True
+
+            def log_message(self, *a):
+                pass
+
+        server = http.server.HTTPServer(("127.0.0.1", 0), CutOff)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        local = "http://127.0.0.1:%d/" % server.server_address[1]
+        direct = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        timeouts = []
+
+        def to_stub(req, timeout=None):
+            timeouts.append(timeout)
+            return direct.open(local, timeout=timeout)
+
+        try:
+            with unittest.mock.patch.object(classk.urllib.request, "urlopen", to_stub):
+                code, out = self.run_main(["select", "--repo", "o/r", "--base", "main",
+                                           "--sha", S, "--merged-in-period", "0"], {})
+        finally:
+            server.shutdown()
+            server.server_close()
+        self.assertEqual(code, 2, out)
+        self.assertIn("FAULT: ", out)
+        self.assertIn("IncompleteRead", out)
+        self.assertEqual(timeouts, [classk.TIMEOUT])
+
     def test_select_needs_a_sha(self):
         code, out = self.run_main(["select", "--repo", "o/r", "--base", "main", "--sha",
                                    "claude/class-k-gate", "--merged-in-period", "0"], {})

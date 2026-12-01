@@ -25,9 +25,11 @@ Sections 2, 3 and 5, accepted on issue 51). Nothing here merges. Two parts:
        compared without regard to case;
      - there are at most 3 files, at least 1;
      - the lines added are at most 500 in all, and the lines deleted are 0;
-     - every file has a diff that GitHub shows (a "patch"): a binary file, or one too large
-       for GitHub to show, adds no counted lines, so it is refused. This last rule is not in
-       R3; it narrows the class and is this file's choice;
+     - every file has a diff that GitHub shows (a "patch"): GitHub gives no patch for a
+       binary file or for one whose diff is too large to show, so its text cannot be read
+       in the comparison, and it is refused. GitHub still counts the lines of a file too
+       large to show; the entry is refused for the missing patch, not because it has no
+       lines. This last rule is not in R3; it narrows the class and is this file's choice;
      - the merges of class K in the period are fewer than 5. The count is given by the
        caller (--merged-in-period). Counting them is not done here: that belongs to the
        workflow that merges, which is not written (pull request 2).
@@ -37,7 +39,9 @@ Sections 2, 3 and 5, accepted on issue 51). Nothing here merges. Two parts:
    pull request's own file list (GET /pulls/{n}/files) is never read here.
 
 Exit codes of the command line: 0 yes (a form, or class K); 1 no, with the reasons printed;
-2 a fault of the call or of GitHub's answer (nothing is decided).
+2 a fault of the call or of GitHub's answer (nothing is decided). Any failure to read or
+parse GitHub's answer is such a fault, among them an answer cut off in its body and no
+answer within TIMEOUT seconds: it ends with exit 2 and a message, not a traceback.
 
 Tests: tools/test_classk.py (T0), run by .github/workflows/class-k-t0.yml.
 """
@@ -62,6 +66,7 @@ MAX_FILES = 3
 MAX_ADDITIONS = 500
 MAX_MERGES_IN_PERIOD = 5  # fewer than this many in the period
 GITHUB_COMPARE_FILE_CAP = 300  # GitHub's comparison lists at most 300 files
+TIMEOUT = 30  # seconds, given to urlopen: for the connection and for each read of the socket
 
 
 def parse_comment(body):
@@ -167,12 +172,15 @@ def files_of_commit(repo, base, sha, token, opener=None):
         "User-Agent": "class-k-selection",
         **({"Authorization": "Bearer " + token} if token else {}),
     })
-    opener = opener or urllib.request.urlopen
+    opener = opener or (lambda r: urllib.request.urlopen(r, timeout=TIMEOUT))
     try:
         with opener(req) as r:
             data = json.load(r)
-    except (urllib.error.URLError, ValueError, OSError) as e:
-        raise Fault("comparison %s: %s" % (url, e))
+    except Exception as e:
+        # Any failure to read or parse the answer decides nothing: among them URLError and a
+        # timeout (OSError); http.client.IncompleteRead, an answer cut off in its body, and
+        # every other http.client.HTTPException; a malformed answer (ValueError).
+        raise Fault("comparison %s: %s: %s" % (url, type(e).__name__, e))
     if not isinstance(data, dict) or not isinstance(data.get("files"), list):
         raise Fault("comparison %s: no file list in the answer" % url)
     if data.get("status") not in ("ahead", "diverged"):
