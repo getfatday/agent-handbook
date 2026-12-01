@@ -184,9 +184,12 @@ reads the pages for rules 3 to 11.
 
 - `index.html`, the first page. Its first part, "In one minute", says what the handbook is,
   who it is for and what to read next, and that nothing in the handbook is tested. Each
-  answer names the sections of the library that it comes from. Then the page gives the words
-  of the glossary that the nine ideas use, the nine ideas, and the full library. A reader who
-  knows nothing of the handbook must get the three answers from the first part alone.
+  answer names the sections of the library that it comes from. Then the page gives nine words
+  of the glossary, the nine ideas, and the full library. Eight of the nine words are in the
+  sentences of the nine ideas. Goal is not: the definition of Party needs it. The list does not
+  hold each term that the ideas use: for example, Limit, Tool, Trial and Grant are not in it. A
+  reader who knows nothing of the handbook must get the three answers from the first part
+  alone.
 - One page for each idea. The nine ideas are the nine headings of Section 2 of the kernel
   (`library/front/KERNEL.md`), which hold its twenty-one principles.
 - Each page of an idea has these headings, in this order: "In one sentence", "In short", "In
