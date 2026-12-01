@@ -1053,9 +1053,11 @@ class WorkflowFiles(unittest.TestCase):
         for name in ("class-k-gate.yml", "class-k-merge.yml", "class-k-stop.yml"):
             text = self.read(name)
             self.assertFalse([l for l in text.splitlines() if l.strip().startswith("app-id:")], name)
-            self.assertIn("client-id: ${{ %svars.GATE_APP_CLIENT_ID || vars.GATE_APP_ID }}"
-                          % ("needs.pre.outputs.client-id-elsewhere == 'true' && vars.GATE_APP_ID || "
-                             if name == "class-k-stop.yml" else ""), text, name)
+            # Reading 2 of pull request 152, the fault: job "stop" reads GATE_APP_ID first,
+            # which the environment holds, so no other level's copy is read there.
+            self.assertIn("client-id: ${{ vars.GATE_APP_ID || vars.GATE_APP_CLIENT_ID }}"
+                          if name == "class-k-stop.yml" else
+                          "client-id: ${{ vars.GATE_APP_CLIENT_ID || vars.GATE_APP_ID }}", text, name)
             uses = [l.strip() for l in text.splitlines() if "create-github-app-token" in l and "uses:" in l]
             self.assertTrue(uses, name)
             for u in uses:
@@ -1084,8 +1086,8 @@ class WorkflowFiles(unittest.TestCase):
     def test_no_other_level_copy_of_the_variables(self):
         # Reading 1 of pull request 152, fault 2: where the environment holds no copy, vars
         # in a job that names it reads the repository's or organization's copy. Job "pre"
-        # names no environment, so it sees only those, and refuses (merge) or does without
-        # (stop) while one exists.
+        # names no environment, so it sees only those, and refuses while one exists. Job
+        # "stop" needs no such read (reading 2, the fault): it reads GATE_APP_ID first.
         merge_text = self.read("class-k-merge.yml")
         pre = merge_text.split("\n  merge:\n")[0].split("\n  pre:\n")[1]
         self.assertNotIn("environment:", pre)
@@ -1096,8 +1098,8 @@ class WorkflowFiles(unittest.TestCase):
         stop_text = self.read("class-k-stop.yml")
         pre = stop_text.split("\n  stop:\n")[0].split("\n  pre:\n")[1]
         self.assertNotIn("environment:", pre)
-        self.assertIn("OTHER_LEVEL_CLIENT_ID: ${{ vars.GATE_APP_CLIENT_ID }}", pre)
-        self.assertIn('echo "client-id-elsewhere=true" >> "$GITHUB_OUTPUT"', pre)
+        self.assertNotIn("vars.", pre)
+        self.assertNotIn("client-id-elsewhere", stop_text)
 
     def test_the_stop_workflow_name_matches(self):
         self.assertTrue(os.path.exists(os.path.join(self.ROOT, classk.STOP_WORKFLOW)))
