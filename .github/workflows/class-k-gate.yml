@@ -1,0 +1,171 @@
+name: Class K gate statuses
+# Issue 51, pull request 1 of the class K mechanism (research/findings/class-k-mechanism.md
+# at 7bcc018, Sections 2 and 5). This workflow sets two commit statuses, gate/reading and
+# gate/verdict, at the head of a pull request into main, with a token of the owner's GitHub
+# App. It merges nothing, starts nothing that merges, and changes no ruleset or setting.
+#
+# THE TWO COMMENTS. The first line of a comment on the pull request, exactly (tools/classk.py
+# says it in full; lines after the first are not read):
+#     READY <sha>            sets gate/reading at <sha>
+#     VERDICT ready <sha>    sets gate/verdict at <sha>
+# <sha> is the full 40-character lowercase sha of the pull request's head. A gate comment
+# must begin with that line; a comment that begins with anything else (a header line
+# included) sets nothing.
+#
+# A STATUS IS SET ONLY IF ALL HOLD, read from GitHub when the workflow runs:
+#   1. The comment is new (types: created; an edit does nothing) and is on a pull request.
+#   2. Its author is the repository's owner (login and author_association OWNER). The
+#      repository is public, so anyone can comment.
+#   3. The pull request is open, its base is the default branch, and its head is a branch
+#      of this repository, not of a fork.
+#   4. The sha named is the pull request's head, read in job "read" and read again in job
+#      "set" just before the status is written. An older sha is refused.
+#   5. For gate/verdict only: at that sha, the latest check run "check" of GitHub Actions
+#      (app 15368, the ruleset's source) concluded success, and the latest gate/reading
+#      status set by this App (creator <app-slug>[bot]) is success. A gate/reading of the
+#      same name from anyone else is not counted.
+# A comment that fails any of these sets nothing; the run ends with success and a warning
+# that says why, so a refused comment leaves no failed check on main's commit.
+#
+# FROM MAIN'S COPY. issue_comment runs the copy of this file on the default branch, and
+# GITHUB_REF is the default branch. No code of the pull request is checked out or run: job
+# "read" checks out tools/classk.py only, from github.sha (main's commit), and job "set"
+# checks out nothing. The comment's text reaches the script as an environment variable.
+#
+# UNTIL THE APP EXISTS. Job "read" asks GitHub whether the environment class-k-gate exists;
+# if it does not, job "set" is skipped, so no run of this file creates the environment (a
+# job that names a missing environment creates it, with no rule). If the environment exists
+# but its variable GATE_APP_ID is absent, job "set" runs and every step after the first is
+# skipped. Either way the run ends with success and a notice, and nothing is set.
+#
+# THE KEY. GATE_APP_KEY is a secret of the environment class-k-gate, which the owner limits
+# to the branch main (the research, Section 4, step 7). Only job "set" names the
+# environment, and only after job "read" has checked the author. The App's token is asked
+# for commit statuses (write) only, and is revoked when the job ends (the action's post step).
+on:
+  issue_comment:
+    types: [created]
+permissions: {}
+concurrency:
+  # One run at a time per pull request, in order; a VERDICT posted just after a READY waits
+  # for it. A queued run is not cancelled by a running one.
+  group: class-k-gate-${{ github.event.issue.number }}
+  cancel-in-progress: false
+jobs:
+  read:
+    if: >-
+      github.event.issue.pull_request &&
+      github.event.comment.user.login == github.repository_owner &&
+      github.event.comment.author_association == 'OWNER' &&
+      (startsWith(github.event.comment.body, 'READY ') ||
+       startsWith(github.event.comment.body, 'VERDICT ready '))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+      checks: read
+      actions: read # GET .../environments/{name} (GitHub lists it under "Actions", read)
+    outputs:
+      go: ${{ steps.read.outputs.go }}
+      context: ${{ steps.read.outputs.context }}
+      sha: ${{ steps.read.outputs.sha }}
+    steps:
+      - name: tools/classk.py from main's commit (no code of the pull request)
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ github.sha }}
+          path: judge
+          sparse-checkout: tools/classk.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Read the comment and the pull request
+        id: read
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMENT_BODY: ${{ github.event.comment.body }}
+          NUMBER: ${{ github.event.issue.number }}
+          REPO: ${{ github.repository }}
+          REF: ${{ github.ref }}
+          MAIN_SHA: ${{ github.sha }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          echo "go=false" >> "$GITHUB_OUTPUT"
+          refuse() { echo "::warning::nothing set: $*"; exit 0; }
+          test -n "$DEFAULT_BRANCH" || { echo "::error::no default branch in the event"; exit 1; }
+          test "$REF" = "refs/heads/$DEFAULT_BRANCH" || { echo "::error::run from $REF, not the default branch"; exit 1; }
+          test "$(git -C judge rev-parse HEAD)" = "$MAIN_SHA" || { echo "::error::judge/ is not $MAIN_SHA"; exit 1; }
+          FORM="$(python3 -I judge/tools/classk.py comment)" || refuse "$FORM"
+          read -r CONTEXT SHA <<< "$FORM"
+          PR="$(gh api "repos/$REPO/pulls/$NUMBER")"
+          STATE="$(jq -r '.state' <<< "$PR")"
+          BASE="$(jq -r '.base.ref' <<< "$PR")"
+          HEAD_REPO="$(jq -r '.head.repo.full_name // ""' <<< "$PR")"
+          HEAD="$(jq -r '.head.sha' <<< "$PR")"
+          test "$STATE" = open || refuse "pull request $NUMBER is $STATE"
+          test "$BASE" = "$DEFAULT_BRANCH" || refuse "the base is $BASE, not $DEFAULT_BRANCH"
+          test "$HEAD_REPO" = "$REPO" || refuse "the head is in '$HEAD_REPO', not $REPO"
+          test "$SHA" = "$HEAD" || refuse "the comment names $SHA; the head is $HEAD"
+          if [ "$CONTEXT" = gate/verdict ]; then
+            LATEST="$(gh api "repos/$REPO/commits/$SHA/check-runs?check_name=check&app_id=15368&filter=all&per_page=100" \
+              --jq '[.check_runs[]] | max_by(.id) | if . == null then "none" else "\(.status)/\(.conclusion)" end')"
+            test "$LATEST" = "completed/success" || refuse "check at $SHA is $LATEST, not completed/success"
+          fi
+          if ! gh api "repos/$REPO/environments/class-k-gate" --silent 2>/dev/null; then
+            echo "::notice::nothing set: the environment class-k-gate does not exist (the owner's setting 1 is not made)"
+            exit 0
+          fi
+          { echo "go=true"; echo "context=$CONTEXT"; echo "sha=$SHA"; } >> "$GITHUB_OUTPUT"
+  set:
+    needs: read
+    if: needs.read.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: class-k-gate
+    permissions:
+      pull-requests: read
+    steps:
+      - name: Skip while the App is not set up
+        if: vars.GATE_APP_ID == ''
+        run: |
+          echo "::notice::nothing set: the variable GATE_APP_ID is absent from the environment class-k-gate"
+      - name: The App's token (commit statuses, write)
+        id: app
+        if: vars.GATE_APP_ID != ''
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          app-id: ${{ vars.GATE_APP_ID }}
+          private-key: ${{ secrets.GATE_APP_KEY }}
+          permission-statuses: write
+      - name: Check the head again, and set the status
+        if: vars.GATE_APP_ID != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APP_TOKEN: ${{ steps.app.outputs.token }}
+          APP_BOT: ${{ steps.app.outputs.app-slug }}[bot]
+          CONTEXT: ${{ needs.read.outputs.context }}
+          SHA: ${{ needs.read.outputs.sha }}
+          NUMBER: ${{ github.event.issue.number }}
+          REPO: ${{ github.repository }}
+          COMMENT_ID: ${{ github.event.comment.id }}
+          COMMENT_URL: ${{ github.event.comment.html_url }}
+        run: |
+          set -euo pipefail
+          refuse() { echo "::warning::nothing set: $*"; exit 0; }
+          case "$CONTEXT" in gate/reading|gate/verdict) ;; *) echo "::error::context '$CONTEXT'"; exit 1 ;; esac
+          [[ "$SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::sha '$SHA'"; exit 1; }
+          HEAD="$(gh api "repos/$REPO/pulls/$NUMBER" --jq '.head.sha')"
+          test "$SHA" = "$HEAD" || refuse "the comment names $SHA; the head is now $HEAD"
+          if [ "$CONTEXT" = gate/verdict ]; then
+            READING="$(GH_TOKEN="$APP_TOKEN" gh api --paginate "repos/$REPO/commits/$SHA/statuses?per_page=100" \
+              --jq ".[] | select(.context == \"gate/reading\" and .creator.login == \"$APP_BOT\") | \"\(.id) \(.state)\"" \
+              | sort -n | tail -n 1 | cut -d' ' -f2)"
+            test "$READING" = success || refuse "gate/reading by $APP_BOT at $SHA is '${READING:-absent}', not success"
+          fi
+          if [ "$CONTEXT" = gate/reading ]; then FORM="READY"; else FORM="VERDICT ready"; fi
+          GH_TOKEN="$APP_TOKEN" gh api --method POST "repos/$REPO/statuses/$SHA" \
+            -f state=success -f context="$CONTEXT" \
+            -f description="#$NUMBER: $FORM, comment $COMMENT_ID" \
+            -f target_url="$COMMENT_URL" --silent
+          echo "::notice::set $CONTEXT success at $SHA for pull request $NUMBER"

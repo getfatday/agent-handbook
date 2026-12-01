@@ -1,0 +1,26 @@
+name: Class K T0
+# Issue 51, test T0 of the class K mechanism (research/findings/class-k-mechanism.md at
+# 7bcc018, Section 5): the cases of R3 Section 7 step 6 as tests of tools/classk.py. Runs on
+# a pull request that changes the script, its tests or this file. Under pull_request GitHub
+# runs the pull request's own copy of all three, so this shows that the copy proposed passes
+# its own tests, and holds nothing against a pull request that changes them. No secret, no
+# network (the tests use a fake answer for GitHub), a read-only token left off the disk.
+# The job is not named "check": that name is the required check of the ruleset on main.
+on:
+  pull_request:
+    paths:
+      - tools/classk.py
+      - tools/test_classk.py
+      - .github/workflows/class-k-t0.yml
+permissions:
+  contents: read
+jobs:
+  class-k-t0:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - name: T0
+        run: python3 -I tools/test_classk.py -v
