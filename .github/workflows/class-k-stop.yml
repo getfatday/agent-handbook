@@ -25,6 +25,9 @@ name: Class K stop
 # merges of class K in the last 7 days at 5 (the number of the allowance accepted on issue
 # 51); this workflow not active. Each start is recorded once, and reported on issue 51.
 #
+# The sweep also reads the comments of the last 30 days for a stop by hand, so one whose own
+# run here never ran or was cancelled is still recorded by the next sweep.
+#
 # WHEN THIS WORKFLOW CANNOT RUN (disabled, its run cancelled, deleted from main): the merge
 # workflow runs the same sweep before every merge, refuses while any start holds, and
 # records it; and it refuses while this workflow is not active, recording that as a start.

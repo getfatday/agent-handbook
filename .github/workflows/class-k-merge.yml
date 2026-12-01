@@ -25,8 +25,9 @@ name: Class K merge
 #      counted from GitHub, fewer than 5.
 #   4. Class K is not stopped (the App's class-k/stop records at the anchor commit equal
 #      the variable CLASS_K_STOPS_CLEARED), and no start of the stop holds (T5, T2, the
-#      number, class-k-stop.yml not active). A start that holds is recorded here, so the
-#      merge is refused even when the stop's own workflow cannot run.
+#      number, class-k-stop.yml not active, a stop by hand in the comments of the last 30
+#      days). A start that holds is recorded here, so the merge is refused even when the
+#      stop's own workflow cannot run.
 #   5. CLASS_K_MERGE is exactly "on".
 #   6. Just before the merge call: the stop's records and the head are read again. Then a
 #      reservation is set at the anchor, and the merge call names sha = S, with the method

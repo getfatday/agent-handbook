@@ -67,7 +67,8 @@ Sections 2, 3 and 5, accepted on issue 51). Nothing here merges. Two parts:
      number  the merges of class K in the last 7 days have reached 5 (the allowance);
      stop workflow  class-k-stop.yml is not active (disabled, or absent from main);
      hand    a comment whose first line is exactly "STOP class K", by anyone, on any issue
-             or pull request; or a manual run of class-k-stop.yml.
+             or pull request (read by its own run of class-k-stop.yml, and by every sweep
+             for the comments of the last 30 days); or a manual run of class-k-stop.yml.
    A start is recorded once per key; a merge is refused while any start holds, recorded
    or not.
 
@@ -559,6 +560,15 @@ def sweep(app, actions, repo, default_branch, app_bot, now, opener=None):
         pr = _d(app.get("/repos/%s/pulls/%d" % (repo, n)))
         if pr.get("merged") is True and _d(pr.get("merged_by")).get("login") == app_bot:
             merges.append(merge_facts(app, repo, pr, opener))
+    # Stops by hand in the last 30 days, read again here, so that one whose own run of
+    # class-k-stop.yml never ran (disabled, or cancelled) still starts the stop.
+    since = (now - SWEEP).strftime("%Y-%m-%dT%H:%M:%SZ")
+    hands = []
+    for c in app.all("/repos/%s/issues/comments?since=%s&sort=created&direction=asc&per_page=100"
+                     % (repo, since)):
+        if isinstance(c, dict) and parse_stop_comment(c.get("body")) and isinstance(c.get("id"), int):
+            hands.append(("hand comment %d" % c["id"], "a stop by hand: comment %s by %s"
+                          % (c.get("html_url"), _d(c.get("user")).get("login"))))
     code, wf, _ = actions.call("GET", "/repos/%s/actions/workflows/%s" % (repo, STOP_WORKFLOW))
     if code == 404:
         workflow = {"state": "absent", "updated_at": ""}
@@ -568,7 +578,7 @@ def sweep(app, actions, repo, default_branch, app_bot, now, opener=None):
         raise Fault("the state of %s: %s" % (STOP_WORKFLOW, code))
     return {"anchor": anchor, "resv": resv, "merges": merges, "workflow": workflow,
             "count": period_count(resv, merges, now),
-            "starts": start_conditions(merges, resv, now, workflow)}
+            "starts": start_conditions(merges, resv, now, workflow) + hands}
 
 
 def record_starts(app, repo, app_bot, starts, anchor, target_url):
@@ -723,9 +733,13 @@ def cmd_stop(env, opener=None, now=None):
     actions = GitHub(env.get("GH_TOKEN"), opener)
     new = []
     if hand:
-        # A hand key is new each time (a comment id or a run id), so the anchor is not read
-        # first: a long or unreadable list of statuses there cannot keep it from being set.
-        new += record_starts(app, repo, app_bot, [hand], [], env.get("COMMENT_URL") or run_url)
+        # Recorded first, before any other read. The anchor is read only so that a re-run
+        # does not record the same key twice; if it cannot be read, the stop is set anyway.
+        try:
+            anchor = anchor_statuses(app, repo)
+        except Fault:
+            anchor = []
+        new += record_starts(app, repo, app_bot, [hand], anchor, env.get("COMMENT_URL") or run_url)
     fault = None
     try:
         sw = sweep(app, actions, repo, default, app_bot, now, opener)

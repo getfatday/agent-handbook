@@ -326,6 +326,7 @@ class World:
         self.merge_answer = (200, {"sha": M, "merged": True, "message": "Pull Request successfully merged"})
         self.fail = set()
         self.after_first_pr_read = None
+        self.issue_comments = []
         self.writes = []
         self.reads = []
 
@@ -403,6 +404,8 @@ class World:
                 self.after_first_pr_read(self)
                 self.after_first_pr_read = None
             return 200, out, {}
+        if method == "GET" and path.startswith(r + "/issues/comments?since="):
+            return 200, self.issue_comments, {}
         if method == "GET" and path == r + "/actions/workflows/class-k-stop.yml":
             return self.workflow[0], self.workflow[1], {}
         if method == "POST" and path == r + "/statuses/" + classk.ANCHOR:
@@ -760,6 +763,18 @@ class TheStarts(unittest.TestCase):
             self.assertEqual(w.new_stops(), [key])
             self.assertIn("would not merge.", w.comments(7)[-1][1])
 
+    def test_a_hand_stop_whose_run_never_ran(self):
+        # The comment's own run of class-k-stop.yml was cancelled, or the workflow was
+        # disabled when it was posted: the sweep of the merge reads it and records it.
+        w = World()
+        w.issue_comments = [{"id": 555, "body": "STOP class K\nwhy", "html_url": "u", "user": {"login": "x"}},
+                            {"id": 556, "body": "not a stop\nSTOP class K", "html_url": "u", "user": {"login": "x"}}]
+        merge(w)
+        self.assertEqual(w.merges(), [])
+        self.assertEqual(w.new_stops(), ["hand comment 555"])
+        self.assertTrue(any(p.startswith("/repos/o/r/issues/comments?since=2026-11-10T12:00:00Z&")
+                            for m, p, b in w.reads))
+
     def test_a_start_is_recorded_once(self):
         w = World()
         w.add_app_merge(20, NOW - datetime.timedelta(days=1), files=[added("tools/x.py")])
@@ -799,6 +814,12 @@ class StopCommand(unittest.TestCase):
 
     def stop(self, world, **kw):
         return run_quiet(classk.cmd_stop, self.env(**kw), opener=world, now=NOW)
+
+    def test_the_hand_stop_is_not_recorded_twice(self):
+        w = World()
+        w.issue_comments = [{"id": 123, "body": "STOP class K", "html_url": "u", "user": {"login": "a"}}]
+        self.stop(w, EVENT="issue_comment", COMMENT_BODY="STOP class K", COMMENT_ID="123")
+        self.assertEqual(w.new_stops(), ["hand comment 123"])
 
     def test_stop_by_hand_by_anyone(self):
         w = World()
