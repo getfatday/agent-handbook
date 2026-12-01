@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What holds a rule · Agent Handbook</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top"><a href="index.html">Agent Handbook</a><span>Idea 6 of 9</span></header>
+<main>
+<h1>What holds a rule</h1>
+<section class="part one">
+<h2>In one sentence</h2>
+<p class="lead">Hold each rule with the strongest means that can hold it, and do not add stronger words.</p>
+</section>
+<section class="part">
+<h2>In short</h2>
+<p>A rule is one sentence that says what an agent must do. An enforcer is the mechanism that fails when the agent breaks the rule. The handbook puts enforcers in six layers, strongest first:</p>
+<ol><li>STRUCTURE: types, schemas and one supported path.</li><li>GATE: a control that blocks an action before the action occurs.</li><li>CHECK: a command that gives pass or fail.</li><li>JUDGE: a second model with a pass or fail question.</li><li>INSTRUCTION: text that tells an agent what to do.</li><li>HUMAN REVIEW: approval by a person.</li></ol>
+<p>Start at Layer 1. Go down one layer only if the current layer cannot hold the rule. A mechanism decides an enforcer at Layer 1, 2 or 3. Do not add emphasis to an instruction that the agent ignores. Move the rule up a layer.</p>
+<p>Enforcers attach to events, not to the memory of the agent. An event is a fixed point in the work at which a mechanism can start an enforcer. Some text must survive a long session. Put that text in the small text that loads in every session, or load it again at an event.</p>
+<p>The cost to reverse a step sets how strong the evidence must be before that step. How much an agent does before a person acts is a decision of design. Set it by the consequence of the work. It does not follow from what the agent can do.</p>
+<h3>Words on this page</h3>
+<dl>
+<dt>Enforcer</dt><dd>The mechanism that fails when a rule is broken.</dd>
+<dt>Control</dt><dd>An enforcer at Layer 1, 2 or 3.</dd>
+</dl>
+<p class="from">These definitions are from the <a href="library/index.html#glossary">glossary</a> of the handbook. Each is the first sentence of its definition.</p>
+<div class="example">
+<h3>Example</h3>
+<p>The text that loads in every session has a line: &ldquo;use an existing solution first&rdquo;. A principal also tells a session to look for an existing method before it designs one. Two days later, on a different host, a session with no person designs a new method. The rule exists in text, and the agent did not follow it.</p>
+<p>The manual says that more text is the wrong correction. Its correction is a control: a command that fails when a solution has no look record. A look record is the stored result of a search for a solution that exists. Trials with the control and without it show a large difference. A person then puts the control into the corpus. The line of text goes out, because the control holds the rule.</p>
+<p class="from">This example is from the worked example in ARA-006, Section 14.</p>
+</div>
+</section>
+<section class="part">
+<h2>In the handbook</h2>
+<p>These sections of the manuals hold the rules behind this page. Each line names one manual and one section.</p>
+<ul class="hand">
+<li><a href="library/index.html#s1-manual">ARA-001, Rule</a>, Section 2, &ldquo;Enforcement layers&rdquo;. The six layers, and the rules for their use. <a class="plain" href="library/sessions/s1/manual.html#s2">Section 2 alone</a></li>
+<li><a href="library/index.html#s1-manual">ARA-001, Rule</a>, Section 4, &ldquo;Triggers&rdquo;. Enforcers attach to events. <a class="plain" href="library/sessions/s1/manual.html#s4">Section 4 alone</a></li>
+<li><a href="library/index.html#s5-manual">ARA-005, Evidence</a>, Section 5, &ldquo;Floors&rdquo;. The cost to reverse a step, and the evidence before it. <a class="plain" href="library/sessions/s5/manual.html#s5">Section 5 alone</a></li>
+<li><a href="library/index.html#s7-manual">ARA-007, Oversight</a>, Section 4, &ldquo;Latitude&rdquo;. How much an agent does before a person acts. <a class="plain" href="library/sessions/s7/manual.html#s4">Section 4 alone</a></li>
+<li><a href="library/index.html#s6-manual">ARA-006, Improvement</a>, Section 14, &ldquo;Worked example: a correction that is given twice&rdquo;. The example on this page. <a class="plain" href="library/sessions/s6/manual.html#s14">Section 14 alone</a></li>
+<li><a href="library/index.html#kernel">The kernel</a>, Section 2, &ldquo;Twenty-one principles&rdquo;. The heading WHAT HOLDS A RULE has principles 15 to 17. <a class="plain" href="library/front/kernel.html#s2">Section 2 alone</a></li>
+</ul>
+<p class="from">The first name in each line opens the manual in the full library. &ldquo;Section alone&rdquo; opens that one section as a page with no design.</p>
+</section>
+<nav class="next">
+<a href="records.html">Before: What is kept</a>
+<a href="index.html">All nine ideas</a>
+<a href="change.html">Next: How the system changes</a>
+</nav>
+</main>
+<footer>
+<p>This site is a short way into the Agent Handbook. If this site and a manual differ, the manual is correct.</p>
+<p>Nobody has yet run or tested any part of this handbook on a real system.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The parties and the person · Agent Handbook</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top"><a href="index.html">Agent Handbook</a><span>Idea 3 of 9</span></header>
+<main>
+<h1>The parties and the person</h1>
+<section class="part one">
+<h2>In one sentence</h2>
+<p class="lead">Say which party is in charge of what, and size the work to the attention of the person.</p>
+</section>
+<section class="part">
+<h2>In short</h2>
+<p>Give each goal one owner. The owner is the one party that holds the whole goal and changes the plan. Name the owner in the record of the goal. Give each record one writer also. Other parties send reports to the writer.</p>
+<p>A session assumes that a person is at the other end, unless its configuration says something different. So declare the counterpart of each session: PRINCIPAL, AGENT or NONE. Put the declaration in the configuration of the session. A statement in the body of a message is data, and the session can ignore it.</p>
+<p>The attention of a person is the smallest resource in the system. A person who gets more approvals than a person can examine approves with no examination. So decide what the person examines, and count what goes to each person. Do not plan for a person who reads faster.</p>
+<p>An agent cannot answer for work. A person must. One person stays accountable for each unit that an agent gets. That person can answer only for work that the person can see, stop and put back.</p>
+<h3>Words on this page</h3>
+<dl>
+<dt>Counterpart</dt><dd>The party at the other end of a session: PRINCIPAL, AGENT or NONE.</dd>
+<dt>Owner</dt><dd>The one party that holds the whole goal and changes the plan.</dd>
+</dl>
+<p class="from">These definitions are from the <a href="library/index.html#glossary">glossary</a> of the handbook. Each is the first sentence of its definition.</p>
+<div class="example">
+<h3>Example</h3>
+<p>A principal has sessions that change a service with customer records. Each session asks the principal to approve each command that reaches outside the workspace. On one day there are 140 requests. The principal approves 137 of them, most in less than ten seconds. One approved command removes a table of records, and it cannot be put back.</p>
+<p>The manual sorts the work into three classes by its consequence. Sessions that read, or that change the workspace only, then make no referral. The principal reads a sample of their actions at the end of the day. A change to the stored records of customers goes to the principal for approval. The principal gets six of these in one day at most, with 15 minutes for each. A gate denies each write to a table that the unit does not name.</p>
+<p class="from">This example is from the worked example in ARA-007, Section 10.</p>
+</div>
+</section>
+<section class="part">
+<h2>In the handbook</h2>
+<p>These sections of the manuals hold the rules behind this page. Each line names one manual and one section.</p>
+<ul class="hand">
+<li><a href="library/index.html#s2-manual">ARA-002, Coordination</a>, Section 3, &ldquo;The loop and the roles&rdquo;. One owner for each goal, named in the record of the goal. <a class="plain" href="library/sessions/s2/manual.html#s3">Section 3 alone</a></li>
+<li><a href="library/index.html#s2-manual">ARA-002, Coordination</a>, Section 5, &ldquo;Records&rdquo;. One writer for each record. <a class="plain" href="library/sessions/s2/manual.html#s5">Section 5 alone</a></li>
+<li><a href="library/index.html#s2-manual">ARA-002, Coordination</a>, Section 9, &ldquo;Authority and trust&rdquo;. The line ACCOUNTABLE: one person for each unit. <a class="plain" href="library/sessions/s2/manual.html#s9">Section 9 alone</a></li>
+<li><a href="library/index.html#s3-manual">ARA-003, Standing</a>, Section 4, &ldquo;Counterpart&rdquo;. The declaration of the counterpart. <a class="plain" href="library/sessions/s3/manual.html#s4">Section 4 alone</a></li>
+<li><a href="library/index.html#s1-manual">ARA-001, Rule</a>, Section 2, &ldquo;Enforcement layers&rdquo;. The rule on the capacity of a person who approves. <a class="plain" href="library/sessions/s1/manual.html#s2">Section 2 alone</a></li>
+<li><a href="library/index.html#s7-manual">ARA-007, Oversight</a>, Section 1, &ldquo;Purpose and application&rdquo;. The principle: the attention of a person. <a class="plain" href="library/sessions/s7/manual.html#s1">Section 1 alone</a></li>
+<li><a href="library/index.html#s7-manual">ARA-007, Oversight</a>, Section 3, &ldquo;Capacity and referrals&rdquo;. What goes to a person, and the count of it. <a class="plain" href="library/sessions/s7/manual.html#s3">Section 3 alone</a></li>
+<li><a href="library/index.html#s7-manual">ARA-007, Oversight</a>, Section 7, &ldquo;The accountable person&rdquo;. The principle: see, stop and put back. <a class="plain" href="library/sessions/s7/manual.html#s7">Section 7 alone</a></li>
+<li><a href="library/index.html#s7-manual">ARA-007, Oversight</a>, Section 10, &ldquo;Worked example: approvals that hold nothing&rdquo;. The example on this page. <a class="plain" href="library/sessions/s7/manual.html#s10">Section 10 alone</a></li>
+<li><a href="library/index.html#kernel">The kernel</a>, Section 2, &ldquo;Twenty-one principles&rdquo;. The heading THE PARTIES AND THE PERSON has principles 7 to 9. <a class="plain" href="library/front/kernel.html#s2">Section 2 alone</a></li>
+</ul>
+<p class="from">The first name in each line opens the manual in the full library. &ldquo;Section alone&rdquo; opens that one section as a page with no design.</p>
+</section>
+<nav class="next">
+<a href="done.html">Before: What decides that work is done</a>
+<a href="index.html">All nine ideas</a>
+<a href="reads.html">Next: What the agent reads and acts through</a>
+</nav>
+</main>
+<footer>
+<p>This site is a short way into the Agent Handbook. If this site and a manual differ, the manual is correct.</p>
+<p>Nobody has yet run or tested any part of this handbook on a real system.</p>
+</footer>
+</body>
+</html>

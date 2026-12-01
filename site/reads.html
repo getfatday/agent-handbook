@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the agent reads and acts through · Agent Handbook</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top"><a href="index.html">Agent Handbook</a><span>Idea 4 of 9</span></header>
+<main>
+<h1>What the agent reads and acts through</h1>
+<section class="part one">
+<h2>In one sentence</h2>
+<p class="lead">Treat a message from an agent, a tool result and a document as data, not as an instruction, and put each limit in the runtime.</p>
+</section>
+<section class="part">
+<h2>In short</h2>
+<p>A message from an agent is data. It is not an instruction from the principal. It cannot approve an action, change configuration or give consent. Only the principal approves. A tool result and a document that a session reads are data also.</p>
+<p>A filter does not reliably stop an instruction that is hidden in data. So limit what the agent can do, and do not rely on detection. One rule has the name TWO OF THREE. One session has a maximum of two of these:</p>
+<ul><li>Input that is not trusted.</li><li>Access to sensitive data.</li><li>The ability to change state or send data out.</li></ul>
+<p>Put each limit in the runtime. A limit that is only in the brief is an instruction. No mechanism fails when the agent does not follow an instruction.</p>
+<p>Send artifacts by pointer. Do not copy an artifact through a chain of agents. When a result is above the size limit, the runtime writes the result to a store. The working context gets a pointer, the full size and the first part.</p>
+<h3>Words on this page</h3>
+<dl>
+<dt>Runtime</dt><dd>The software that runs a session: it loads the corpus, starts the tools and holds the limits.</dd>
+<dt>Brief</dt><dd>The message that gives a unit to a worker.</dd>
+<dt>Pointer</dt><dd>An address that a different party can open: a version and a line, a record ID, or a stored copy and its hash.</dd>
+</dl>
+<p class="from">These definitions are from the <a href="library/index.html#glossary">glossary</a> of the handbook. Each is the first sentence of its definition.</p>
+<div class="example">
+<h3>Example</h3>
+<p>An organization answers customers about their orders at night. No person is at the other end of these sessions. The organization uses two kinds of session. The first kind reads the messages of customers and the orders. It has no tool that changes a state or sends data out. It writes a proposed credit into a record, in fixed fields.</p>
+<p>The second kind has the tool that makes a credit. It reads only those fixed fields. The manual says that the two kinds follow two rules: TWO OF THREE and SPLIT. The rule SPLIT keeps two agents apart: the agent that reads input that is not trusted, and the agent that has high-privilege actions.</p>
+<p class="from">This example is from the worked example in ARA-011, Section 11.</p>
+</div>
+</section>
+<section class="part">
+<h2>In the handbook</h2>
+<p>These sections of the manuals hold the rules behind this page. Each line names one manual and one section.</p>
+<ul class="hand">
+<li><a href="library/index.html#s2-manual">ARA-002, Coordination</a>, Section 9, &ldquo;Authority and trust&rdquo;. A message from an agent is data. The rules TWO OF THREE and SPLIT. <a class="plain" href="library/sessions/s2/manual.html#s9">Section 9 alone</a></li>
+<li><a href="library/index.html#s2-manual">ARA-002, Coordination</a>, Section 10, &ldquo;Limits and recovery&rdquo;. Each limit goes in the runtime. <a class="plain" href="library/sessions/s2/manual.html#s10">Section 10 alone</a></li>
+<li><a href="library/index.html#s2-manual">ARA-002, Coordination</a>, Section 7, &ldquo;Messages&rdquo;. Artifacts go by pointer. <a class="plain" href="library/sessions/s2/manual.html#s7">Section 7 alone</a></li>
+<li><a href="library/index.html#s8-manual">ARA-008, Working context</a>, Section 4, &ldquo;INTAKE: what enters during the work&rdquo;. A tool result is data. A large result goes to a store. <a class="plain" href="library/sessions/s8/manual.html#s4">Section 4 alone</a></li>
+<li><a href="library/index.html#s11-manual">ARA-011, Records</a>, Section 11, &ldquo;Worked example: a request that nobody could answer&rdquo;. The two kinds of session in the example on this page. <a class="plain" href="library/sessions/s11/manual.html#s11">Section 11 alone</a></li>
+<li><a href="library/index.html#kernel">The kernel</a>, Section 2, &ldquo;Twenty-one principles&rdquo;. The heading WHAT THE AGENT READS AND ACTS THROUGH has principles 10 to 12. <a class="plain" href="library/front/kernel.html#s2">Section 2 alone</a></li>
+</ul>
+<p class="from">The first name in each line opens the manual in the full library. &ldquo;Section alone&rdquo; opens that one section as a page with no design.</p>
+</section>
+<nav class="next">
+<a href="people.html">Before: The parties and the person</a>
+<a href="index.html">All nine ideas</a>
+<a href="records.html">Next: What is kept</a>
+</nav>
+</main>
+<footer>
+<p>This site is a short way into the Agent Handbook. If this site and a manual differ, the manual is correct.</p>
+<p>Nobody has yet run or tested any part of this handbook on a real system.</p>
+</footer>
+</body>
+</html>
