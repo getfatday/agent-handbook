@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is kept · Agent Handbook</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top"><a href="index.html">Agent Handbook</a><span>Idea 5 of 9</span></header>
+<main>
+<h1>What is kept</h1>
+<section class="part one">
+<h2>In one sentence</h2>
+<p class="lead">Put what must outlive a session into a record, and give each kind of record an end.</p>
+</section>
+<section class="part">
+<h2>In short</h2>
+<p>The working memory of one agent survives one session at most. So the record must outlive the longest gap in the work. A new worker must be able to continue from the record only.</p>
+<p>A restart is a new session, with an empty working context, that continues a unit from the record. A restart is not a failure. It starts from the record only. Do not copy the old working context into the new session. Before the old session ends, it writes a carry-over: what a new session must read to continue the unit.</p>
+<p>The carry-over is a claim of the old session. The new session compares what the carry-over says about the artifact with what a check shows.</p>
+<p>The handbook divides each record into two parts. The record lines say that a thing occurred. The record content holds the words and the data, and the store can erase it. Each kind of record has a time after which the store erases its content with no request. A kind of record with no end is a decision that nobody made.</p>
+<p>Only the store erases, on an order of the keeper or at the end of that time. A session cannot erase record content, and cannot order it. One more rule: do not cite memory. Memory is a store that one party writes for itself, and it is not a source.</p>
+<h3>Words on this page</h3>
+<dl>
+<dt>Record</dt><dd>One stored entry that a different party can open again.</dd>
+<dt>Keeper</dt><dd>The person who answers for one record kind: its keeping period, its readers and its erasures.</dd>
+</dl>
+<p class="from">These definitions are from the <a href="library/index.html#glossary">glossary</a> of the handbook. Each is the first sentence of its definition.</p>
+<div class="example">
+<h3>Example</h3>
+<p>An organization keeps its session records as plain files, and they have no end. A customer asks what the organization keeps about her, and asks for its erasure. No person can list the places. An operator then deletes her session records by hand. After that, a stored statement points to a record that does not open.</p>
+<p>The method of the manual gives each kind of record a copy list: each place where its content exists. An erasure takes the content out of each place in the copy list, and leaves a line that says so. What pointed at the content then finds that line.</p>
+<p class="from">This example is from the worked example in ARA-011, Section 11.</p>
+</div>
+</section>
+<section class="part">
+<h2>In the handbook</h2>
+<p>These sections of the manuals hold the rules behind this page. Each line names one manual and one section.</p>
+<ul class="hand">
+<li><a href="library/index.html#s2-manual">ARA-002, Coordination</a>, Section 5, &ldquo;Records&rdquo;. The principle: the record outlives the longest gap in the work. <a class="plain" href="library/sessions/s2/manual.html#s5">Section 5 alone</a></li>
+<li><a href="library/index.html#s8-manual">ARA-008, Working context</a>, Section 7, &ldquo;RESTART: a new session in place of the old one&rdquo;. The restart and the carry-over. <a class="plain" href="library/sessions/s8/manual.html#s7">Section 7 alone</a></li>
+<li><a href="library/index.html#s11-manual">ARA-011, Records</a>, Section 1, &ldquo;Purpose and application&rdquo;. The principle: record lines, and record content that can be erased. <a class="plain" href="library/sessions/s11/manual.html#s1">Section 1 alone</a></li>
+<li><a href="library/index.html#s11-manual">ARA-011, Records</a>, Section 5, &ldquo;PERIOD: how long a record kind is kept&rdquo;. The end of each kind of record. <a class="plain" href="library/sessions/s11/manual.html#s5">Section 5 alone</a></li>
+<li><a href="library/index.html#s11-manual">ARA-011, Records</a>, Section 8, &ldquo;ERASE: erasure and correction&rdquo;. Only the store erases. The line that an erasure leaves. <a class="plain" href="library/sessions/s11/manual.html#s8">Section 8 alone</a></li>
+<li><a href="library/index.html#s11-manual">ARA-011, Records</a>, Section 11, &ldquo;Worked example: a request that nobody could answer&rdquo;. The example on this page. <a class="plain" href="library/sessions/s11/manual.html#s11">Section 11 alone</a></li>
+<li><a href="library/index.html#s5-manual">ARA-005, Evidence</a>, Section 7, &ldquo;Stores and life&rdquo;. Memory is not a source. <a class="plain" href="library/sessions/s5/manual.html#s7">Section 7 alone</a></li>
+<li><a href="library/index.html#kernel">The kernel</a>, Section 2, &ldquo;Twenty-one principles&rdquo;. The heading WHAT IS KEPT has principles 13 and 14. <a class="plain" href="library/front/kernel.html#s2">Section 2 alone</a></li>
+</ul>
+<p class="from">The first name in each line opens the manual in the full library. &ldquo;Section alone&rdquo; opens that one section as a page with no design.</p>
+</section>
+<nav class="next">
+<a href="reads.html">Before: What the agent reads and acts through</a>
+<a href="index.html">All nine ideas</a>
+<a href="rules.html">Next: What holds a rule</a>
+</nav>
+</main>
+<footer>
+<p>This site is a short way into the Agent Handbook. If this site and a manual differ, the manual is correct.</p>
+<p>Nobody has yet run or tested any part of this handbook on a real system.</p>
+</footer>
+</body>
+</html>

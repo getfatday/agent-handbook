@@ -1,13 +1,15 @@
 name: Publish library to Pages
-# Issue 47. Publishes library/ of main, as the site's root, to GitHub Pages on each push to
-# main, and on a run started by hand from the Actions tab (workflow_dispatch). Built from
+# Issue 47. Publishes site/ of main as the site's root, and library/ of main under library/
+# (issue 138), to GitHub Pages on each push to main, and on a run started by hand from the
+# Actions tab (workflow_dispatch). Built from
 # GitHub's own workflow for static content (actions/starter-workflows, pages/static.yml),
-# with these changes: the folder uploaded is library/, not the whole repository; the action
+# with these changes: the folder uploaded holds a copy of site/ and of library/, not the whole
+# repository; the action
 # majors are the current ones (configure-pages v6, upload-pages-artifact v5, deploy-pages
 # v5); the checkout keeps no token on disk; and the job runs only when the ref is main.
 # - This copy never runs on a pull request event, so it runs no text that a pull request
-#   supplies before its merge. Nothing under library/ is run: the files are packed into a
-#   tar file and served as they are.
+#   supplies before its merge. Nothing under site/ or library/ is run: the files are copied
+#   into one folder, packed into a tar file and served as they are.
 # - This file alone does not make a merge into main the only act that publishes. A push of
 #   another branch runs that branch's own copies of the workflow files, merged into main or
 #   not, and a copy can name that branch under "on: push", or drop the "if" below; so can a
@@ -55,10 +57,16 @@ jobs:
           persist-credentials: false
       - name: Setup Pages
         uses: actions/configure-pages@v6
-      - name: Upload library/ as the Pages artifact
+      - name: Lay out the artifact (site/ at its root, library/ under library/)
+        run: |
+          test ! -e site/library
+          mkdir _site
+          cp -R site/. _site/
+          cp -R library _site/library
+      - name: Upload site/ and library/ as the Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: library/
+          path: _site/
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
