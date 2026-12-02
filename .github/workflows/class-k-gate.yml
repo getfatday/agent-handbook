@@ -35,8 +35,15 @@ name: Class K gate statuses
 # UNTIL THE APP EXISTS. Job "read" asks GitHub whether the environment class-k-gate exists;
 # if it does not, job "set" is skipped, so no run of this file creates the environment (a
 # job that names a missing environment creates it, with no rule). If the environment exists
-# but its variable GATE_APP_ID is absent, job "set" runs and every step after the first is
-# skipped. Either way the run ends with success and a notice, and nothing is set.
+# but holds neither the variable GATE_APP_CLIENT_ID nor GATE_APP_ID, job "set" runs and
+# every step after the first is skipped. Either way the run ends with success and a
+# notice, and nothing is set.
+#
+# CLIENT ID (pull request 2 of the class K mechanism). The token action is given its input
+# client-id, not the deprecated app-id: the App's client ID from the variable
+# GATE_APP_CLIENT_ID once the owner adds it, and until then the App ID from GATE_APP_ID.
+# The pinned version reads client-id, or else app-id, into one value and uses it the same
+# way, so the gate keeps working before he adds the client ID.
 #
 # THE KEY. GATE_APP_KEY is a secret of the environment class-k-gate, which the owner limits
 # to the branch main (the research, Section 4, step 7). Only job "set" names the
@@ -127,19 +134,19 @@ jobs:
       pull-requests: read
     steps:
       - name: Skip while the App is not set up
-        if: vars.GATE_APP_ID == ''
+        if: vars.GATE_APP_CLIENT_ID == '' && vars.GATE_APP_ID == ''
         run: |
-          echo "::notice::nothing set: the variable GATE_APP_ID is absent from the environment class-k-gate"
+          echo "::notice::nothing set: neither GATE_APP_CLIENT_ID nor GATE_APP_ID is in the environment class-k-gate"
       - name: The App's token (commit statuses, write)
         id: app
-        if: vars.GATE_APP_ID != ''
+        if: vars.GATE_APP_CLIENT_ID != '' || vars.GATE_APP_ID != ''
         uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
         with:
-          app-id: ${{ vars.GATE_APP_ID }}
+          client-id: ${{ vars.GATE_APP_CLIENT_ID || vars.GATE_APP_ID }}
           private-key: ${{ secrets.GATE_APP_KEY }}
           permission-statuses: write
       - name: Check the head again, and set the status
-        if: vars.GATE_APP_ID != ''
+        if: vars.GATE_APP_CLIENT_ID != '' || vars.GATE_APP_ID != ''
         env:
           GH_TOKEN: ${{ github.token }}
           APP_TOKEN: ${{ steps.app.outputs.token }}

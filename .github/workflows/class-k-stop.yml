@@ -1,0 +1,137 @@
+name: Class K stop
+# Issue 51, pull request 2 of the class K mechanism (the brief: issue 51, comment 7323029916,
+# item 3). The stop of class K alone: it records a start of the stop, and class K merges
+# nothing until the owner turns it on again. The gate (class-k-gate.yml) goes on setting its
+# statuses, so every other merge into main is untouched.
+#
+# THE STATE. A start is recorded as a commit status, context class-k/stop, state failure,
+# set by the owner's App at one fixed commit, the anchor (ANCHOR in tools/classk.py: the
+# first commit of main). GitHub has no call that deletes a commit status. Class K is stopped
+# unless the variable CLASS_K_STOPS_CLEARED of the environment class-k-gate is "none" and
+# the App has set no record there, or is the id of the App's newest record; so every new
+# record stops class K. Statuses of that name set by anyone else count for nothing. Only the
+# owner sets the variable: that is the act that turns class K on again. Neither the App (it
+# has no Environments permission) nor a workflow's own token (it has no permission for
+# environments or variables) can write it.
+#
+# WHAT STARTS IT (no person is needed for any of them):
+#   - every push to main (a merge among them): the sweep below;
+#   - every hour (the minute is not on the hour): the sweep;
+#   - a comment on any issue or pull request, by anyone, whose first line is exactly
+#     "STOP class K": a stop by hand, recorded at once;
+#   - a manual run of this workflow on main, by anyone who can run it: a stop by hand.
+# The sweep (tools/classk.py, function sweep) finds: T5, a merge into main by the App whose
+# files, from the merge commit against its first parent, are not class K; a merge by the App
+# with no reservation, or whose second parent is not the sha reserved for it (T2); the
+# merges of class K in the last 7 days at 5 (the number of the allowance accepted on issue
+# 51); this workflow not active. Each start is recorded once, and reported on issue 51.
+#
+# The sweep also reads the comments of the last 30 days for a stop by hand, so one whose own
+# run here never ran or was cancelled is still recorded by the next sweep.
+#
+# WHEN THIS WORKFLOW CANNOT RUN (disabled, its run cancelled, deleted from main): the merge
+# workflow runs the same sweep before every merge, and records and refuses on any start not
+# yet recorded; and it refuses while this workflow is not active, recording that as a start.
+#
+# FROM MAIN'S COPY. On push to main, schedule and issue_comment the file and the script are
+# main's. A manual run on another ref runs that ref's copy: job "pre" of this copy refuses
+# it, and the environment class-k-gate is limited to main by the owner.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 * * * *"
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+permissions: {}
+jobs:
+  pre:
+    if: >-
+      github.event_name != 'issue_comment' ||
+      startsWith(github.event.comment.body, 'STOP class K')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read # GET .../environments/{name}
+    outputs:
+      go: ${{ steps.pre.outputs.go }}
+    steps:
+      - name: Run from the default branch, and only if the environment exists
+        id: pre
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          REF: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          echo "go=false" >> "$GITHUB_OUTPUT"
+          DEFAULT_BRANCH="$(gh api "repos/$REPO" --jq '.default_branch')"
+          test "$REF" = "refs/heads/$DEFAULT_BRANCH" || { echo "::error::run from $REF, not the default branch"; exit 1; }
+          if ! gh api "repos/$REPO/environments/class-k-gate" --silent 2>/dev/null; then
+            echo "::notice::nothing done: the environment class-k-gate does not exist"
+            exit 0
+          fi
+          echo "go=true" >> "$GITHUB_OUTPUT"
+  stop:
+    needs: pre
+    if: needs.pre.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: class-k-gate
+    permissions:
+      contents: read # the checkout of tools/classk.py
+      actions: read # the state of this workflow
+    steps:
+      - name: tools/classk.py from main's commit
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ github.sha }}
+          path: judge
+          sparse-checkout: tools/classk.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Skip while the App is not set up
+        if: vars.GATE_APP_CLIENT_ID == '' && vars.GATE_APP_ID == ''
+        run: |
+          echo "::notice::nothing done: neither GATE_APP_CLIENT_ID nor GATE_APP_ID is in the environment class-k-gate"
+      - name: The App's token
+        id: app
+        if: vars.GATE_APP_CLIENT_ID != '' || vars.GATE_APP_ID != ''
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          # GATE_APP_ID first. The environment holds it (setting 1), and an environment's
+          # variable takes precedence over one of the same name at the repository or the
+          # organization. So while the environment holds it, no copy of either name at another
+          # level, made at any time, changes the value given here. GATE_APP_CLIENT_ID counts only
+          # while no level holds GATE_APP_ID, so GATE_APP_ID stays in the environment.
+          client-id: ${{ vars.GATE_APP_ID || vars.GATE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.GATE_APP_KEY }}
+          permission-contents: read
+          permission-statuses: write
+          permission-issues: write
+          permission-pull-requests: read
+      - name: Record the starts of the stop
+        if: vars.GATE_APP_CLIENT_ID != '' || vars.GATE_APP_ID != ''
+        env:
+          APP_TOKEN: ${{ steps.app.outputs.token }}
+          APP_BOT: ${{ steps.app.outputs.app-slug }}[bot]
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          COMMENT_BODY: ${{ github.event.comment.body }}
+          COMMENT_ID: ${{ github.event.comment.id }}
+          COMMENT_URL: ${{ github.event.comment.html_url }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ACTOR: ${{ github.event.comment.user.login || github.actor }}
+          RUN_ID: ${{ github.run_id }}
+          REPO: ${{ github.repository }}
+          REF: ${{ github.ref }}
+          MAIN_SHA: ${{ github.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          test "$(git -C judge rev-parse HEAD)" = "$MAIN_SHA" || { echo "::error::judge/ is not $MAIN_SHA"; exit 1; }
+          DEFAULT_BRANCH="$(GH_TOKEN="$APP_TOKEN" gh api "repos/$REPO" --jq '.default_branch')"
+          test "$REF" = "refs/heads/$DEFAULT_BRANCH" || { echo "::error::run from $REF, not the default branch"; exit 1; }
+          export DEFAULT_BRANCH
+          python3 -I judge/tools/classk.py stop
